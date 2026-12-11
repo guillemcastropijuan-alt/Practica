@@ -18,6 +18,14 @@ enum ReminderScheduler {
         }
     }
 
+    /// Pide permiso solo si aún no se ha preguntado nunca
+    static func requestIfUndetermined() async {
+        let settings = await UNUserNotificationCenter.current().notificationSettings()
+        if settings.authorizationStatus == .notDetermined {
+            _ = await requestAuthorization()
+        }
+    }
+
     static func isAuthorized() async -> Bool {
         let settings = await UNUserNotificationCenter.current().notificationSettings()
         return settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional

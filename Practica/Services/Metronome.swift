@@ -46,6 +46,12 @@ final class MetronomeEngine {
 
     private var ticksPerBar: Int { max(1, settings.beatsPerBar * settings.subdivision) }
 
+    /// Clics preparados por adelantado: al menos medio segundo de audio, para que nunca se corte
+    private var queueDepth: Int {
+        let tick = 60.0 / Double(settings.bpm) / Double(max(1, settings.subdivision))
+        return max(3, Int((0.5 / tick).rounded(.up)) + 1)
+    }
+
     init() {
         engine.attach(player)
         engine.connect(player, to: engine.mainMixerNode, format: format)
@@ -166,7 +172,7 @@ final class MetronomeEngine {
         player.stop()
         nextTick = tick
         let gen = generation
-        for _ in 0..<4 { scheduleNext(gen) }
+        for _ in 0..<queueDepth { scheduleNext(gen) }
         player.play()
         currentTick = tick % ticksPerBar
     }

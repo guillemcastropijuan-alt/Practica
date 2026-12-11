@@ -426,7 +426,7 @@ final class Store {
     }
 
     /// Junta tramos seguidos de lo mismo y quita los vacíos
-    static func merge(_ segments: [Segment]) -> [Segment] {
+    nonisolated static func merge(_ segments: [Segment]) -> [Segment] {
         var result: [Segment] = []
         for seg in segments where seg.seconds > 0 {
             if var last = result.last, last.pieceID == seg.pieceID, last.label == seg.label {

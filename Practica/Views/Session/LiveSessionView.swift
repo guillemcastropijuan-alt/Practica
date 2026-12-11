@@ -221,6 +221,10 @@ struct LiveSessionView: View {
             ReminderScheduler.cancelBlockEnd()
             return
         }
+        #if DEBUG
+        if DemoData.requestedScreen != nil { return }
+        #endif
+        await ReminderScheduler.requestIfUndetermined()
         let block = routine.blocks[s.blockIndex]
         let remaining = Double(block.minutes * 60) - s.blockSeconds(at: Date())
         let next = s.blockIndex + 1 < routine.blocks.count ? routine.blocks[s.blockIndex + 1].title : nil

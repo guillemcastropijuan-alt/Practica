@@ -36,8 +36,8 @@ jobs:
             -configuration Debug \
             -destination "id=$DEVICE" \
             -derivedDataPath build \
-            build 2>&1 | tee build.log | grep -E "error:|BUILD" || true
-          test -d build/Build/Products/Debug-iphonesimulator/Practica.app
+            build 2>&1 | tee build.log > /dev/null || { grep -E ": error: " build.log | sort -u | head -40; exit 1; }
+          test -f build/Build/Products/Debug-iphonesimulator/Practica.app/Practica
 
       - name: Sacar capturas
         run: |

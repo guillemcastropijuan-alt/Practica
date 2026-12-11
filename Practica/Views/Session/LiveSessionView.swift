@@ -16,6 +16,9 @@ struct LiveSessionView: View {
     @State private var paywall: ProFeature?
     @State private var chimedBlock = -1
     @State private var micDenied = false
+    @State private var showBreak = false
+    @State private var breaksShown = 0
+    @State private var breakRunStart: Date?
 
     private let ticker = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
@@ -94,6 +97,14 @@ struct LiveSessionView: View {
                 }
 
                 PieceSwitcher(session: session)
+
+                if let pieceID = session.currentPieceID {
+                    LastNoteCard(pieceID: pieceID)
+                }
+
+                if showBreak {
+                    BreakBanner { showBreak = false }
+                }
 
                 controls(session)
 
@@ -204,6 +215,7 @@ struct LiveSessionView: View {
 
     /// Aviso (sonido y vibración) al acabar el tiempo de un bloque
     private func checkBlockEnd(_ now: Date) {
+        checkBreak(now)
         guard let s = store.activeSession, !s.isPaused,
               let routine = store.routine(s.routineID), s.blockIndex < routine.blocks.count else { return }
         let block = routine.blocks[s.blockIndex]
@@ -211,6 +223,22 @@ struct LiveSessionView: View {
             chimedBlock = s.blockIndex
             AudioServicesPlaySystemSound(1013)
             UINotificationFeedbackGenerator().notificationOccurred(.success)
+        }
+    }
+
+    /// Aviso de descanso cada X minutos seguidos sin pausa
+    private func checkBreak(_ now: Date) {
+        let every = store.settings.breakReminderMinutes
+        guard every > 0, let s = store.activeSession, let since = s.runningSince else { return }
+        if breakRunStart != since {
+            breakRunStart = since
+            breaksShown = 0
+        }
+        let due = Int(now.timeIntervalSince(since) / Double(every * 60))
+        if due > breaksShown {
+            breaksShown = due
+            showBreak = true
+            UINotificationFeedbackGenerator().notificationOccurred(.warning)
         }
     }
 
@@ -460,5 +488,57 @@ struct SegmentsSoFar: View {
             }
         }
         return order.compactMap { totals[$0] }
+    }
+}
+
+/// Lo que apuntaste la última vez que tocaste esta pieza
+struct LastNoteCard: View {
+    @Environment(Store.self) private var store
+    let pieceID: UUID
+
+    var body: some View {
+        let piece = store.piece(pieceID)
+        let last = store.lastNote(for: pieceID)
+        if last != nil || !(piece?.notes.isEmpty ?? true) {
+            VStack(alignment: .leading, spacing: 8) {
+                if let last {
+                    Label("La última vez (\(Fmt.dayTitle(last.date).lowercased()))", systemImage: "text.bubble")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Color.accentColor)
+                    Text(last.text).font(.subheadline)
+                }
+                if let notes = piece?.notes, !notes.isEmpty {
+                    Label("Notas de la pieza", systemImage: "note.text")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                    Text(notes).font(.subheadline).foregroundStyle(.secondary)
+                }
+            }
+            .card()
+        }
+    }
+}
+
+struct BreakBanner: View {
+    let onClose: () -> Void
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "figure.cooldown")
+                .font(.title2)
+                .foregroundStyle(.green)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Toca descansar").font(.headline)
+                Text("Pausa unos minutos: suelta las manos, estira la espalda y bebe agua.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 0)
+            Button(action: onClose) {
+                Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+            }
+            .buttonStyle(.plain)
+        }
+        .card()
     }
 }

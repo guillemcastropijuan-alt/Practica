@@ -107,6 +107,39 @@ enum BackupManager {
         return folder
     }
 
+    // MARK: Exportar a hoja de cálculo
+
+    /// Todas las sesiones en un CSV (separado por ";" para que Excel en español lo abra bien)
+    static func makeCSV(of data: AppData, title: (Segment) -> String) throws -> URL {
+        func field(_ s: String) -> String {
+            "\"" + s.replacingOccurrences(of: "\"", with: "\"\"").replacingOccurrences(of: "\n", with: " ") + "\""
+        }
+        let day = DateFormatter()
+        day.locale = Locale(identifier: "es_ES")
+        day.dateFormat = "yyyy-MM-dd"
+        let hour = DateFormatter()
+        hour.locale = Locale(identifier: "es_ES")
+        hour.dateFormat = "HH:mm"
+        var lines = ["Fecha;Inicio;Minutos;Pieza o bloque;Minutos en la pieza;Qué has trabajado;Valoración;Rutina;Notas"]
+        for s in data.sessions.sorted(by: { $0.start < $1.start }) {
+            let segments = s.segments.isEmpty ? [Segment()] : s.segments
+            for seg in segments {
+                lines.append([
+                    day.string(from: s.start), hour.string(from: s.start), String(s.totalSeconds / 60),
+                    field(title(seg)), String(seg.seconds / 60), field(s.focus.joined(separator: ", ")),
+                    s.rating > 0 ? String(s.rating) : "", field(s.routineName ?? ""), field(s.notes),
+                ].joined(separator: ";"))
+            }
+        }
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("csv", isDirectory: true)
+        try? FileManager.default.removeItem(at: folder)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let url = folder.appendingPathComponent("Práctica sesiones \(stamp(Date(), withTime: false)).csv")
+        // BOM para que Excel reconozca los acentos
+        try ("\u{FEFF}" + lines.joined(separator: "\n")).write(to: url, atomically: true, encoding: .utf8)
+        return url
+    }
+
     // MARK: Restaurar
 
     /// Lee una copia: una carpeta (copia completa) o un archivo .json.

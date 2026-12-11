@@ -99,6 +99,11 @@ struct PeriodStats: View {
                 .card()
             }
 
+            let parts = Stats.byTimeOfDay(sessions)
+            if parts.count > 1 && sessions.filter({ $0.rating > 0 }).count >= 5 {
+                TimeOfDayCard(parts: parts)
+            }
+
             let focus = Stats.timeByFocus(sessions)
             if !focus.isEmpty {
                 VStack(alignment: .leading, spacing: 12) {
@@ -220,4 +225,42 @@ struct StreakCard: View {
     }
 
     private func days(_ n: Int) -> String { n == 1 ? "1 día" : "\(n) días" }
+}
+
+/// Cuándo practicas y cuándo te sale mejor (según tu valoración)
+struct TimeOfDayCard: View {
+    let parts: [DayPart]
+
+    var body: some View {
+        let best = parts.filter { $0.averageRating > 0 }.max { $0.averageRating < $1.averageRating }
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Cuándo te sale mejor").font(.headline)
+            ForEach(parts) { part in
+                HStack(spacing: 12) {
+                    Image(systemName: part.symbol)
+                        .foregroundStyle(part.id == best?.id ? Color.orange : Color.secondary)
+                        .frame(width: 24)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(part.name).font(.subheadline.weight(.medium))
+                        Text("\(part.sessions) sesiones · \(Fmt.duration(part.seconds))")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    if part.averageRating > 0 {
+                        Text(String(format: "%.1f", part.averageRating).replacingOccurrences(of: ".", with: ","))
+                            .font(.subheadline.weight(.semibold))
+                            .monospacedDigit()
+                        Image(systemName: "star.fill").font(.caption).foregroundStyle(.yellow)
+                    }
+                }
+            }
+            if let best {
+                Text("Tus sesiones de \(best.name.lowercased()) son las que mejor valoras.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .card()
+    }
 }

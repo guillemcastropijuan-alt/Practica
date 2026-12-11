@@ -53,6 +53,7 @@ struct TodayView: View {
                 }
 
                 CurrentPiecesSection()
+                ReviewSection()
                 RecentSessionsSection()
             }
             .navigationTitle("Hoy")
@@ -269,5 +270,39 @@ struct StartSessionSheet: View {
     private func start(piece: Piece?, routine: Routine?) {
         store.startSession(piece: piece, routine: routine)
         dismiss()
+    }
+}
+
+/// Piezas dominadas que hace tiempo que no tocas
+struct ReviewSection: View {
+    @Environment(Store.self) private var store
+
+    var body: some View {
+        let items = Array(store.piecesToReview().prefix(3))
+        if !items.isEmpty {
+            Section {
+                ForEach(items, id: \.piece.id) { item in
+                    NavigationLink {
+                        PieceDetailView(pieceID: item.piece.id)
+                    } label: {
+                        HStack {
+                            Image(systemName: "arrow.triangle.2.circlepath")
+                                .foregroundStyle(.green)
+                                .frame(width: 24)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(item.piece.title).lineLimit(1)
+                                Text(item.last.map { "Última vez: \(Fmt.dayTitle($0).lowercased())" } ?? "Aún no la has repasado")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
+            } header: {
+                Text("Toca repasar")
+            } footer: {
+                Text("Piezas dominadas que llevas más de dos semanas sin tocar.")
+            }
+        }
     }
 }

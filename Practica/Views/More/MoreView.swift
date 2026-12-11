@@ -35,10 +35,16 @@ struct MoreView: View {
                     if store.settings.reminderEnabled {
                         DatePicker("Hora", selection: reminderTimeBinding, displayedComponents: .hourAndMinute)
                     }
+                    Picker("Avisar para descansar", selection: store.settingBinding(\.breakReminderMinutes)) {
+                        Text("No").tag(0)
+                        Text("Cada 30 min").tag(30)
+                        Text("Cada 45 min").tag(45)
+                        Text("Cada 60 min").tag(60)
+                    }
                 } header: {
                     Text("Objetivo")
                 } footer: {
-                    Text("El recordatorio solo te avisa si ese día aún no has practicado.")
+                    Text("El recordatorio solo te avisa si ese día aún no has practicado. El aviso de descanso salta durante la sesión tras ese tiempo seguido sin pausa.")
                 }
 
                 Section("Personalizar") {

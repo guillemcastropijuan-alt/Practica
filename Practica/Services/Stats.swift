@@ -25,6 +25,15 @@ struct TimeShare: Identifiable, Hashable {
     let seconds: Int
 }
 
+struct DayPart: Identifiable, Hashable {
+    let name: String
+    let symbol: String
+    let sessions: Int
+    let seconds: Int
+    let averageRating: Double
+    var id: String { name }
+}
+
 enum StatsPeriod: String, CaseIterable, Identifiable {
     case week, month, year
     var id: String { rawValue }
@@ -151,6 +160,26 @@ enum Stats {
             .map { TimeShare(id: $0.key, title: $0.value.title, pieceID: $0.value.pieceID, seconds: $0.value.seconds) }
             .filter { $0.seconds > 0 }
             .sorted { $0.seconds > $1.seconds }
+    }
+
+    /// Valoración media y tiempo por franja del día (solo sesiones valoradas)
+    static func byTimeOfDay(_ sessions: [PracticeSession]) -> [DayPart] {
+        let parts: [(String, String, ClosedRange<Int>)] = [
+            ("Mañana", "sunrise.fill", 6...11), ("Tarde", "sun.max.fill", 12...19), ("Noche", "moon.stars.fill", 20...29),
+        ]
+        return parts.compactMap { part -> DayPart? in
+            let (name, symbol, hours) = part
+            let matching = sessions.filter { s in
+                var h = cal.component(.hour, from: s.start)
+                if h < 6 { h += 24 }
+                return hours.contains(h)
+            }
+            guard !matching.isEmpty else { return nil }
+            let rated = matching.filter { $0.rating > 0 }
+            let avg = rated.isEmpty ? 0 : Double(rated.reduce(0) { $0 + $1.rating }) / Double(rated.count)
+            return DayPart(name: name, symbol: symbol, sessions: matching.count,
+                           seconds: matching.reduce(0) { $0 + $1.totalSeconds }, averageRating: avg)
+        }
     }
 
     /// Tiempo dedicado a cada tipo de trabajo (la sesión entera cuenta para cada etiqueta)

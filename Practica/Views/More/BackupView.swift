@@ -47,6 +47,12 @@ struct BackupView: View {
                 }
                 .disabled(working)
                 Button {
+                    exportCSV()
+                } label: {
+                    Label("Exportar sesiones a Excel (CSV)…", systemImage: "tablecells")
+                }
+                .disabled(store.data.sessions.isEmpty)
+                Button {
                     showImporter = true
                 } label: {
                     Label("Restaurar desde Archivos…", systemImage: "arrow.counterclockwise")
@@ -135,6 +141,15 @@ struct BackupView: View {
             case .success(let url): exportItem = ExportItem(url: url)
             case .failure(let error): info = "No se ha podido preparar la copia: \(error.localizedDescription)"
             }
+        }
+    }
+
+    private func exportCSV() {
+        do {
+            let url = try BackupManager.makeCSV(of: store.data) { store.title(for: $0) }
+            exportItem = ExportItem(url: url)
+        } catch {
+            info = "No se ha podido crear el CSV: \(error.localizedDescription)"
         }
     }
 

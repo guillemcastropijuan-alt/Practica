@@ -288,6 +288,8 @@ struct AppSettings: Codable, Hashable {
     var instrument: String = "Piano"
     var focusTags: [String] = AppSettings.defaultFocusTags
     var metronome: MetronomeSettings = MetronomeSettings()
+    /// Aviso para descansar cada X minutos seguidos (0 = no avisar)
+    var breakReminderMinutes: Int = 0
 
     static let defaultFocusTags = [
         "Técnica", "Escalas", "Lectura", "Memoria", "Mano derecha", "Mano izquierda",
@@ -308,6 +310,7 @@ extension AppSettings {
         instrument = c.value(.instrument, d.instrument)
         focusTags = c.value(.focusTags, d.focusTags)
         metronome = c.value(.metronome, d.metronome)
+        breakReminderMinutes = max(0, c.value(.breakReminderMinutes, d.breakReminderMinutes))
     }
 }
 

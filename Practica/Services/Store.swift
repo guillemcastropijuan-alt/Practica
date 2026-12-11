@@ -181,6 +181,24 @@ final class Store {
 
     var secondsToday: Int { Stats.secondsToday(data.sessions) }
 
+    /// La última nota que escribiste en una sesión con esta pieza
+    func lastNote(for pieceID: UUID) -> (date: Date, text: String)? {
+        guard let s = data.sessions.first(where: { s in
+            !s.notes.isEmpty && s.segments.contains { $0.pieceID == pieceID }
+        }) else { return nil }
+        return (s.start, s.notes)
+    }
+
+    /// Piezas dominadas que llevas tiempo sin tocar (para repasarlas y no olvidarlas)
+    func piecesToReview(olderThan days: Int = 14) -> [(piece: Piece, last: Date?)] {
+        let limit = Stats.addDays(-days, to: Date())
+        return visiblePieces
+            .filter { $0.status == .mastered }
+            .map { (piece: $0, last: lastPracticed($0.id)) }
+            .filter { ($0.last ?? .distantPast) < limit }
+            .sorted { ($0.last ?? .distantPast) < ($1.last ?? .distantPast) }
+    }
+
     // MARK: Piezas
 
     func addPiece(_ piece: Piece) {

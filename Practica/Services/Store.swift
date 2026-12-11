@@ -1,0 +1,465 @@
+import Foundation
+import Observation
+import SwiftUI
+
+/// Todos los datos de la app y cómo se guardan.
+/// Reglas para no perder nunca nada:
+/// 1. Se escribe en disco de forma atómica (o se escribe entero o no se toca el archivo anterior).
+/// 2. Las acciones importantes (guardar sesión, borrar, restaurar) se escriben al momento.
+/// 3. Si datos.json no se puede leer, NO se sobrescribe: se aparta una copia y se carga la última copia buena.
+/// 4. Cada día se hace una copia en Documentos/Copias de seguridad (visible en Archivos).
+@MainActor
+@Observable
+final class Store {
+    private(set) var data: AppData
+    /// Aviso al arrancar (p. ej. si se han recuperado los datos de una copia)
+    var startupMessage: String? = nil
+    var lastSaveError: String? = nil
+
+    @ObservationIgnored private var saveTask: Task<Void, Never>? = nil
+
+    private struct LoadResult {
+        var data: AppData
+        var message: String?
+        var isFirstLaunch: Bool
+    }
+
+    init() {
+        Paths.ensureDirectories()
+        let loaded = Store.load()
+        data = loaded.data
+        startupMessage = loaded.message
+        if loaded.isFirstLaunch {
+            data.routines = [Routine.sample]
+            saveNow()
+        }
+        BackupManager.makeDailyBackupIfNeeded()
+    }
+
+    nonisolated private static func load() -> LoadResult {
+        let fm = FileManager.default
+        let url = Paths.dataFile
+
+        if !fm.fileExists(atPath: url.path) {
+            // Sin datos pero con copias: recupera la más reciente
+            if let restored = restoreFromBackups() {
+                return LoadResult(data: restored.data,
+                                  message: "Se han recuperado tus datos de la copia de seguridad del \(Fmt.date(restored.date, "dMMMMyyyy")).",
+                                  isFirstLaunch: false)
+            }
+            return LoadResult(data: AppData(), message: nil, isFirstLaunch: true)
+        }
+
+        do {
+            let bytes = try Data(contentsOf: url)
+            return LoadResult(data: try DataCoding.decode(bytes), message: nil, isFirstLaunch: false)
+        } catch {
+            // Aparta el archivo tal cual para no perderlo nunca
+            let stamp = Int(Date().timeIntervalSince1970)
+            try? fm.copyItem(at: url, to: Paths.backups.appendingPathComponent("datos ilegibles \(stamp).json"))
+            if let restored = restoreFromBackups() {
+                return LoadResult(data: restored.data,
+                                  message: "No se han podido leer los datos actuales y se han cargado los de la copia del \(Fmt.date(restored.date, "dMMMMyyyy")). El archivo original está guardado en Copias de seguridad.",
+                                  isFirstLaunch: false)
+            }
+            return LoadResult(data: AppData(),
+                              message: "No se han podido leer tus datos. El archivo original está guardado en Archivos › Práctica › Copias de seguridad.",
+                              isFirstLaunch: false)
+        }
+    }
+
+    nonisolated private static func restoreFromBackups() -> (data: AppData, date: Date)? {
+        for backup in BackupManager.list() {
+            if let bytes = try? Data(contentsOf: backup.url), let restored = try? DataCoding.decode(bytes) {
+                return (restored, backup.date)
+            }
+        }
+        return nil
+    }
+
+    // MARK: Guardar
+
+    func saveNow() {
+        saveTask?.cancel()
+        saveTask = nil
+        do {
+            try DataCoding.encode(data).write(to: Paths.dataFile, options: [.atomic])
+            lastSaveError = nil
+        } catch {
+            lastSaveError = error.localizedDescription
+        }
+    }
+
+    private func scheduleSave() {
+        saveTask?.cancel()
+        saveTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 300_000_000)
+            if Task.isCancelled { return }
+            self?.saveNow()
+        }
+    }
+
+    func mutate(immediate: Bool = false, _ change: (inout AppData) -> Void) {
+        change(&data)
+        if immediate { saveNow() } else { scheduleSave() }
+    }
+
+    /// Al ir a segundo plano: guarda lo pendiente y hace la copia del día
+    func flush() {
+        saveNow()
+        BackupManager.makeDailyBackupIfNeeded()
+    }
+
+    // MARK: Consultas
+
+    var settings: AppSettings { data.settings }
+
+    var visiblePieces: [Piece] {
+        data.pieces.filter { !$0.archived }.sorted { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
+    }
+
+    func piece(_ id: UUID?) -> Piece? {
+        guard let id else { return nil }
+        return data.pieces.first { $0.id == id }
+    }
+
+    func routine(_ id: UUID?) -> Routine? {
+        guard let id else { return nil }
+        return data.routines.first { $0.id == id }
+    }
+
+    /// Nombre que se muestra para un tramo de sesión
+    func title(for segment: Segment) -> String {
+        let pieceName = piece(segment.pieceID)?.title ?? (segment.pieceTitle.isEmpty ? nil : segment.pieceTitle)
+        switch (segment.label.isEmpty, pieceName) {
+        case (true, let name?): return name
+        case (false, let name?): return "\(segment.label) · \(name)"
+        case (false, nil): return segment.label
+        case (true, nil): return "Práctica libre"
+        }
+    }
+
+    func sessions(for pieceID: UUID) -> [PracticeSession] {
+        data.sessions.filter { s in s.segments.contains { $0.pieceID == pieceID } }
+    }
+
+    func seconds(for pieceID: UUID, in sessions: [PracticeSession]? = nil) -> Int {
+        (sessions ?? data.sessions).reduce(0) { total, s in
+            total + s.segments.filter { $0.pieceID == pieceID }.reduce(0) { $0 + $1.seconds }
+        }
+    }
+
+    func lastPracticed(_ pieceID: UUID) -> Date? {
+        data.sessions.first { s in s.segments.contains { $0.pieceID == pieceID } }?.start
+    }
+
+    func recordings(for pieceID: UUID) -> [Recording] {
+        data.recordings.filter { $0.pieceID == pieceID }
+    }
+
+    func recordings(forSession id: UUID) -> [Recording] {
+        data.recordings.filter { $0.sessionID == id }
+    }
+
+    var secondsToday: Int { Stats.secondsToday(data.sessions) }
+
+    // MARK: Piezas
+
+    func addPiece(_ piece: Piece) {
+        mutate(immediate: true) { $0.pieces.append(piece) }
+    }
+
+    func updatePiece(_ piece: Piece) {
+        mutate { d in
+            guard let i = d.pieces.firstIndex(where: { $0.id == piece.id }) else { return }
+            var p = piece
+            if d.pieces[i].status != p.status { p.statusChangedAt = Date() }
+            d.pieces[i] = p
+        }
+    }
+
+    func setStatus(_ status: PieceStatus, for id: UUID) {
+        guard var p = piece(id), p.status != status else { return }
+        p.status = status
+        updatePiece(p)
+    }
+
+    func deletePiece(_ id: UUID) {
+        if let p = piece(id) {
+            for att in p.scores { try? FileManager.default.removeItem(at: att.url) }
+        }
+        mutate(immediate: true) { d in
+            d.pieces.removeAll { $0.id == id }
+            for i in d.recordings.indices where d.recordings[i].pieceID == id {
+                d.recordings[i].pieceID = nil
+            }
+            for r in d.routines.indices {
+                for b in d.routines[r].blocks.indices where d.routines[r].blocks[b].pieceID == id {
+                    d.routines[r].blocks[b].pieceID = nil
+                }
+            }
+        }
+    }
+
+    /// Copia un PDF o una imagen a Partituras y lo añade a la pieza
+    func addScore(to pieceID: UUID, from source: URL, displayName: String, kind: Attachment.Kind) throws {
+        let ext = source.pathExtension.isEmpty ? (kind == .pdf ? "pdf" : "jpg") : source.pathExtension.lowercased()
+        let title = piece(pieceID)?.title ?? "Partitura"
+        let name = Paths.uniqueFileName(in: Paths.scores, base: "\(title) - \(displayName)", ext: ext)
+        try FileManager.default.copyItem(at: source, to: Paths.scores.appendingPathComponent(name))
+        let att = Attachment(fileName: name, displayName: displayName, kind: kind)
+        mutate(immediate: true) { d in
+            guard let i = d.pieces.firstIndex(where: { $0.id == pieceID }) else { return }
+            d.pieces[i].scores.append(att)
+        }
+    }
+
+    func addScore(to pieceID: UUID, imageData: Data, displayName: String) throws {
+        let title = piece(pieceID)?.title ?? "Partitura"
+        let name = Paths.uniqueFileName(in: Paths.scores, base: "\(title) - \(displayName)", ext: "jpg")
+        try imageData.write(to: Paths.scores.appendingPathComponent(name), options: .atomic)
+        let att = Attachment(fileName: name, displayName: displayName, kind: .image)
+        mutate(immediate: true) { d in
+            guard let i = d.pieces.firstIndex(where: { $0.id == pieceID }) else { return }
+            d.pieces[i].scores.append(att)
+        }
+    }
+
+    func removeScore(_ att: Attachment, from pieceID: UUID) {
+        try? FileManager.default.removeItem(at: att.url)
+        mutate(immediate: true) { d in
+            guard let i = d.pieces.firstIndex(where: { $0.id == pieceID }) else { return }
+            d.pieces[i].scores.removeAll { $0.id == att.id }
+        }
+    }
+
+    // MARK: Sesiones
+
+    func addSession(_ session: PracticeSession) {
+        mutate(immediate: true) { d in
+            d.sessions.append(session)
+            d.sessions.sort { $0.start > $1.start }
+        }
+        rescheduleReminders()
+    }
+
+    func updateSession(_ session: PracticeSession) {
+        mutate(immediate: true) { d in
+            guard let i = d.sessions.firstIndex(where: { $0.id == session.id }) else { return }
+            d.sessions[i] = session
+            d.sessions.sort { $0.start > $1.start }
+        }
+        rescheduleReminders()
+    }
+
+    func deleteSession(_ id: UUID) {
+        mutate(immediate: true) { $0.sessions.removeAll { $0.id == id } }
+        rescheduleReminders()
+    }
+
+    // MARK: Grabaciones
+
+    func addRecording(_ recording: Recording) {
+        mutate(immediate: true) { $0.recordings.insert(recording, at: 0) }
+    }
+
+    func updateRecording(_ recording: Recording) {
+        mutate { d in
+            guard let i = d.recordings.firstIndex(where: { $0.id == recording.id }) else { return }
+            d.recordings[i] = recording
+        }
+    }
+
+    func deleteRecording(_ id: UUID) {
+        if let r = data.recordings.first(where: { $0.id == id }) {
+            try? FileManager.default.removeItem(at: r.url)
+        }
+        mutate(immediate: true) { $0.recordings.removeAll { $0.id == id } }
+    }
+
+    // MARK: Rutinas
+
+    func addRoutine(_ routine: Routine) {
+        mutate(immediate: true) { $0.routines.append(routine) }
+    }
+
+    func updateRoutine(_ routine: Routine) {
+        mutate(immediate: true) { d in
+            guard let i = d.routines.firstIndex(where: { $0.id == routine.id }) else { return }
+            d.routines[i] = routine
+        }
+    }
+
+    func deleteRoutine(_ id: UUID) {
+        mutate(immediate: true) { $0.routines.removeAll { $0.id == id } }
+    }
+
+    // MARK: Ajustes
+
+    func updateSettings(_ change: (inout AppSettings) -> Void) {
+        mutate { change(&$0.settings) }
+    }
+
+    func settingBinding<T>(_ keyPath: WritableKeyPath<AppSettings, T>) -> Binding<T> {
+        Binding(get: { self.data.settings[keyPath: keyPath] },
+                set: { value in self.updateSettings { $0[keyPath: keyPath] = value } })
+    }
+
+    func rescheduleReminders() {
+        let s = data.settings
+        let practiced = secondsToday > 0 || data.activeSession != nil
+        Task {
+            await ReminderScheduler.reschedule(enabled: s.reminderEnabled, hour: s.reminderHour,
+                                               minute: s.reminderMinute, goalMinutes: s.dailyGoalMinutes,
+                                               practicedToday: practiced)
+        }
+    }
+
+    // MARK: Sesión en curso
+
+    var activeSession: ActiveSession? { data.activeSession }
+
+    private func mutateActive(_ change: (inout ActiveSession) -> Void) {
+        guard var s = data.activeSession else { return }
+        change(&s)
+        mutate(immediate: true) { $0.activeSession = s }
+    }
+
+    /// Cierra el tramo actual y lo pasa a la lista de tramos
+    private static func closeCurrentSegment(_ s: inout ActiveSession, now: Date) {
+        let secs = Int(s.currentSegmentSeconds(at: now).rounded())
+        if secs > 0 {
+            s.segments.append(Segment(pieceID: s.currentPieceID, pieceTitle: s.currentPieceTitle,
+                                      label: s.currentLabel, seconds: secs))
+        }
+        s.accumulated = 0
+        if s.runningSince != nil { s.runningSince = now }
+    }
+
+    func startSession(piece: Piece? = nil, routine: Routine? = nil) {
+        guard data.activeSession == nil else { return }
+        var s = ActiveSession()
+        let now = Date()
+        s.startedAt = now
+        s.runningSince = now
+        if let routine, let first = routine.blocks.first {
+            s.routineID = routine.id
+            s.routineName = routine.name
+            s.blockIndex = 0
+            s.currentLabel = first.title
+            if let p = self.piece(first.pieceID) {
+                s.currentPieceID = p.id
+                s.currentPieceTitle = p.title
+            }
+        } else if let piece {
+            s.currentPieceID = piece.id
+            s.currentPieceTitle = piece.title
+        }
+        mutate(immediate: true) { $0.activeSession = s }
+        rescheduleReminders()
+    }
+
+    func pauseSession() {
+        mutateActive { s in
+            guard let since = s.runningSince else { return }
+            s.accumulated += max(0, Date().timeIntervalSince(since))
+            s.runningSince = nil
+        }
+    }
+
+    func resumeSession() {
+        mutateActive { s in
+            if s.runningSince == nil { s.runningSince = Date() }
+        }
+    }
+
+    func switchPiece(to piece: Piece?) {
+        mutateActive { s in
+            guard s.currentPieceID != piece?.id else { return }
+            Store.closeCurrentSegment(&s, now: Date())
+            s.currentPieceID = piece?.id
+            s.currentPieceTitle = piece?.title ?? ""
+        }
+    }
+
+    /// Pasa al siguiente bloque de la rutina. Devuelve false si ya no quedan bloques.
+    @discardableResult
+    func advanceRoutineBlock() -> Bool {
+        guard var s = data.activeSession, let routine = self.routine(s.routineID) else { return false }
+        let now = Date()
+        Store.closeCurrentSegment(&s, now: now)
+        let next = s.blockIndex + 1
+        var hasNext = false
+        if next < routine.blocks.count {
+            let block = routine.blocks[next]
+            s.currentLabel = block.title
+            let p = piece(block.pieceID)
+            s.currentPieceID = p?.id
+            s.currentPieceTitle = p?.title ?? ""
+            hasNext = true
+        } else {
+            // Rutina terminada: lo que sigas tocando cuenta como práctica libre
+            s.currentLabel = ""
+        }
+        s.blockIndex = next
+        s.blockStartOffset = s.totalSeconds(at: now)
+        mutate(immediate: true) { $0.activeSession = s }
+        return hasNext
+    }
+
+    /// Junta tramos seguidos de lo mismo y quita los vacíos
+    static func merge(_ segments: [Segment]) -> [Segment] {
+        var result: [Segment] = []
+        for seg in segments where seg.seconds > 0 {
+            if var last = result.last, last.pieceID == seg.pieceID, last.label == seg.label {
+                last.seconds += seg.seconds
+                result[result.count - 1] = last
+            } else {
+                result.append(seg)
+            }
+        }
+        return result
+    }
+
+    /// Borrador de la sesión en curso para rellenar al terminar
+    func draftFromActive() -> PracticeSession? {
+        guard let s = data.activeSession else { return nil }
+        let now = Date()
+        var segments = s.segments
+        let secs = Int(s.currentSegmentSeconds(at: now).rounded())
+        if secs > 0 {
+            segments.append(Segment(pieceID: s.currentPieceID, pieceTitle: s.currentPieceTitle,
+                                    label: s.currentLabel, seconds: secs))
+        }
+        return PracticeSession(id: s.id, start: s.startedAt, end: now,
+                               segments: Store.merge(segments), routineName: s.routineName)
+    }
+
+    func commitActive(_ session: PracticeSession) {
+        mutate(immediate: true) { d in
+            d.sessions.append(session)
+            d.sessions.sort { $0.start > $1.start }
+            d.activeSession = nil
+        }
+        ReminderScheduler.cancelBlockEnd()
+        rescheduleReminders()
+    }
+
+    func discardActive() {
+        mutate(immediate: true) { $0.activeSession = nil }
+        ReminderScheduler.cancelBlockEnd()
+        rescheduleReminders()
+    }
+
+    // MARK: Restaurar copia
+
+    func restore(_ candidate: ImportCandidate) {
+        BackupManager.makeBackupNow(label: "antes de restaurar")
+        if let media = candidate.mediaFolder { BackupManager.copyMedia(from: media) }
+        var newData = candidate.data
+        newData.activeSession = nil
+        data = newData
+        saveNow()
+        rescheduleReminders()
+    }
+}

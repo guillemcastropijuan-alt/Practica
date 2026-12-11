@@ -1,0 +1,396 @@
+import Foundation
+
+// MARK: - Lectura tolerante
+// Todos los modelos leen con valores por defecto lo que falte o no entiendan.
+// Así una versión nueva de la app siempre puede abrir los datos de una versión anterior
+// (y al revés), y nunca se pierde nada por un cambio de formato.
+
+extension KeyedDecodingContainer {
+    func value<T: Decodable>(_ key: Key, _ fallback: @autoclosure () -> T) -> T {
+        if let v = try? decodeIfPresent(T.self, forKey: key) { return v }
+        return fallback()
+    }
+}
+
+// MARK: - Piezas
+
+enum PieceStatus: String, Codable, CaseIterable, Identifiable {
+    case learning, polishing, mastered
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .learning: return "Aprendiendo"
+        case .polishing: return "Puliendo"
+        case .mastered: return "Dominada"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .learning: return "book.fill"
+        case .polishing: return "sparkles"
+        case .mastered: return "checkmark.seal.fill"
+        }
+    }
+
+    init(from decoder: Decoder) throws {
+        let raw = (try? decoder.singleValueContainer().decode(String.self)) ?? ""
+        self = PieceStatus(rawValue: raw) ?? .learning
+    }
+}
+
+/// Partitura adjunta a una pieza (PDF o foto). El archivo está en Documentos/Partituras.
+struct Attachment: Identifiable, Codable, Hashable {
+    enum Kind: String, Codable {
+        case pdf, image
+
+        init(from decoder: Decoder) throws {
+            let raw = (try? decoder.singleValueContainer().decode(String.self)) ?? ""
+            self = Kind(rawValue: raw) ?? .pdf
+        }
+    }
+
+    var id: UUID = UUID()
+    var fileName: String
+    var displayName: String = ""
+    var kind: Kind = .pdf
+    var addedAt: Date = Date()
+
+    var url: URL { Paths.scores.appendingPathComponent(fileName) }
+}
+
+extension Attachment {
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = c.value(.id, UUID())
+        fileName = c.value(.fileName, "")
+        displayName = c.value(.displayName, "")
+        kind = c.value(.kind, .pdf)
+        addedAt = c.value(.addedAt, Date())
+    }
+}
+
+struct Piece: Identifiable, Codable, Hashable {
+    var id: UUID = UUID()
+    var title: String
+    var composer: String = ""
+    var status: PieceStatus = .learning
+    var notes: String = ""
+    /// Tempo al que quieres llegar (opcional)
+    var targetBPM: Int? = nil
+    var scores: [Attachment] = []
+    var createdAt: Date = Date()
+    var statusChangedAt: Date = Date()
+    var archived: Bool = false
+}
+
+extension Piece {
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = c.value(.id, UUID())
+        title = c.value(.title, "Sin título")
+        composer = c.value(.composer, "")
+        status = c.value(.status, .learning)
+        notes = c.value(.notes, "")
+        targetBPM = c.value(.targetBPM, nil)
+        scores = c.value(.scores, [])
+        createdAt = c.value(.createdAt, Date())
+        statusChangedAt = c.value(.statusChangedAt, createdAt)
+        archived = c.value(.archived, false)
+    }
+}
+
+// MARK: - Sesiones
+
+/// Un tramo de la sesión dedicado a una pieza o a un bloque de rutina.
+struct Segment: Identifiable, Codable, Hashable {
+    var id: UUID = UUID()
+    var pieceID: UUID? = nil
+    /// Nombre de la pieza al guardarla (por si luego se borra la pieza)
+    var pieceTitle: String = ""
+    /// Nombre del bloque de rutina (p. ej. "Escalas"), vacío si no hay
+    var label: String = ""
+    var seconds: Int = 0
+}
+
+extension Segment {
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = c.value(.id, UUID())
+        pieceID = c.value(.pieceID, nil)
+        pieceTitle = c.value(.pieceTitle, "")
+        label = c.value(.label, "")
+        seconds = max(0, c.value(.seconds, 0))
+    }
+}
+
+struct PracticeSession: Identifiable, Codable, Hashable {
+    var id: UUID = UUID()
+    var start: Date
+    var end: Date
+    var segments: [Segment] = []
+    /// Qué has trabajado (etiquetas: técnica, lectura, pedal...)
+    var focus: [String] = []
+    var notes: String = ""
+    /// 0 = sin valorar, 1...5
+    var rating: Int = 0
+    var routineName: String? = nil
+    var isManual: Bool = false
+
+    var totalSeconds: Int { segments.reduce(0) { $0 + $1.seconds } }
+}
+
+extension PracticeSession {
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = c.value(.id, UUID())
+        start = c.value(.start, Date())
+        end = c.value(.end, start)
+        segments = c.value(.segments, [])
+        focus = c.value(.focus, [])
+        notes = c.value(.notes, "")
+        rating = min(5, max(0, c.value(.rating, 0)))
+        routineName = c.value(.routineName, nil)
+        isManual = c.value(.isManual, false)
+    }
+}
+
+// MARK: - Grabaciones
+
+struct Recording: Identifiable, Codable, Hashable {
+    var id: UUID = UUID()
+    var fileName: String
+    var title: String = ""
+    var createdAt: Date = Date()
+    var duration: Double = 0
+    var pieceID: UUID? = nil
+    var sessionID: UUID? = nil
+    var notes: String = ""
+    var favorite: Bool = false
+
+    var url: URL { Paths.recordings.appendingPathComponent(fileName) }
+}
+
+extension Recording {
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = c.value(.id, UUID())
+        fileName = c.value(.fileName, "")
+        title = c.value(.title, "")
+        createdAt = c.value(.createdAt, Date())
+        duration = c.value(.duration, 0)
+        pieceID = c.value(.pieceID, nil)
+        sessionID = c.value(.sessionID, nil)
+        notes = c.value(.notes, "")
+        favorite = c.value(.favorite, false)
+    }
+}
+
+// MARK: - Rutinas
+
+struct RoutineBlock: Identifiable, Codable, Hashable {
+    var id: UUID = UUID()
+    var title: String
+    var minutes: Int = 5
+    var pieceID: UUID? = nil
+}
+
+extension RoutineBlock {
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = c.value(.id, UUID())
+        title = c.value(.title, "Bloque")
+        minutes = max(1, c.value(.minutes, 5))
+        pieceID = c.value(.pieceID, nil)
+    }
+}
+
+struct Routine: Identifiable, Codable, Hashable {
+    var id: UUID = UUID()
+    var name: String
+    var blocks: [RoutineBlock] = []
+
+    var totalMinutes: Int { blocks.reduce(0) { $0 + $1.minutes } }
+
+    static var sample: Routine {
+        Routine(name: "Rutina diaria", blocks: [
+            RoutineBlock(title: "Calentamiento", minutes: 5),
+            RoutineBlock(title: "Escalas y arpegios", minutes: 10),
+            RoutineBlock(title: "Repertorio", minutes: 15),
+        ])
+    }
+}
+
+extension Routine {
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = c.value(.id, UUID())
+        name = c.value(.name, "Rutina")
+        blocks = c.value(.blocks, [])
+    }
+}
+
+// MARK: - Ajustes
+
+enum ClickSound: String, Codable, CaseIterable, Identifiable {
+    case wood, click, beep
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .wood: return "Madera"
+        case .click: return "Clic"
+        case .beep: return "Pitido"
+        }
+    }
+
+    init(from decoder: Decoder) throws {
+        let raw = (try? decoder.singleValueContainer().decode(String.self)) ?? ""
+        self = ClickSound(rawValue: raw) ?? .wood
+    }
+}
+
+struct MetronomeSettings: Codable, Hashable {
+    var bpm: Int = 80
+    var beatsPerBar: Int = 4
+    /// 1 = negras, 2 = corcheas, 3 = tresillos, 4 = semicorcheas
+    var subdivision: Int = 1
+    var accentFirstBeat: Bool = true
+    var sound: ClickSound = .wood
+    var volume: Double = 0.9
+
+    static let bpmRange = 20...300
+
+    init() {}
+}
+
+extension MetronomeSettings {
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let d = MetronomeSettings()
+        bpm = min(Self.bpmRange.upperBound, max(Self.bpmRange.lowerBound, c.value(.bpm, d.bpm)))
+        beatsPerBar = min(12, max(1, c.value(.beatsPerBar, d.beatsPerBar)))
+        subdivision = min(4, max(1, c.value(.subdivision, d.subdivision)))
+        accentFirstBeat = c.value(.accentFirstBeat, d.accentFirstBeat)
+        sound = c.value(.sound, d.sound)
+        volume = min(1, max(0, c.value(.volume, d.volume)))
+    }
+}
+
+struct AppSettings: Codable, Hashable {
+    var dailyGoalMinutes: Int = 30
+    var reminderEnabled: Bool = false
+    var reminderHour: Int = 19
+    var reminderMinute: Int = 0
+    var instrument: String = "Piano"
+    var focusTags: [String] = AppSettings.defaultFocusTags
+    var metronome: MetronomeSettings = MetronomeSettings()
+
+    static let defaultFocusTags = [
+        "Técnica", "Escalas", "Lectura", "Memoria", "Mano derecha", "Mano izquierda",
+        "Manos juntas", "Ritmo", "Pedal", "Dinámicas", "Pasaje difícil", "Interpretación",
+    ]
+
+    init() {}
+}
+
+extension AppSettings {
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let d = AppSettings()
+        dailyGoalMinutes = max(1, c.value(.dailyGoalMinutes, d.dailyGoalMinutes))
+        reminderEnabled = c.value(.reminderEnabled, d.reminderEnabled)
+        reminderHour = c.value(.reminderHour, d.reminderHour)
+        reminderMinute = c.value(.reminderMinute, d.reminderMinute)
+        instrument = c.value(.instrument, d.instrument)
+        focusTags = c.value(.focusTags, d.focusTags)
+        metronome = c.value(.metronome, d.metronome)
+    }
+}
+
+// MARK: - Sesión en curso
+// Se guarda en disco en cada cambio: si la app se cierra o el iPhone se reinicia,
+// la sesión sigue donde estaba (el tiempo se calcula con fechas, no con un contador).
+
+struct ActiveSession: Codable, Hashable {
+    var id: UUID = UUID()
+    var startedAt: Date = Date()
+    /// Tramos ya cerrados
+    var segments: [Segment] = []
+    var currentPieceID: UUID? = nil
+    var currentPieceTitle: String = ""
+    var currentLabel: String = ""
+    /// Cuándo empezó a correr el tramo actual (nil = en pausa)
+    var runningSince: Date? = Date()
+    /// Segundos del tramo actual acumulados antes de la última pausa
+    var accumulated: Double = 0
+    var routineID: UUID? = nil
+    var routineName: String? = nil
+    var blockIndex: Int = 0
+    /// Segundos totales de la sesión cuando empezó el bloque actual
+    var blockStartOffset: Double = 0
+
+    var isPaused: Bool { runningSince == nil }
+
+    func currentSegmentSeconds(at now: Date) -> Double {
+        accumulated + (runningSince.map { max(0, now.timeIntervalSince($0)) } ?? 0)
+    }
+
+    func totalSeconds(at now: Date) -> Double {
+        Double(segments.reduce(0) { $0 + $1.seconds }) + currentSegmentSeconds(at: now)
+    }
+
+    func blockSeconds(at now: Date) -> Double {
+        max(0, totalSeconds(at: now) - blockStartOffset)
+    }
+}
+
+extension ActiveSession {
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = c.value(.id, UUID())
+        startedAt = c.value(.startedAt, Date())
+        segments = c.value(.segments, [])
+        currentPieceID = c.value(.currentPieceID, nil)
+        currentPieceTitle = c.value(.currentPieceTitle, "")
+        currentLabel = c.value(.currentLabel, "")
+        runningSince = c.value(.runningSince, nil)
+        accumulated = c.value(.accumulated, 0)
+        routineID = c.value(.routineID, nil)
+        routineName = c.value(.routineName, nil)
+        blockIndex = c.value(.blockIndex, 0)
+        blockStartOffset = c.value(.blockStartOffset, 0)
+    }
+}
+
+// MARK: - Todo junto
+
+struct AppData: Codable {
+    var schemaVersion: Int = 1
+    var pieces: [Piece] = []
+    var sessions: [PracticeSession] = []
+    var recordings: [Recording] = []
+    var routines: [Routine] = []
+    var settings: AppSettings = AppSettings()
+    var activeSession: ActiveSession? = nil
+
+    init() {}
+}
+
+extension AppData {
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        schemaVersion = c.value(.schemaVersion, 1)
+        // Las listas principales se leen "en serio": si fallan, no se sobrescribe nada
+        // y se intenta con la última copia de seguridad (ver Store).
+        pieces = try c.decodeIfPresent([Piece].self, forKey: .pieces) ?? []
+        sessions = try c.decodeIfPresent([PracticeSession].self, forKey: .sessions) ?? []
+        recordings = try c.decodeIfPresent([Recording].self, forKey: .recordings) ?? []
+        routines = try c.decodeIfPresent([Routine].self, forKey: .routines) ?? []
+        settings = c.value(.settings, AppSettings())
+        activeSession = c.value(.activeSession, nil)
+    }
+}

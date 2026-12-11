@@ -17,6 +17,8 @@ final class Store {
     var lastSaveError: String? = nil
 
     @ObservationIgnored private var saveTask: Task<Void, Never>? = nil
+    /// Datos de ejemplo: no se guarda nada en disco
+    @ObservationIgnored private var readOnly = false
 
     private struct LoadResult {
         var data: AppData
@@ -34,6 +36,21 @@ final class Store {
             saveNow()
         }
         BackupManager.makeDailyBackupIfNeeded()
+    }
+
+    /// Solo para las capturas del simulador
+    init(demo: AppData) {
+        data = demo
+        readOnly = true
+    }
+
+    static func forLaunch() -> Store {
+        #if DEBUG
+        if let screen = DemoData.requestedScreen {
+            return Store(demo: DemoData.make(live: screen == "live"))
+        }
+        #endif
+        return Store()
     }
 
     nonisolated private static func load() -> LoadResult {
@@ -82,6 +99,7 @@ final class Store {
     func saveNow() {
         saveTask?.cancel()
         saveTask = nil
+        guard !readOnly else { return }
         do {
             try DataCoding.encode(data).write(to: Paths.dataFile, options: [.atomic])
             lastSaveError = nil
@@ -107,7 +125,7 @@ final class Store {
     /// Al ir a segundo plano: guarda lo pendiente y hace la copia del día
     func flush() {
         saveNow()
-        BackupManager.makeDailyBackupIfNeeded()
+        if !readOnly { BackupManager.makeDailyBackupIfNeeded() }
     }
 
     // MARK: Consultas

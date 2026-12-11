@@ -14,7 +14,7 @@ final class UIState {
 
 @main
 struct PracticaApp: App {
-    @State private var store = Store()
+    @State private var store = Store.forLaunch()
     @State private var metronome = MetronomeEngine()
     @State private var recorder = RecorderService()
     @State private var player = RecordingPlayer()
@@ -56,6 +56,15 @@ struct PracticaApp: App {
         }
         if store.activeSession != nil { ui.showLiveSession = true }
         store.rescheduleReminders()
+        #if DEBUG
+        switch DemoData.requestedScreen {
+        case "pieces": ui.tab = .pieces
+        case "metronome": ui.tab = .metronome
+        case "stats": ui.tab = .stats
+        case "more": ui.tab = .more
+        default: break
+        }
+        #endif
     }
 }
 

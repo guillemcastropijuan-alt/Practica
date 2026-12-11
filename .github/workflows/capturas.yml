@@ -5,6 +5,9 @@ name: Capturas (simulador)
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   capturas:
     runs-on: macos-15-intel
@@ -69,3 +72,15 @@ jobs:
         with:
           name: capturas
           path: capturas
+
+      # También a la rama "capturas" del repo, para verlas en GitHub sin descargar nada
+      - name: Guardar capturas en la rama capturas
+        if: always()
+        run: |
+          cd capturas
+          git init -q -b capturas
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Capturas de ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" capturas

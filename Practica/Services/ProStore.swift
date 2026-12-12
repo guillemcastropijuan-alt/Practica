@@ -4,12 +4,13 @@ import StoreKit
 
 /// Funciones de Práctica Pro. Para cambiar qué es gratis y qué es Pro, solo hay que tocar este archivo.
 enum ProFeature: String, CaseIterable, Identifiable {
-    case scores, unlimitedRoutines, unlimitedRecordings, fullStats
+    case library, scores, unlimitedRoutines, unlimitedRecordings, fullStats
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
+        case .library: return "Biblioteca completa con clases"
         case .scores: return "Partituras en cada pieza"
         case .unlimitedRoutines: return "Rutinas ilimitadas"
         case .unlimitedRecordings: return "Grabaciones ilimitadas"
@@ -19,6 +20,7 @@ enum ProFeature: String, CaseIterable, Identifiable {
 
     var detail: String {
         switch self {
+        case .library: return "Más de 40 obras clásicas en cuatro niveles, cada una con su clase paso a paso."
         case .scores: return "Adjunta PDF o fotos y léelas mientras practicas."
         case .unlimitedRoutines: return "Crea todas las rutinas por bloques que quieras."
         case .unlimitedRecordings: return "Graba todas tus sesiones y escucha cómo mejoras."
@@ -28,6 +30,7 @@ enum ProFeature: String, CaseIterable, Identifiable {
 
     var symbol: String {
         switch self {
+        case .library: return "books.vertical.fill"
         case .scores: return "doc.richtext"
         case .unlimitedRoutines: return "list.bullet.rectangle"
         case .unlimitedRecordings: return "waveform"

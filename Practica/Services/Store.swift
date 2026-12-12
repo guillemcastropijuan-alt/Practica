@@ -261,6 +261,46 @@ final class Store {
         }
     }
 
+    // MARK: Biblioteca
+
+    func piece(forLesson lessonID: String) -> Piece? {
+        data.pieces.first { $0.lessonID == lessonID }
+    }
+
+    /// Añade una obra de la biblioteca a tus piezas, con su partitura. Si ya está, devuelve la que hay.
+    @discardableResult
+    func addFromLibrary(_ item: LibraryPiece) -> Piece {
+        if let existing = piece(forLesson: item.id) {
+            if existing.archived {
+                var p = existing
+                p.archived = false
+                updatePiece(p)
+                return p
+            }
+            return existing
+        }
+        var piece = Piece(title: item.title, composer: item.composer, status: .learning, targetBPM: item.targetBPM)
+        piece.lessonID = item.id
+        if let src = item.pdfURL {
+            let name = Paths.uniqueFileName(in: Paths.scores, base: item.title, ext: "pdf")
+            if (try? FileManager.default.copyItem(at: src, to: Paths.scores.appendingPathComponent(name))) != nil {
+                piece.scores = [Attachment(fileName: name, displayName: "Partitura (Mutopia)", kind: .pdf)]
+            }
+        }
+        addPiece(piece)
+        return piece
+    }
+
+    func toggleLessonStep(_ index: Int, for pieceID: UUID) {
+        guard var p = piece(pieceID) else { return }
+        if let i = p.lessonDone.firstIndex(of: index) {
+            p.lessonDone.remove(at: i)
+        } else {
+            p.lessonDone.append(index)
+        }
+        updatePiece(p)
+    }
+
     func removeScore(_ att: Attachment, from pieceID: UUID) {
         try? FileManager.default.removeItem(at: att.url)
         mutate(immediate: true) { d in

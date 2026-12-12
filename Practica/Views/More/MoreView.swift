@@ -82,6 +82,7 @@ struct MoreView: View {
 
                 Section {
                     LabeledContent("Versión", value: appVersion)
+                    NavigationLink("Créditos de las partituras") { LibraryCreditsView() }
                 } footer: {
                     Text("Todo funciona sin conexión. Tus datos solo están en tu iPhone.")
                 }

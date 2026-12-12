@@ -160,7 +160,15 @@ struct CurrentPiecesSection: View {
             .filter { $0.status != .mastered }
             .sorted { (store.lastPracticed($0.id) ?? $0.createdAt) > (store.lastPracticed($1.id) ?? $1.createdAt) }
             .prefix(5)
-        if !pieces.isEmpty {
+        if pieces.isEmpty {
+            Section {
+                NavigationLink {
+                    LibraryView()
+                } label: {
+                    Label("Elige una obra de la biblioteca para empezar", systemImage: "books.vertical.fill")
+                }
+            }
+        } else {
             Section("Estás tocando") {
                 ForEach(Array(pieces)) { piece in
                     NavigationLink {

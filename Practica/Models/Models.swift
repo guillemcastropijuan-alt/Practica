@@ -84,6 +84,9 @@ struct Piece: Identifiable, Codable, Hashable {
     var createdAt: Date = Date()
     var statusChangedAt: Date = Date()
     var archived: Bool = false
+    /// Si viene de la biblioteca: su clase y los pasos hechos
+    var lessonID: String? = nil
+    var lessonDone: [Int] = []
 }
 
 extension Piece {
@@ -99,6 +102,8 @@ extension Piece {
         createdAt = c.value(.createdAt, Date())
         statusChangedAt = c.value(.statusChangedAt, createdAt)
         archived = c.value(.archived, false)
+        lessonID = c.value(.lessonID, nil)
+        lessonDone = c.value(.lessonDone, [])
     }
 }
 

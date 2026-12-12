@@ -9,6 +9,7 @@ App de iPhone en SwiftUI (iOS 17 o superior) para llevar la cuenta de tu prácti
 - **Metrónomo:** de 20 a 300 BPM, compás, subdivisiones, acento, tres sonidos y marcar el tempo tocando. Sigue sonando con la pantalla bloqueada.
 - **Grabaciones:** en .m4a, unidas a la sesión y a la pieza. Se ven en Archivos.
 - **Estadísticas:** semana, mes y año; tiempo por pieza y por tipo de trabajo; racha; calendario del año.
+- **Biblioteca:** 42 obras clásicas para piano (Bach, Mozart, Beethoven, Chopin, Schumann, Satie, Debussy…) en 4 niveles, cada una con su partitura y una clase paso a paso: tempo de inicio, tempo objetivo y consejos. Las partituras son de Mutopia Project, con licencias libres (lista en `biblioteca.txt`; las baja `.github/workflows/partituras.yml`).
 - **Objetivo diario:** un anillo de minutos y un recordatorio que solo te avisa si ese día aún no has practicado.
 
 ## Tus datos (no se pierden)

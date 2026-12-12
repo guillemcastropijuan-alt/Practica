@@ -59,6 +59,10 @@ struct PieceDetailView: View {
                 .listRowBackground(Color.clear)
             }
 
+            if let item = LibraryCatalog.piece(piece.lessonID) {
+                LessonProgressSection(piece: piece, item: item)
+            }
+
             summarySection(piece)
             tempoSection(piece)
             scoresSection(piece)

@@ -10,6 +10,31 @@ struct PiecesView: View {
     var body: some View {
         NavigationStack {
             List {
+                if search.isEmpty {
+                    Section {
+                        NavigationLink {
+                            LibraryView()
+                        } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: "books.vertical.fill")
+                                    .font(.title2)
+                                    .foregroundStyle(Color.accentColor)
+                                    .frame(width: 36)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("Biblioteca de partituras").font(.headline)
+                                    Text("\(LibraryCatalog.all.count) obras clásicas en 4 niveles, con clases")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                            .padding(.vertical, 4)
+                        }
+                    } footer: {
+                        if store.data.pieces.isEmpty {
+                            Text("También puedes añadir tus propias piezas con el botón +.")
+                        }
+                    }
+                }
                 ForEach(PieceStatus.allCases) { status in
                     let items = filtered.filter { $0.status == status }
                     if !items.isEmpty {
@@ -53,16 +78,7 @@ struct PiecesView: View {
                 }
             }
             .overlay {
-                if store.data.pieces.isEmpty {
-                    ContentUnavailableView {
-                        Label("Sin piezas", systemImage: "music.note.list")
-                    } description: {
-                        Text("Añade las piezas que estás tocando y marca si las estás aprendiendo, puliendo o ya las dominas.")
-                    } actions: {
-                        Button("Añadir pieza") { showNew = true }
-                            .buttonStyle(.borderedProminent)
-                    }
-                } else if filtered.isEmpty && !search.isEmpty {
+                if filtered.isEmpty && !search.isEmpty {
                     ContentUnavailableView.search(text: search)
                 }
             }

@@ -8,6 +8,7 @@ struct StatsView: View {
     @State private var anchor = Date()
     @State private var paywall: ProFeature?
     @State private var selectedDay: DaySelection?
+    @State private var showSettings = false
 
     var body: some View {
         NavigationStack {
@@ -34,8 +35,21 @@ struct StatsView: View {
                 }
                 .padding()
             }
-            .background(Color(.systemGroupedBackground))
-            .navigationTitle("Estadísticas")
+            .background(Theme.background)
+            .navigationTitle("Progreso")
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    NavigationLink {
+                        HistoryView().themedBackground()
+                    } label: {
+                        Label("Historial", systemImage: "clock.arrow.circlepath")
+                    }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { showSettings = true } label: { Label("Ajustes", systemImage: "gearshape") }
+                }
+            }
+            .sheet(isPresented: $showSettings) { MoreView() }
             .onChange(of: period) { anchor = Date() }
             .sheet(item: $paywall) { PaywallView(highlight: $0) }
             .sheet(item: $selectedDay) { DaySessionsSheet(day: $0.date) }

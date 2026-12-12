@@ -54,7 +54,7 @@ jobs:
             xcrun simctl io "$DEVICE" screenshot "capturas/$2.png"
           }
           xcrun simctl ui "$DEVICE" appearance light
-          for s in today pieces metronome stats more live; do shoot "$s" "$s"; done
+          for s in onboarding today learn pieces metronome stats live; do shoot "$s" "$s"; done
           xcrun simctl ui "$DEVICE" appearance dark
           shoot today today-oscuro
           shoot stats stats-oscuro

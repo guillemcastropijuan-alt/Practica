@@ -83,7 +83,8 @@ struct PiecesView: View {
                 }
             }
             .searchable(text: $search, prompt: "Buscar pieza o compositor")
-            .navigationTitle("Piezas")
+            .themedBackground()
+            .navigationTitle("Mis piezas")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Menu {

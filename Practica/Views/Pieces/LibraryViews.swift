@@ -35,6 +35,9 @@ struct LibraryView: View {
                         }
                     } header: {
                         Label(level.title, systemImage: level.symbol)
+                            .font(.headline)
+                            .foregroundStyle(Theme.levelColor(level))
+                            .textCase(nil)
                     } footer: {
                         Text(level.subtitle)
                     }
@@ -46,7 +49,8 @@ struct LibraryView: View {
                 }
             }
         }
-        .navigationTitle("Biblioteca")
+        .themedBackground()
+        .navigationTitle("Aprender")
         .sheet(item: $paywall) { PaywallView(highlight: $0) }
     }
 
@@ -119,11 +123,16 @@ struct LessonView: View {
                     start()
                 } label: {
                     Label(piece == nil ? "Empezar la clase" : "Practicar ahora", systemImage: "play.fill")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 4)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(PillButtonStyle())
+                .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
+                .listRowBackground(Color.clear)
+                Button {
+                    showScore = true
+                } label: {
+                    Label("Ver la partitura", systemImage: "doc.richtext")
+                }
+                .buttonStyle(PillButtonStyle(color: Theme.levelColor(item.level)))
                 .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
                 .listRowBackground(Color.clear)
             } footer: {
@@ -179,6 +188,7 @@ struct LessonView: View {
                     .foregroundStyle(.secondary)
             }
         }
+        .themedBackground()
         .navigationTitle(item.title)
         .navigationBarTitleDisplayMode(.inline)
         .fullScreenCover(isPresented: $showScore) {

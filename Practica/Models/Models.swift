@@ -295,6 +295,10 @@ struct AppSettings: Codable, Hashable {
     var metronome: MetronomeSettings = MetronomeSettings()
     /// Aviso para descansar cada X minutos seguidos (0 = no avisar)
     var breakReminderMinutes: Int = 0
+    /// Bienvenida vista y nivel elegido (1...4) para el camino de lecciones
+    var onboardingDone: Bool = false
+    var learningLevel: Int = 1
+    var userName: String = ""
 
     static let defaultFocusTags = [
         "Técnica", "Escalas", "Lectura", "Memoria", "Mano derecha", "Mano izquierda",
@@ -316,6 +320,9 @@ extension AppSettings {
         focusTags = c.value(.focusTags, d.focusTags)
         metronome = c.value(.metronome, d.metronome)
         breakReminderMinutes = max(0, c.value(.breakReminderMinutes, d.breakReminderMinutes))
+        onboardingDone = c.value(.onboardingDone, d.onboardingDone)
+        learningLevel = min(4, max(1, c.value(.learningLevel, d.learningLevel)))
+        userName = c.value(.userName, d.userName)
     }
 }
 

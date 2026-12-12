@@ -5,6 +5,7 @@ struct MoreView: View {
     @Environment(ProStore.self) private var pro
     @State private var showPaywall = false
     @State private var notificationsDenied = false
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
@@ -48,6 +49,13 @@ struct MoreView: View {
                 }
 
                 Section("Personalizar") {
+                    LabeledContent("Tu nombre") {
+                        TextField("Opcional", text: store.settingBinding(\.userName))
+                            .multilineTextAlignment(.trailing)
+                    }
+                    Picker("Nivel del camino", selection: store.settingBinding(\.learningLevel)) {
+                        ForEach(LibraryLevel.allCases) { Text($0.title).tag($0.rawValue) }
+                    }
                     LabeledContent("Instrumento") {
                         TextField("Instrumento", text: store.settingBinding(\.instrument))
                             .multilineTextAlignment(.trailing)
@@ -87,7 +95,13 @@ struct MoreView: View {
                     Text("Todo funciona sin conexión. Tus datos solo están en tu iPhone.")
                 }
             }
-            .navigationTitle("Más")
+            .themedBackground()
+            .navigationTitle("Ajustes")
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Listo") { dismiss() }
+                }
+            }
             .sheet(isPresented: $showPaywall) { PaywallView() }
             .alert("Notificaciones desactivadas", isPresented: $notificationsDenied) {
                 Button("OK", role: .cancel) {}

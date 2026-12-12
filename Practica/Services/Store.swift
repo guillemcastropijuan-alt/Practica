@@ -47,7 +47,7 @@ final class Store {
     static func forLaunch() -> Store {
         #if DEBUG
         if let screen = DemoData.requestedScreen {
-            return Store(demo: DemoData.make(live: screen == "live"))
+            return Store(demo: DemoData.make(live: screen == "live", onboarding: screen == "onboarding"))
         }
         #endif
         return Store()
@@ -289,6 +289,45 @@ final class Store {
         }
         addPiece(piece)
         return piece
+    }
+
+    // MARK: Camino de aprendizaje
+
+    var learningLevel: LibraryLevel { LibraryLevel(rawValue: data.settings.learningLevel) ?? .beginner }
+
+    func isComplete(_ item: LibraryPiece) -> Bool {
+        guard let p = piece(forLesson: item.id) else { return false }
+        return Set(p.lessonDone).isSuperset(of: Set(item.steps.indices))
+    }
+
+    func stepsDone(_ item: LibraryPiece) -> Int {
+        guard let p = piece(forLesson: item.id) else { return 0 }
+        return Set(p.lessonDone).intersection(Set(item.steps.indices)).count
+    }
+
+    /// La siguiente lección del camino en tu nivel (o del siguiente nivel si ya has acabado)
+    var nextLesson: LibraryPiece? {
+        let levels = LibraryLevel.allCases.filter { $0.rawValue >= learningLevel.rawValue }
+        for level in levels {
+            if let item = LibraryCatalog.pieces(in: level).first(where: { !isComplete($0) }) { return item }
+        }
+        return nil
+    }
+
+    /// Una lección está abierta si es la primera de su nivel o si la anterior está completada
+    func isUnlocked(_ item: LibraryPiece) -> Bool {
+        let list = LibraryCatalog.pieces(in: item.level)
+        guard let i = list.firstIndex(of: item) else { return true }
+        if i == 0 || isComplete(item) || piece(forLesson: item.id) != nil { return true }
+        return isComplete(list[i - 1])
+    }
+
+    /// Puntos («notas»): 10 por paso de clase, 50 por clase completa y 1 por minuto practicado
+    var points: Int {
+        let steps = data.pieces.filter { $0.lessonID != nil }.reduce(0) { $0 + $1.lessonDone.count }
+        let completed = LibraryCatalog.all.filter { isComplete($0) }.count
+        let minutes = data.sessions.reduce(0) { $0 + $1.totalSeconds } / 60
+        return steps * 10 + completed * 50 + minutes
     }
 
     func toggleLessonStep(_ index: Int, for pieceID: UUID) {

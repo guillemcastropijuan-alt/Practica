@@ -1,0 +1,349 @@
+import SwiftUI
+
+/// Inicio: tu camino musical, lo que estás tocando y tus chips de progreso
+struct HomeView: View {
+    @Environment(Store.self) private var store
+    @Environment(UIState.self) private var ui
+    @State private var showStart = false
+    @State private var showSettings = false
+    @State private var scoreToShow: Attachment?
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    header
+
+                    if let active = store.activeSession {
+                        Button { ui.showLiveSession = true } label: {
+                            ActiveSessionRow(session: active).softCard()
+                        }
+                        .buttonStyle(.plain)
+                    }
+
+                    PathCard()
+
+                    HStack(spacing: 10) {
+                        let streak = Stats.currentStreak(Stats.secondsByDay(store.data.sessions))
+                        StatChip(systemImage: "flame.fill", text: streak == 1 ? "1 día" : "\(streak) días",
+                                 background: Theme.amberSoft, foreground: Theme.amberText)
+                        StatChip(systemImage: "music.note", text: "\(store.points) notas",
+                                 background: Theme.greenSoft, foreground: Theme.greenText)
+                        StatChip(systemImage: "clock.fill", text: "\(store.secondsToday / 60) min hoy",
+                                 background: Theme.purpleSoft, foreground: Theme.purpleDark)
+                    }
+
+                    PlayingNowSection(scoreToShow: $scoreToShow)
+
+                    if store.activeSession == nil {
+                        Button {
+                            showStart = true
+                        } label: {
+                            Label("Practicar a mi aire", systemImage: "music.note.list")
+                                .font(.headline)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 14)
+                                .foregroundStyle(Theme.purpleDark)
+                                .background(Theme.card, in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                    }
+
+                    ReviewCards()
+                }
+                .padding(.horizontal, 18)
+                .padding(.bottom, 24)
+            }
+            .background(Theme.background)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { showSettings = true } label: {
+                        Label("Ajustes", systemImage: "gearshape")
+                    }
+                }
+            }
+            .sheet(isPresented: $showStart, onDismiss: {
+                if store.activeSession != nil { ui.showLiveSession = true }
+            }) { StartSessionSheet() }
+            .sheet(isPresented: $showSettings) { MoreView() }
+            .fullScreenCover(item: $scoreToShow) { ScoreViewer(attachment: $0) }
+        }
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(greeting)
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(Theme.purple)
+            Text("Tu camino musical")
+                .font(.largeTitle.weight(.bold))
+                .foregroundStyle(Theme.purpleDark)
+        }
+        .padding(.top, 4)
+    }
+
+    private var greeting: String {
+        let hour = Calendar.practice.component(.hour, from: Date())
+        let base = hour < 14 ? "¡Buenos días" : (hour < 21 ? "¡Buenas tardes" : "¡Buenas noches")
+        let name = store.settings.userName.trimmingCharacters(in: .whitespaces)
+        return name.isEmpty ? base + "!" : "\(base), \(name)!"
+    }
+}
+
+/// El camino: lecciones hechas, la de ahora y las bloqueadas
+struct PathCard: View {
+    @Environment(Store.self) private var store
+    @Environment(ProStore.self) private var pro
+    @State private var paywall: ProFeature?
+
+    var body: some View {
+        let next = store.nextLesson
+        let level = next?.level ?? store.learningLevel
+        let lessons = LibraryCatalog.pieces(in: level)
+        let index = next.flatMap { lessons.firstIndex(of: $0) } ?? max(0, lessons.count - 1)
+        let start = max(0, index - 2)
+        let window = Array(lessons[start..<min(lessons.count, start + 5)])
+
+        VStack(spacing: 0) {
+            HStack {
+                Label(level.title, systemImage: level.symbol)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.levelColor(level))
+                Spacer()
+                Text("\(lessons.filter { store.isComplete($0) }.count) de \(lessons.count)")
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(.secondary)
+            }
+            .padding(.bottom, 14)
+
+            ForEach(Array(window.enumerated()), id: \.element.id) { offset, item in
+                if offset > 0 {
+                    Capsule().fill(Theme.line).frame(width: 3, height: 16)
+                }
+                PathNode(item: item, isCurrent: item.id == next?.id, offset: offset)
+            }
+
+            if let next {
+                if isLocked(next) {
+                    Button("Desbloquear con Práctica Pro") { paywall = .library }
+                        .buttonStyle(PillButtonStyle())
+                        .padding(.top, 16)
+                } else {
+                    NavigationLink {
+                        LessonView(item: next)
+                    } label: {
+                        Text(store.piece(forLesson: next.id) == nil ? "Empezar lección" : "Seguir con la lección")
+                    }
+                    .buttonStyle(PillButtonStyle())
+                    .padding(.top, 16)
+                }
+            } else {
+                Label("¡Has terminado todas las lecciones!", systemImage: "trophy.fill")
+                    .font(.headline)
+                    .foregroundStyle(Theme.green)
+                    .padding(.top, 12)
+            }
+
+            NavigationLink {
+                LibraryView()
+            } label: {
+                Text("Ver todas las lecciones")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(Theme.purple)
+            }
+            .padding(.top, 10)
+        }
+        .softCard()
+        .sheet(item: $paywall) { PaywallView(highlight: $0) }
+    }
+
+    private func isLocked(_ item: LibraryPiece) -> Bool {
+        item.level != .beginner && !pro.canUse(.library)
+    }
+}
+
+struct PathNode: View {
+    @Environment(Store.self) private var store
+    let item: LibraryPiece
+    let isCurrent: Bool
+    let offset: Int
+
+    var body: some View {
+        let done = store.isComplete(item)
+        let unlocked = store.isUnlocked(item)
+        // Zigzag suave como un camino
+        let shifts: [CGFloat] = [0, 36, 0, -36, 0]
+        let shift = shifts[offset % 5]
+
+        NavigationLink {
+            LessonView(item: item)
+        } label: {
+            VStack(spacing: 6) {
+                ZStack {
+                    Circle()
+                        .fill(done ? Theme.green : (isCurrent ? Theme.purple : Theme.purpleSoft))
+                        .frame(width: isCurrent ? 68 : 52, height: isCurrent ? 68 : 52)
+                    if isCurrent {
+                        Circle()
+                            .stroke(Theme.purple.opacity(0.3), lineWidth: 6)
+                            .frame(width: 80, height: 80)
+                    }
+                    Image(systemName: done ? "checkmark" : (isCurrent ? "music.note" : (unlocked ? "music.note" : "lock.fill")))
+                        .font(.system(size: isCurrent ? 26 : 20, weight: .bold))
+                        .foregroundStyle(done || isCurrent ? Color.white : Theme.purple)
+                }
+                if isCurrent || done {
+                    Text(item.title)
+                        .font(.caption.weight(isCurrent ? .semibold : .regular))
+                        .foregroundStyle(isCurrent ? Theme.purpleDark : .secondary)
+                        .lineLimit(1)
+                        .frame(maxWidth: 200)
+                    if isCurrent {
+                        let total = item.steps.count
+                        Text("Paso \(min(total, store.stepsDone(item) + 1)) de \(total)")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+            .offset(x: shift)
+        }
+        .buttonStyle(.plain)
+        .disabled(!unlocked && !done)
+    }
+}
+
+/// Lo que estás tocando: tarjetas con «Tocar» y «Partitura» a un toque
+struct PlayingNowSection: View {
+    @Environment(Store.self) private var store
+    @Environment(UIState.self) private var ui
+    @Binding var scoreToShow: Attachment?
+
+    var body: some View {
+        let pieces = store.visiblePieces
+            .filter { $0.status != .mastered }
+            .sorted { (store.lastPracticed($0.id) ?? $0.createdAt) > (store.lastPracticed($1.id) ?? $1.createdAt) }
+            .prefix(4)
+        if !pieces.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Estás tocando")
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(Theme.purpleDark)
+                ForEach(Array(pieces)) { piece in
+                    PieceCard(piece: piece, scoreToShow: $scoreToShow)
+                }
+            }
+        }
+    }
+}
+
+struct PieceCard: View {
+    @Environment(Store.self) private var store
+    @Environment(UIState.self) private var ui
+    let piece: Piece
+    @Binding var scoreToShow: Attachment?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            NavigationLink {
+                PieceDetailView(pieceID: piece.id)
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: "music.quarternote.3")
+                        .font(.title3)
+                        .foregroundStyle(piece.status.color)
+                        .frame(width: 44, height: 44)
+                        .background(piece.status.color.opacity(0.14), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(piece.title).font(.headline).foregroundStyle(.primary).lineLimit(1)
+                        Text(subtitle).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    }
+                    Spacer()
+                    Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+                }
+            }
+            .buttonStyle(.plain)
+
+            HStack(spacing: 8) {
+                Button {
+                    practice()
+                } label: {
+                    Label("Tocar", systemImage: "play.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 9)
+                        .foregroundStyle(.white)
+                        .background(Theme.purple, in: Capsule())
+                }
+                .buttonStyle(.plain)
+                if let score = piece.scores.first {
+                    Button {
+                        scoreToShow = score
+                    } label: {
+                        Label("Partitura", systemImage: "doc.richtext")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 9)
+                            .foregroundStyle(Theme.purpleDark)
+                            .background(Theme.purpleSoft, in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+        .softCard()
+    }
+
+    private var subtitle: String {
+        if let item = LibraryCatalog.piece(piece.lessonID) {
+            let total = item.steps.count
+            return "\(piece.composer) · paso \(min(total, store.stepsDone(item) + 1)) de \(total)"
+        }
+        return piece.composer.isEmpty ? piece.status.title : "\(piece.composer) · \(piece.status.title)"
+    }
+
+    private func practice() {
+        if store.activeSession == nil {
+            store.startSession(piece: piece)
+        } else {
+            store.switchPiece(to: piece)
+            store.resumeSession()
+        }
+        ui.showLiveSession = true
+    }
+}
+
+/// Piezas dominadas para repasar, en tarjeta
+struct ReviewCards: View {
+    @Environment(Store.self) private var store
+
+    var body: some View {
+        let items = Array(store.piecesToReview().prefix(3))
+        if !items.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Toca repasar")
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(Theme.purpleDark)
+                VStack(spacing: 0) {
+                    ForEach(items, id: \.piece.id) { item in
+                        NavigationLink {
+                            PieceDetailView(pieceID: item.piece.id)
+                        } label: {
+                            HStack {
+                                Image(systemName: "arrow.triangle.2.circlepath").foregroundStyle(Theme.green)
+                                Text(item.piece.title).foregroundStyle(.primary).lineLimit(1)
+                                Spacer()
+                                Text(item.last.map { Fmt.shortDay($0) } ?? "Nunca")
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
+                            .padding(.vertical, 10)
+                        }
+                        .buttonStyle(.plain)
+                        if item.piece.id != items.last?.piece.id { Divider() }
+                    }
+                }
+                .softCard()
+            }
+        }
+    }
+}

@@ -7,8 +7,12 @@ enum DemoData {
     /// today, pieces, metronome, stats, more o live
     static var requestedScreen: String? { UserDefaults.standard.string(forKey: "capturas") }
 
-    static func make(live: Bool) -> AppData {
+    static func make(live: Bool, onboarding: Bool = false) -> AppData {
         var d = AppData()
+        d.settings.onboardingDone = !onboarding
+        d.settings.learningLevel = 3
+        d.settings.userName = "Guillem"
+        d.settings.dailyGoalMinutes = 20
         let cal = Calendar.practice
         let now = Date()
 
@@ -21,6 +25,20 @@ enum DemoData {
             Piece(title: "Gymnopédie n.º 1", composer: "Erik Satie", status: .mastered),
         ]
         d.pieces = pieces
+        // Camino: dos lecciones hechas y una a medias
+        for (id, done) in [("bach-preludio-do", 99), ("bach-invencion-1", 99), ("bach-invencion-8", 2)] {
+            guard let item = LibraryCatalog.piece(id) else { continue }
+            var p = Piece(title: item.title, composer: item.composer, status: done == 99 ? .mastered : .learning,
+                          targetBPM: item.targetBPM)
+            p.lessonID = id
+            p.lessonDone = Array(0..<min(done, item.steps.count))
+            if let url = item.pdfURL {
+                let name = "\(id).pdf"
+                try? FileManager.default.copyItem(at: url, to: Paths.scores.appendingPathComponent(name))
+                p.scores = [Attachment(fileName: name, displayName: "Partitura", kind: .pdf)]
+            }
+            d.pieces.append(p)
+        }
 
         var routine = Routine.sample
         routine.blocks[2].pieceID = pieces[0].id

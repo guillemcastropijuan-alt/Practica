@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum AppTab: Hashable {
-    case today, pieces, metronome, stats, more
+    case today, learn, pieces, metronome, stats, more
 }
 
 /// Estado de la interfaz compartido entre pantallas
@@ -63,7 +63,7 @@ struct PracticaApp: App {
         case "pieces": ui.tab = .pieces
         case "metronome": ui.tab = .metronome
         case "stats": ui.tab = .stats
-        case "more": ui.tab = .more
+        case "learn": ui.tab = .learn
         default: break
         }
         #endif
@@ -77,30 +77,40 @@ struct RootView: View {
     var body: some View {
         @Bindable var ui = ui
         TabView(selection: $ui.tab) {
-            TodayView()
-                .tabItem { Label("Hoy", systemImage: "sun.max.fill") }
+            HomeView()
+                .tabItem { Label("Inicio", systemImage: "house.fill") }
                 .tag(AppTab.today)
+            NavigationStack { LibraryView() }
+                .tabItem { Label("Aprender", systemImage: "graduationcap.fill") }
+                .tag(AppTab.learn)
             PiecesView()
-                .tabItem { Label("Piezas", systemImage: "music.note.list") }
+                .tabItem { Label("Mis piezas", systemImage: "music.note.list") }
                 .tag(AppTab.pieces)
-            MetronomeView()
-                .tabItem { Label("Metrónomo", systemImage: "metronome.fill") }
+            ToolsView()
+                .tabItem { Label("Herramientas", systemImage: "metronome.fill") }
                 .tag(AppTab.metronome)
             StatsView()
-                .tabItem { Label("Estadísticas", systemImage: "chart.bar.fill") }
+                .tabItem { Label("Progreso", systemImage: "chart.bar.fill") }
                 .tag(AppTab.stats)
-            MoreView()
-                .tabItem { Label("Más", systemImage: "ellipsis.circle.fill") }
-                .tag(AppTab.more)
         }
+        .tint(Theme.purple)
+        .fontDesign(.rounded)
         .fullScreenCover(isPresented: $ui.showLiveSession) {
-            LiveSessionView()
+            LiveSessionView().fontDesign(.rounded).tint(Theme.purple)
+        }
+        .fullScreenCover(isPresented: onboardingBinding) {
+            OnboardingView()
         }
         .alert("Tus datos", isPresented: startupAlert) {
             Button("Entendido") { store.startupMessage = nil }
         } message: {
             Text(store.startupMessage ?? "")
         }
+    }
+
+    private var onboardingBinding: Binding<Bool> {
+        Binding(get: { !store.settings.onboardingDone && store.startupMessage == nil },
+                set: { _ in })
     }
 
     private var startupAlert: Binding<Bool> {

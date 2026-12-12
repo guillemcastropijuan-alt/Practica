@@ -49,14 +49,21 @@ struct PieceDetailView: View {
                 Button {
                     practice(piece)
                 } label: {
-                    Label("Practicar esta pieza", systemImage: "play.fill")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 4)
+                    Label("Tocar esta pieza", systemImage: "play.fill")
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(PillButtonStyle())
                 .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
                 .listRowBackground(Color.clear)
+                if let score = piece.scores.first {
+                    Button {
+                        scoreToShow = score
+                    } label: {
+                        Label("Ver la partitura", systemImage: "doc.richtext")
+                    }
+                    .buttonStyle(PillButtonStyle(color: Theme.levelColor(.elementary)))
+                    .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
+                    .listRowBackground(Color.clear)
+                }
             }
 
             if let item = LibraryCatalog.piece(piece.lessonID) {
@@ -74,6 +81,7 @@ struct PieceDetailView: View {
                     .lineLimit(3...12)
             }
         }
+        .themedBackground()
         .navigationTitle(piece.title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

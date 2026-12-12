@@ -1,0 +1,49 @@
+name: Descargar partituras (Mutopia)
+
+# Baja las partituras de biblioteca.txt desde mutopiaproject.org (licencias libres)
+# y las guarda en Practica/Biblioteca dentro de la misma rama.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Herramientas
+        run: sudo apt-get install -y -qq poppler-utils unzip > /dev/null
+
+      - name: Descargar
+        run: |
+          mkdir -p Practica/Biblioteca
+          while IFS='|' read -r id path; do
+            [ -z "$id" ] && continue
+            name=$(basename "$path")
+            base="https://www.mutopiaproject.org/ftp/$path/$name"
+            out="Practica/Biblioteca/$id.pdf"
+            [ -s "$out" ] && { echo "YA $id"; continue; }
+            if curl -fsSL --retry 3 "$base-a4.pdf" -o "$out"; then echo "OK $id"; continue; fi
+            rm -f "$out"
+            tmp=$(mktemp -d)
+            if curl -fsSL --retry 3 "$base-a4-pdfs.zip" -o "$tmp/z.zip"; then
+              unzip -q "$tmp/z.zip" -d "$tmp/u"
+              pdfunite $(find "$tmp/u" -name "*.pdf" | sort -V) "$out"
+              echo "OK-zip $id"
+            else
+              echo "FALTA $id ($path)"
+            fi
+          done < biblioteca.txt
+          ls -la Practica/Biblioteca
+          du -sh Practica/Biblioteca
+
+      - name: Guardar en la rama
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add Practica/Biblioteca
+          git commit -q -m "Partituras de Mutopia para la biblioteca" || echo "Sin cambios"
+          git push

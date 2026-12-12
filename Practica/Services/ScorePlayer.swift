@@ -25,9 +25,9 @@ final class ScorePlayer {
     @ObservationIgnored private var timer: Timer? = nil
     @ObservationIgnored private var soundLoaded = false
 
-    static var soundURL: URL? { Bundle.main.url(forResource: "Piano", withExtension: "sf2") }
+    nonisolated static var soundURL: URL? { Bundle.main.url(forResource: "Piano", withExtension: "sf2") }
 
-    static func midiURL(for id: String) -> URL? {
+    nonisolated static func midiURL(for id: String) -> URL? {
         Bundle.main.url(forResource: id, withExtension: "mid")
     }
 

@@ -352,19 +352,71 @@ final class Store {
         let fileName = "Lección \(Paths.sanitize(lesson.title)).pdf"
         if let pdf { try? pdf.write(to: Paths.scores.appendingPathComponent(fileName), options: .atomic) }
         let attachment = Attachment(fileName: fileName, displayName: "Ficha de la lección", kind: .pdf)
-        let isTheory = lesson.id.hasPrefix("t-")
+        let composer = Courses.section(of: lesson.id)?.title ?? "Primeros pasos"
         if var existing = data.pieces.first(where: { $0.lessonID == lesson.id }) {
             existing.scores = pdf == nil ? existing.scores : [attachment]
             existing.archived = false
             updatePiece(existing)
             return existing
         }
-        var piece = Piece(title: lesson.title, composer: isTheory ? "Teoría" : "Primeros pasos", status: .mastered)
+        var piece = Piece(title: lesson.title, composer: composer, status: .mastered)
         piece.lessonID = lesson.id
         piece.notes = lesson.subtitle
         if pdf != nil { piece.scores = [attachment] }
         addPiece(piece)
         return piece
+    }
+
+    // MARK: Reto del día
+
+    static func dayKey(_ date: Date = Date()) -> String {
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd"
+        return f.string(from: date)
+    }
+
+    var challengeDoneToday: Bool { data.settings.challengeDays.contains(Self.dayKey()) }
+
+    /// Días seguidos con el reto hecho (si hoy aún no, cuenta hasta ayer)
+    var challengeStreak: Int {
+        let days = Set(data.settings.challengeDays)
+        var date = Date()
+        if !days.contains(Self.dayKey(date)) { date = Calendar.current.date(byAdding: .day, value: -1, to: date) ?? date }
+        var streak = 0
+        while days.contains(Self.dayKey(date)) {
+            streak += 1
+            date = Calendar.current.date(byAdding: .day, value: -1, to: date) ?? date
+        }
+        return streak
+    }
+
+    func markChallengeDone() {
+        let key = Self.dayKey()
+        guard !data.settings.challengeDays.contains(key) else { return }
+        mutate(immediate: true) { $0.settings.challengeDays.append(key) }
+    }
+
+    /// Lectura a primera vista: 5 melodías nuevas con las notas que ya conoces
+    var dailyChallenge: FoundationLesson {
+        let done = Set(data.settings.foundationsDone)
+        var treble = [0, 1, 2]
+        if done.contains("p-fa-sol") || !data.settings.needsFoundations { treble = [0, 1, 2, 3, 4] }
+        if done.contains("p-la-si-do") || !data.settings.needsFoundations { treble = Array(0...7) }
+        if done.contains("p-agudas") || done.contains("c-lineas") { treble = Array(0...11) }
+        let knowsBass = done.contains("p-fa-dosila") || done.contains("c-izquierda") || !data.settings.needsFoundations
+        let day = Calendar.current.ordinality(of: .day, in: .era, for: Date()) ?? 0
+        let bassDay = knowsBass && day % 3 == 2
+        let clef: Clef = bassDay ? .bass : .treble
+        let pool = bassDay ? Array(-9 ... -3) : treble
+        return FoundationLesson(
+            id: "reto-\(Self.dayKey())", title: "Reto del día", subtitle: "5 melodías a primera vista",
+            symbol: "eye.fill",
+            pages: [IntroPage(title: "Leer sin haberlo visto antes",
+                              text: "Cinco melodías cortas y nuevas, en \(clef.name), con las notas que ya conoces. Lee una nota por delante, sin parar y sin mirar las manos. Si tienes tu piano cerca, activa el micrófono. Hacerlo cada día es lo que más mejora la lectura.",
+                              visual: .staff(clef, pool.map { WrittenNote(step: $0) }, labels: true))],
+            exercise: .melody(clef, pool, []), questions: 5)
     }
 
     func markFoundationDone(_ id: String) {

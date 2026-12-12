@@ -74,6 +74,8 @@ struct FoundationLessonView: View {
         }
     }
 
+    private var isChallenge: Bool { lesson.id.hasPrefix("reto-") }
+
     private func resultView(_ score: Int) -> some View {
         let passed = score >= lesson.passMark
         return ScrollView {
@@ -88,11 +90,22 @@ struct FoundationLessonView: View {
                 Text(passed ? "¡Lección superada!" : "¡Casi!")
                     .font(.largeTitle.weight(.bold))
                     .foregroundStyle(Theme.purpleDark)
-                Text("\(score) de \(lesson.questions) bien\(passed ? " · +50 notas" : "")")
+                Text("\(score) de \(lesson.questions) bien\(passed && !isChallenge ? " · +50 notas" : "")")
                     .font(.title3)
                     .foregroundStyle(.secondary)
 
-                if passed {
+                if passed && isChallenge {
+                    Label("Racha de lectura: \(store.challengeStreak) \(store.challengeStreak == 1 ? "día" : "días")", systemImage: "flame.fill")
+                        .font(.headline)
+                        .foregroundStyle(Theme.amberText)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
+                        .background(Theme.amberSoft, in: Capsule())
+                    Text("Mañana tendrás 5 melodías nuevas.")
+                        .foregroundStyle(.secondary)
+                    Button("Continuar") { dismiss() }
+                        .buttonStyle(PillButtonStyle(color: Theme.green))
+                } else if passed {
                     VStack(alignment: .leading, spacing: 10) {
                         Label("Lo que has aprendido", systemImage: "doc.richtext")
                             .font(.headline)
@@ -135,6 +148,11 @@ struct FoundationLessonView: View {
         }
         .onAppear {
             guard passed else { return }
+            if isChallenge {
+                store.markChallengeDone()
+                UINotificationFeedbackGenerator().notificationOccurred(.success)
+                return
+            }
             store.markFoundationDone(lesson.id)
             let piece = store.saveLessonSheet(lesson, pdf: LessonSheetView.makePDF(lesson))
             savedSheet = store.piece(piece.id)?.scores.first ?? piece.scores.first
@@ -175,13 +193,27 @@ struct IntroVisualView: View {
                 .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         case .sound(let clip, let low):
             VStack(spacing: 12) {
-                PianoKeyboard(lowMidi: low, octaves: 1, labels: true, highlight: Set(clip.notes), height: 130)
+                PianoKeyboard(lowMidi: low, octaves: max(1, Int(ceil(Double((clip.notes.max() ?? low) - low + 1) / 12))),
+                              labels: true, highlight: Set(clip.notes), height: 130)
                 PlayClipButton(clip: clip)
             }
             .padding(12)
             .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         case .chord(let clef, let steps, let arpeggio):
             ChordCard(clef: clef, steps: steps, arpeggio: arpeggio)
+        case .fingers(let low, let keys, let fingers):
+            VStack(spacing: 12) {
+                PianoKeyboard(lowMidi: low, octaves: max(1, Int(ceil(Double((keys.max() ?? low) - low + 1) / 12))),
+                              labels: true, highlight: Set(keys),
+                              fingers: Dictionary(zip(keys, fingers), uniquingKeysWith: { a, _ in a }), height: 140)
+                PlayClipButton(clip: SoundClip(notes: keys, length: 0.45, gap: 0.4))
+            }
+            .padding(12)
+            .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        case .grandStaff(let treble, let bass):
+            GrandStaffCard(treble: treble, bass: bass)
+        case .symbols(let items):
+            SymbolsCard(items: items)
         case .none:
             Image(systemName: "metronome.fill")
                 .font(.system(size: 60))
@@ -207,6 +239,9 @@ private struct Question: Equatable {
     var melody: [WrittenNote] = []
     var tuneTitle = ""
     var quiz: QuizQuestion? = nil
+    /// Clases de nota (0 = do … 11 = si) del acorde a construir
+    var chordTarget: Set<Int> = []
+    var chordMidis: [Int] = []
 }
 
 struct ExerciseView: View {
@@ -224,6 +259,7 @@ struct ExerciseView: View {
     @State private var melodyIndex = 0
     @State private var mistakes = 0
     @State private var listen = false
+    @State private var chordFound: Set<Int> = []
     private var detector: PitchDetector { PitchDetector.shared }
 
     private var clef: Clef {
@@ -338,7 +374,7 @@ struct ExerciseView: View {
 
     private var usesKeyboard: Bool {
         switch kind {
-        case .findKey, .noteToKey, .melody: return true
+        case .findKey, .noteToKey, .melody, .buildChord: return true
         default: return false
         }
     }
@@ -416,6 +452,20 @@ struct ExerciseView: View {
                 .padding(12)
                 .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
             }
+        case .buildChord:
+            VStack(spacing: 8) {
+                Text(answered == nil ? "Toca el acorde" : "¡Acorde completo!")
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(Theme.purpleDark)
+                Text(question.tuneTitle)
+                    .font(.system(size: 44, weight: .heavy, design: .rounded))
+                    .foregroundStyle(Theme.purple)
+                Text("Toca sus \(question.chordTarget.count) notas, de una en una o todas. \(chordFound.count) de \(question.chordTarget.count)")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+            .padding(.top, 10)
         case .quiz:
             VStack(spacing: 12) {
                 Text(question.quiz?.text ?? "")
@@ -423,6 +473,17 @@ struct ExerciseView: View {
                     .foregroundStyle(Theme.purpleDark)
                     .multilineTextAlignment(.center)
                     .padding(.top, 10)
+                if let glyph = question.quiz?.glyph {
+                    FigureGlyph(glyph: glyph, size: 70)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 6)
+                        .background(Theme.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                }
+                if let keys = question.quiz?.keys {
+                    PianoKeyboard(lowMidi: 12 * ((keys.min() ?? 60) / 12),
+                                  octaves: max(1, Int(ceil(Double((keys.max() ?? 60) - 12 * ((keys.min() ?? 60) / 12) + 1) / 12))),
+                                  labels: false, highlight: Set(keys), height: 120)
+                }
                 if let steps = question.quiz?.chord {
                     ChordCard(clef: .treble, steps: steps, arpeggio: question.quiz?.arpeggio ?? false)
                 }
@@ -501,6 +562,7 @@ struct ExerciseView: View {
         case .melody: return "Terminada con \(mistakes) fallos. ¡Repítela cuando quieras!"
         case .figureBeats, .barBeats, .quiz: return "Era: \(question.options[question.correctOption ?? 0].lowercased())"
         case .tapRhythm: return "Casi: escúchalo otra vez y cuenta en voz alta"
+        case .buildChord: return "Esa nota no es del acorde. Mira las teclas en verde"
         }
     }
 
@@ -537,6 +599,10 @@ struct ExerciseView: View {
         guard answered == nil else { return }
         if isMelody {
             answerMelody(midi)
+            return
+        }
+        if case .buildChord = kind {
+            answerChord(midi)
             return
         }
         guard let target = question.note else { return }
@@ -579,6 +645,35 @@ struct ExerciseView: View {
         }
     }
 
+    private func answerChord(_ midi: Int) {
+        let pc = ((midi % 12) + 12) % 12
+        if question.chordTarget.contains(pc) {
+            chordFound.insert(pc)
+            keyMarks[midi] = Theme.green
+            if chordFound == question.chordTarget {
+                let ok = mistakes == 0
+                answered = ok
+                if ok { score += 1 }
+                NotePlayer.shared.play(SoundClip(notes: question.chordMidis, together: true, length: 1.2))
+                UINotificationFeedbackGenerator().notificationOccurred(ok ? .success : .warning)
+            }
+        } else {
+            mistakes += 1
+            if mistakes >= 2 {
+                let range = kind.keyboard
+                for m in range.low...(range.low + range.octaves * 12) where question.chordTarget.contains(m % 12) {
+                    keyMarks[m] = keyMarks[m] ?? Theme.green.opacity(0.45)
+                }
+            }
+            keyMarks[midi] = .red
+            UINotificationFeedbackGenerator().notificationOccurred(.error)
+            let marked = midi
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                MainActor.assumeIsolated { if keyMarks[marked] == .red { keyMarks[marked] = nil } }
+            }
+        }
+    }
+
     private func playMelody() {
         for (i, n) in question.melody.enumerated() {
             DispatchQueue.main.asyncAfter(deadline: .now() + Double(i) * 0.55) {
@@ -602,6 +697,7 @@ struct ExerciseView: View {
         keyMarks = [:]
         melodyIndex = 0
         mistakes = 0
+        chordFound = []
         var q = Question()
         switch kind {
         case .findKey(let pool), .noteToKey(_, let pool):
@@ -621,6 +717,11 @@ struct ExerciseView: View {
                 q.melody = randomMelody(pool).map { WrittenNote(step: $0) }
                 q.tuneTitle = "Melodía nueva"
             }
+        case .buildChord(let chords):
+            let target = number < chords.count ? chords[number] : chords[randomIndex(chords.count)]
+            q.tuneTitle = target.name
+            q.chordMidis = target.midis
+            q.chordTarget = Set(target.midis.map { (($0 % 12) + 12) % 12 })
         case .quiz(let questions):
             let item = questions[min(number, questions.count - 1)]
             q.quiz = item
@@ -710,7 +811,7 @@ struct RhythmTapper: View {
             HStack(spacing: 6) {
                 ForEach(Array(pattern.enumerated()), id: \.offset) { i, d in
                     VStack(spacing: 4) {
-                        FigureGlyph(glyph: figure(for: d).glyph, size: 60)
+                        FigureGlyph(glyph: rhythmGlyph(d), size: 60)
                         Circle()
                             .fill(hits.count > i ? (hits[i] ? Theme.green : Color.red) : Color.clear)
                             .frame(width: 10, height: 10)
@@ -768,6 +869,12 @@ struct RhythmTapper: View {
             }
             .disabled(mode == .listening || mode == .countIn || mode == .recording)
         }
+    }
+
+    private func rhythmGlyph(_ beats: Double) -> String {
+        if beats == 1.5 { return Glyph.dottedQuarter }
+        if beats == 3 { return Glyph.dottedHalf }
+        return figure(for: beats).glyph
     }
 
     private func figure(for beats: Double) -> NoteFigure {
@@ -897,6 +1004,48 @@ struct ChordCard: View {
                                            length: arpeggio ? 0.7 : 1.4, gap: 0.35))
         }
         .padding(12)
+        .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+    }
+}
+
+/// Las dos claves juntas, como en las partituras de piano
+struct GrandStaffCard: View {
+    let treble: [Int]
+    let bass: [Int]
+
+    var body: some View {
+        VStack(spacing: 0) {
+            StaffView(clef: .treble, notes: treble.map { WrittenNote(step: $0) }, labels: true, height: 120)
+            StaffView(clef: .bass, notes: bass.map { WrittenNote(step: $0) }, labels: true, height: 120)
+            PlayClipButton(clip: SoundClip(notes: (bass + treble).map { WrittenNote(step: $0).midi }, length: 0.5, gap: 0.45))
+                .padding(.top, 8)
+        }
+        .padding(12)
+        .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+    }
+}
+
+/// Símbolos de la partitura con su nombre
+struct SymbolsCard: View {
+    let items: [MusicSymbol]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ForEach(items, id: \.self) { item in
+                HStack(spacing: 14) {
+                    FigureGlyph(glyph: item.glyph, size: 44)
+                        .frame(width: 60)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(item.name).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.purpleDark)
+                        if !item.meaning.isEmpty {
+                            Text(item.meaning).font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
         .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 }

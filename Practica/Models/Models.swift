@@ -302,6 +302,8 @@ struct AppSettings: Codable, Hashable {
     /// Si no sabe leer música, el camino empieza por «Primeros pasos»
     var needsFoundations: Bool = false
     var foundationsDone: [String] = []
+    /// Días (yyyy-MM-dd) con el reto de lectura hecho
+    var challengeDays: [String] = []
 
     static let defaultFocusTags = [
         "Técnica", "Escalas", "Lectura", "Memoria", "Mano derecha", "Mano izquierda",
@@ -328,6 +330,7 @@ extension AppSettings {
         userName = c.value(.userName, d.userName)
         needsFoundations = c.value(.needsFoundations, d.needsFoundations)
         foundationsDone = c.value(.foundationsDone, d.foundationsDone)
+        challengeDays = c.value(.challengeDays, d.challengeDays)
     }
 }
 

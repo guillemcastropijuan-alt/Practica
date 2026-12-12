@@ -89,7 +89,39 @@ enum IntroVisual: Hashable {
     case sound(SoundClip, low: Int)
     /// Notas una encima de otra (acorde) o seguidas (arpegio), con botón para escucharlas
     case chord(Clef, [Int], arpeggio: Bool)
+    /// Teclado con el número de dedo encima de cada tecla (1 = pulgar … 5 = meñique)
+    case fingers(low: Int, keys: [Int], fingers: [Int])
+    /// Las dos claves juntas (pentagrama del piano)
+    case grandStaff(treble: [Int], bass: [Int])
+    /// Símbolos de la partitura con su nombre
+    case symbols([MusicSymbol])
     case none
+}
+
+/// Un símbolo de la partitura (glifo de Bravura) con nombre y qué significa
+struct MusicSymbol: Hashable {
+    let glyph: String
+    let name: String
+    var meaning = ""
+}
+
+/// Glifos SMuFL que usan las lecciones
+enum Glyph {
+    static let sharp = "\u{E262}", flat = "\u{E260}", natural = "\u{E261}"
+    static let repeatStart = "\u{E040}", repeatEnd = "\u{E041}"
+    static let segno = "\u{E047}", coda = "\u{E048}"
+    static let fermata = "\u{E4C0}", accent = "\u{E4A0}", staccato = "\u{E4A2}", tenuto = "\u{E4A4}"
+    static let ottava = "\u{E511}"
+    static let dottedQuarter = "\u{E1D5}\u{E1E7}", dottedHalf = "\u{E1D3}\u{E1E7}"
+    static let pedal = "\u{E650}", pedalUp = "\u{E655}"
+    static let crescendo = "\u{E53E}", diminuendo = "\u{E53F}"
+    static let piano = "\u{E520}", forte = "\u{E522}", mezzoForte = "\u{E52D}"
+}
+
+/// Un acorde para construir tocando sus teclas
+struct ChordTarget: Hashable {
+    let name: String
+    let midis: [Int]
 }
 
 /// Un trocito de sonido para explicar teoría: notas a la vez o seguidas
@@ -100,6 +132,10 @@ struct SoundClip: Hashable {
     /// Duración de cada nota y separación entre notas (segundos)
     var length = 0.6
     var gap = 0.5
+    /// Si se indica, el tiempo (en segundos) que dura cada nota antes de la siguiente; sustituye a gap
+    var durations: [Double]? = nil
+    /// Notas que suenan juntas en cada golpe (3 = acordes de tres notas seguidos)
+    var chordSize = 1
 }
 
 /// Melodía con nombre para las lecciones de leer y tocar
@@ -116,6 +152,10 @@ struct QuizQuestion: Hashable {
     var sound: SoundClip? = nil
     var chord: [Int]? = nil
     var arpeggio = false
+    /// Símbolo grande encima de la pregunta
+    var glyph: String? = nil
+    /// Teclado con estas teclas marcadas
+    var keys: [Int]? = nil
 }
 
 struct IntroPage: Hashable {
@@ -138,6 +178,8 @@ enum ExerciseKind: Hashable {
     case figureBeats([NoteFigure], rests: Bool)
     /// Ves un compás y dices cuántos tiempos suma
     case barBeats
+    /// Construye el acorde tocando sus teclas (vale cualquier octava, y también arpegiado por micrófono)
+    case buildChord([ChordTarget])
     /// Escuchas un ritmo y lo tocas tú
     case tapRhythm([[Double]])
     /// Preguntas de teoría (en el orden en que están)
@@ -150,6 +192,7 @@ enum ExerciseKind: Hashable {
         case .findKey(let s): steps = s
         case .noteToKey(_, let s): steps = s
         case .melody(_, let s, _): steps = s
+        case .buildChord: return (48, 2)
         default: steps = [0]
         }
         let midis = steps.map { WrittenNote(step: $0).midi }

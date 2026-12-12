@@ -37,6 +37,8 @@ struct HomeView: View {
                                  background: Theme.purpleSoft, foreground: Theme.purpleDark)
                     }
 
+                    DailyChallengeCard()
+
                     PlayingNowSection(scoreToShow: $scoreToShow)
 
                     if store.activeSession == nil {
@@ -366,6 +368,43 @@ struct ReviewCards: View {
 }
 
 /// Camino de «Primeros pasos» (leer notas y ritmo) antes de la primera obra
+/// Reto diario de lectura a primera vista
+struct DailyChallengeCard: View {
+    @Environment(Store.self) private var store
+
+    var body: some View {
+        let done = store.challengeDoneToday
+        let streak = store.challengeStreak
+        NavigationLink {
+            FoundationLessonView(lesson: store.dailyChallenge)
+        } label: {
+            HStack(spacing: 14) {
+                ZStack {
+                    Circle().fill(done ? Theme.green : Theme.amberSoft).frame(width: 52, height: 52)
+                    Image(systemName: done ? "checkmark" : "eye.fill")
+                        .font(.system(size: 22, weight: .bold))
+                        .foregroundStyle(done ? Color.white : Theme.amberText)
+                }
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Reto del día").font(.headline).foregroundStyle(Theme.purpleDark)
+                    Text(done ? "Hecho. Vuelve mañana para 5 melodías nuevas" : "5 melodías a primera vista · 3 min")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                if streak > 0 {
+                    Label("\(streak)", systemImage: "flame.fill")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(Theme.amberText)
+                }
+                Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+            }
+            .softCard()
+        }
+        .buttonStyle(.plain)
+    }
+}
+
 struct FoundationPathCard: View {
     @Environment(Store.self) private var store
 

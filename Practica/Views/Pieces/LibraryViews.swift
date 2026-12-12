@@ -42,33 +42,41 @@ struct LibraryView: View {
                 Text("Leer notas en clave de sol y de fa, figuras, compás y ritmo. Gratis.")
             }
 
-            Section {
-                ForEach(Theory.all) { lesson in
-                    NavigationLink {
-                        FoundationLessonView(lesson: lesson)
-                    } label: {
-                        HStack(spacing: 12) {
-                            Image(systemName: lesson.symbol)
-                                .foregroundStyle(Theme.purple)
-                                .frame(width: 28)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(lesson.title)
-                                Text(lesson.subtitle).font(.caption).foregroundStyle(.secondary)
-                            }
-                            Spacer()
-                            if store.isFoundationDone(lesson.id) {
-                                Image(systemName: "checkmark.seal.fill").foregroundStyle(Theme.green)
+            ForEach(Courses.sections) { section in
+                Section {
+                    ForEach(section.lessons) { lesson in
+                        NavigationLink {
+                            FoundationLessonView(lesson: lesson)
+                        } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: lesson.symbol)
+                                    .foregroundStyle(Theme.purple)
+                                    .frame(width: 28)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(lesson.title)
+                                    Text(lesson.subtitle).font(.caption).foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                if store.isFoundationDone(lesson.id) {
+                                    Image(systemName: "checkmark.seal.fill").foregroundStyle(Theme.green)
+                                }
                             }
                         }
                     }
-                }
-            } header: {
-                Label("Teoría", systemImage: "lightbulb.fill")
-                    .font(.headline)
-                    .foregroundStyle(Theme.purple)
+                } header: {
+                    HStack {
+                        Label(section.title, systemImage: section.symbol)
+                            .font(.headline)
+                            .foregroundStyle(Theme.purple)
+                        Spacer()
+                        Text("\(section.lessons.filter { store.isFoundationDone($0.id) }.count)/\(section.lessons.count)")
+                            .font(.caption.weight(.medium))
+                            .foregroundStyle(.secondary)
+                    }
                     .textCase(nil)
-            } footer: {
-                Text("Conceptos básicos con sonido: acordes, arpegios, escalas, intervalos, dinámicas… Gratis.")
+                } footer: {
+                    Text(section.footer)
+                }
             }
 
             ForEach(LibraryLevel.allCases) { level in

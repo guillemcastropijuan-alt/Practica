@@ -44,8 +44,18 @@ final class NotePlayer {
             for note in clip.notes { play(note, velocity: clip.velocity, duration: clip.length) }
             return
         }
+        var times: [Double] = []
+        var t = 0.0
+        let size = max(1, clip.chordSize)
+        for i in clip.notes.indices {
+            let group = i / size
+            if i % size == 0 && i > 0 {
+                t += clip.durations.map { group - 1 < $0.count ? $0[group - 1] : clip.gap } ?? clip.gap
+            }
+            times.append(t)
+        }
         for (i, note) in clip.notes.enumerated() {
-            DispatchQueue.main.asyncAfter(deadline: .now() + Double(i) * clip.gap) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + times[i]) {
                 MainActor.assumeIsolated { NotePlayer.shared.play(note, velocity: clip.velocity, duration: clip.length) }
             }
         }
@@ -167,6 +177,8 @@ struct PianoKeyboard: View {
     /// Colores de respuesta (verde/rojo) por tecla
     var marks: [Int: Color] = [:]
     var height: CGFloat = 150
+    /// Número de dedo sobre cada tecla
+    var fingers: [Int: Int] = [:]
     var onTap: ((Int) -> Void)? = nil
 
     private static let whiteOffsets = [0, 2, 4, 5, 7, 9, 11]
@@ -210,7 +222,14 @@ struct PianoKeyboard: View {
                     .foregroundStyle(used ? (midi == 60 ? Theme.purple : Color.black.opacity(0.65)) : Color.white.opacity(0.45))
                     .padding(.bottom, 8)
             }
-            if midi == 60 && used {
+            if let f = fingers[midi] {
+                Text("\(f)")
+                    .font(.caption.weight(.heavy))
+                    .foregroundStyle(.white)
+                    .frame(width: 22, height: 22)
+                    .background(Theme.purple, in: Circle())
+                    .padding(.bottom, labels ? 30 : 12)
+            } else if midi == 60 && used {
                 Circle().fill(Theme.purple).frame(width: 8, height: 8).padding(.bottom, labels ? 28 : 10)
             }
         }
@@ -220,10 +239,16 @@ struct PianoKeyboard: View {
     }
 
     private func blackKey(_ midi: Int, width: CGFloat) -> some View {
-        RoundedRectangle(cornerRadius: 4, style: .continuous)
-            .fill(marks[midi] ?? Color(white: 0.12))
-            .frame(width: width, height: height * 0.6)
-            .onTapGesture { tap(midi) }
+        ZStack(alignment: .bottom) {
+            RoundedRectangle(cornerRadius: 4, style: .continuous)
+                .fill(marks[midi] ?? (highlight.contains(midi) ? Theme.purple : Color(white: 0.12)))
+            if let f = fingers[midi] {
+                Text("\(f)").font(.caption2.weight(.heavy)).foregroundStyle(.white).padding(.bottom, 6)
+            }
+        }
+        .frame(width: width, height: height * 0.6)
+        .contentShape(Rectangle())
+        .onTapGesture { tap(midi) }
     }
 
     private func whiteStep(_ midi: Int) -> Int {

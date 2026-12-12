@@ -59,7 +59,27 @@ struct LessonSheetView: View {
             }
         case .barBeats:
             section("Compases") { TimeSignaturesRow() }
+        case .buildChord(let chords):
+            section("Acordes") {
+                VStack(alignment: .leading, spacing: 8) {
+                    ForEach(chords, id: \.self) { chord in
+                        HStack(spacing: 12) {
+                            Text(chord.name).font(.headline).frame(width: 70, alignment: .leading)
+                            PianoKeyboard(lowMidi: 12 * ((chord.midis.min() ?? 60) / 12), octaves: 2, labels: false,
+                                          highlight: Set(chord.midis), height: 70)
+                        }
+                    }
+                }
+            }
+            pagesSection
         case .quiz:
+            pagesSection
+        }
+    }
+
+    @ViewBuilder
+    private var pagesSection: some View {
+        if true {
             ForEach(Array(lesson.pages.enumerated()), id: \.offset) { _, page in
                 section(page.title) {
                     VStack(alignment: .leading, spacing: 8) {
@@ -88,6 +108,16 @@ struct LessonSheetView: View {
             FiguresRow(rests: true)
         case .timeSignatures:
             TimeSignaturesRow()
+        case .fingers(let low, let keys, let fingers):
+            PianoKeyboard(lowMidi: low, octaves: 1, labels: true, highlight: Set(keys),
+                          fingers: Dictionary(zip(keys, fingers), uniquingKeysWith: { a, _ in a }), height: 100)
+        case .grandStaff(let treble, let bass):
+            VStack(spacing: 0) {
+                StaffView(clef: .treble, notes: treble.map { WrittenNote(step: $0) }, labels: true, height: 100)
+                StaffView(clef: .bass, notes: bass.map { WrittenNote(step: $0) }, labels: true, height: 100)
+            }
+        case .symbols(let items):
+            SymbolsCard(items: items)
         case .none:
             EmptyView()
         }

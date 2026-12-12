@@ -41,6 +41,7 @@ struct ToolsView: View {
                                      systemImage: "list.bullet.rectangle", color: Theme.green)
                         }
                     }
+                    .buttonStyle(.plain)
                 }
                 .padding(18)
             }

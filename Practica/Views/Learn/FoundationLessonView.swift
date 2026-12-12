@@ -10,6 +10,8 @@ struct FoundationLessonView: View {
     private enum Phase: Equatable { case intro(Int), exercise, result(Int) }
     @State private var phase: Phase = .intro(0)
     @State private var attempt = 0
+    @State private var savedSheet: Attachment?
+    @State private var showSheet = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -74,46 +76,69 @@ struct FoundationLessonView: View {
 
     private func resultView(_ score: Int) -> some View {
         let passed = score >= lesson.passMark
-        return VStack(spacing: 18) {
-            Spacer()
-            ZStack {
-                Circle().fill(passed ? Theme.greenSoft : Theme.amberSoft).frame(width: 150, height: 150)
-                Image(systemName: passed ? "star.fill" : "arrow.clockwise")
-                    .font(.system(size: 56, weight: .bold))
-                    .foregroundStyle(passed ? Theme.green : Theme.amberText)
-            }
-            Text(passed ? "¡Lección superada!" : "¡Casi!")
-                .font(.largeTitle.weight(.bold))
-                .foregroundStyle(Theme.purpleDark)
-            Text("\(score) de \(lesson.questions) bien")
-                .font(.title3)
-                .foregroundStyle(.secondary)
-            Text(passed ? "+50 notas. Sigue con la siguiente lección del camino."
-                        : "Necesitas \(lesson.passMark) para pasar. Repasa la explicación si quieres y vuelve a intentarlo.")
-                .multilineTextAlignment(.center)
-                .foregroundStyle(.secondary)
-                .padding(.horizontal, 30)
-            Spacer()
-            if passed {
-                Button("Continuar") { dismiss() }
-                    .buttonStyle(PillButtonStyle(color: Theme.green))
-            } else {
-                Button("Intentarlo otra vez") {
-                    attempt += 1
-                    withAnimation { phase = .exercise }
+        return ScrollView {
+            VStack(spacing: 16) {
+                ZStack {
+                    Circle().fill(passed ? Theme.greenSoft : Theme.amberSoft).frame(width: 120, height: 120)
+                    Image(systemName: passed ? "star.fill" : "arrow.clockwise")
+                        .font(.system(size: 48, weight: .bold))
+                        .foregroundStyle(passed ? Theme.green : Theme.amberText)
                 }
-                .buttonStyle(PillButtonStyle())
-                Button("Ver la explicación") { withAnimation { phase = .intro(0) } }
-                    .font(.headline)
-                    .foregroundStyle(Theme.purple)
+                .padding(.top, 10)
+                Text(passed ? "¡Lección superada!" : "¡Casi!")
+                    .font(.largeTitle.weight(.bold))
+                    .foregroundStyle(Theme.purpleDark)
+                Text("\(score) de \(lesson.questions) bien\(passed ? " · +50 notas" : "")")
+                    .font(.title3)
+                    .foregroundStyle(.secondary)
+
+                if passed {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Label("Lo que has aprendido", systemImage: "doc.richtext")
+                            .font(.headline)
+                            .foregroundStyle(Theme.purpleDark)
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            LessonSheetView(lesson: lesson)
+                                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        }
+                        Label("Guardada en Mis piezas", systemImage: "checkmark.circle.fill")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.green)
+                    }
+                    .softCard()
+
+                    if savedSheet != nil {
+                        Button("Ver la partitura completa") { showSheet = true }
+                            .buttonStyle(PillButtonStyle(color: Theme.levelColor(.elementary)))
+                    }
+                    Button("Continuar") { dismiss() }
+                        .buttonStyle(PillButtonStyle(color: Theme.green))
+                } else {
+                    Text("Necesitas \(lesson.passMark) para pasar. Repasa la explicación si quieres y vuelve a intentarlo.")
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 20)
+                    Button("Intentarlo otra vez") {
+                        attempt += 1
+                        withAnimation { phase = .exercise }
+                    }
+                    .buttonStyle(PillButtonStyle())
+                    Button("Ver la explicación") { withAnimation { phase = .intro(0) } }
+                        .font(.headline)
+                        .foregroundStyle(Theme.purple)
+                }
             }
+            .padding(20)
         }
-        .padding(20)
+        .fullScreenCover(isPresented: $showSheet) {
+            if let savedSheet { ScoreViewer(attachment: savedSheet) }
+        }
         .onAppear {
-            if passed {
-                store.markFoundationDone(lesson.id)
-                UINotificationFeedbackGenerator().notificationOccurred(.success)
-            }
+            guard passed else { return }
+            store.markFoundationDone(lesson.id)
+            let piece = store.saveLessonSheet(lesson, pdf: LessonSheetView.makePDF(lesson))
+            savedSheet = store.piece(piece.id)?.scores.first ?? piece.scores.first
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
         }
     }
 }
@@ -148,6 +173,15 @@ struct IntroVisualView: View {
         case .timeSignatures:
             TimeSignaturesRow().padding(12)
                 .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        case .sound(let clip, let low):
+            VStack(spacing: 12) {
+                PianoKeyboard(lowMidi: low, octaves: 1, labels: true, highlight: Set(clip.notes), height: 130)
+                PlayClipButton(clip: clip)
+            }
+            .padding(12)
+            .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        case .chord(let clef, let steps, let arpeggio):
+            ChordCard(clef: clef, steps: steps, arpeggio: arpeggio)
         case .none:
             Image(systemName: "metronome.fill")
                 .font(.system(size: 60))
@@ -171,6 +205,8 @@ private struct Question: Equatable {
     var correctOption: Int? = nil
     var rhythm: [Double] = []
     var melody: [WrittenNote] = []
+    var tuneTitle = ""
+    var quiz: QuizQuestion? = nil
 }
 
 struct ExerciseView: View {
@@ -187,6 +223,8 @@ struct ExerciseView: View {
     @State private var previous: Int? = nil
     @State private var melodyIndex = 0
     @State private var mistakes = 0
+    @State private var listen = false
+    private var detector: PitchDetector { PitchDetector.shared }
 
     private var clef: Clef {
         switch kind {
@@ -212,6 +250,7 @@ struct ExerciseView: View {
                 VStack(spacing: 20) {
                     prompt
                     answerArea
+                    if usesKeyboard { micBar }
                     feedback
                 }
                 .padding(.horizontal, 20)
@@ -226,11 +265,70 @@ struct ExerciseView: View {
         }
         .padding(.top, 4)
         .onAppear { makeQuestion() }
+        .onDisappear { detector.stop() }
+        .alert("Micrófono desactivado", isPresented: Binding(get: { detector.permissionDenied },
+                                                             set: { detector.permissionDenied = $0 })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Para que la app te escuche, activa el micrófono en Ajustes › Privacidad y seguridad › Micrófono › Práctica.")
+        }
+    }
+
+    /// Tocar en tu piano de verdad: la app escucha por el micrófono
+    private var micBar: some View {
+        VStack(spacing: 6) {
+            Button {
+                toggleListening()
+            } label: {
+                Label(listen ? "Te estoy escuchando" : "Tocar en mi piano (micrófono)",
+                      systemImage: listen ? "waveform" : "mic.fill")
+                    .font(.subheadline.weight(.semibold))
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 9)
+                    .foregroundStyle(listen ? Color.white : Theme.purpleDark)
+                    .background(listen ? Theme.green : Theme.card, in: Capsule())
+                    .symbolEffect(.variableColor.iterative, isActive: listen)
+            }
+            .buttonStyle(.plain)
+            if listen {
+                Text(detector.heardMidi.map { "Oigo: \(Self.noteName($0))" } ?? "Toca una nota en tu piano")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    static func noteName(_ midi: Int) -> String {
+        let names = ["Do", "Do♯", "Re", "Re♯", "Mi", "Fa", "Fa♯", "Sol", "Sol♯", "La", "La♯", "Si"]
+        return names[((midi % 12) + 12) % 12]
+    }
+
+    private func toggleListening() {
+        if listen {
+            detector.stop()
+            listen = false
+        } else {
+            listen = true
+            Task {
+                await detector.start { midi in
+                    answerKey(midi)
+                }
+                if !detector.isListening { listen = false }
+            }
+        }
     }
 
     private var isMelody: Bool {
         if case .melody = kind { return true }
         return false
+    }
+
+    /// Teclas que se practican (en blanco en el teclado)
+    private var poolMidis: Set<Int> {
+        switch kind {
+        case .findKey(let p), .noteToKey(_, let p), .melody(_, let p, _): return Set(p.map { WrittenNote(step: $0).midi })
+        default: return []
+        }
     }
 
     private var isTap: Bool {
@@ -273,6 +371,9 @@ struct ExerciseView: View {
                 Text(answered == nil ? "Toca la nota marcada" : "¡Partitura terminada!")
                     .font(.title3.weight(.bold))
                     .foregroundStyle(Theme.purpleDark)
+                if !question.tuneTitle.isEmpty {
+                    Text(question.tuneTitle).font(.subheadline.weight(.medium)).foregroundStyle(Theme.purple)
+                }
                 StaffView(clef: clef, notes: question.melody, labels: answered != nil || mistakes >= 2,
                           colors: melodyColors, height: 170)
                     .padding(12)
@@ -315,6 +416,21 @@ struct ExerciseView: View {
                 .padding(12)
                 .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
             }
+        case .quiz:
+            VStack(spacing: 12) {
+                Text(question.quiz?.text ?? "")
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(Theme.purpleDark)
+                    .multilineTextAlignment(.center)
+                    .padding(.top, 10)
+                if let steps = question.quiz?.chord {
+                    ChordCard(clef: .treble, steps: steps, arpeggio: question.quiz?.arpeggio ?? false)
+                }
+                if let clip = question.quiz?.sound {
+                    PlayClipButton(clip: clip, title: "Escuchar")
+                        .padding(.vertical, 6)
+                }
+            }
         case .tapRhythm:
             RhythmTapper(pattern: question.rhythm) { ok in
                 // Puedes repetirlo: cuenta en cuanto te salga bien
@@ -341,7 +457,7 @@ struct ExerciseView: View {
         if usesKeyboard {
             let range = kind.keyboard
             PianoKeyboard(lowMidi: range.low, octaves: range.octaves, labels: answered != nil || (isMelody && mistakes >= 2),
-                          marks: keyMarks, height: 160) { midi in
+                          highlight: poolMidis, marks: keyMarks, height: 160) { midi in
                 answerKey(midi)
             }
         } else if isTap {
@@ -383,7 +499,7 @@ struct ExerciseView: View {
         switch kind {
         case .findKey, .readNote, .noteToKey: return "Era un \(question.note?.name.lowercased() ?? "")"
         case .melody: return "Terminada con \(mistakes) fallos. ¡Repítela cuando quieras!"
-        case .figureBeats, .barBeats: return "Era: \(question.options[question.correctOption ?? 0].lowercased())"
+        case .figureBeats, .barBeats, .quiz: return "Era: \(question.options[question.correctOption ?? 0].lowercased())"
         case .tapRhythm: return "Casi: escúchalo otra vez y cuenta en voz alta"
         }
     }
@@ -497,9 +613,19 @@ struct ExerciseView: View {
             let names = Array(Set(pool.map { WrittenNote(step: $0).nameIndex })).sorted()
             q.options = names.map { WrittenNote.names[$0] }
             q.correctOption = names.firstIndex(of: note.nameIndex)
-        case .melody(_, let pool, let fixed):
-            let steps = number < fixed.count ? fixed[number] : randomMelody(pool)
-            q.melody = steps.map { WrittenNote(step: $0) }
+        case .melody(_, let pool, let tunes):
+            if number < tunes.count {
+                q.melody = tunes[number].steps.map { WrittenNote(step: $0) }
+                q.tuneTitle = tunes[number].title
+            } else {
+                q.melody = randomMelody(pool).map { WrittenNote(step: $0) }
+                q.tuneTitle = "Melodía nueva"
+            }
+        case .quiz(let questions):
+            let item = questions[min(number, questions.count - 1)]
+            q.quiz = item
+            q.options = item.options
+            q.correctOption = item.correct
         case .figureBeats(let figures, let rests):
             let count = rests ? figures.count * 2 : figures.count
             let i = randomIndex(count)
@@ -728,5 +854,49 @@ struct RhythmTapper: View {
         hits = result
         let extra = times.count - used.count
         onResult(result.allSatisfy { $0 } && extra <= 1)
+    }
+}
+
+struct PlayClipButton: View {
+    let clip: SoundClip
+    var title = "Escuchar"
+
+    var body: some View {
+        Button {
+            NotePlayer.shared.play(clip)
+        } label: {
+            Label(title, systemImage: "speaker.wave.2.fill")
+                .font(.subheadline.weight(.semibold))
+                .padding(.horizontal, 18)
+                .padding(.vertical, 9)
+                .foregroundStyle(.white)
+                .background(Theme.purple, in: Capsule())
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// Acorde (notas una encima de otra) o arpegio (seguidas), con su sonido
+struct ChordCard: View {
+    let clef: Clef
+    let steps: [Int]
+    let arpeggio: Bool
+
+    var body: some View {
+        let notes = steps.map { WrittenNote(step: $0) }
+        VStack(spacing: 10) {
+            StaffView(clef: clef, notes: notes, labels: !arpeggio, height: 150, stacked: !arpeggio)
+            if !arpeggio {
+                Text(notes.map(\.name).joined(separator: " · "))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.purple)
+            }
+            PianoKeyboard(lowMidi: 60, octaves: max(1, (notes.map(\.midi).max() ?? 60) > 72 ? 2 : 1), labels: true,
+                          highlight: Set(notes.map(\.midi)), height: 110)
+            PlayClipButton(clip: SoundClip(notes: notes.map(\.midi), together: !arpeggio,
+                                           length: arpeggio ? 0.7 : 1.4, gap: 0.35))
+        }
+        .padding(12)
+        .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 }

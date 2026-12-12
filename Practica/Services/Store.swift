@@ -346,6 +346,27 @@ final class Store {
         return i == 0 || isFoundationDone(lesson.id) || isFoundationDone(Foundations.all[i - 1].id)
     }
 
+    /// Guarda la ficha de la lección (PDF) en Mis piezas. Si ya existe, la actualiza.
+    @discardableResult
+    func saveLessonSheet(_ lesson: FoundationLesson, pdf: Data?) -> Piece {
+        let fileName = "Lección \(Paths.sanitize(lesson.title)).pdf"
+        if let pdf { try? pdf.write(to: Paths.scores.appendingPathComponent(fileName), options: .atomic) }
+        let attachment = Attachment(fileName: fileName, displayName: "Ficha de la lección", kind: .pdf)
+        let isTheory = lesson.id.hasPrefix("t-")
+        if var existing = data.pieces.first(where: { $0.lessonID == lesson.id }) {
+            existing.scores = pdf == nil ? existing.scores : [attachment]
+            existing.archived = false
+            updatePiece(existing)
+            return existing
+        }
+        var piece = Piece(title: lesson.title, composer: isTheory ? "Teoría" : "Primeros pasos", status: .mastered)
+        piece.lessonID = lesson.id
+        piece.notes = lesson.subtitle
+        if pdf != nil { piece.scores = [attachment] }
+        addPiece(piece)
+        return piece
+    }
+
     func markFoundationDone(_ id: String) {
         guard !isFoundationDone(id) else { return }
         mutate(immediate: true) { $0.settings.foundationsDone.append(id) }

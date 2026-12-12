@@ -1,0 +1,120 @@
+import SwiftUI
+
+/// Ficha que se guarda al terminar una lección: lo que has aprendido, en partitura
+struct LessonSheetView: View {
+    let lesson: FoundationLesson
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(lesson.title).font(.title2.weight(.bold))
+                Text(lesson.subtitle).font(.subheadline).foregroundStyle(.secondary)
+            }
+            content
+            Text("Práctica · fichas de aprendizaje")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+        }
+        .padding(24)
+        .frame(width: 560, alignment: .leading)
+        .background(Color.white)
+        .environment(\.colorScheme, .light)
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        switch lesson.exercise {
+        case .findKey(let pool):
+            section("Las teclas") {
+                PianoKeyboard(lowMidi: 60, octaves: 1, labels: true, highlight: Set(pool.map { WrittenNote(step: $0).midi }), height: 120)
+            }
+            section("En la partitura") {
+                StaffView(clef: .treble, notes: pool.sorted().map { WrittenNote(step: $0) }, labels: true, height: 130)
+            }
+        case .readNote(let clef, let pool), .noteToKey(let clef, let pool):
+            section("Notas en \(clef.name)") {
+                StaffView(clef: clef, notes: pool.sorted().map { WrittenNote(step: $0) }, labels: true, height: 140)
+            }
+        case .melody(let clef, _, let tunes):
+            ForEach(tunes, id: \.self) { tune in
+                section(tune.title) {
+                    StaffView(clef: clef, notes: tune.steps.map { WrittenNote(step: $0) }, labels: true, height: 130)
+                }
+            }
+        case .figureBeats(_, let rests):
+            section("Figuras") { FiguresRow() }
+            if rests { section("Silencios") { FiguresRow(rests: true) } }
+        case .tapRhythm(let patterns):
+            section("Ritmos") {
+                VStack(alignment: .leading, spacing: 6) {
+                    ForEach(Array(patterns.enumerated()), id: \.offset) { i, pattern in
+                        HStack(spacing: 4) {
+                            Text("\(i + 1).").font(.caption).foregroundStyle(.secondary).frame(width: 20)
+                            ForEach(Array(pattern.enumerated()), id: \.offset) { _, beats in
+                                FigureGlyph(glyph: (NoteFigure.allCases.first { $0.beats == beats } ?? .quarter).glyph, size: 40)
+                            }
+                        }
+                    }
+                }
+            }
+        case .barBeats:
+            section("Compases") { TimeSignaturesRow() }
+        case .quiz:
+            ForEach(Array(lesson.pages.enumerated()), id: \.offset) { _, page in
+                section(page.title) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        sheetVisual(page.visual)
+                        Text(page.text).font(.subheadline).fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func sheetVisual(_ visual: IntroVisual) -> some View {
+        switch visual {
+        case .sound(let clip, let low):
+            PianoKeyboard(lowMidi: low, octaves: 1, labels: true, highlight: Set(clip.notes), height: 100)
+        case .chord(let clef, let steps, let arpeggio):
+            StaffView(clef: clef, notes: steps.map { WrittenNote(step: $0) }, labels: true, height: 120, stacked: !arpeggio)
+        case .staff(let clef, let notes, let labels):
+            StaffView(clef: clef, notes: notes, labels: labels, height: 120)
+        case .keyboard(let low, let highlight, let labels):
+            PianoKeyboard(lowMidi: low, octaves: 1, labels: labels, highlight: Set(highlight), height: 100)
+        case .figures:
+            FiguresRow()
+        case .rests:
+            FiguresRow(rests: true)
+        case .timeSignatures:
+            TimeSignaturesRow()
+        case .none:
+            EmptyView()
+        }
+    }
+
+    private func section<Content: View>(_ title: String, @ViewBuilder _ content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title).font(.headline).foregroundStyle(Color(red: 0.24, green: 0.2, blue: 0.54))
+            content()
+        }
+    }
+
+    /// Convierte la ficha en PDF (para guardarla en Mis piezas)
+    @MainActor
+    static func makePDF(_ lesson: FoundationLesson) -> Data? {
+        let renderer = ImageRenderer(content: LessonSheetView(lesson: lesson))
+        renderer.proposedSize = ProposedViewSize(width: 560, height: nil)
+        let data = NSMutableData()
+        renderer.render { size, draw in
+            var box = CGRect(origin: .zero, size: size)
+            guard let consumer = CGDataConsumer(data: data as CFMutableData),
+                  let context = CGContext(consumer: consumer, mediaBox: &box, nil) else { return }
+            context.beginPDFPage(nil)
+            draw(context)
+            context.endPDFPage()
+            context.closePDF()
+        }
+        return data.length > 0 ? data as Data : nil
+    }
+}

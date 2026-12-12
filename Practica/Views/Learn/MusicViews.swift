@@ -30,10 +30,24 @@ final class NotePlayer {
 
     func play(_ midi: Int, velocity: UInt8 = 90, duration: Double = 0.8) {
         prepare()
+        if PitchDetector.shared.isListening { PitchDetector.shared.pause(for: duration + 0.4) }
         let note = UInt8(max(0, min(127, midi)))
         sampler.startNote(note, withVelocity: velocity, onChannel: 0)
         DispatchQueue.main.asyncAfter(deadline: .now() + duration) { [weak self] in
             MainActor.assumeIsolated { self?.sampler.stopNote(note, onChannel: 0) }
+        }
+    }
+
+    /// Toca un trocito de teoría: notas a la vez o seguidas
+    func play(_ clip: SoundClip) {
+        if clip.together {
+            for note in clip.notes { play(note, velocity: clip.velocity, duration: clip.length) }
+            return
+        }
+        for (i, note) in clip.notes.enumerated() {
+            DispatchQueue.main.asyncAfter(deadline: .now() + Double(i) * clip.gap) {
+                MainActor.assumeIsolated { NotePlayer.shared.play(note, velocity: clip.velocity, duration: clip.length) }
+            }
         }
     }
 
@@ -78,6 +92,8 @@ struct StaffView: View {
     /// Color de cada nota (por defecto, el del texto)
     var colors: [Int: Color] = [:]
     var height: CGFloat = 150
+    /// Todas las notas en la misma vertical (acorde)
+    var stacked = false
 
     var body: some View {
         Canvas { context, size in
@@ -111,7 +127,7 @@ struct StaffView: View {
 
             for (i, note) in notes.enumerated() {
                 let pos = note.staffPosition(clef)
-                let x = firstX + spacing * CGFloat(i)
+                let x = stacked ? startX + available / 2 : firstX + spacing * CGFloat(i)
                 let color = colors[i] ?? .primary
 
                 // Líneas adicionales
@@ -146,6 +162,7 @@ struct PianoKeyboard: View {
     var lowMidi: Int = 60
     var octaves: Int = 1
     var labels: Bool = false
+    /// Teclas que se usan: en blanco. El resto de blancas se apagan (gris oscuro). Vacío = todas normales
     var highlight: Set<Int> = []
     /// Colores de respuesta (verde/rojo) por tecla
     var marks: [Int: Color] = [:]
@@ -181,7 +198,8 @@ struct PianoKeyboard: View {
     }
 
     private func whiteKey(_ midi: Int, width: CGFloat) -> some View {
-        let fill: Color = marks[midi] ?? (highlight.contains(midi) ? Theme.purpleSoft : Color.white)
+        let used = highlight.isEmpty || highlight.contains(midi)
+        let fill: Color = marks[midi] ?? (used ? Color.white : Color(white: 0.32))
         return ZStack(alignment: .bottom) {
             RoundedRectangle(cornerRadius: 6, style: .continuous)
                 .fill(fill)
@@ -189,10 +207,10 @@ struct PianoKeyboard: View {
             if labels {
                 Text(WrittenNote(step: whiteStep(midi)).name)
                     .font(.caption2.weight(.semibold))
-                    .foregroundStyle(midi == 60 ? Theme.purple : Color.black.opacity(0.6))
+                    .foregroundStyle(used ? (midi == 60 ? Theme.purple : Color.black.opacity(0.65)) : Color.white.opacity(0.45))
                     .padding(.bottom, 8)
             }
-            if midi == 60 && highlight.contains(60) {
+            if midi == 60 && used {
                 Circle().fill(Theme.purple).frame(width: 8, height: 8).padding(.bottom, labels ? 28 : 10)
             }
         }

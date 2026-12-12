@@ -42,6 +42,35 @@ struct LibraryView: View {
                 Text("Leer notas en clave de sol y de fa, figuras, compás y ritmo. Gratis.")
             }
 
+            Section {
+                ForEach(Theory.all) { lesson in
+                    NavigationLink {
+                        FoundationLessonView(lesson: lesson)
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: lesson.symbol)
+                                .foregroundStyle(Theme.purple)
+                                .frame(width: 28)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(lesson.title)
+                                Text(lesson.subtitle).font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            if store.isFoundationDone(lesson.id) {
+                                Image(systemName: "checkmark.seal.fill").foregroundStyle(Theme.green)
+                            }
+                        }
+                    }
+                }
+            } header: {
+                Label("Teoría", systemImage: "lightbulb.fill")
+                    .font(.headline)
+                    .foregroundStyle(Theme.purple)
+                    .textCase(nil)
+            } footer: {
+                Text("Conceptos básicos con sonido: acordes, arpegios, escalas, intervalos, dinámicas… Gratis.")
+            }
+
             ForEach(LibraryLevel.allCases) { level in
                 let items = LibraryCatalog.pieces(in: level)
                 if !items.isEmpty {

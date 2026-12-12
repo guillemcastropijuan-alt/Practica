@@ -85,7 +85,37 @@ enum IntroVisual: Hashable {
     case figures
     case rests
     case timeSignatures
+    /// Teclado con las teclas en blanco y botón para escucharlas
+    case sound(SoundClip, low: Int)
+    /// Notas una encima de otra (acorde) o seguidas (arpegio), con botón para escucharlas
+    case chord(Clef, [Int], arpeggio: Bool)
     case none
+}
+
+/// Un trocito de sonido para explicar teoría: notas a la vez o seguidas
+struct SoundClip: Hashable {
+    var notes: [Int]
+    var together = false
+    var velocity: UInt8 = 90
+    /// Duración de cada nota y separación entre notas (segundos)
+    var length = 0.6
+    var gap = 0.5
+}
+
+/// Melodía con nombre para las lecciones de leer y tocar
+struct Tune: Hashable {
+    let title: String
+    let steps: [Int]
+}
+
+/// Pregunta tipo test (teoría), con sonido o pentagrama opcional
+struct QuizQuestion: Hashable {
+    let text: String
+    let options: [String]
+    let correct: Int
+    var sound: SoundClip? = nil
+    var chord: [Int]? = nil
+    var arpeggio = false
 }
 
 struct IntroPage: Hashable {
@@ -103,13 +133,15 @@ enum ExerciseKind: Hashable {
     /// Ves una nota y tocas la tecla
     case noteToKey(Clef, [Int])
     /// Lees una partitura corta y la tocas nota a nota (primero las melodías fijas, luego inventadas)
-    case melody(Clef, [Int], [[Int]])
+    case melody(Clef, [Int], [Tune])
     /// Ves una figura (o silencio) y eliges cuánto dura
     case figureBeats([NoteFigure], rests: Bool)
     /// Ves un compás y dices cuántos tiempos suma
     case barBeats
     /// Escuchas un ritmo y lo tocas tú
     case tapRhythm([[Double]])
+    /// Preguntas de teoría (en el orden en que están)
+    case quiz([QuizQuestion])
 
     /// Teclas que hacen falta para el ejercicio: desde el do de abajo, en octavas
     var keyboard: (low: Int, octaves: Int) {
@@ -183,7 +215,12 @@ enum Foundations {
                           text: "Ahora vas a leer partituras de verdad, solo con do, re y mi. La nota marcada en violeta es la que toca: búscala en el teclado y la app pasa a la siguiente. Si quieres, pulsa Escuchar antes.",
                           visual: .staff(.treble, notes([2, 1, 0, 1, 2, 2, 2]), labels: false)),
             ],
-            exercise: .melody(.treble, [0, 1, 2], [[0, 1, 2, 1, 0], [2, 1, 0, 1, 2, 2, 2], [0, 0, 1, 1, 2, 2], [2, 2, 1, 1, 0]]),
+            exercise: .melody(.treble, [0, 1, 2], [
+                Tune(title: "Sube y baja", steps: [0, 1, 2, 1, 0]),
+                Tune(title: "Mary tenía un corderito", steps: [2, 1, 0, 1, 2, 2, 2]),
+                Tune(title: "Escalera", steps: [0, 0, 1, 1, 2, 2]),
+                Tune(title: "De vuelta a casa", steps: [2, 2, 1, 1, 0]),
+            ]),
             questions: 6),
 
         // MARK: Fa y sol
@@ -207,8 +244,12 @@ enum Foundations {
                           text: "Pon el pulgar en el do y deja cada dedo encima de su tecla: do, re, mi, fa, sol. Así no tienes que mover la mano. La primera melodía es el comienzo de la Oda a la alegría de Beethoven.",
                           visual: .staff(.treble, notes([2, 2, 3, 4, 4, 3, 2, 1]), labels: true)),
             ],
-            exercise: .melody(.treble, [0, 1, 2, 3, 4],
-                              [[2, 2, 3, 4, 4, 3, 2, 1], [0, 0, 1, 2, 2, 1, 1], [4, 3, 2, 1, 0], [0, 2, 4, 2, 0]]),
+            exercise: .melody(.treble, [0, 1, 2, 3, 4], [
+                Tune(title: "Oda a la alegría (1)", steps: [2, 2, 3, 4, 4, 3, 2, 1]),
+                Tune(title: "Oda a la alegría (2)", steps: [0, 0, 1, 2, 2, 1, 1]),
+                Tune(title: "Bajando", steps: [4, 3, 2, 1, 0]),
+                Tune(title: "Saltitos", steps: [0, 2, 4, 2, 0]),
+            ]),
             questions: 6),
 
         // MARK: La, si, do
@@ -232,8 +273,12 @@ enum Foundations {
                           text: "Ya puedes leer de do a do. La primera melodía es Frère Jacques, una canción popular francesa. Ve despacio: primero di el nombre de la nota y luego tócala.",
                           visual: .staff(.treble, notes([0, 1, 2, 0, 0, 1, 2, 0]), labels: true)),
             ],
-            exercise: .melody(.treble, [0, 1, 2, 3, 4, 5, 6, 7],
-                              [[0, 1, 2, 0, 0, 1, 2, 0], [2, 3, 4, 2, 3, 4], [4, 5, 4, 3, 2, 0], [7, 6, 5, 4, 3, 2, 1, 0]]),
+            exercise: .melody(.treble, [0, 1, 2, 3, 4, 5, 6, 7], [
+                Tune(title: "Frère Jacques (1)", steps: [0, 1, 2, 0, 0, 1, 2, 0]),
+                Tune(title: "Frère Jacques (2)", steps: [2, 3, 4, 2, 3, 4]),
+                Tune(title: "Paseo", steps: [4, 5, 4, 3, 2, 0]),
+                Tune(title: "La escala hacia abajo", steps: [7, 6, 5, 4, 3, 2, 1, 0]),
+            ]),
             questions: 6),
 
         // MARK: Ritmo
@@ -326,7 +371,11 @@ enum Foundations {
                           text: "Las mismas melodías de antes, pero en clave de fa y más graves. Usa la mano izquierda.",
                           visual: .staff(.bass, notes([0, -1, -2, -1, 0]), labels: false)),
             ],
-            exercise: .melody(.bass, [0, -1, -2, -3, -4], [[0, -1, -2, -1, 0], [-4, -3, -2, -1, 0], [-2, -2, -3, -4]]),
+            exercise: .melody(.bass, [0, -1, -2, -3, -4], [
+                Tune(title: "Baja y sube", steps: [0, -1, -2, -1, 0]),
+                Tune(title: "Subiendo desde el fa", steps: [-4, -3, -2, -1, 0]),
+                Tune(title: "Paso lento", steps: [-2, -2, -3, -4]),
+            ]),
             questions: 5),
         FoundationLesson(
             id: "p-fa-octava", title: "Clave de fa: la octava", subtitle: "De do a do en la izquierda",

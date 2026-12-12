@@ -4,6 +4,9 @@ name: Descargar partituras (Mutopia)
 # y las guarda en Practica/Biblioteca dentro de la misma rama.
 on:
   workflow_dispatch:
+  push:
+    branches: [mejoras]
+    paths: [biblioteca.txt, .github/workflows/partituras.yml]
 
 permissions:
   contents: write

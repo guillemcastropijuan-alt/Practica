@@ -451,10 +451,10 @@ struct FoundationPathCard: View {
 enum DemoExercise {
     static var kind: ExerciseKind? {
         switch DemoData.requestedScreen {
-        case "exercise": return .readNote(.treble, 0...10)
-        case "bass": return .readNote(.bass, -10...0)
-        case "keyboard": return .noteToKey(.treble, 0...6)
-        case "rhythm": return .tapRhythm
+        case "exercise": return .readNote(.treble, [0, 1, 2])
+        case "bass": return .readNote(.bass, [0, -1, -2])
+        case "keyboard": return .findKey([0, 1, 2])
+        case "rhythm": return Foundations.all.first { $0.id == "p-melodias-dremi" }?.exercise
         default: return nil
         }
     }

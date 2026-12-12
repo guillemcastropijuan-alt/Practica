@@ -12,7 +12,7 @@ enum DemoData {
         d.settings.onboardingDone = !onboarding
         d.settings.learningLevel = 3
         d.settings.needsFoundations = UserDefaults.standard.string(forKey: "capturas") == "foundations"
-        d.settings.foundationsDone = ["f-teclado"]
+        d.settings.foundationsDone = ["p-teclado-dremi", "p-pentagrama-dremi"]
         d.settings.userName = "Guillem"
         d.settings.dailyGoalMinutes = 20
         let cal = Calendar.practice

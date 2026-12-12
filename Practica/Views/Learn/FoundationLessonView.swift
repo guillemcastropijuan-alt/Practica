@@ -123,8 +123,8 @@ struct IntroVisualView: View {
 
     var body: some View {
         switch visual {
-        case .keyboard(let highlight, let labels):
-            PianoKeyboard(lowMidi: 60, octaves: 1, labels: labels, highlight: Set(highlight), height: 140)
+        case .keyboard(let low, let highlight, let labels):
+            PianoKeyboard(lowMidi: low, octaves: 1, labels: labels, highlight: Set(highlight), height: 140)
                 .padding(12)
                 .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         case .staff(let clef, let notes, let labels):
@@ -164,14 +164,13 @@ struct IntroVisualView: View {
 /// Una pregunta del ejercicio
 private struct Question: Equatable {
     var note: WrittenNote? = nil
-    var clef: Clef = .treble
     var figure: NoteFigure? = nil
     var isRest = false
     var bar: [NoteFigure] = []
-    var targetName: Int? = nil
     var options: [String] = []
     var correctOption: Int? = nil
     var rhythm: [Double] = []
+    var melody: [WrittenNote] = []
 }
 
 struct ExerciseView: View {
@@ -186,11 +185,20 @@ struct ExerciseView: View {
     @State private var chosenOption: Int? = nil
     @State private var keyMarks: [Int: Color] = [:]
     @State private var previous: Int? = nil
+    @State private var melodyIndex = 0
+    @State private var mistakes = 0
+
+    private var clef: Clef {
+        switch kind {
+        case .readNote(let c, _), .noteToKey(let c, _), .melody(let c, _, _): return c
+        default: return .treble
+        }
+    }
 
     var body: some View {
         VStack(spacing: 18) {
             HStack {
-                Text("Pregunta \(min(number + 1, total)) de \(total)")
+                Text(isMelody ? "Partitura \(min(number + 1, total)) de \(total)" : "Pregunta \(min(number + 1, total)) de \(total)")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Theme.purple)
                 Spacer()
@@ -220,28 +228,66 @@ struct ExerciseView: View {
         .onAppear { makeQuestion() }
     }
 
+    private var isMelody: Bool {
+        if case .melody = kind { return true }
+        return false
+    }
+
+    private var isTap: Bool {
+        if case .tapRhythm = kind { return true }
+        return false
+    }
+
+    private var usesKeyboard: Bool {
+        switch kind {
+        case .findKey, .noteToKey, .melody: return true
+        default: return false
+        }
+    }
+
     // MARK: Lo que se pregunta
 
     @ViewBuilder
     private var prompt: some View {
         switch kind {
         case .findKey:
-            Text("Toca el **\(WrittenNote.names[question.targetName ?? 0].lowercased())**")
+            Text("Toca el **\(question.note?.name.lowercased() ?? "")**")
                 .font(.title.weight(.bold))
                 .foregroundStyle(Theme.purpleDark)
                 .padding(.top, 20)
         case .readNote, .noteToKey:
             VStack(spacing: 8) {
-                Text(kindIsKey ? "Toca esta nota en el teclado" : "¿Qué nota es?")
+                Text(usesKeyboard ? "Toca esta nota en el teclado" : "¿Qué nota es?")
                     .font(.title3.weight(.bold))
                     .foregroundStyle(Theme.purpleDark)
                 if let note = question.note {
-                    StaffView(clef: question.clef, notes: [note], labels: answered != nil,
+                    StaffView(clef: clef, notes: [note], labels: answered != nil,
                               colors: answered == nil ? [:] : [0: answered == true ? Theme.green : .red],
                               height: 170)
                         .padding(12)
                         .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
                 }
+            }
+        case .melody:
+            VStack(spacing: 10) {
+                Text(answered == nil ? "Toca la nota marcada" : "¡Partitura terminada!")
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(Theme.purpleDark)
+                StaffView(clef: clef, notes: question.melody, labels: answered != nil || mistakes >= 2,
+                          colors: melodyColors, height: 170)
+                    .padding(12)
+                    .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                Button {
+                    playMelody()
+                } label: {
+                    Label("Escuchar", systemImage: "speaker.wave.2.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 8)
+                        .foregroundStyle(Theme.purpleDark)
+                        .background(Theme.card, in: Capsule())
+                }
+                .buttonStyle(.plain)
             }
         case .figureBeats:
             VStack(spacing: 8) {
@@ -280,21 +326,27 @@ struct ExerciseView: View {
         }
     }
 
-    private var kindIsKey: Bool {
-        if case .noteToKey = kind { return true }
-        return false
+    private var melodyColors: [Int: Color] {
+        var c: [Int: Color] = [:]
+        for i in question.melody.indices {
+            if i < melodyIndex { c[i] = Theme.green } else if i == melodyIndex && answered == nil { c[i] = Theme.purple }
+        }
+        return c
     }
 
     // MARK: Dónde se responde
 
     @ViewBuilder
     private var answerArea: some View {
-        switch kind {
-        case .findKey, .noteToKey:
-            PianoKeyboard(lowMidi: 60, octaves: 1, labels: answered != nil, marks: keyMarks, height: 160) { midi in
+        if usesKeyboard {
+            let range = kind.keyboard
+            PianoKeyboard(lowMidi: range.low, octaves: range.octaves, labels: answered != nil || (isMelody && mistakes >= 2),
+                          marks: keyMarks, height: 160) { midi in
                 answerKey(midi)
             }
-        case .readNote, .figureBeats, .barBeats:
+        } else if isTap {
+            EmptyView()
+        } else {
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
                 ForEach(Array(question.options.enumerated()), id: \.offset) { i, option in
                     Button {
@@ -311,8 +363,6 @@ struct ExerciseView: View {
                     .disabled(answered != nil)
                 }
             }
-        case .tapRhythm:
-            EmptyView()
         }
     }
 
@@ -322,13 +372,17 @@ struct ExerciseView: View {
             Label(ok ? "¡Bien!" : feedbackText, systemImage: ok ? "checkmark.circle.fill" : "xmark.circle.fill")
                 .font(.headline)
                 .foregroundStyle(ok ? Theme.green : .red)
+        } else if isMelody && mistakes > 0 {
+            Text(mistakes >= 2 ? "Te dejo los nombres a la vista. ¡Tú puedes!" : "Casi. Mira bien la nota marcada.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
         }
     }
 
     private var feedbackText: String {
         switch kind {
-        case .findKey: return "Era el \(WrittenNote.names[question.targetName ?? 0].lowercased())"
-        case .readNote, .noteToKey: return "Era un \(question.note?.name.lowercased() ?? "")"
+        case .findKey, .readNote, .noteToKey: return "Era un \(question.note?.name.lowercased() ?? "")"
+        case .melody: return "Terminada con \(mistakes) fallos. ¡Repítela cuando quieras!"
         case .figureBeats, .barBeats: return "Era: \(question.options[question.correctOption ?? 0].lowercased())"
         case .tapRhythm: return "Casi: escúchalo otra vez y cuenta en voz alta"
         }
@@ -348,6 +402,11 @@ struct ExerciseView: View {
 
     // MARK: Lógica
 
+    /// Vale cualquier tecla con el mismo nombre (cualquier do es un do)
+    private func sameNote(_ midi: Int, _ note: WrittenNote) -> Bool {
+        ((midi - note.midi) % 12 + 12) % 12 == 0
+    }
+
     private func answerOption(_ i: Int) {
         guard answered == nil else { return }
         chosenOption = i
@@ -360,17 +419,56 @@ struct ExerciseView: View {
 
     private func answerKey(_ midi: Int) {
         guard answered == nil else { return }
-        let target: Int
-        if case .findKey = kind {
-            target = WrittenNote(step: question.targetName ?? 0).midi
-        } else {
-            target = question.note?.midi ?? 60
+        if isMelody {
+            answerMelody(midi)
+            return
         }
-        let ok = midi == target
-        keyMarks = ok ? [midi: Theme.green] : [midi: .red, target: Theme.green]
+        guard let target = question.note else { return }
+        let ok = sameNote(midi, target)
+        if ok {
+            keyMarks = [midi: Theme.green]
+        } else {
+            // Marca en verde la tecla correcta más cercana a la que has tocado
+            let keys = (0...(kind.keyboard.octaves * 12)).map { kind.keyboard.low + $0 }
+            let right = keys.filter { sameNote($0, target) }.min { abs($0 - midi) < abs($1 - midi) } ?? target.midi
+            keyMarks = [midi: .red, right: Theme.green]
+        }
         answered = ok
         if ok { score += 1 }
         UINotificationFeedbackGenerator().notificationOccurred(ok ? .success : .error)
+    }
+
+    private func answerMelody(_ midi: Int) {
+        guard melodyIndex < question.melody.count else { return }
+        let target = question.melody[melodyIndex]
+        if sameNote(midi, target) {
+            keyMarks = [midi: Theme.green]
+            melodyIndex += 1
+            if melodyIndex >= question.melody.count {
+                let ok = mistakes <= 1
+                answered = ok
+                if ok { score += 1 }
+                UINotificationFeedbackGenerator().notificationOccurred(ok ? .success : .warning)
+            }
+        } else {
+            mistakes += 1
+            keyMarks = [midi: .red]
+            UINotificationFeedbackGenerator().notificationOccurred(.error)
+        }
+        let marked = midi
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+            MainActor.assumeIsolated {
+                if keyMarks[marked] != nil && answered == nil { keyMarks = [:] }
+            }
+        }
+    }
+
+    private func playMelody() {
+        for (i, n) in question.melody.enumerated() {
+            DispatchQueue.main.asyncAfter(deadline: .now() + Double(i) * 0.55) {
+                MainActor.assumeIsolated { NotePlayer.shared.play(n.midi, duration: 0.5) }
+            }
+        }
     }
 
     private func next() {
@@ -386,27 +484,31 @@ struct ExerciseView: View {
         answered = nil
         chosenOption = nil
         keyMarks = [:]
+        melodyIndex = 0
+        mistakes = 0
         var q = Question()
         switch kind {
-        case .findKey:
-            q.targetName = randomAvoidingRepeat(0..<7)
-        case .readNote(let clef, let range):
-            let step = randomAvoidingRepeat(range)
-            q.clef = clef
-            q.note = WrittenNote(step: step)
-            q.options = WrittenNote.names
-            q.correctOption = WrittenNote(step: step).nameIndex
-        case .noteToKey(let clef, let range):
-            let step = randomAvoidingRepeat(range)
-            q.clef = clef
-            q.note = WrittenNote(step: step)
-        case .figureBeats:
-            let figures = NoteFigure.allCases
-            let i = randomAvoidingRepeat(0..<(figures.count * 2))
-            q.figure = figures[i % figures.count]
+        case .findKey(let pool), .noteToKey(_, let pool):
+            q.note = WrittenNote(step: pool[randomIndex(pool.count)])
+        case .readNote(_, let pool):
+            let note = WrittenNote(step: pool[randomIndex(pool.count)])
+            q.note = note
+            // Solo los nombres que se están practicando, en orden
+            let names = Array(Set(pool.map { WrittenNote(step: $0).nameIndex })).sorted()
+            q.options = names.map { WrittenNote.names[$0] }
+            q.correctOption = names.firstIndex(of: note.nameIndex)
+        case .melody(_, let pool, let fixed):
+            let steps = number < fixed.count ? fixed[number] : randomMelody(pool)
+            q.melody = steps.map { WrittenNote(step: $0) }
+        case .figureBeats(let figures, let rests):
+            let count = rests ? figures.count * 2 : figures.count
+            let i = randomIndex(count)
+            let f = figures[i % figures.count]
+            q.figure = f
             q.isRest = i >= figures.count
-            q.options = figures.map(\.beatsText)
-            q.correctOption = i % figures.count
+            let order = NoteFigure.allCases.filter { figures.contains($0) }
+            q.options = order.map(\.beatsText)
+            q.correctOption = order.firstIndex(of: f)
         case .barBeats:
             let bars: [[NoteFigure]] = [
                 [.quarter, .quarter, .quarter, .quarter], [.half, .quarter, .quarter], [.half, .half],
@@ -414,33 +516,40 @@ struct ExerciseView: View {
                 [.eighth, .eighth, .quarter, .half], [.quarter, .eighth, .eighth, .quarter],
                 [.eighth, .eighth, .eighth, .eighth], [.half, .eighth, .eighth],
             ]
-            let bar = bars[randomAvoidingRepeat(0..<bars.count)]
+            let bar = bars[randomIndex(bars.count)]
             q.bar = bar
             let beats = bar.reduce(0) { $0 + $1.beats }
             let choices: [Double] = [2, 3, 4, 5]
-            q.options = choices.map { $0 == 1 ? "1 tiempo" : "\(Int($0)) tiempos" }
+            q.options = choices.map { "\(Int($0)) tiempos" }
             q.correctOption = choices.firstIndex(of: beats)
-        case .tapRhythm:
-            let patterns: [[Double]] = [
-                [1, 1, 1, 1], [2, 1, 1], [1, 1, 2], [2, 2], [1, 0.5, 0.5, 1, 1],
-                [0.5, 0.5, 1, 2], [1, 2, 1], [0.5, 0.5, 0.5, 0.5, 2],
-            ]
-            q.rhythm = patterns[min(patterns.count - 1, number + randomAvoidingRepeat(0..<3))]
+        case .tapRhythm(let patterns):
+            // Del más fácil al más difícil
+            q.rhythm = patterns[min(number, patterns.count - 1)]
         }
         question = q
     }
 
-    /// Número al azar sin repetir el anterior
-    private func randomAvoidingRepeat(_ range: Range<Int>) -> Int {
-        guard range.count > 1 else { return range.lowerBound }
-        var value = Int.random(in: range)
-        while value == previous { value = Int.random(in: range) }
-        previous = value
-        return value
+    /// Melodía inventada: pasos cortos entre las notas permitidas, de 5 a 8 notas
+    private func randomMelody(_ pool: [Int]) -> [Int] {
+        let sorted = pool.sorted()
+        var i = Int.random(in: 0..<sorted.count)
+        var result = [sorted[i]]
+        let length = Int.random(in: 5...8)
+        while result.count < length {
+            let move = [-2, -1, -1, 1, 1, 2, 0].randomElement() ?? 1
+            i = min(sorted.count - 1, max(0, i + move))
+            result.append(sorted[i])
+        }
+        return result
     }
 
-    private func randomAvoidingRepeat(_ range: ClosedRange<Int>) -> Int {
-        randomAvoidingRepeat(range.lowerBound..<(range.upperBound + 1))
+    /// Índice al azar sin repetir el anterior
+    private func randomIndex(_ count: Int) -> Int {
+        guard count > 1 else { return 0 }
+        var value = Int.random(in: 0..<count)
+        while value == previous { value = Int.random(in: 0..<count) }
+        previous = value
+        return value
     }
 }
 

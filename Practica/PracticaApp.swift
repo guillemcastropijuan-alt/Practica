@@ -19,6 +19,7 @@ struct PracticaApp: App {
     @State private var recorder = RecorderService()
     @State private var player = RecordingPlayer()
     @State private var pro = ProStore()
+    @State private var scorePlayer = ScorePlayer()
     @State private var ui = UIState()
     @Environment(\.scenePhase) private var scenePhase
 
@@ -30,6 +31,7 @@ struct PracticaApp: App {
                 .environment(recorder)
                 .environment(player)
                 .environment(pro)
+                .environment(scorePlayer)
                 .environment(ui)
                 .environment(\.locale, Locale(identifier: "es_ES"))
                 .onAppear(perform: setUp)

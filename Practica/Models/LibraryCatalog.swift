@@ -52,12 +52,13 @@ struct LibraryPiece: Identifiable, Hashable {
     let mutopiaID: String
 
     var pdfURL: URL? { Bundle.main.url(forResource: id, withExtension: "pdf") }
+    var hasAudio: Bool { ScorePlayer.midiURL(for: id) != nil }
 
     /// Pasos de la clase, de leer la partitura a tocarla entera
     var steps: [LessonStep] {
         var list: [LessonStep] = [
             LessonStep(title: "Primer contacto",
-                       detail: "Escucha una grabación y lee la partitura entera. Marca con lápiz los compases que te parezcan difíciles."),
+                       detail: "Escúchala con el botón Escuchar mientras sigues la partitura (también más lenta o con una sola mano). Marca los compases que te parezcan difíciles."),
             LessonStep(title: "Manos separadas",
                        detail: "Mano derecha y luego izquierda, a \(startBPM) BPM, en trozos de cuatro compases. Fíjate en la digitación desde el principio."),
         ]

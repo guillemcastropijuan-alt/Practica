@@ -130,6 +130,16 @@ struct LessonView: View {
                 Text(piece == nil ? "Se añade a tus piezas con su partitura y el metrónomo se pone a \(item.startBPM)." : "Ya está en tus piezas.")
             }
 
+            if item.hasAudio {
+                Section {
+                    ListenControls(item: item)
+                } header: {
+                    Text("Escuchar")
+                } footer: {
+                    Text("La toca la app a partir de la partitura. Bájale la velocidad o quita una mano para aprenderla.")
+                }
+            }
+
             Section("Plan") {
                 LabeledContent("Tempo para empezar", value: "\(item.startBPM) BPM")
                 LabeledContent("Tempo objetivo", value: "\(item.targetBPM) BPM")
@@ -236,6 +246,9 @@ struct LessonProgressSection: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
+            if item.hasAudio {
+                ListenControls(item: item)
+            }
             if let next {
                 LessonStepRow(index: next, step: steps[next], done: false, enabled: true) {
                     store.toggleLessonStep(next, for: piece.id)
@@ -279,7 +292,7 @@ struct LibraryCreditsView: View {
     var body: some View {
         List {
             Section {
-                Text("Las partituras de la biblioteca vienen de Mutopia Project (mutopiaproject.org), una biblioteca de partituras libres hecha por voluntarios. Cada una es de dominio público o tiene una licencia Creative Commons Reconocimiento-CompartirIgual (CC BY-SA), que permite copiarlas y distribuirlas citando la fuente. Las clases y los tempos son de Práctica.")
+                Text("Las partituras de la biblioteca vienen de Mutopia Project (mutopiaproject.org), una biblioteca de partituras libres hecha por voluntarios. Cada una es de dominio público o tiene una licencia Creative Commons Reconocimiento-CompartirIgual (CC BY-SA), que permite copiarlas y distribuirlas citando la fuente. El audio se genera en la app con los archivos MIDI de Mutopia (misma licencia que cada partitura) y el sonido de piano «Upright Piano KW» de FreePats (dominio público, CC0). Las clases y los tempos son de Práctica.")
                     .font(.subheadline)
             }
             ForEach(LibraryLevel.allCases) { level in
@@ -297,8 +310,72 @@ struct LibraryCreditsView: View {
             Section {
                 Link("Licencia CC BY-SA 4.0", destination: URL(string: "https://creativecommons.org/licenses/by-sa/4.0/deed.es")!)
                 Link("Mutopia Project", destination: URL(string: "https://www.mutopiaproject.org")!)
+                Link("FreePats", destination: URL(string: "https://freepats.zenvoid.org")!)
             }
         }
         .navigationTitle("Créditos")
+    }
+}
+
+/// Reproductor de la obra: play, posición, velocidad y manos
+struct ListenControls: View {
+    @Environment(ScorePlayer.self) private var player
+    let item: LibraryPiece
+
+    var body: some View {
+        let current = player.isCurrent(item.id)
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 14) {
+                Button {
+                    player.toggle(item.id)
+                } label: {
+                    Image(systemName: current && player.isPlaying ? "pause.circle.fill" : "play.circle.fill")
+                        .font(.system(size: 40))
+                        .foregroundStyle(Color.accentColor)
+                }
+                .buttonStyle(.plain)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(current && player.isPlaying ? "Sonando" : "Escuchar").font(.headline)
+                    Text(current ? "\(Fmt.clock(player.position)) / \(Fmt.clock(player.duration))" : "Piano · \(Int(player.rate * 100)) % de velocidad")
+                        .font(.caption.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                if current {
+                    Button {
+                        player.stop()
+                    } label: {
+                        Image(systemName: "stop.fill").foregroundStyle(.secondary)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            if current && player.duration > 0 {
+                Slider(value: Binding(get: { player.position }, set: { player.seek(to: $0) }),
+                       in: 0...max(1, player.duration))
+            }
+            Picker("Velocidad", selection: Binding(get: { player.rate }, set: { player.setRate($0) })) {
+                Text("50 %").tag(Float(0.5))
+                Text("75 %").tag(Float(0.75))
+                Text("100 %").tag(Float(1))
+                Text("125 %").tag(Float(1.25))
+            }
+            .pickerStyle(.segmented)
+            if current && player.hasSeparateHands {
+                HStack {
+                    Toggle("Derecha", isOn: Binding(get: { player.rightHandOn },
+                                                     set: { player.setHands(right: $0, left: player.leftHandOn) }))
+                    Toggle("Izquierda", isOn: Binding(get: { player.leftHandOn },
+                                                       set: { player.setHands(right: player.rightHandOn, left: $0) }))
+                }
+                .toggleStyle(.button)
+                .buttonStyle(.borderless)
+                .font(.subheadline)
+            }
+            if let error = player.errorText, player.currentID == nil || current {
+                Text(error).font(.caption).foregroundStyle(.red)
+            }
+        }
+        .padding(.vertical, 4)
     }
 }

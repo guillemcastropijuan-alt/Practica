@@ -202,14 +202,7 @@ struct IntroVisualView: View {
         case .chord(let clef, let steps, let arpeggio):
             ChordCard(clef: clef, steps: steps, arpeggio: arpeggio)
         case .fingers(let low, let keys, let fingers):
-            VStack(spacing: 12) {
-                PianoKeyboard(lowMidi: low, octaves: max(1, Int(ceil(Double((keys.max() ?? low) - low + 1) / 12))),
-                              labels: true, highlight: Set(keys),
-                              fingers: Dictionary(zip(keys, fingers), uniquingKeysWith: { a, _ in a }), height: 140)
-                PlayClipButton(clip: SoundClip(notes: keys, length: 0.45, gap: 0.4))
-            }
-            .padding(12)
-            .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+            FingersCard(low: low, keys: keys, fingers: fingers)
         case .grandStaff(let treble, let bass):
             GrandStaffCard(treble: treble, bass: bass)
         case .symbols(let items):
@@ -1046,6 +1039,33 @@ struct SymbolsCard: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
+        .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+    }
+}
+
+/// Teclado con el número de dedo en cada tecla
+struct FingersCard: View {
+    let low: Int
+    let keys: [Int]
+    let fingers: [Int]
+
+    private var octaves: Int {
+        let top = keys.max() ?? low
+        return max(1, Int(ceil(Double(top - low + 1) / 12)))
+    }
+
+    private var map: [Int: Int] {
+        var m: [Int: Int] = [:]
+        for (k, f) in zip(keys, fingers) where m[k] == nil { m[k] = f }
+        return m
+    }
+
+    var body: some View {
+        VStack(spacing: 12) {
+            PianoKeyboard(lowMidi: low, octaves: octaves, labels: true, highlight: Set(keys), height: 140, fingers: map)
+            PlayClipButton(clip: SoundClip(notes: keys, length: 0.45, gap: 0.4))
+        }
+        .padding(12)
         .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 }

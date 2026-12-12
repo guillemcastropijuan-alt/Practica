@@ -109,8 +109,7 @@ struct LessonSheetView: View {
         case .timeSignatures:
             TimeSignaturesRow()
         case .fingers(let low, let keys, let fingers):
-            PianoKeyboard(lowMidi: low, octaves: 1, labels: true, highlight: Set(keys),
-                          fingers: Dictionary(zip(keys, fingers), uniquingKeysWith: { a, _ in a }), height: 100)
+            FingersCard(low: low, keys: keys, fingers: fingers)
         case .grandStaff(let treble, let bass):
             VStack(spacing: 0) {
                 StaffView(clef: .treble, notes: treble.map { WrittenNote(step: $0) }, labels: true, height: 100)

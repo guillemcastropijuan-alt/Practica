@@ -110,10 +110,8 @@ struct FoundationLessonView: View {
                         Label("Lo que has aprendido", systemImage: "doc.richtext")
                             .font(.headline)
                             .foregroundStyle(Theme.purpleDark)
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            LessonSheetView(lesson: lesson)
-                                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                        }
+                        LessonSheetView(lesson: lesson)
+                            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                         Label("Guardada en Mis piezas", systemImage: "checkmark.circle.fill")
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(Theme.green)

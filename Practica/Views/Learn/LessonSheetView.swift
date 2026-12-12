@@ -3,6 +3,8 @@ import SwiftUI
 /// Ficha que se guarda al terminar una lección: lo que has aprendido, en partitura
 struct LessonSheetView: View {
     let lesson: FoundationLesson
+    /// Ancho fijo para el PDF; sin ancho, ocupa todo el ancho disponible (pantalla)
+    var width: CGFloat? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -15,8 +17,9 @@ struct LessonSheetView: View {
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         }
-        .padding(24)
-        .frame(width: 560, alignment: .leading)
+        .padding(width == nil ? 16 : 24)
+        .frame(width: width, alignment: .leading)
+        .frame(maxWidth: width == nil ? .infinity : nil, alignment: .leading)
         .background(Color.white)
         .environment(\.colorScheme, .light)
     }
@@ -38,7 +41,12 @@ struct LessonSheetView: View {
         case .melody(let clef, _, let tunes):
             ForEach(tunes, id: \.self) { tune in
                 section(tune.title) {
-                    StaffView(clef: clef, notes: tune.steps.map { WrittenNote(step: $0) }, labels: true, height: 130)
+                    // Como mucho 8 notas por línea para que se lea bien en cualquier ancho
+                    VStack(spacing: 2) {
+                        ForEach(Array(Self.lines(tune.steps).enumerated()), id: \.offset) { _, line in
+                            StaffView(clef: clef, notes: line.map { WrittenNote(step: $0) }, labels: true, height: 120)
+                        }
+                    }
                 }
             }
         case .figureBeats(_, let rests):
@@ -129,10 +137,14 @@ struct LessonSheetView: View {
         }
     }
 
+    static func lines(_ steps: [Int], max: Int = 8) -> [[Int]] {
+        stride(from: 0, to: steps.count, by: max).map { Array(steps[$0..<min(steps.count, $0 + max)]) }
+    }
+
     /// Convierte la ficha en PDF (para guardarla en Mis piezas)
     @MainActor
     static func makePDF(_ lesson: FoundationLesson) -> Data? {
-        let renderer = ImageRenderer(content: LessonSheetView(lesson: lesson))
+        let renderer = ImageRenderer(content: LessonSheetView(lesson: lesson, width: 560))
         renderer.proposedSize = ProposedViewSize(width: 560, height: nil)
         let data = NSMutableData()
         renderer.render { size, draw in

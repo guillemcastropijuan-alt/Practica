@@ -82,11 +82,15 @@ enum MusicFont {
 
     /// Dibuja un glifo con su línea base en `baseline`
     static func draw(_ glyph: String, size: CGFloat, x: CGFloat, baseline: CGFloat,
-                     color: UIColor = .label, in context: GraphicsContext) {
+                     color: UIColor? = nil, in context: GraphicsContext) {
+        // Se resuelve con el modo (claro/oscuro) de la vista, no con el del sistema:
+        // así una ficha en blanco lleva las notas en negro aunque el iPhone esté en modo oscuro
+        let traits = UITraitCollection(userInterfaceStyle: context.environment.colorScheme == .dark ? .dark : .light)
+        let ink = (color ?? .label).resolvedColor(with: traits)
         context.withCGContext { cg in
             UIGraphicsPushContext(cg)
             let font = UIFont(name: name, size: size) ?? .systemFont(ofSize: size)
-            let text = NSAttributedString(string: glyph, attributes: [.font: font, .foregroundColor: color])
+            let text = NSAttributedString(string: glyph, attributes: [.font: font, .foregroundColor: ink])
             text.draw(at: CGPoint(x: x, y: baseline - font.ascender))
             UIGraphicsPopContext()
         }
@@ -152,7 +156,7 @@ struct StaffView: View {
                 }
 
                 MusicFont.draw(MusicFont.noteheadBlack, size: font, x: x - head / 2, baseline: y(pos),
-                               color: UIColor(color), in: context)
+                               color: colors[i].map { UIColor($0) }, in: context)
 
                 if labels {
                     context.draw(Text(note.name).font(.caption.weight(.bold)).foregroundColor(color),

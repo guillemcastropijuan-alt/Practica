@@ -367,6 +367,20 @@ final class Store {
         return piece
     }
 
+    /// Todas las lecciones (primeros pasos y bloques de Aprender)
+    static var allLessons: [FoundationLesson] { Foundations.all + Courses.sections.flatMap(\.lessons) }
+
+    /// Rehace las fichas guardadas cuando cambia cómo se dibujan (versión 2: notas visibles y ancho completo)
+    func refreshLessonSheets() {
+        let key = "fichasVersion"
+        guard UserDefaults.standard.integer(forKey: key) < 2 else { return }
+        for piece in data.pieces {
+            guard let id = piece.lessonID, let lesson = Self.allLessons.first(where: { $0.id == id }) else { continue }
+            saveLessonSheet(lesson, pdf: LessonSheetView.makePDF(lesson))
+        }
+        UserDefaults.standard.set(2, forKey: key)
+    }
+
     // MARK: Reto del día
 
     static func dayKey(_ date: Date = Date()) -> String {

@@ -101,6 +101,7 @@ struct RootView: View {
         .fullScreenCover(isPresented: onboardingBinding) {
             OnboardingView()
         }
+        .task { store.refreshLessonSheets() }
         .alert("Tus datos", isPresented: startupAlert) {
             Button("Entendido") { store.startupMessage = nil }
         } message: {

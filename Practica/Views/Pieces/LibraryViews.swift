@@ -13,6 +13,35 @@ struct LibraryView: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
+            Section {
+                ForEach(Foundations.all) { lesson in
+                    NavigationLink {
+                        FoundationLessonView(lesson: lesson)
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: lesson.symbol)
+                                .foregroundStyle(Theme.green)
+                                .frame(width: 28)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(lesson.title)
+                                Text(lesson.subtitle).font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            if store.isFoundationDone(lesson.id) {
+                                Image(systemName: "checkmark.seal.fill").foregroundStyle(Theme.green)
+                            }
+                        }
+                    }
+                }
+            } header: {
+                Label("Primeros pasos", systemImage: "sparkles")
+                    .font(.headline)
+                    .foregroundStyle(Theme.green)
+                    .textCase(nil)
+            } footer: {
+                Text("Leer notas en clave de sol y de fa, figuras, compás y ritmo. Gratis.")
+            }
+
             ForEach(LibraryLevel.allCases) { level in
                 let items = LibraryCatalog.pieces(in: level)
                 if !items.isEmpty {
@@ -321,6 +350,7 @@ struct LibraryCreditsView: View {
                 Link("Licencia CC BY-SA 4.0", destination: URL(string: "https://creativecommons.org/licenses/by-sa/4.0/deed.es")!)
                 Link("Mutopia Project", destination: URL(string: "https://www.mutopiaproject.org")!)
                 Link("FreePats", destination: URL(string: "https://freepats.zenvoid.org")!)
+                Link("Fuente musical Bravura (SIL OFL 1.1)", destination: URL(string: "https://github.com/steinbergmedia/bravura")!)
             }
         }
         .navigationTitle("Créditos")

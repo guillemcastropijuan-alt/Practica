@@ -7,19 +7,21 @@ struct OnboardingView: View {
     @State private var name = ""
     @State private var level = 1
     @State private var goal = 15
+    @State private var reading = 0
 
     var body: some View {
         VStack(spacing: 0) {
             TabView(selection: $page) {
                 welcome.tag(0)
                 levelPage.tag(1)
-                goalPage.tag(2)
+                readingPage.tag(2)
+                goalPage.tag(3)
             }
             .tabViewStyle(.page(indexDisplayMode: .always))
             .indexViewStyle(.page(backgroundDisplayMode: .always))
 
-            Button(page < 2 ? "Siguiente" : "Empezar a tocar") {
-                if page < 2 {
+            Button(page < 3 ? "Siguiente" : "Empezar a tocar") {
+                if page < 3 {
                     withAnimation { page += 1 }
                 } else {
                     finish()
@@ -109,6 +111,54 @@ struct OnboardingView: View {
         .buttonStyle(.plain)
     }
 
+    private var readingPage: some View {
+        VStack(spacing: 16) {
+            Spacer()
+            Text("¿Sabes leer partituras?")
+                .font(.title.weight(.bold))
+                .foregroundStyle(Theme.purpleDark)
+            Text("Si no, empezamos por aprender las notas y el ritmo antes de tu primera obra.")
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 30)
+            VStack(spacing: 10) {
+                readingOption(0, "No, nada", "Quiero aprender desde las notas", "questionmark.circle")
+                readingOption(1, "Un poco", "Me cuesta, quiero repasar", "book")
+                readingOption(2, "Sí, leo bien", "Ir directo a las obras", "checkmark.circle")
+            }
+            .padding(.horizontal, 24)
+            Spacer()
+            Spacer()
+        }
+    }
+
+    private func readingOption(_ value: Int, _ title: String, _ subtitle: String, _ icon: String) -> some View {
+        Button {
+            reading = value
+        } label: {
+            HStack(spacing: 14) {
+                Image(systemName: icon)
+                    .font(.title3)
+                    .foregroundStyle(reading == value ? Color.white : Theme.purple)
+                    .frame(width: 44, height: 44)
+                    .background(reading == value ? Theme.purple : Theme.purpleSoft, in: Circle())
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.headline).foregroundStyle(.primary)
+                    Text(subtitle).font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer()
+                if reading == value {
+                    Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.purple).font(.title3)
+                }
+            }
+            .padding(12)
+            .background(Theme.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .stroke(reading == value ? Theme.purple : Color.clear, lineWidth: 2))
+        }
+        .buttonStyle(.plain)
+    }
+
     private var goalPage: some View {
         VStack(spacing: 16) {
             Spacer()
@@ -162,6 +212,8 @@ struct OnboardingView: View {
             $0.learningLevel = level
             $0.dailyGoalMinutes = goal
             $0.onboardingDone = true
+            // Sin lectura (o si nunca ha tocado): primero los primeros pasos
+            $0.needsFoundations = reading < 2 || level == 1
         }
         store.saveNow()
     }

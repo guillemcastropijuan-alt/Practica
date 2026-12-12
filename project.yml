@@ -29,6 +29,7 @@ targets:
           UIApplicationSupportsMultipleScenes: false
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         ITSAppUsesNonExemptEncryption: false
+        UIAppFonts: [Bravura.otf]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.guillem.practica

@@ -299,6 +299,9 @@ struct AppSettings: Codable, Hashable {
     var onboardingDone: Bool = false
     var learningLevel: Int = 1
     var userName: String = ""
+    /// Si no sabe leer música, el camino empieza por «Primeros pasos»
+    var needsFoundations: Bool = false
+    var foundationsDone: [String] = []
 
     static let defaultFocusTags = [
         "Técnica", "Escalas", "Lectura", "Memoria", "Mano derecha", "Mano izquierda",
@@ -323,6 +326,8 @@ extension AppSettings {
         onboardingDone = c.value(.onboardingDone, d.onboardingDone)
         learningLevel = min(4, max(1, c.value(.learningLevel, d.learningLevel)))
         userName = c.value(.userName, d.userName)
+        needsFoundations = c.value(.needsFoundations, d.needsFoundations)
+        foundationsDone = c.value(.foundationsDone, d.foundationsDone)
     }
 }
 

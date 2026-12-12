@@ -21,7 +21,11 @@ struct HomeView: View {
                         .buttonStyle(.plain)
                     }
 
-                    PathCard()
+                    if store.showsFoundationsPath {
+                        FoundationPathCard()
+                    } else {
+                        PathCard()
+                    }
 
                     HStack(spacing: 10) {
                         let streak = Stats.currentStreak(Stats.secondsByDay(store.data.sessions))
@@ -67,6 +71,19 @@ struct HomeView: View {
             }) { StartSessionSheet() }
             .sheet(isPresented: $showSettings) { MoreView() }
             .fullScreenCover(item: $scoreToShow) { ScoreViewer(attachment: $0) }
+            #if DEBUG
+            .fullScreenCover(isPresented: .constant(DemoExercise.kind != nil)) {
+                if let kind = DemoExercise.kind {
+                    NavigationStack {
+                        ExerciseView(kind: kind, total: 10) { _ in }
+                            .background(Theme.background)
+                            .navigationTitle("Ejercicio")
+                            .navigationBarTitleDisplayMode(.inline)
+                    }
+                    .fontDesign(.rounded)
+                }
+            }
+            #endif
         }
     }
 
@@ -347,3 +364,99 @@ struct ReviewCards: View {
         }
     }
 }
+
+/// Camino de «Primeros pasos» (leer notas y ritmo) antes de la primera obra
+struct FoundationPathCard: View {
+    @Environment(Store.self) private var store
+
+    var body: some View {
+        let lessons = Foundations.all
+        let next = store.nextFoundation
+        let index = next.flatMap { lessons.firstIndex(of: $0) } ?? 0
+        let start = max(0, index - 2)
+        let window = Array(lessons[start..<min(lessons.count, start + 5)])
+        let shifts: [CGFloat] = [0, 36, 0, -36, 0]
+
+        VStack(spacing: 0) {
+            HStack {
+                Label("Primeros pasos", systemImage: "sparkles")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.green)
+                Spacer()
+                Text("\(lessons.filter { store.isFoundationDone($0.id) }.count) de \(lessons.count)")
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(.secondary)
+            }
+            .padding(.bottom, 14)
+
+            ForEach(Array(window.enumerated()), id: \.element.id) { offset, lesson in
+                if offset > 0 {
+                    Capsule().fill(Theme.line).frame(width: 3, height: 16)
+                }
+                let done = store.isFoundationDone(lesson.id)
+                let current = lesson.id == next?.id
+                let unlocked = store.isFoundationUnlocked(lesson)
+                NavigationLink {
+                    FoundationLessonView(lesson: lesson)
+                } label: {
+                    VStack(spacing: 6) {
+                        ZStack {
+                            Circle()
+                                .fill(done ? Theme.green : (current ? Theme.purple : Theme.purpleSoft))
+                                .frame(width: current ? 68 : 52, height: current ? 68 : 52)
+                            if current {
+                                Circle().stroke(Theme.purple.opacity(0.3), lineWidth: 6).frame(width: 80, height: 80)
+                            }
+                            Image(systemName: done ? "checkmark" : (unlocked ? lesson.symbol : "lock.fill"))
+                                .font(.system(size: current ? 26 : 20, weight: .bold))
+                                .foregroundStyle(done || current ? Color.white : Theme.purple)
+                        }
+                        if current || done {
+                            Text(lesson.title)
+                                .font(.caption.weight(current ? .semibold : .regular))
+                                .foregroundStyle(current ? Theme.purpleDark : .secondary)
+                            if current {
+                                Text(lesson.subtitle).font(.caption2).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                    .offset(x: shifts[offset % 5])
+                }
+                .buttonStyle(.plain)
+                .disabled(!unlocked && !done)
+            }
+
+            if let next {
+                NavigationLink {
+                    FoundationLessonView(lesson: next)
+                } label: {
+                    Text("Empezar lección")
+                }
+                .buttonStyle(PillButtonStyle())
+                .padding(.top, 16)
+            }
+
+            Text("Antes de tu primera obra aprenderás a leer las notas y el ritmo.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .padding(.top, 10)
+        }
+        .softCard()
+    }
+}
+
+#if DEBUG
+/// Para las capturas: abrir un ejercicio directamente
+enum DemoExercise {
+    static var kind: ExerciseKind? {
+        switch DemoData.requestedScreen {
+        case "exercise": return .readNote(.treble, 0...10)
+        case "bass": return .readNote(.bass, -10...0)
+        case "keyboard": return .noteToKey(.treble, 0...6)
+        case "rhythm": return .tapRhythm
+        default: return nil
+        }
+    }
+}
+#endif

@@ -56,6 +56,7 @@ struct MoreView: View {
                     Picker("Nivel del camino", selection: store.settingBinding(\.learningLevel)) {
                         ForEach(LibraryLevel.allCases) { Text($0.title).tag($0.rawValue) }
                     }
+                    Toggle("Empezar por leer notas", isOn: store.settingBinding(\.needsFoundations))
                     LabeledContent("Instrumento") {
                         TextField("Instrumento", text: store.settingBinding(\.instrument))
                             .multilineTextAlignment(.trailing)

@@ -322,12 +322,33 @@ final class Store {
         return isComplete(list[i - 1])
     }
 
-    /// Puntos («notas»): 10 por paso de clase, 50 por clase completa y 1 por minuto practicado
+    /// Puntos («notas»): 10 por paso de clase, 50 por clase o lección de primeros pasos y 1 por minuto
     var points: Int {
         let steps = data.pieces.filter { $0.lessonID != nil }.reduce(0) { $0 + $1.lessonDone.count }
-        let completed = LibraryCatalog.all.filter { isComplete($0) }.count
+        let completed = LibraryCatalog.all.filter { isComplete($0) }.count + data.settings.foundationsDone.count
         let minutes = data.sessions.reduce(0) { $0 + $1.totalSeconds } / 60
         return steps * 10 + completed * 50 + minutes
+    }
+
+    // MARK: Primeros pasos
+
+    func isFoundationDone(_ id: String) -> Bool { data.settings.foundationsDone.contains(id) }
+
+    var nextFoundation: FoundationLesson? {
+        Foundations.all.first { !isFoundationDone($0.id) }
+    }
+
+    /// El camino empieza por los primeros pasos si no sabe leer y aún no los ha terminado
+    var showsFoundationsPath: Bool { data.settings.needsFoundations && nextFoundation != nil }
+
+    func isFoundationUnlocked(_ lesson: FoundationLesson) -> Bool {
+        guard let i = Foundations.all.firstIndex(of: lesson) else { return true }
+        return i == 0 || isFoundationDone(lesson.id) || isFoundationDone(Foundations.all[i - 1].id)
+    }
+
+    func markFoundationDone(_ id: String) {
+        guard !isFoundationDone(id) else { return }
+        mutate(immediate: true) { $0.settings.foundationsDone.append(id) }
     }
 
     func toggleLessonStep(_ index: Int, for pieceID: UUID) {

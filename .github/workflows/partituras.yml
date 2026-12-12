@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Herramientas
-        run: sudo apt-get install -y -qq poppler-utils unzip > /dev/null
+        run: sudo apt-get install -y -qq poppler-utils unzip p7zip-full > /dev/null
 
       - name: Descargar
         run: |
@@ -43,10 +43,46 @@ jobs:
           ls -la Practica/Biblioteca
           du -sh Practica/Biblioteca
 
+      - name: Descargar MIDI (para escucharlas en la app)
+        run: |
+          while IFS='|' read -r id path; do
+            [ -z "$id" ] && continue
+            name=$(basename "$path")
+            base="https://www.mutopiaproject.org/ftp/$path/$name"
+            out="Practica/Biblioteca/$id.mid"
+            [ -s "$out" ] && { echo "YA $id"; continue; }
+            if curl -fsSL --retry 3 "$base.mid" -o "$out"; then echo "OK $id"; continue; fi
+            rm -f "$out"
+            tmp=$(mktemp -d)
+            if curl -fsSL --retry 3 "$base-mids.zip" -o "$tmp/z.zip"; then
+              unzip -q "$tmp/z.zip" -d "$tmp/u"
+              # Varios movimientos: se guarda el primero con el id y el resto numerados
+              n=0
+              for f in $(find "$tmp/u" -name "*.mid" | sort -V); do
+                if [ $n -eq 0 ]; then cp "$f" "$out"; else cp "$f" "Practica/Biblioteca/$id-$n.mid"; fi
+                n=$((n+1))
+              done
+              echo "OK-zip $id ($n)"
+            else
+              echo "FALTA-MIDI $id ($path)"
+            fi
+          done < biblioteca.txt
+
+      - name: Descargar el sonido de piano (FreePats Upright Piano KW, CC0)
+        run: |
+          mkdir -p Practica/Sonido
+          if [ ! -s Practica/Sonido/Piano.sf2 ]; then
+            curl -fsSL --retry 3 "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SF2-20190703.7z" -o /tmp/piano.7z
+            7z x -y -o/tmp/piano /tmp/piano.7z > /dev/null
+            find /tmp/piano -name "*.sf2" -exec cp {} Practica/Sonido/Piano.sf2 \;
+            find /tmp/piano -iname "*readme*" -o -iname "*licen*" | head -3
+          fi
+          ls -la Practica/Sonido
+
       - name: Guardar en la rama
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add Practica/Biblioteca
-          git commit -q -m "Partituras de Mutopia para la biblioteca" || echo "Sin cambios"
+          git add Practica/Biblioteca Practica/Sonido
+          git commit -q -m "Partituras, MIDI y sonido de piano para la biblioteca" || echo "Sin cambios"
           git push

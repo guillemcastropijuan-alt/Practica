@@ -493,9 +493,7 @@ struct ExerciseView: View {
                         .background(Theme.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                 }
                 if let keys = question.quiz?.keys {
-                    PianoKeyboard(lowMidi: 12 * ((keys.min() ?? 60) / 12),
-                                  octaves: max(1, Int(ceil(Double((keys.max() ?? 60) - 12 * ((keys.min() ?? 60) / 12) + 1) / 12))),
-                                  labels: false, highlight: Set(keys), height: 120)
+                    QuizKeys(keys: keys)
                 }
                 if let steps = question.quiz?.chord {
                     ChordCard(clef: .treble, steps: steps, arpeggio: question.quiz?.arpeggio ?? false)
@@ -1087,5 +1085,25 @@ struct FingersCard: View {
         }
         .padding(12)
         .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+    }
+}
+
+/// Teclado pequeño con unas teclas marcadas (preguntas de teoría)
+struct QuizKeys: View {
+    let keys: [Int]
+
+    private var low: Int {
+        let lowest: Int = keys.min() ?? 60
+        return 12 * (lowest / 12)
+    }
+
+    private var octaves: Int {
+        let highest: Int = keys.max() ?? 60
+        let span: Int = highest - low + 1
+        return max(1, (span + 11) / 12)
+    }
+
+    var body: some View {
+        PianoKeyboard(lowMidi: low, octaves: octaves, labels: false, highlight: Set(keys), height: 120)
     }
 }

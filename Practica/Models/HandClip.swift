@@ -146,7 +146,7 @@ struct HandClip: Hashable {
         let mine = notes.filter { $0.hand == hand }
         guard let first = mine.first else { return [] }
         var pose: Pose = Array(repeating: first.midi, count: 5)
-        var out: [(Double, Pose)] = []
+        var out: [(beat: Double, pose: Pose)] = []
         let groups = Dictionary(grouping: mine, by: \.beat).sorted { $0.key < $1.key }
         for (index, group) in groups.enumerated() {
             if index == 0 {
@@ -158,7 +158,7 @@ struct HandClip: Hashable {
                 anchors.insert(note.finger - 1)
             }
             pose = Self.normalize(pose, anchors: anchors, hand: hand)
-            out.append((group.key, pose))
+            out.append((beat: group.key, pose: pose))
         }
         return out
     }

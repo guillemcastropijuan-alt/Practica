@@ -61,7 +61,9 @@ struct TutorView: View {
                     .padding(16)
                 }
                 .onChange(of: engine.messages.count) {
-                    withAnimation { proxy.scrollTo(engine.messages.last?.id, anchor: .bottom) }
+                    if let last = engine.messages.last?.id {
+                        withAnimation { proxy.scrollTo(last, anchor: .bottom) }
+                    }
                 }
             }
             .safeAreaInset(edge: .bottom) { inputBar }

@@ -414,6 +414,7 @@ struct AppData: Codable {
     var routines: [Routine] = []
     var settings: AppSettings = AppSettings()
     var activeSession: ActiveSession? = nil
+    var compositions: [Composition] = []
 
     init() {}
 }
@@ -430,5 +431,6 @@ extension AppData {
         routines = try c.decodeIfPresent([Routine].self, forKey: .routines) ?? []
         settings = c.value(.settings, AppSettings())
         activeSession = c.value(.activeSession, nil)
+        compositions = c.value(.compositions, [])
     }
 }

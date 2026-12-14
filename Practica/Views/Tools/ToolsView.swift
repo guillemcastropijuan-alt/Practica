@@ -47,6 +47,12 @@ struct ToolsView: View {
                                      systemImage: "dumbbell.fill", color: Theme.levelColor(.intermediate))
                         }
                         NavigationLink {
+                            CompositionsView().themedBackground()
+                        } label: {
+                            ToolTile(title: "Componer", subtitle: "\(store.data.compositions.count) composiciones",
+                                     systemImage: "pencil.and.scribble", color: Theme.levelColor(.advanced))
+                        }
+                        NavigationLink {
                             GlossaryView().themedBackground()
                         } label: {
                             ToolTile(title: "Diccionario", subtitle: "Qué significa cada palabra",

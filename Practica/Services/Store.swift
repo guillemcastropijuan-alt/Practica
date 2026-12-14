@@ -201,6 +201,24 @@ final class Store {
 
     // MARK: Piezas
 
+    // MARK: Composiciones
+
+    func saveComposition(_ composition: Composition) {
+        var c = composition
+        c.updated = Date()
+        mutate { d in
+            if let i = d.compositions.firstIndex(where: { $0.id == c.id }) {
+                d.compositions[i] = c
+            } else {
+                d.compositions.insert(c, at: 0)
+            }
+        }
+    }
+
+    func deleteComposition(_ id: UUID) {
+        mutate(immediate: true) { $0.compositions.removeAll { $0.id == id } }
+    }
+
     func addPiece(_ piece: Piece) {
         mutate(immediate: true) { $0.pieces.append(piece) }
     }

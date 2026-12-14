@@ -49,6 +49,7 @@ enum Courses {
                           footer: "Reconocer intervalos, ritmos y melodías solo escuchando.", lessons: ear),
             LessonSection(id: "improvisar", title: "Improvisar", symbol: "sparkles",
                           footer: "Tocar sin partitura: teclas negras y tu primer blues.", lessons: improvise),
+            composeSection,
         ]
     }
 
@@ -790,6 +791,192 @@ enum Courses {
                 q("¿Qué nota NO está en la escala de blues de do?", ["Mi♭", "Fa♯", "Re"], 2),
                 q("Escucha: ¿escala de blues o escala mayor?", ["Blues", "Mayor"], 0,
                   sound: SoundClip(notes: [60, 63, 65, 66, 67, 70, 72], length: 0.35, gap: 0.3)),
+            ]), questions: 4),
+    ]
+
+    // MARK: Componer
+
+    static var composeSection: LessonSection {
+        LessonSection(id: "componer", title: "Aprende a componer", symbol: "pencil.and.scribble",
+                      footer: "Motivos, frases, acordes, forma y emoción. Cada clase acaba con algo para probar en el Estudio de composición.",
+                      lessons: compose)
+    }
+
+    static let compose: [FoundationLesson] = [
+        FoundationLesson(
+            id: "comp-motivo", title: "El motivo", subtitle: "Una idea pequeña que se recuerda",
+            symbol: "sparkle",
+            pages: [
+                IntroPage(title: "Todo empieza con 3 o 4 notas",
+                          text: "Un motivo es una idea musical muy corta con un ritmo reconocible. La Quinta de Beethoven empieza con cuatro notas: «ta-ta-ta-taaan». Con eso construyó una sinfonía entera.",
+                          visual: .sound(SoundClip(notes: [67, 67, 67, 63], length: 0.25, durations: [0.22, 0.22, 0.22, 1.2]), low: 60)),
+                IntroPage(title: "Repetir y variar",
+                          text: "El truco de los compositores: repetir el motivo, y luego repetirlo cambiando algo (más agudo, más grave, otro final). Escucha el mismo motivo subiendo un escalón.",
+                          visual: .sound(SoundClip(notes: [60, 62, 64, 60, 62, 64, 65, 67, 64, 65, 67], length: 0.3,
+                                                   durations: [0.3, 0.3, 0.6, 0.3, 0.3, 0.6, 0.3, 0.3, 0.6, 0.3, 0.3]), low: 60)),
+                IntroPage(title: "Pruébalo",
+                          text: "En el Estudio (Aprender › Componer), escribe un motivo de 3-4 notas y repítelo dos veces: una igual y otra cambiando la última nota.",
+                          visual: .none),
+            ],
+            exercise: .quiz([
+                q("¿Qué es un motivo?", ["Una idea corta y reconocible", "La pieza entera", "Un acorde largo"], 0),
+                q("¿Qué hacen los compositores con un motivo?", ["Lo repiten y lo varían", "Lo usan una sola vez", "Lo tocan siempre igual"], 0),
+                q("Escucha: ¿se repite el motivo?", ["Sí, con variación", "No, son ideas distintas"], 0,
+                  sound: SoundClip(notes: [67, 64, 67, 69, 67, 64, 67, 72], length: 0.3, gap: 0.32)),
+                q("¿Cuántas notas suele tener un motivo?", ["De 2 a 6", "Más de 30", "Solo 1"], 0),
+            ]), questions: 4),
+        FoundationLesson(
+            id: "comp-pregunta", title: "Pregunta y respuesta", subtitle: "Cómo se construye una frase",
+            symbol: "bubble.left.and.bubble.right.fill",
+            pages: [
+                IntroPage(title: "La pregunta",
+                          text: "Una melodía suele tener dos mitades. La primera (pregunta) acaba en una nota que deja en suspenso, normalmente sobre el acorde V (sol en do mayor).",
+                          visual: .sound(SoundClip(notes: [60, 64, 67, 65, 64, 62], length: 0.4, durations: [0.4, 0.4, 0.4, 0.4, 0.4, 1.2]), low: 60)),
+                IntroPage(title: "La respuesta",
+                          text: "La segunda mitad (respuesta) empieza igual o parecido y termina en la tónica (do): cierra la frase. Pregunta + respuesta = una frase completa de 8 compases.",
+                          visual: .sound(SoundClip(notes: [60, 64, 67, 65, 64, 62, 60, 64, 67, 65, 62, 60], length: 0.4,
+                                                   durations: [0.4, 0.4, 0.4, 0.4, 0.4, 1.2, 0.4, 0.4, 0.4, 0.4, 0.4, 1.2]), low: 60)),
+                IntroPage(title: "Pruébalo",
+                          text: "En el Estudio pon 8 compases: que el compás 4 tenga el acorde V y el 8 el I. Haz que la melodía del 5 empiece como la del 1.",
+                          visual: .none),
+            ],
+            exercise: .quiz([
+                q("Escucha: ¿pregunta o respuesta?", ["Pregunta (queda abierta)", "Respuesta (cierra)"], 0,
+                  sound: SoundClip(notes: [60, 62, 64, 65, 67], length: 0.4, durations: [0.4, 0.4, 0.4, 0.4, 1.2])),
+                q("Escucha: ¿pregunta o respuesta?", ["Pregunta (queda abierta)", "Respuesta (cierra)"], 1,
+                  sound: SoundClip(notes: [67, 65, 64, 62, 60], length: 0.4, durations: [0.4, 0.4, 0.4, 0.4, 1.2])),
+                q("¿En qué acaba normalmente la respuesta?", ["En la tónica", "En el acorde V", "En un silencio"], 0),
+                q("La respuesta suele empezar…", ["Igual o parecido a la pregunta", "Con algo totalmente distinto"], 0),
+            ]), questions: 4),
+        FoundationLesson(
+            id: "comp-melodia-acordes", title: "Melodía sobre acordes", subtitle: "Qué notas encajan en cada compás",
+            symbol: "square.stack.3d.up",
+            pages: [
+                IntroPage(title: "Notas del acorde en los tiempos fuertes",
+                          text: "Si el compás tiene el acorde de do (do-mi-sol), pon una de esas notas en el tiempo 1. Así melodía y acompañamiento encajan siempre.",
+                          visual: .sound(SoundClip(notes: [48, 64, 65, 67, 65], length: 0.45, durations: [0, 0.5, 0.5, 0.5, 0.5]), low: 48)),
+                IntroPage(title: "Notas de paso",
+                          text: "Entre dos notas del acorde puedes pasar por las de en medio (notas de paso): mi-fa-sol sobre do suena bien porque el fa va de paso, en tiempo débil.",
+                          visual: .none),
+                IntroPage(title: "Pruébalo",
+                          text: "En el Estudio, en cada compás empieza con una nota del acorde que está escrito encima. El análisis del profe te dirá si encajan.",
+                          visual: .none),
+            ],
+            exercise: .quiz([
+                q("Sobre el acorde de do, ¿qué nota va mejor en el tiempo 1?", ["Mi", "Fa", "Si"], 0),
+                q("Sobre el acorde de sol (sol-si-re), ¿qué nota encaja en el tiempo 1?", ["Re", "Do", "Fa"], 0),
+                q("¿Qué es una nota de paso?", ["Una nota entre dos del acorde, en tiempo débil", "Una nota muy larga", "Un acorde"], 0),
+                q("¿Dónde conviene poner las notas del acorde?", ["En los tiempos fuertes", "Nunca", "Solo al final"], 0),
+            ]), questions: 4),
+        FoundationLesson(
+            id: "comp-progresiones", title: "Progresiones que funcionan", subtitle: "Los caminos de acordes más usados",
+            symbol: "point.3.connected.trianglepath.dotted",
+            pages: [
+                IntroPage(title: "I – V – vi – IV",
+                          text: "Do – Sol – La m – Fa. La progresión del pop: luminosa y emotiva a la vez. En el Estudio está en «Progresiones».",
+                          visual: .sound(chords([C, [59, 62, 67], [57, 60, 64], [57, 60, 65]], each: 0.9), low: 48)),
+                IntroPage(title: "I – IV – V – I",
+                          text: "Do – Fa – Sol – Do. La clásica: sale de casa, se aleja, crea tensión y vuelve. Perfecta para terminar.",
+                          visual: .sound(chords([C, [60, 65, 69], [59, 62, 67], C], each: 0.9), low: 48)),
+                IntroPage(title: "vi – IV – I – V",
+                          text: "La m – Fa – Do – Sol. La misma familia de acordes empezando por el menor: suena más melancólica.",
+                          visual: .sound(chords([[57, 60, 64], [57, 60, 65], C, [59, 62, 67]], each: 0.9), low: 48)),
+            ],
+            exercise: .quiz([
+                q("Escucha: ¿suena a final cerrado?", ["Sí", "No, queda abierta"], 0, sound: chords([C, F, G, C], each: 0.8)),
+                q("Escucha: ¿empieza alegre o melancólica?", ["Alegre", "Melancólica"], 1, sound: chords([Am, F, C, G], each: 0.8)),
+                q("I – V – vi – IV en do mayor es…", ["Do – Sol – La m – Fa", "Do – Fa – Sol – Do", "La m – Fa – Do – Sol"], 0),
+                q("¿Qué acorde crea más tensión antes de volver a casa?", ["El V", "El I", "El vi"], 0),
+            ]), questions: 4),
+        FoundationLesson(
+            id: "comp-forma", title: "La forma", subtitle: "A, B y vuelta a A",
+            symbol: "rectangle.split.3x1",
+            pages: [
+                IntroPage(title: "Contraste y regreso",
+                          text: "Casi toda la música alterna lo conocido y lo nuevo. Forma ABA: una parte A, una B distinta (otros acordes, otro registro, otro ritmo) y vuelta a A. El oyente disfruta reconociendo el regreso.",
+                          visual: .none),
+                IntroPage(title: "Estrofa y estribillo",
+                          text: "En las canciones: estrofa (cuenta), estribillo (lo que se canta, más agudo y pegadizo), estrofa, estribillo… y un puente distinto antes del último estribillo.",
+                          visual: .none),
+                IntroPage(title: "Pruébalo",
+                          text: "Haz una parte A de 8 compases en el Estudio. Luego crea otra composición como parte B: en menor o con otra progresión. Al tocarlas A-B-A verás el efecto.",
+                          visual: .none),
+            ],
+            exercise: .quiz([
+                q("¿Qué es la forma ABA?", ["Parte A, parte distinta B y vuelta a A", "Tres partes iguales", "Solo dos notas"], 0),
+                q("¿Cómo haces que B contraste?", ["Cambiando acordes, ritmo o registro", "Tocando lo mismo más rápido", "No se puede"], 0),
+                q("En una canción, ¿qué parte suele ser más pegadiza?", ["El estribillo", "La estrofa", "El final"], 0),
+            ]), questions: 3),
+        FoundationLesson(
+            id: "comp-ritmo", title: "El ritmo da carácter", subtitle: "Mismas notas, otra música",
+            symbol: "metronome",
+            pages: [
+                IntroPage(title: "Marcha",
+                          text: "Las mismas notas con ritmo de puntillo (largo-corto) suenan a marcha.",
+                          visual: .sound(SoundClip(notes: [60, 64, 67, 64, 60], length: 0.3, durations: [0.45, 0.15, 0.45, 0.15, 0.8]), low: 60)),
+                IntroPage(title: "Vals",
+                          text: "En 3, con la primera nota larga, suenan a vals.",
+                          visual: .sound(SoundClip(notes: [60, 64, 67, 64, 60], length: 0.4, durations: [0.8, 0.4, 0.8, 0.4, 1.2]), low: 60)),
+                IntroPage(title: "Balada",
+                          text: "Lentas y largas, suenan a balada. Antes de escribir notas, decide el carácter y elige el ritmo.",
+                          visual: .sound(SoundClip(notes: [60, 64, 67, 64, 60], length: 1.0, gap: 1.0), low: 60)),
+            ],
+            exercise: .quiz([
+                q("Escucha: ¿qué carácter tiene?", ["Marcha", "Balada"], 0,
+                  sound: SoundClip(notes: [67, 67, 69, 67, 72], length: 0.25, durations: [0.4, 0.13, 0.4, 0.13, 0.8])),
+                q("Escucha: ¿qué carácter tiene?", ["Marcha", "Balada"], 1,
+                  sound: SoundClip(notes: [67, 69, 67, 64], length: 1.0, gap: 1.0)),
+                q("¿Qué conviene decidir antes de escribir notas?", ["El carácter y el ritmo", "El título", "Nada"], 0),
+            ]), questions: 3),
+        FoundationLesson(
+            id: "comp-acompanar", title: "Elige el acompañamiento", subtitle: "La mano izquierda pinta el fondo",
+            symbol: "hands.sparkles.fill",
+            pages: [
+                IntroPage(title: "Cuatro fondos",
+                          text: "Acorde largo (tranquilo), bajo y acorde (vals o pop), bajo Alberti (clásico, fluido) y arpegio (romántico). En el Estudio los cambias en «Acompañamiento» y oyes la diferencia al momento.",
+                          visual: .hands(HandClips.alberti)),
+                IntroPage(title: "El truco",
+                          text: "Cuanto más se mueve la melodía, más quieto el acompañamiento, y al revés. Si la melodía tiene notas largas, un arpegio le da vida.",
+                          visual: .none),
+            ],
+            exercise: .quiz([
+                q("¿Qué acompañamiento es más clásico y fluido?", ["Bajo Alberti", "Acorde largo"], 0),
+                q("Melodía con muchas notas rápidas. ¿Qué fondo?", ["Algo tranquilo, como acordes largos", "Un arpegio muy rápido"], 0),
+                q("Melodía de notas largas. ¿Qué fondo?", ["Un arpegio que le dé movimiento", "Nada"], 0),
+            ]), questions: 3),
+        FoundationLesson(
+            id: "comp-emocion", title: "Emoción", subtitle: "Mayor, menor, tempo y registro",
+            symbol: "heart.fill",
+            pages: [
+                IntroPage(title: "Las cuatro palancas",
+                          text: "Mayor suena luminoso; menor, triste o misterioso. Tempo rápido da energía; lento, calma. Registro agudo es ligero; grave, oscuro. Combínalas: ¿aventura? Mayor, rápido y agudo. ¿Nostalgia? Menor, lento y medio.",
+                          visual: .sound(chords([[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]], each: 1.2), low: 48)),
+                IntroPage(title: "Pruébalo",
+                          text: "Copia tu composición en otra tonalidad (de Do mayor a La menor) en el Estudio y escúchalas seguidas: las mismas ideas cuentan otra historia.",
+                          visual: .none),
+            ],
+            exercise: .quiz([
+                q("¿Qué combinación suena a aventura?", ["Mayor, rápido y agudo", "Menor, lento y grave"], 0),
+                q("Escucha: ¿alegre o triste?", ["Alegre", "Triste"], 1,
+                  sound: SoundClip(notes: [57, 60, 64, 62, 60, 59, 57], length: 0.7, gap: 0.65)),
+                q("El registro grave suena…", ["Más oscuro", "Más ligero"], 0),
+            ]), questions: 3),
+        FoundationLesson(
+            id: "comp-final", title: "Cómo terminar", subtitle: "Que suene a final de verdad",
+            symbol: "flag.checkered",
+            pages: [
+                IntroPage(title: "Tres ingredientes",
+                          text: "1. Acordes V → I. 2. La melodía acaba en la tónica, mejor llegando por un paso (re → do o si → do). 3. Una nota larga y, si quieres, frenar un poco (ritardando).",
+                          visual: .sound(SoundClip(notes: [67, 65, 64, 62, 71, 72], length: 0.5, durations: [0.5, 0.5, 0.5, 0.5, 0.9, 2.0]), low: 60)),
+                IntroPage(title: "Pruébalo",
+                          text: "En el Estudio pon V – I en los dos últimos compases y termina la melodía en la tónica con una redonda. El análisis te dirá «cadencia perfecta».",
+                          visual: .none),
+            ],
+            exercise: .quiz([
+                q("¿Qué acordes cierran mejor?", ["V → I", "I → V", "IV → vi"], 0),
+                q("¿En qué nota acaba la melodía para sonar a final?", ["En la tónica", "En la nota más aguda", "En cualquiera"], 0),
+                q("Escucha: ¿suena a final?", ["Sí", "No"], 0, sound: SoundClip(notes: [62, 71, 72], length: 0.6, durations: [0.6, 0.6, 1.6])),
+                q("Escucha: ¿suena a final?", ["Sí", "No"], 1, sound: SoundClip(notes: [64, 65, 67, 69], length: 0.6, gap: 0.55)),
             ]), questions: 4),
     ]
 }

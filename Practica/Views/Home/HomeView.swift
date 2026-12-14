@@ -41,6 +41,18 @@ struct HomeView: View {
 
                     TutorCard()
 
+                    NavigationLink {
+                        CompositionsView()
+                    } label: {
+                        HStack {
+                            ComposeBanner()
+                            Spacer()
+                            Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+                        }
+                        .softCard()
+                    }
+                    .buttonStyle(.plain)
+
                     PlayingNowSection(scoreToShow: $scoreToShow)
 
                     if store.activeSession == nil {
@@ -98,6 +110,8 @@ struct HomeView: View {
                         TutorView(demoQuestion: "¿Cómo paso el pulgar en la escala?")
                     case "tutor-fuera":
                         TutorView(demoQuestion: "Hazme los deberes de matemáticas")
+                    case "componer":
+                        NavigationStack { ComposeStudioView(composition: DemoExercise.composition) }
                     case "entrenador":
                         NavigationStack { TrainerView(trainer: .notes) }
                     case "tour":
@@ -627,7 +641,17 @@ struct FoundationPathCard: View {
 /// Para las capturas: abrir un ejercicio directamente
 enum DemoExercise {
     static var screen: String? {
-        ["guia", "guia-derecha", "manos", "tutor", "tutor-fuera", "entrenador", "tour"].contains(DemoData.requestedScreen ?? "") ? DemoData.requestedScreen : nil
+        ["guia", "guia-derecha", "manos", "tutor", "tutor-fuera", "entrenador", "tour", "componer"].contains(DemoData.requestedScreen ?? "") ? DemoData.requestedScreen : nil
+    }
+
+    static var composition: Composition {
+        var c = Composition()
+        c.title = "Aventura en el bosque"
+        c.chords = [0, 4, 5, 3, 0, 3, 4, 0]
+        let notes: [(Int?, Double)] = [(64, 1), (67, 1), (72, 2), (71, 1), (67, 0.5), (69, 0.5), (71, 2),
+                                       (72, 1), (69, 1), (64, 2), (65, 1), (69, 1), (72, 2)]
+        c.melody = notes.map { MelodyNote(midi: $0.0, beats: $0.1) }
+        return c
     }
 
     static var kind: ExerciseKind? {

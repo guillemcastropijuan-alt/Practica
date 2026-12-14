@@ -14,6 +14,13 @@ struct LibraryView: View {
                     .foregroundStyle(.secondary)
             }
             Section {
+                NavigationLink {
+                    CompositionsView()
+                } label: {
+                    ComposeBanner()
+                }
+            }
+            Section {
                 ForEach(Foundations.all) { lesson in
                     NavigationLink {
                         FoundationLessonView(lesson: lesson)
@@ -499,5 +506,26 @@ struct StarsBadge: View {
                     .foregroundStyle(i <= stars ? Color.yellow : Color.secondary.opacity(0.4))
             }
         }
+    }
+}
+
+/// Entrada al apartado de composición
+struct ComposeBanner: View {
+    var body: some View {
+        HStack(spacing: 14) {
+            Image(systemName: "pencil.and.scribble")
+                .font(.title2.weight(.bold))
+                .foregroundStyle(.white)
+                .frame(width: 54, height: 54)
+                .background(LinearGradient(colors: [Theme.purple, Theme.levelColor(.advanced)], startPoint: .topLeading, endPoint: .bottomTrailing),
+                            in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Componer").font(.headline)
+                Text("Crea tu propia música: acordes, melodía y consejos del profe")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 4)
     }
 }

@@ -1,0 +1,14 @@
+name: Prueba de máquinas
+on:
+  push:
+    branches: [mejoras]
+    paths: [".github/workflows/prueba.yml"]
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Linux OK"
+  mac:
+    runs-on: macos-latest
+    steps:
+      - run: echo "Mac OK"

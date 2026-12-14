@@ -168,6 +168,51 @@ enum Courses {
                 q("¿Qué haces primero con una pieza nueva?", ["Cada mano por separado", "Manos juntas rápido", "Tocarla de memoria"], 0),
                 q("Te equivocas siempre en el mismo compás. ¿Qué haces?", ["Practicar solo ese compás", "Empezar siempre desde el principio", "Tocarlo más rápido"], 0),
             ]), questions: 4),
+
+        FoundationLesson(
+            id: "c-relajar", title: "Tocar sin tensión", subtitle: "El peso del brazo y la muñeca suelta",
+            symbol: "figure.mind.and.body",
+            pages: [
+                IntroPage(title: "El brazo pesa: úsalo",
+                          text: "La fuerza no sale de apretar los dedos, sino del peso del brazo que cae en la tecla. Prueba: deja caer el brazo suelto sobre una tecla con el dedo 3 firme. Suena lleno y no cansa.",
+                          visual: .sound(SoundClip(notes: [60, 64, 67, 72], velocity: 100, length: 1.2, gap: 1.0), low: 60)),
+                IntroPage(title: "Señales de tensión",
+                          text: "Hombros subidos, muñeca rígida o bloqueada hacia abajo, pulgar apretado contra la mano, contener la respiración. Si lo notas: para, sacude las manos, respira y vuelve más lento.",
+                          visual: .none),
+                IntroPage(title: "El truco de la muñeca",
+                          text: "Después de cada frase, deja que la muñeca suba un poco, como si respirara. Así la tensión no se acumula. Y nunca toques con dolor: si duele, se para.",
+                          visual: .hands(HandClips.fiveRight)),
+            ],
+            exercise: .quiz([
+                q("¿De dónde sale el sonido lleno?", ["Del peso del brazo", "De apretar fuerte los dedos", "De levantar mucho la mano"], 0),
+                q("¿Cuál es una señal de tensión?", ["Hombros subidos", "Muñeca a la altura de las teclas", "Respirar con calma"], 0),
+                q("Notas tensión. ¿Qué haces?", ["Paro, suelto y voy más lento", "Toco más rápido", "Aprieto más"], 0),
+                q("Si te duele al tocar…", ["Paro y descanso", "Sigo hasta que se pase", "Toco más fuerte"], 0),
+            ]), questions: 4),
+        FoundationLesson(
+            id: "c-estudiar", title: "Cómo estudiar una pieza nueva", subtitle: "El método que usan los profesores",
+            symbol: "list.number",
+            pages: [
+                IntroPage(title: "1. Escucha y mira",
+                          text: "Antes de tocar: escúchala, mira la armadura, el compás y dónde se repite algo. Marca con lápiz las partes que parecen difíciles.",
+                          visual: .none),
+                IntroPage(title: "2. Trozos pequeños, manos separadas",
+                          text: "Divide en trozos de 2-4 compases. Cada mano sola, lento, con la digitación decidida desde el primer día. Empieza por el trozo más difícil, no siempre por el principio.",
+                          visual: .none),
+                IntroPage(title: "3. Juntas, lento, y une los trozos",
+                          text: "Manos juntas al 50-60 % del tempo. Une cada trozo con la primera nota del siguiente (los «puentes»). Sube el metrónomo 4 BPM solo cuando salga tres veces seguidas bien.",
+                          visual: .none),
+                IntroPage(title: "4. Repasa al día siguiente",
+                          text: "Lo que aprendes hoy se fija mientras duermes. Empieza cada día repasando lo de ayer antes de añadir algo nuevo. Mejor 15 minutos cada día que dos horas el domingo.",
+                          visual: .none),
+            ],
+            exercise: .quiz([
+                q("¿Por dónde empiezas a estudiar una pieza nueva?", ["Escuchándola y mirando la partitura", "Tocándola entera rápido", "Por el final"], 0),
+                q("¿Qué tamaño de trozo es mejor?", ["2-4 compases", "Una página entera", "La pieza completa"], 0),
+                q("¿Cuándo subes el metrónomo?", ["Cuando sale 3 veces seguidas bien", "Cada vez que te equivocas", "Nunca"], 0),
+                q("¿Qué son los «puentes»?", ["Unir un trozo con la primera nota del siguiente", "Saltarse compases", "Tocar con pedal"], 0),
+                q("¿Qué es mejor?", ["15 minutos cada día", "2 horas una vez a la semana"], 0),
+            ]), questions: 5),
     ]
 
     // MARK: Más ritmo
@@ -453,6 +498,39 @@ enum Courses {
                 ChordTarget(name: "G7", midis: G7), ChordTarget(name: "C", midis: C),
                 ChordTarget(name: "G7", midis: G7), ChordTarget(name: "C", midis: C),
             ]), questions: 4),
+
+        FoundationLesson(
+            id: "c-menores", title: "Acordes menores", subtitle: "La menor, re menor y mi menor",
+            symbol: "moon.stars.fill",
+            pages: [
+                IntroPage(title: "Los menores de las teclas blancas",
+                          text: "Con la regla «una sí, una no» desde re, mi y la salen acordes menores: re-fa-la (Dm), mi-sol-si (Em) y la-do-mi (Am). Suenan más tristes que do, fa y sol.",
+                          visual: .sound(chords([Dm, Em, Am]), low: 60)),
+                IntroPage(title: "Los seis acordes de do mayor",
+                          text: "Con do, re menor, mi menor, fa, sol y la menor puedes acompañar casi cualquier canción en do. El séptimo (si-re-fa) es disminuido: suena tenso y se usa poco al empezar.",
+                          visual: .sound(chords([C, Dm, Em, F, G, Am]), low: 60)),
+            ],
+            exercise: .buildChord([
+                ChordTarget(name: "Am", midis: Am), ChordTarget(name: "Dm", midis: Dm), ChordTarget(name: "Em", midis: Em),
+                ChordTarget(name: "Am", midis: Am), ChordTarget(name: "Em", midis: Em), ChordTarget(name: "Dm", midis: Dm),
+            ]), questions: 6),
+        FoundationLesson(
+            id: "c-cadencias", title: "Cadencias", subtitle: "Cómo termina una frase",
+            symbol: "period",
+            pages: [
+                IntroPage(title: "El punto final",
+                          text: "Una cadencia es el final de una frase, como un punto. La más fuerte es sol → do (V → I): suena a «se acabó». Muchísimas piezas terminan así.",
+                          visual: .sound(chords([G, C], each: 1.2), low: 60)),
+                IntroPage(title: "La coma y la pregunta",
+                          text: "Si la frase acaba en sol (do → sol), suena a coma o a pregunta: pide continuar. Fa → do suena a «amén», más suave. Escúchalas y fíjate en dónde terminan las frases de tus piezas.",
+                          visual: .sound(chords([C, G, F, C], each: 1.1), low: 60)),
+            ],
+            exercise: .quiz([
+                q("Escucha: ¿suena a final o a pregunta?", ["Final", "Pregunta"], 0, sound: chords([F, G, C], each: 1.0)),
+                q("Escucha: ¿suena a final o a pregunta?", ["Final", "Pregunta"], 1, sound: chords([C, F, G], each: 1.0)),
+                q("La cadencia más típica para terminar es…", ["Sol → do", "Do → sol", "Do → re"], 0),
+                q("Fa → do suena a…", ["Amén, final suave", "Pregunta", "Error"], 0),
+            ]), questions: 4),
     ]
 
     // MARK: Escalas y armaduras
@@ -551,6 +629,45 @@ enum Courses {
                 q("¿Cuántos bemoles tiene si♭ mayor?", ["1", "2", "3"], 1),
                 q("Subir una quinta desde do lleva a…", ["Sol", "Fa", "Mi"], 0),
             ]), questions: 4),
+
+        FoundationLesson(
+            id: "c-re-mayor", title: "Re mayor", subtitle: "Dos sostenidos: fa♯ y do♯",
+            symbol: "number.circle",
+            pages: [
+                IntroPage(title: "El patrón desde re",
+                          text: "Haz el patrón de la escala mayor (T T S T T T S) desde re y salen dos teclas negras: fa♯ y do♯. Es la tonalidad de la Musette de Bach de la biblioteca.",
+                          visual: .hands(HandClip("Escala de re mayor · mano derecha", bpm: 80,
+                                                  right: "re4:1:1 mi4:1:2 fa#4:1:3 sol4:1:1 la4:1:2 si4:1:3 do#5:1:4 re5:2:5",
+                                                  tips: [ClipTip(beat: 0, text: "Misma digitación que do: 1-2-3, pasa el pulgar, 1-2-3-4-5."),
+                                                         ClipTip(beat: 2, text: "El 3 en la tecla negra (fa♯): la mano un poco más adentro.")]))),
+            ],
+            exercise: .quiz([
+                q("¿Cuántos sostenidos tiene re mayor?", ["1", "2", "3"], 1),
+                q("¿Cuáles son?", ["Fa♯ y do♯", "Fa♯ y sol♯", "Do♯ y re♯"], 0),
+                q("Escucha: ¿está bien la escala de re mayor?", ["Sí", "No, falla una nota"], 1,
+                  sound: SoundClip(notes: [62, 64, 66, 67, 69, 71, 72, 74], length: 0.35, gap: 0.3)),
+                q("Escucha: ¿está bien la escala de re mayor?", ["Sí", "No, falla una nota"], 0,
+                  sound: SoundClip(notes: [62, 64, 66, 67, 69, 71, 73, 74], length: 0.35, gap: 0.3)),
+            ]), questions: 4),
+        FoundationLesson(
+            id: "c-menor-armonica", title: "La menor armónica", subtitle: "El sol♯ que da sabor",
+            symbol: "sparkle",
+            pages: [
+                IntroPage(title: "Subir la séptima",
+                          text: "En la menor natural el séptimo paso es sol. Si lo subes a sol♯, la escala se vuelve «armónica»: suena más intensa, casi oriental, y el sol♯ empuja con fuerza hacia el la.",
+                          visual: .sound(SoundClip(notes: [57, 59, 60, 62, 64, 65, 68, 69], length: 0.4, gap: 0.35), low: 48)),
+                IntroPage(title: "Por qué se usa",
+                          text: "Ese sol♯ es la nota del acorde de mi mayor, que lleva a la menor igual que sol lleva a do. Por eso, en piezas en la menor (como Para Elisa), verás sol♯ todo el rato aunque no esté en la armadura.",
+                          visual: .sound(SoundClip(notes: [64, 68, 71, 57, 60, 64], together: false, length: 0.8, gap: 0.6, chordSize: 3), low: 48)),
+            ],
+            exercise: .quiz([
+                q("¿Qué nota cambia en la menor armónica?", ["Sol pasa a sol♯", "Fa pasa a fa♯", "Do pasa a do♯"], 0),
+                q("Escucha: ¿natural o armónica?", ["Natural", "Armónica"], 1,
+                  sound: SoundClip(notes: [57, 59, 60, 62, 64, 65, 68, 69], length: 0.35, gap: 0.3)),
+                q("Escucha: ¿natural o armónica?", ["Natural", "Armónica"], 0,
+                  sound: SoundClip(notes: [57, 59, 60, 62, 64, 65, 67, 69], length: 0.35, gap: 0.3)),
+                q("¿En qué pieza famosa sale mucho el sol♯?", ["Para Elisa", "Minueto en sol", "Marcha del soldado"], 0),
+            ]), questions: 4),
     ]
 
     // MARK: Oído
@@ -602,6 +719,38 @@ enum Courses {
                 q("¿Qué has oído?", ["Sol-sol-la-sol", "Do-re-mi-fa", "Mi-mi-fa-sol"], 2, sound: SoundClip(notes: [64, 64, 65, 67], gap: 0.5)),
                 q("¿Qué has oído?", ["Do-sol-do", "Do-re-do", "Sol-do-sol"], 0, sound: SoundClip(notes: [60, 67, 72], gap: 0.5)),
             ]), questions: 5),
+
+        FoundationLesson(
+            id: "c-oido-acordes", title: "Acordes de oído", subtitle: "Mayor, menor o disminuido",
+            symbol: "ear.trianglebadge.exclamationmark",
+            pages: [
+                IntroPage(title: "Tres colores",
+                          text: "Mayor suena luminoso, menor triste y disminuido tenso, como de película de suspense. Escucha los tres sobre do.",
+                          visual: .sound(chords([[60, 64, 67], [60, 63, 67], [60, 63, 66]], each: 1.4), low: 60)),
+            ],
+            exercise: .quiz([
+                q("¿Qué acorde es?", ["Mayor", "Menor", "Disminuido"], 0, sound: SoundClip(notes: [62, 66, 69], together: true, length: 1.4)),
+                q("¿Qué acorde es?", ["Mayor", "Menor", "Disminuido"], 1, sound: SoundClip(notes: [64, 67, 71], together: true, length: 1.4)),
+                q("¿Qué acorde es?", ["Mayor", "Menor", "Disminuido"], 2, sound: SoundClip(notes: [59, 62, 65], together: true, length: 1.4)),
+                q("¿Qué acorde es?", ["Mayor", "Menor", "Disminuido"], 1, sound: SoundClip(notes: [57, 60, 64], together: true, length: 1.4)),
+                q("¿Qué acorde es?", ["Mayor", "Menor", "Disminuido"], 0, sound: SoundClip(notes: [65, 69, 72], together: true, length: 1.4)),
+            ]), questions: 5),
+        FoundationLesson(
+            id: "c-expresion", title: "Tocar con expresión", subtitle: "Frases que respiran",
+            symbol: "wind",
+            pages: [
+                IntroPage(title: "La música habla en frases",
+                          text: "Igual que al hablar, una frase musical crece hacia su nota más importante y luego se relaja. Toca un poco más fuerte hacia el punto alto y suaviza al final de la frase.",
+                          visual: .sound(SoundClip(notes: [60, 62, 64, 65, 67, 65, 64, 62, 60], velocity: 70, length: 0.5, gap: 0.45), low: 60)),
+                IntroPage(title: "Respira entre frases",
+                          text: "Al final de cada frase deja un instante mínimo, como quien respira antes de seguir hablando. Y canta la melodía: si sabes cantarla con intención, tus dedos la imitarán.",
+                          visual: .none),
+            ],
+            exercise: .quiz([
+                q("Una frase suele…", ["Crecer hacia su punto alto y relajarse", "Ir siempre igual de fuerte", "Acelerar todo el rato"], 0),
+                q("Al final de una frase…", ["Suavizas y respiras", "Haces un golpe fuerte", "Aceleras"], 0),
+                q("¿Qué ayuda a tocar con expresión?", ["Cantar la melodía", "Tocar más rápido", "No mirar la partitura"], 0),
+            ]), questions: 3),
     ]
 
     // MARK: Improvisar

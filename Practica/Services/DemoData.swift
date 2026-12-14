@@ -10,6 +10,7 @@ enum DemoData {
     static func make(live: Bool, onboarding: Bool = false) -> AppData {
         var d = AppData()
         d.settings.onboardingDone = !onboarding
+        d.settings.tourDone = true
         d.settings.learningLevel = 3
         d.settings.needsFoundations = UserDefaults.standard.string(forKey: "capturas") == "foundations"
         d.settings.foundationsDone = ["p-teclado-dremi", "p-pentagrama-dremi"]

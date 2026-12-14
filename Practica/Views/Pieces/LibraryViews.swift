@@ -58,7 +58,7 @@ struct LibraryView: View {
                                 }
                                 Spacer()
                                 if store.isFoundationDone(lesson.id) {
-                                    Image(systemName: "checkmark.seal.fill").foregroundStyle(Theme.green)
+                                    StarsBadge(stars: store.stars(lesson.id))
                                 }
                             }
                         }
@@ -484,5 +484,20 @@ struct ListenControls: View {
             }
         }
         .padding(.vertical, 4)
+    }
+}
+
+/// Estrellas pequeñas de una lección superada
+struct StarsBadge: View {
+    let stars: Int
+
+    var body: some View {
+        HStack(spacing: 1) {
+            ForEach(1...3, id: \.self) { i in
+                Image(systemName: i <= stars ? "star.fill" : "star")
+                    .font(.system(size: 10, weight: .bold))
+                    .foregroundStyle(i <= stars ? Color.yellow : Color.secondary.opacity(0.4))
+            }
+        }
     }
 }

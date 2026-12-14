@@ -37,7 +37,7 @@ struct HomeView: View {
                                  background: Theme.purpleSoft, foreground: Theme.purpleDark)
                     }
 
-                    DailyChallengeCard()
+                    DailyPlanCard { showStart = true }
 
                     TutorCard()
 
@@ -74,6 +74,11 @@ struct HomeView: View {
                 if store.activeSession != nil { ui.showLiveSession = true }
             }) { StartSessionSheet() }
             .sheet(isPresented: $showSettings) { MoreView() }
+            .sheet(isPresented: Binding(get: { store.settings.onboardingDone && !store.settings.tourDone },
+                                        set: { if !$0 { store.markTourDone() } })) {
+                AppTourView { store.markTourDone() }
+                    .interactiveDismissDisabled()
+            }
             .fullScreenCover(item: $scoreToShow) { ScoreViewer(attachment: $0) }
             #if DEBUG
             .fullScreenCover(isPresented: .constant(DemoExercise.screen != nil)) {
@@ -91,6 +96,12 @@ struct HomeView: View {
                         }
                     case "tutor":
                         TutorView(demoQuestion: "¿Cómo paso el pulgar en la escala?")
+                    case "tutor-fuera":
+                        TutorView(demoQuestion: "Hazme los deberes de matemáticas")
+                    case "entrenador":
+                        NavigationStack { TrainerView(trainer: .notes) }
+                    case "tour":
+                        AppTourView {}
                     default:
                         EmptyView()
                     }
@@ -391,6 +402,82 @@ struct ReviewCards: View {
 }
 
 /// Camino de «Primeros pasos» (leer notas y ritmo) antes de la primera obra
+/// Tu plan de hoy: 3-4 cosas cortas, como los entrenamientos diarios de otras apps
+struct DailyPlanCard: View {
+    @Environment(Store.self) private var store
+    var onPractice: () -> Void
+
+    var body: some View {
+        let practicedToday = Stats.secondsToday(store.data.sessions) > 0
+        let hasPieces = !store.data.pieces.isEmpty
+        let lesson = store.nextLessonToDo
+        let doneCount = [store.lessonDoneToday || lesson == nil, store.challengeDoneToday, store.trainerDoneToday]
+            .filter { $0 }.count + (hasPieces && practicedToday ? 1 : 0)
+        let total = hasPieces ? 4 : 3
+
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Label("Tu plan de hoy", systemImage: "checklist")
+                    .font(.headline)
+                    .foregroundStyle(Theme.purpleDark)
+                Spacer()
+                Text("\(doneCount) de \(total)")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(doneCount == total ? Theme.green : .secondary)
+            }
+            ProgressView(value: Double(doneCount), total: Double(total)).tint(Theme.green)
+
+            if let lesson {
+                NavigationLink {
+                    FoundationLessonView(lesson: lesson)
+                } label: {
+                    row("Lección: \(lesson.title)", "5 min · \(lesson.subtitle)", lesson.symbol, done: store.lessonDoneToday)
+                }
+            }
+            NavigationLink {
+                FoundationLessonView(lesson: store.dailyChallenge)
+            } label: {
+                row("Reto de lectura", store.challengeStreak > 0 ? "3 min · racha de \(store.challengeStreak) 🔥" : "3 min · 5 melodías nuevas",
+                    "eye.fill", done: store.challengeDoneToday)
+            }
+            NavigationLink {
+                TrainerView(trainer: .notes)
+            } label: {
+                row("Entrenador de notas", "1 min · bate tu récord (\(store.trainerBest("notas")))", "timer", done: store.trainerDoneToday)
+            }
+            if hasPieces {
+                Button(action: onPractice) {
+                    row("Practica tu pieza", "\(store.settings.dailyGoalMinutes) min con metrónomo", "music.note", done: practicedToday)
+                }
+            }
+            if doneCount == total {
+                Label("¡Plan de hoy completado! Mañana tendrás otro.", systemImage: "party.popper.fill")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.green)
+            }
+        }
+        .buttonStyle(.plain)
+        .softCard()
+    }
+
+    private func row(_ title: String, _ subtitle: String, _ symbol: String, done: Bool) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: done ? "checkmark" : symbol)
+                .font(.system(size: 16, weight: .bold))
+                .foregroundStyle(done ? Color.white : Theme.purple)
+                .frame(width: 38, height: 38)
+                .background(done ? Theme.green : Theme.purple.opacity(0.12), in: Circle())
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(.primary).strikethrough(done)
+                Text(subtitle).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+            }
+            Spacer()
+            Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+        }
+        .contentShape(Rectangle())
+    }
+}
+
 /// Acceso al profe de dudas
 struct TutorCard: View {
     @State private var show = false
@@ -540,7 +627,7 @@ struct FoundationPathCard: View {
 /// Para las capturas: abrir un ejercicio directamente
 enum DemoExercise {
     static var screen: String? {
-        ["guia", "guia-derecha", "manos", "tutor"].contains(DemoData.requestedScreen ?? "") ? DemoData.requestedScreen : nil
+        ["guia", "guia-derecha", "manos", "tutor", "tutor-fuera", "entrenador", "tour"].contains(DemoData.requestedScreen ?? "") ? DemoData.requestedScreen : nil
     }
 
     static var kind: ExerciseKind? {

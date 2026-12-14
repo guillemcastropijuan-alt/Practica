@@ -40,6 +40,18 @@ struct ToolsView: View {
                             ToolTile(title: "Rutinas", subtitle: "\(store.data.routines.count) creadas",
                                      systemImage: "list.bullet.rectangle", color: Theme.green)
                         }
+                        NavigationLink {
+                            TrainersView().themedBackground()
+                        } label: {
+                            ToolTile(title: "Entrenadores", subtitle: "Lectura y oído en 1 min",
+                                     systemImage: "dumbbell.fill", color: Theme.levelColor(.intermediate))
+                        }
+                        NavigationLink {
+                            GlossaryView().themedBackground()
+                        } label: {
+                            ToolTile(title: "Diccionario", subtitle: "Qué significa cada palabra",
+                                     systemImage: "character.book.closed.fill", color: Theme.levelColor(.beginner))
+                        }
                     }
                     .buttonStyle(.plain)
                 }

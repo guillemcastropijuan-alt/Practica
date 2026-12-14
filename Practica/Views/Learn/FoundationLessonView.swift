@@ -76,6 +76,13 @@ struct FoundationLessonView: View {
 
     private var isChallenge: Bool { lesson.id.hasPrefix("reto-") }
 
+    /// 3 estrellas sin fallos, 2 con un 90 % o más, 1 aprobando
+    private func starsFor(_ score: Int) -> Int {
+        if score >= lesson.questions { return 3 }
+        if Double(score) >= Double(lesson.questions) * 0.9 { return 2 }
+        return 1
+    }
+
     private func resultView(_ score: Int) -> some View {
         let passed = score >= lesson.passMark
         return ScrollView {
@@ -93,6 +100,18 @@ struct FoundationLessonView: View {
                 Text("\(score) de \(lesson.questions) bien\(passed && !isChallenge ? " · +50 notas" : "")")
                     .font(.title3)
                     .foregroundStyle(.secondary)
+                if passed {
+                    HStack(spacing: 10) {
+                        ForEach(1...3, id: \.self) { i in
+                            Image(systemName: i <= starsFor(score) ? "star.fill" : "star")
+                                .font(.system(size: 34, weight: .bold))
+                                .foregroundStyle(i <= starsFor(score) ? Color.yellow : Color.secondary.opacity(0.4))
+                        }
+                    }
+                    Text(starsFor(score) == 3 ? "¡Perfecto!" : "Repítela sin fallos para conseguir las 3 estrellas.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
 
                 if passed && isChallenge {
                     Label("Racha de lectura: \(store.challengeStreak) \(store.challengeStreak == 1 ? "día" : "días")", systemImage: "flame.fill")
@@ -152,6 +171,7 @@ struct FoundationLessonView: View {
                 return
             }
             store.markFoundationDone(lesson.id)
+            store.setStars(starsFor(score), for: lesson.id)
             let piece = store.saveLessonSheet(lesson, pdf: LessonSheetView.makePDF(lesson))
             savedSheet = store.piece(piece.id)?.scores.first ?? piece.scores.first
             UINotificationFeedbackGenerator().notificationOccurred(.success)

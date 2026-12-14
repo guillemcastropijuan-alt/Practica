@@ -433,6 +433,53 @@ final class Store {
             exercise: .melody(clef, pool, []), questions: 5)
     }
 
+    // MARK: Estrellas, entrenadores y logros
+
+    func stars(_ lessonID: String) -> Int { data.settings.lessonStars[lessonID] ?? (isFoundationDone(lessonID) ? 1 : 0) }
+
+    /// Guarda las estrellas si mejoran las anteriores
+    func setStars(_ stars: Int, for lessonID: String) {
+        let key = Self.dayKey()
+        if !data.settings.lessonDays.contains(key) {
+            mutate(immediate: true) { $0.settings.lessonDays.append(key) }
+        }
+        guard stars > (data.settings.lessonStars[lessonID] ?? 0) else { return }
+        mutate(immediate: true) { $0.settings.lessonStars[lessonID] = min(3, max(1, stars)) }
+    }
+
+    func markTourDone() {
+        guard !data.settings.tourDone else { return }
+        mutate(immediate: true) { $0.settings.tourDone = true }
+    }
+
+    var lessonDoneToday: Bool { data.settings.lessonDays.contains(Self.dayKey()) }
+
+    /// La siguiente lección que toca: primeros pasos si hacen falta, si no la primera sin hacer de Aprender
+    var nextLessonToDo: FoundationLesson? {
+        if showsFoundationsPath, let f = nextFoundation { return f }
+        return Courses.sections.flatMap(\.lessons).first { !isFoundationDone($0.id) }
+    }
+
+    var totalStars: Int { data.settings.lessonStars.values.reduce(0, +) }
+
+    func trainerBest(_ id: String) -> Int { data.settings.trainerBest[id] ?? 0 }
+
+    /// Devuelve true si es récord
+    @discardableResult
+    func recordTrainer(_ id: String, score: Int) -> Bool {
+        let key = Self.dayKey()
+        let record = score > trainerBest(id)
+        mutate(immediate: true) {
+            if record { $0.settings.trainerBest[id] = score }
+            if !$0.settings.trainerDays.contains(key) { $0.settings.trainerDays.append(key) }
+        }
+        return record
+    }
+
+    var trainerDoneToday: Bool { data.settings.trainerDays.contains(Self.dayKey()) }
+
+    var achievements: [Achievement] { Achievement.all(for: self) }
+
     func markFoundationDone(_ id: String) {
         guard !isFoundationDone(id) else { return }
         mutate(immediate: true) { $0.settings.foundationsDone.append(id) }

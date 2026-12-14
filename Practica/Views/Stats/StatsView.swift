@@ -27,6 +27,8 @@ struct StatsView: View {
 
                     StreakCard()
 
+                    AchievementsCard()
+
                     if pro.canUse(.fullStats) {
                         CalendarHeatmapCard { day in selectedDay = DaySelection(date: day) }
                     } else {
@@ -276,5 +278,62 @@ struct TimeOfDayCard: View {
             }
         }
         .card()
+    }
+}
+
+/// Medallas: hitos que se consiguen practicando (como las insignias de otras apps)
+struct AchievementsCard: View {
+    @Environment(Store.self) private var store
+    @State private var selected: Achievement?
+
+    var body: some View {
+        let list = store.achievements
+        let done = list.filter(\.done).count
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Label("Medallas", systemImage: "medal.fill").font(.headline).foregroundStyle(Theme.purpleDark)
+                Spacer()
+                Text("\(done) de \(list.count)").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+            }
+            HStack(spacing: 6) {
+                Image(systemName: "star.fill").foregroundStyle(.yellow)
+                Text("\(store.totalStars) estrellas en lecciones").font(.subheadline)
+            }
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 4), spacing: 14) {
+                ForEach(list) { a in
+                    Button { selected = a } label: {
+                        VStack(spacing: 4) {
+                            ZStack {
+                                Circle()
+                                    .fill(a.done ? Theme.purple : Theme.purple.opacity(0.08))
+                                    .frame(width: 52, height: 52)
+                                Circle()
+                                    .trim(from: 0, to: a.done ? 0 : a.progress)
+                                    .stroke(Theme.purple, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                                    .rotationEffect(.degrees(-90))
+                                    .frame(width: 52, height: 52)
+                                Image(systemName: a.symbol)
+                                    .font(.system(size: 20, weight: .bold))
+                                    .foregroundStyle(a.done ? Color.white : Theme.purple.opacity(0.45))
+                            }
+                            Text(a.title)
+                                .font(.system(size: 10, weight: .semibold))
+                                .foregroundStyle(a.done ? .primary : .secondary)
+                                .lineLimit(2)
+                                .multilineTextAlignment(.center)
+                        }
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+        .softCard()
+        .alert(selected?.title ?? "", isPresented: Binding(get: { selected != nil }, set: { if !$0 { selected = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            if let a = selected {
+                Text(a.done ? "\(a.detail). ¡Conseguida!" : "\(a.detail). Llevas \(min(a.current, a.goal)) de \(a.goal).")
+            }
+        }
     }
 }

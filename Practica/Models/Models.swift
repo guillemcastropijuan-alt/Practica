@@ -304,6 +304,16 @@ struct AppSettings: Codable, Hashable {
     var foundationsDone: [String] = []
     /// Días (yyyy-MM-dd) con el reto de lectura hecho
     var challengeDays: [String] = []
+    /// Estrellas (1-3) de cada lección superada
+    var lessonStars: [String: Int] = [:]
+    /// Récord de cada entrenador
+    var trainerBest: [String: Int] = [:]
+    /// Días (yyyy-MM-dd) con algún entrenador hecho
+    var trainerDays: [String] = []
+    /// Visita guiada de la app vista
+    var tourDone: Bool = false
+    /// Días (yyyy-MM-dd) con alguna lección superada
+    var lessonDays: [String] = []
 
     static let defaultFocusTags = [
         "Técnica", "Escalas", "Lectura", "Memoria", "Mano derecha", "Mano izquierda",
@@ -331,6 +341,11 @@ extension AppSettings {
         needsFoundations = c.value(.needsFoundations, d.needsFoundations)
         foundationsDone = c.value(.foundationsDone, d.foundationsDone)
         challengeDays = c.value(.challengeDays, d.challengeDays)
+        lessonStars = c.value(.lessonStars, d.lessonStars)
+        trainerBest = c.value(.trainerBest, d.trainerBest)
+        trainerDays = c.value(.trainerDays, d.trainerDays)
+        tourDone = c.value(.tourDone, d.tourDone)
+        lessonDays = c.value(.lessonDays, d.lessonDays)
     }
 }
 

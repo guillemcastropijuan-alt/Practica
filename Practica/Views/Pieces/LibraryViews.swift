@@ -117,6 +117,11 @@ struct LibraryView: View {
         }
         .themedBackground()
         .navigationTitle("Aprender")
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                AskTutorButton().labelStyle(.iconOnly)
+            }
+        }
         .sheet(item: $paywall) { PaywallView(highlight: $0) }
     }
 
@@ -182,6 +187,31 @@ struct LessonView: View {
                     ForEach(item.focus, id: \.self) { TagChip(text: $0) }
                 }
                 .padding(.vertical, 2)
+            }
+
+            if let guide = PieceGuides.guide(for: item.id) {
+                Section {
+                    NavigationLink {
+                        PieceGuideView(item: item, guide: guide, onStart: start)
+                    } label: {
+                        HStack(spacing: 14) {
+                            Image(systemName: "hand.raised.fingers.spread.fill")
+                                .font(.title2)
+                                .foregroundStyle(.white)
+                                .frame(width: 50, height: 50)
+                                .background(Theme.purple, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text("Clase guiada paso a paso").font(.headline)
+                                Text("Dónde va cada dedo, las manos animadas, trucos y errores típicos")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        .padding(.vertical, 4)
+                    }
+                } footer: {
+                    Text("Empieza por aquí si es la primera vez que la tocas.")
+                }
             }
 
             Section {

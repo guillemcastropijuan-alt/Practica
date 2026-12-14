@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   capturas:
-    runs-on: macos-15-intel
+    runs-on: macos-26
     env:
       HOMEBREW_NO_AUTO_UPDATE: 1
       HOMEBREW_NO_INSTALL_CLEANUP: 1
@@ -54,9 +54,9 @@ jobs:
             xcrun simctl io "$DEVICE" screenshot "capturas/$2.png"
           }
           xcrun simctl ui "$DEVICE" appearance light
-          for s in onboarding foundations exercise bass keyboard rhythm today learn; do shoot "$s" "$s"; done
+          for s in guia guia-derecha manos tutor today learn foundations; do shoot "$s" "$s"; done
           xcrun simctl ui "$DEVICE" appearance dark
-          shoot exercise exercise-oscuro
+          shoot guia guia-oscuro
           shoot foundations foundations-oscuro
           ls -la capturas
 

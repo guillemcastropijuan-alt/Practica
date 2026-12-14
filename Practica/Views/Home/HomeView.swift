@@ -39,6 +39,8 @@ struct HomeView: View {
 
                     DailyChallengeCard()
 
+                    TutorCard()
+
                     PlayingNowSection(scoreToShow: $scoreToShow)
 
                     if store.activeSession == nil {
@@ -74,6 +76,27 @@ struct HomeView: View {
             .sheet(isPresented: $showSettings) { MoreView() }
             .fullScreenCover(item: $scoreToShow) { ScoreViewer(attachment: $0) }
             #if DEBUG
+            .fullScreenCover(isPresented: .constant(DemoExercise.screen != nil)) {
+                Group {
+                    switch DemoExercise.screen {
+                    case "guia", "guia-derecha":
+                        if let item = LibraryCatalog.piece("bach-minueto-sol"), let guide = PieceGuides.guide(for: item.id) {
+                            NavigationStack {
+                                PieceGuideView(item: item, guide: guide, startPage: DemoExercise.screen == "guia" ? 4 : 2)
+                            }
+                        }
+                    case "manos":
+                        if let lesson = Courses.technique.first(where: { $0.id == "c-arpegio-mano" }) {
+                            NavigationStack { FoundationLessonView(lesson: lesson) }
+                        }
+                    case "tutor":
+                        TutorView(demoQuestion: "¿Cómo paso el pulgar en la escala?")
+                    default:
+                        EmptyView()
+                    }
+                }
+                .fontDesign(.rounded)
+            }
             .fullScreenCover(isPresented: .constant(DemoExercise.kind != nil)) {
                 if let kind = DemoExercise.kind {
                     NavigationStack {
@@ -368,6 +391,34 @@ struct ReviewCards: View {
 }
 
 /// Camino de «Primeros pasos» (leer notas y ritmo) antes de la primera obra
+/// Acceso al profe de dudas
+struct TutorCard: View {
+    @State private var show = false
+
+    var body: some View {
+        Button { show = true } label: {
+            HStack(spacing: 14) {
+                Image(systemName: "bubble.left.and.text.bubble.right.fill")
+                    .font(.system(size: 20, weight: .bold))
+                    .foregroundStyle(.white)
+                    .frame(width: 52, height: 52)
+                    .background(Theme.purple, in: Circle())
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Pregúntale al profe").font(.headline).foregroundStyle(Theme.purpleDark)
+                    Text("Dudas de técnica, teoría o cómo practicar")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+            }
+            .softCard()
+        }
+        .buttonStyle(.plain)
+        .sheet(isPresented: $show) { TutorView() }
+    }
+}
+
 /// Reto diario de lectura a primera vista
 struct DailyChallengeCard: View {
     @Environment(Store.self) private var store
@@ -488,6 +539,10 @@ struct FoundationPathCard: View {
 #if DEBUG
 /// Para las capturas: abrir un ejercicio directamente
 enum DemoExercise {
+    static var screen: String? {
+        ["guia", "guia-derecha", "manos", "tutor"].contains(DemoData.requestedScreen ?? "") ? DemoData.requestedScreen : nil
+    }
+
     static var kind: ExerciseKind? {
         switch DemoData.requestedScreen {
         case "exercise": return .readNote(.treble, [0, 1, 2])

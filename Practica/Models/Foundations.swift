@@ -95,6 +95,8 @@ enum IntroVisual: Hashable {
     case grandStaff(treble: [Int], bass: [Int])
     /// Símbolos de la partitura con su nombre
     case symbols([MusicSymbol])
+    /// Animación de las manos tocando (dedos, posición y movimiento)
+    case hands(HandClip)
     case none
 }
 

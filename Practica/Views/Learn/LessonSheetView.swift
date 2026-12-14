@@ -125,6 +125,11 @@ struct LessonSheetView: View {
             }
         case .symbols(let items):
             SymbolsCard(items: items)
+        case .hands(let clip):
+            VStack(alignment: .leading, spacing: 4) {
+                HandStage(clip: clip, beat: 0.001, height: 170)
+                Text(HandSheet.fingering(clip)).font(.caption).foregroundStyle(.secondary)
+            }
         case .none:
             EmptyView()
         }
@@ -157,5 +162,23 @@ struct LessonSheetView: View {
             context.closePDF()
         }
         return data.length > 0 ? data as Data : nil
+    }
+}
+
+/// Texto con la digitación de una animación (para la ficha)
+enum HandSheet {
+    static func fingering(_ clip: HandClip) -> String {
+        var lines: [String] = []
+        for hand in [Hand.right, Hand.left] {
+            let notes = clip.notes.filter { $0.hand == hand }
+            guard !notes.isEmpty else { continue }
+            let groups = Dictionary(grouping: notes, by: \.beat).sorted { $0.key < $1.key }
+            let text = groups.prefix(16).map { group in
+                group.value.sorted { $0.midi < $1.midi }
+                    .map { "\(ExerciseViewNames.name($0.midi)) \($0.finger)" }.joined(separator: "+")
+            }.joined(separator: " · ")
+            lines.append("\(hand == .right ? "Derecha" : "Izquierda"): \(text)\(groups.count > 16 ? " …" : "")")
+        }
+        return lines.joined(separator: "\n")
     }
 }

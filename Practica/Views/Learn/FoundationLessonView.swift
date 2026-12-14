@@ -205,6 +205,8 @@ struct IntroVisualView: View {
             GrandStaffCard(treble: treble, bass: bass)
         case .symbols(let items):
             SymbolsCard(items: items)
+        case .hands(let clip):
+            HandGuideView(clip: clip)
         case .none:
             Image(systemName: "metronome.fill")
                 .font(.system(size: 60))

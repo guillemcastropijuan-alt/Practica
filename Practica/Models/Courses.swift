@@ -65,10 +65,10 @@ enum Courses {
             pages: [
                 IntroPage(title: "Cada dedo, un número",
                           text: "En las partituras verás numeritos encima de las notas: dicen qué dedo usar. En las dos manos el pulgar es el 1, el índice el 2, el corazón el 3, el anular el 4 y el meñique el 5.",
-                          visual: .fingers(low: 60, keys: [60, 62, 64, 65, 67], fingers: [1, 2, 3, 4, 5])),
+                          visual: .hands(HandClips.fiveRight)),
                 IntroPage(title: "La mano izquierda, al revés",
                           text: "En la mano izquierda el pulgar queda a la derecha. Si pones la mano en do-re-mi-fa-sol graves, el meñique (5) va en el do y el pulgar (1) en el sol.",
-                          visual: .fingers(low: 48, keys: [48, 50, 52, 53, 55], fingers: [5, 4, 3, 2, 1])),
+                          visual: .hands(HandClips.fiveLeft)),
                 IntroPage(title: "La postura",
                           text: "Siéntate a una distancia en la que los codos queden un poco por delante del cuerpo. Mano redondeada, como si sujetaras una naranja, y los dedos tocan con la yema. Hombros sueltos: si notas tensión, para y sacude las manos.",
                           visual: .none),
@@ -86,7 +86,7 @@ enum Courses {
             pages: [
                 IntroPage(title: "Un dedo en cada tecla",
                           text: "Pon el pulgar derecho en el do central y deja cada dedo encima de una tecla: re, mi, fa y sol. Así puedes tocar cinco notas sin mover la mano. Muchas piezas para empezar se tocan entera en esta posición.",
-                          visual: .fingers(low: 60, keys: [60, 62, 64, 65, 67], fingers: [1, 2, 3, 4, 5])),
+                          visual: .hands(HandClips.fiveRight)),
                 IntroPage(title: "Sin mirar las manos",
                           text: "El truco es no mirar el teclado: los ojos en la partitura, la mano quieta en su sitio. Si la nota sube un paso, usas el dedo de al lado. Toca las melodías con el micrófono o en la pantalla.",
                           visual: .staff(.treble, n([0, 1, 2, 3, 4, 3, 2, 1, 0]), labels: true)),
@@ -103,7 +103,7 @@ enum Courses {
             pages: [
                 IntroPage(title: "Ocho notas, cinco dedos",
                           text: "Para tocar la escala de do entera solo tienes cinco dedos. El truco: tocas do-re-mi con 1-2-3 y pasas el pulgar por debajo de la mano hasta el fa. Desde ahí sigues 1-2-3-4-5 hasta el do agudo.",
-                          visual: .fingers(low: 60, keys: [60, 62, 64, 65, 67, 69, 71, 72], fingers: [1, 2, 3, 1, 2, 3, 4, 5])),
+                          visual: .hands(HandClips.thumbUnder)),
                 IntroPage(title: "Bajando, al revés",
                           text: "Al bajar desde el do agudo, cuando el pulgar llega al fa, el dedo 3 pasa por encima hasta el mi. El brazo se desliza de lado, suave, sin dar saltos con el codo. Empieza muy lento.",
                           visual: .staff(.treble, n([0, 1, 2, 3, 4, 5, 6, 7]), labels: true)),
@@ -115,12 +115,33 @@ enum Courses {
                 Tune(title: "El pase del pulgar", steps: [1, 2, 3, 4, 3, 2, 3, 4, 5]),
             ]), questions: 4),
         FoundationLesson(
+            id: "c-arpegio-mano", title: "Arpegios: cómo mover la mano", subtitle: "Pulgar por debajo y la muñeca en ola",
+            symbol: "point.topleft.down.to.point.bottomright.curvepath.fill",
+            pages: [
+                IntroPage(title: "Mano derecha",
+                          text: "Un arpegio recorre las notas de un acorde por todo el teclado. En la derecha se toca 1-2-3 (do-mi-sol) y el pulgar pasa por debajo hasta el siguiente do. Mírala primero muy lento y luego en «Nota a nota».",
+                          visual: .hands(HandClips.arpeggioRight)),
+                IntroPage(title: "Mano izquierda",
+                          text: "En la izquierda, subiendo: 5-4-2 y el pulgar; luego el 4 cruza por encima del pulgar. Bajando es al revés: el pulgar pasa por debajo del 4.",
+                          visual: .hands(HandClips.arpeggioLeft)),
+                IntroPage(title: "Los tres trucos",
+                          text: "1. Prepara el pulgar antes: que viaje mientras el dedo 3 aún toca, no después. 2. La muñeca dibuja una ola de lado, sin subir ni girar hacia fuera. 3. El codo va siempre un poco por delante de la mano, en la dirección a la que vas. Si oyes un «bache» al pasar el pulgar, ve más lento: el bache desaparece con la preparación.",
+                          visual: .none),
+            ],
+            exercise: .quiz([
+                q("En el arpegio de do (derecha), ¿qué dedo toca el sol antes de pasar el pulgar?", ["El 3", "El 5", "El 2"], 0),
+                q("¿Cuándo empieza a moverse el pulgar?", ["Mientras el 3 aún toca", "Después de soltar el 3", "Cuando acaba el arpegio"], 0),
+                q("¿Cómo se mueve la muñeca?", ["En una ola de lado, plana", "Girando hacia fuera", "Subiendo y bajando mucho"], 0),
+                q("Bajando con la derecha, ¿qué dedo cruza por encima del pulgar?", ["El 3", "El 5", "Ninguno"], 0),
+                q("Oyes un salto al pasar el pulgar. ¿Qué haces?", ["Ir más lento y preparar antes", "Tocar más fuerte", "Usar el pedal"], 0),
+            ]), questions: 5),
+        FoundationLesson(
             id: "c-izquierda", title: "La mano izquierda", subtitle: "Notas graves en clave de fa",
             symbol: "hand.raised.fill",
             pages: [
                 IntroPage(title: "La izquierda también lee",
                           text: "Pon el meñique izquierdo (5) en el do de una octava por debajo del central y cada dedo en una tecla hasta el sol (pulgar). Estas notas se escriben en clave de fa.",
-                          visual: .fingers(low: 48, keys: [48, 50, 52, 53, 55], fingers: [5, 4, 3, 2, 1])),
+                          visual: .hands(HandClips.fiveLeft)),
                 IntroPage(title: "En la partitura",
                           text: "Do grave va en el segundo espacio de la clave de fa, y el sol en la línea de arriba del todo. Lee despacio: la izquierda suele ser la mano que más cuesta al principio.",
                           visual: .staff(.bass, n([-7, -6, -5, -4, -3]), labels: true)),
@@ -139,7 +160,7 @@ enum Courses {
                           visual: .grandStaff(treble: [2, 3, 4, 2], bass: [-7, -7, -3, -7])),
                 IntroPage(title: "El método que funciona",
                           text: "1. Cada mano por separado hasta que salga sola. 2. Juntas, muy lento, aunque sea con metrónomo a 50. 3. Empieza con la izquierda haciendo notas largas y la derecha la melodía. 4. Sube el tempo poco a poco. Si te equivocas siempre en el mismo sitio, practica solo ese compás.",
-                          visual: .none),
+                          visual: .hands(HandClips.handsTogether)),
             ],
             exercise: .quiz([
                 q("¿Qué clave lee la mano izquierda?", ["Clave de fa", "Clave de sol"], 0),
@@ -345,7 +366,7 @@ enum Courses {
                           visual: .sound(chords([C, F, G, C]), low: 60)),
                 IntroPage(title: "Dedos 1-3-5",
                           text: "Toca cada acorde con los dedos 1, 3 y 5. Las tres notas a la vez, con la mano redonda. Ahora construye tú los acordes en el teclado (o en tu piano con el micrófono, nota a nota).",
-                          visual: .fingers(low: 60, keys: C, fingers: [1, 3, 5])),
+                          visual: .hands(HandClips.chordsCFG)),
             ],
             exercise: .buildChord([
                 ChordTarget(name: "Do", midis: C), ChordTarget(name: "Fa", midis: F), ChordTarget(name: "Sol", midis: G),
@@ -407,7 +428,7 @@ enum Courses {
                           visual: .sound(SoundClip(notes: [48, 52, 55, 52, 55, 48, 52, 55, 52, 55], length: 0.35, gap: 0.42, chordSize: 1), low: 36)),
                 IntroPage(title: "Bajo Alberti",
                           text: "Las notas del acorde en el orden grave-agudo-medio-agudo, seguidas y suaves. Mozart lo usa muchísimo: lo oirás en la Sonata facile (K. 545) de la biblioteca.",
-                          visual: .sound(SoundClip(notes: [48, 55, 52, 55, 48, 55, 52, 55, 48, 57, 53, 57, 47, 55, 50, 55], velocity: 75, length: 0.2, gap: 0.2), low: 36)),
+                          visual: .hands(HandClips.alberti)),
             ],
             exercise: .quiz([
                 q("Escucha: ¿qué patrón es?", ["Bajo Alberti", "Bajo y acorde (vals)"], 0,

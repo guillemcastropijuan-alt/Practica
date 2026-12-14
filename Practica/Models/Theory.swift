@@ -115,6 +115,9 @@ enum Theory {
                 IntroPage(title: "Dónde los encontrarás",
                           text: "Muchas piezas usan arpegios para acompañar: el Preludio en do de Bach está hecho casi entero de arpegios, y Para Elisa también los usa en la mano izquierda.",
                           visual: .chord(.treble, [0, 2, 4, 7, 4, 2], arpeggio: true)),
+                IntroPage(title: "Cómo se toca",
+                          text: "Mira la mano: 1-2-3 y el pulgar pasa por debajo para seguir subiendo. En la clase «Arpegios: cómo mover la mano» (Técnica) lo practicas paso a paso.",
+                          visual: .hands(HandClips.arpeggioRight)),
             ],
             exercise: .quiz([
                 QuizQuestion(text: "Un arpegio es…", options: ["Las notas de un acorde una a una", "Muchas notas a la vez", "Una escala muy rápida"], correct: 0),

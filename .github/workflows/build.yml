@@ -7,11 +7,11 @@ on:
     inputs:
       runner:
         description: "Mac de GitHub"
-        default: macos-26
+        default: macos-26-intel
 
 jobs:
   build:
-    runs-on: ${{ inputs.runner || 'macos-26' }}
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
     env:
       HOMEBREW_NO_AUTO_UPDATE: 1
       HOMEBREW_NO_INSTALL_CLEANUP: 1

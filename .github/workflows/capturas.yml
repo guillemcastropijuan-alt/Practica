@@ -50,7 +50,7 @@ jobs:
           shoot () {
             xcrun simctl terminate "$DEVICE" com.guillem.practica 2>/dev/null || true
             xcrun simctl launch "$DEVICE" com.guillem.practica -capturas "$1" -AppleLanguages "(es)" -AppleLocale es_ES
-            sleep 8
+            sleep 16
             xcrun simctl io "$DEVICE" screenshot "capturas/$2.png"
           }
           xcrun simctl ui "$DEVICE" appearance light

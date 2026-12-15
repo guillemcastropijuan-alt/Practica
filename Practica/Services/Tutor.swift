@@ -16,7 +16,7 @@ struct KnowledgeDoc {
         self.title = title
         self.source = source
         self.text = text
-        titleWords = KnowledgeBase.words(title)
+        titleWords = KnowledgeBase.words(title + " " + source)
         words = KnowledgeBase.words(title + " " + source + " " + text)
     }
 }
@@ -32,7 +32,7 @@ enum KnowledgeBase {
     nonisolated static func words(_ text: String) -> Set<String> {
         let folded = text.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "es_ES"))
         let parts = folded.split { !$0.isLetter && !$0.isNumber }.map(String.init)
-        return Set(parts.filter { $0.count >= 3 && !stop.contains($0) }.map { String($0.prefix(6)) })
+        return Set(parts.filter { $0.count >= 3 && !stop.contains($0) }.map { String($0.prefix(5)) })
     }
 
     static let docs: [KnowledgeDoc] = {

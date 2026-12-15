@@ -1,0 +1,200 @@
+2026-12-15 00:50:50.954 Df Practica[44728:1da77] [com.apple.coreaudio:aurioc]            AURemoteIO.cpp:1741  Stopping AURemoteIO(0x10600c840)
+2026-12-15 00:50:50.955 Df Practica[44728:1da93] [com.apple.coreaudio:SpatialMgr] SpatializationManager.cpp:1459  Could not load preset file, invalid model/product name!
+2026-12-15 00:50:50.955 Df Practica[44728:1da93] [com.apple.coreaudio:aqme]        MEMixerChannel.cpp:3254  2-channel audiovisual content is NOT eligible for spatialization
+2026-12-15 00:50:50.956 Df Practica[44728:1da93] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <CA_UISoundClientBase@0x104808d90>; running count now 1
+2026-12-15 00:50:50.956 Df Practica[44728:1da93] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2849  FetchAndLogFrameSize starting IO deviceID=96, frame size is 512
+2026-12-15 00:50:50.957 Df Practica[44728:1da93] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2655  aqmeio@0x10401aa18: set input stream usage to 0 on device 96, err = 0
+2026-12-15 00:50:50.976 Df Practica[44728:1da93] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2818  aqmeio@0x10401aa18, device 96 (iOSSimulatorAudioDevice-44728-0), AudioDeviceStart (err 0)
+2026-12-15 00:50:51.001 Df Practica[44728:1da77] [com.apple.coreaudio:aurioc]            AURemoteIO.cpp:1130  AURemoteIO@0x10600c840: set kAudioOutputUnitProperty_OutputChannelLayout.  Layout = tag=0x650002, err = 0
+2026-12-15 00:50:51.001 Df Practica[44728:1da93] [com.apple.coreaudio:aqme]              AQIONode.cpp:693   client <RemoteIOClient@0x106810c00(@0x106810e18); output; [44728]> is NOT Now Playing eligible
+2026-12-15 00:50:51.001 Df Practica[44728:1da93] [com.apple.coreaudio:aurios]        RemoteIOServer.cpp:1872  rio@0x106810e18 spatialization disabled.  layout = tag=0x650002, format =  2 ch,  44100 Hz, Float32, deinterleaved
+2026-12-15 00:50:51.001 Df Practica[44728:1da93] [com.apple.coreaudio:aqme]          RemoteIOServer.h:101   rio@0x106810c00 Got output layout from io node or spatialized client: tag=0x0, 2 channel descriptions [l, D]
+2026-12-15 00:50:51.002 Df Practica[44728:1da93] [com.apple.coreaudio:aurios]        RemoteIOServer.cpp:1581  SetLoudnessFromLM(): ->
+2026-12-15 00:50:51.002 Df Practica[44728:1da93] [com.apple.coreaudio:aurios]        RemoteIOServer.cpp:1620  SetLoudnessFromLM(): is CoreAudioServices/LoudnessManager enabled? yes
+2026-12-15 00:50:51.002 Df Practica[44728:1da93] [com.apple.coreaudio:aurios]        RemoteIOServer.cpp:1623  SetLoudnessFromLM(): is CoreAudioServices/LoudnessManagerV2 enabled? yes
+2026-12-15 00:50:51.002 Df Practica[44728:1da93] [com.apple.coreaudio:aurios]        RemoteIOServer.cpp:1626  SetLoudnessFromLM(): is CoreAudioServices/lm-disable-hardware-check on? no
+2026-12-15 00:50:51.002 Df Practica[44728:1da93] [com.apple.coreaudio:aurios]        RemoteIOServer.cpp:1629  SetLoudnessFromLM(): is hardware supported? no
+2026-12-15 00:50:51.002 Df Practica[44728:1da93] [com.apple.coreaudio:aurios]        RemoteIOServer.cpp:1641  SetLoudnessFromLM(): hardware not supported, Loudness Manager disabled
+2026-12-15 00:50:51.004 Df Practica[44728:1da77] [com.apple.avfaudio:avae]      AVAudioIONodeImpl.mm:235   Engine@0x600003708b40: associating with audio session (0x0), error -10879
+2026-12-15 00:50:51.004 Df Practica[44728:1da77] [com.apple.coreaudio:aurioc]            AURemoteIO.cpp:1130  AURemoteIO@0x104035040: set kAudioOutputUnitProperty_OutputChannelLayout.  Layout = tag=0x0, 0 channel descriptions [], err = 0
+2026-12-15 00:50:51.005 Df Practica[44728:1da93] [com.apple.coreaudio:aqme]              AQIONode.cpp:693   client <RemoteIOClient@0x106852800(@0x106852a18); output; [44728]> is NOT Now Playing eligible
+2026-12-15 00:50:51.005 Df Practica[44728:1da93] [com.apple.coreaudio:aurios]        RemoteIOServer.cpp:1872  rio@0x106852a18 spatialization disabled.  layout = tag=0x0, 0 channel descriptions [], format =  2 ch,      0 Hz, Int16, interleaved
+2026-12-15 00:50:51.005 Df Practica[44728:1da93] [com.apple.coreaudio:aqme]          RemoteIOServer.h:101   rio@0x106852800 Got output layout from io node or spatialized client: tag=0x0, 2 channel descriptions [l, D]
+2026-12-15 00:50:51.005 Df Practica[44728:1da93] [com.apple.coreaudio:aurios]        RemoteIOServer.cpp:1581  SetLoudnessFromLM(): ->
+2026-12-15 00:50:51.005 Df Practica[44728:1da93] [com.apple.coreaudio:aurios]        RemoteIOServer.cpp:1620  SetLoudnessFromLM(): is CoreAudioServices/LoudnessManager enabled? yes
+2026-12-15 00:50:51.005 Df Practica[44728:1da93] [com.apple.coreaudio:aurios]        RemoteIOServer.cpp:1623  SetLoudnessFromLM(): is CoreAudioServices/LoudnessManagerV2 enabled? yes
+2026-12-15 00:50:51.005 Df Practica[44728:1da93] [com.apple.coreaudio:aurios]        RemoteIOServer.cpp:1626  SetLoudnessFromLM(): is CoreAudioServices/lm-disable-hardware-check on? no
+2026-12-15 00:50:51.005 Df Practica[44728:1da93] [com.apple.coreaudio:aurios]        RemoteIOServer.cpp:1629  SetLoudnessFromLM(): is hardware supported? no
+2026-12-15 00:50:51.006 Df Practica[44728:1da93] [com.apple.coreaudio:aurios]        RemoteIOServer.cpp:1641  SetLoudnessFromLM(): hardware not supported, Loudness Manager disabled
+2026-12-15 00:50:51.006 Df Practica[44728:1da77] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1067  Created a new in process converter -> 0x600000c0b060, from  2 ch,      0 Hz, Int16, interleaved (actually:  2 ch,  44100 Hz, Int16, interleaved) to  2 ch,  44100 Hz, Float32, deinterleaved
+2026-12-15 00:50:51.006 Df Practica[44728:1da77] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1317  AudioConverter -> 0x600000c0b060: The in-process GetProperty call returned 1886547824 for property 1936876385 with size 4.
+2026-12-15 00:50:51.007 Df Practica[44728:1da77] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1317  AudioConverter -> 0x600000c0b060: The in-process GetProperty call returned 1886547824 for property 1936876401 with size 4.
+2026-12-15 00:50:51.007 Df Practica[44728:1da77] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1317  AudioConverter -> 0x600000c0b060: The in-process GetProperty call returned 1886547824 for property 1886546285 with size 8.
+2026-12-15 00:50:51.007 Df Practica[44728:1da96] [com.apple.coreaudio:AudioConverter] AudioConverter -> 0x600000c0b060: The in-process SetProperty call returned 1886547824 for property 1886547309 with size 4.
+2026-12-15 00:50:51.007 Df Practica[44728:1da77] [com.apple.coreaudio:aurioc]            AURemoteIO.cpp:1741  Stopping AURemoteIO(0x104035040)
+2026-12-15 00:50:51.055 A  Practica[44728:1da92] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-15 00:50:51.058 Df Practica[44728:1da9f] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-15 00:50:51.060 Df Practica[44728:1da9f] [com.apple.xpc:connection] [0x10480f6b0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-15 00:50:51.076 Df Practica[44728:1da93] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-15 00:50:51.076 Df Practica[44728:1da93] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-15 00:50:51.076 Df Practica[44728:1da93] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x600002113110>
+2026-12-15 00:50:51.077 Df Practica[44728:1da77] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2026-12-15 00:50:51.077 Df Practica[44728:1da93] [com.apple.runningboard:connection] Initializing connection
+2026-12-15 00:50:51.077 Df Practica[44728:1da93] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-15 00:50:51.077 Df Practica[44728:1dab1] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-15 00:50:51.077 Df Practica[44728:1dab1] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-15 00:50:51.078 Df Practica[44728:1dab1] [com.apple.xpc:connection] [0x10480f300] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-15 00:50:51.078 Df Practica[44728:1da77] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2026-12-15 00:50:51.078 Df Practica[44728:1da77] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2026-12-15 00:50:51.079 Df Practica[44728:1da77] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2026-12-15 00:50:51.079 A  Practica[44728:1da9f] (RunningBoardServices) didChangeInheritances
+2026-12-15 00:50:51.080 Df Practica[44728:1dab1] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-15 00:50:51.081 Df Practica[44728:1dab1] [com.apple.runningboard:connection] Identity resolved as app<com.guillem.practica((null))>
+2026-12-15 00:50:51.082 Df Practica[44728:1da93] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x600002113110>
+2026-12-15 00:50:51.082 Df Practica[44728:1da93] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x60000170b900>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 2105 (elapsed = 0).
+2026-12-15 00:50:51.083 Df Practica[44728:1da93] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2026-12-15 00:50:51.083 Df Practica[44728:1da77] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x600000213b80; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2026-12-15 00:50:51.083 Df Practica[44728:1da77] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x600003008bd0 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-12-15 00:50:51.084 Df Practica[44728:1da77] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x600003008bd0 com.apple.frontboard.systemappservices> sent handshake
+2026-12-15 00:50:51.084 Df Practica[44728:1da93] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2026-12-15 00:50:51.085 Df Practica[44728:1da93] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2026-12-15 00:50:51.086 Df Practica[44728:1da93] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2026-12-15 00:50:51.087 Df Practica[44728:1da93] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2026-12-15 00:50:51.088 Df Practica[44728:1da93] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2026-12-15 00:50:51.089 Df Practica[44728:1da77] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x600000221e60>
+2026-12-15 00:50:51.090 Df Practica[44728:1da93] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2026-12-15 00:50:51.092 Df Practica[44728:1da93] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2026-12-15 00:50:51.092 Df Practica[44728:1da93] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2026-12-15 00:50:51.093 Df Practica[44728:1da93] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2026-12-15 00:50:51.094 Df Practica[44728:1da93] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2026-12-15 00:50:51.095 Df Practica[44728:1da93] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2026-12-15 00:50:51.095 Df Practica[44728:1da93] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2026-12-15 00:50:51.096 Df Practica[44728:1da93] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2026-12-15 00:50:51.097 Df Practica[44728:1da93] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2026-12-15 00:50:51.098 Df Practica[44728:1da93] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2026-12-15 00:50:51.099 Df Practica[44728:1da77] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x103d08d00> for initial
+2026-12-15 00:50:51.099 Df Practica[44728:1da93] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2026-12-15 00:50:51.100 Df Practica[44728:1da77] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x103d08d00> for CADisplay KVO
+2026-12-15 00:50:51.100 Df Practica[44728:1da93] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2026-12-15 00:50:51.101 Df Practica[44728:1da93] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2026-12-15 00:50:51.101 Df Practica[44728:1da93] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2026-12-15 00:50:51.102 Df Practica[44728:1da93] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2026-12-15 00:50:51.103 Df Practica[44728:1da93] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2026-12-15 00:50:51.104 Df Practica[44728:1da93] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2026-12-15 00:50:51.105 Df Practica[44728:1da93] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2026-12-15 00:50:51.106 Df Practica[44728:1dab1] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-12-15 00:50:51.106 Df Practica[44728:1da77] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-15 00:50:51.107 Df Practica[44728:1da77] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-12-15 00:50:51.109 Df Practica[44728:1dab1] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-12-15 00:50:51.121 Df Practica[44728:1da77] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-15 00:50:51.122 Df Practica[44728:1da77] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-15 00:50:51.122 Df Practica[44728:1dab1] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2026-12-15 00:50:51.122 Df Practica[44728:1da77] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-15 00:50:51.122 Df Practica[44728:1da77] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-15 00:50:51.123 Df Practica[44728:1dab1] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2026-12-15 00:50:51.123 Df Practica[44728:1dab1] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-12-15 00:50:51.124 Df Practica[44728:1da77] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1024 -> 3072; animating application lifecycle event: 0
+2026-12-15 00:50:51.128 Df Practica[44728:1da77] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3072 -> 2048; animating application lifecycle event: 0
+2026-12-15 00:50:51.129 Df Practica[44728:1da77] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-15 00:50:51.129 Df Practica[44728:1da77] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-15 00:50:51.129 Df Practica[44728:1da77] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2026-12-15 00:50:51.194 Df Practica[44728:1da77] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-15 00:50:51.194 Df Practica[44728:1da77] [com.apple.xpc:connection] [0x103f15250] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-15 00:50:51.196 Df Practica[44728:1da93] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-12-15 00:50:51.198 Df Practica[44728:1da77] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 2048 -> 2080; animating application lifecycle event: 1
+2026-12-15 00:50:51.199 Df Practica[44728:1da77] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 2 -> 2, <UIWindowScene: 0x103f1ba30> (D48FC516-A09B-4513-8122-EE954B11FCD3)
+2026-12-15 00:50:51.200 Df Practica[44728:1da77] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x103f1ba30> (D48FC516-A09B-4513-8122-EE954B11FCD3)
+2026-12-15 00:50:51.200 Df Practica[44728:1da77] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x600002915960>; with scene: <UIWindowScene: 0x103f1ba30>
+2026-12-15 00:50:51.201 Df Practica[44728:1da77] [com.apple.BacklightServices:scenes] 0x600000c2f540 setDelegate:<0x600000c2f690 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:com.guillem.practica-default
+2026-12-15 00:50:51.201 Df Practica[44728:1da77] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x103f1ba30> (D48FC516-A09B-4513-8122-EE954B11FCD3)
+2026-12-15 00:50:51.202 Df Practica[44728:1da77] [com.apple.UIKit:EventDeferring] [0x600002915ab0] Initialized with scene: <UIWindowScene: 0x103f1ba30>; behavior: <_UIEventDeferringBehavior_iOS: 0x60000022bc40>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-15 00:50:51.205 Df Practica[44728:1da77] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002601560; process scope; status: target> was:none
+2026-12-15 00:50:51.205 Df Practica[44728:1da77] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-15 00:50:51.205 Df Practica[44728:1da93] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2026-12-15 00:50:51.205 Df Practica[44728:1da77] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x103f1ba30; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.guillem.practica-default
+2026-12-15 00:50:51.206 Df Practica[44728:1da77] [com.apple.UIKit:EventDeferring] [0x600002915ab0] Scene target of event deferring environments did update: scene: 0x103f1ba30; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-15 00:50:51.206 Df Practica[44728:1da77] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x103f1ba30; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.guillem.practica-default
+2026-12-15 00:50:51.206 Df Practica[44728:1da77] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x600000c21fb0: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2026-12-15 00:50:51.206 Df Practica[44728:1da77] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-12-15 00:50:51.206 Df Practica[44728:1da77] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x103f1ba30; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x103f1ba30: Window scene became target of keyboard environment
+2026-12-15 00:50:51.207 Df Practica[44728:1da77] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x103f1ba30> (D48FC516-A09B-4513-8122-EE954B11FCD3)
+2026-12-15 00:50:51.207 Df Practica[44728:1da77] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x103f1ba30> (D48FC516-A09B-4513-8122-EE954B11FCD3)
+2026-12-15 00:50:51.210 Df Practica[44728:1da77] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x103f1ba30> (D48FC516-A09B-4513-8122-EE954B11FCD3)
+2026-12-15 00:50:51.316 Df Practica[44728:1da77] [com.apple.UIKit:Orientation] <UIWindowScene: 0x103f1ba30> (D48FC516-A09B-4513-8122-EE954B11FCD3) Scene updated orientation preferences: none -> ( Pu )
+2026-12-15 00:50:51.323 Df Practica[44728:1da77] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2026-12-15 00:50:51.323 Df Practica[44728:1da77] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x103f1ba30: Window became key in scene: UIWindow: 0x103d196c0; contextId: 0xA5B55996: reason: UIWindowScene: 0x103f1ba30: Window requested to become key in scene: 0x103d196c0
+2026-12-15 00:50:51.323 Df Practica[44728:1da77] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x103f1ba30; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x103d196c0; reason: UIWindowScene: 0x103f1ba30: Window requested to become key in scene: 0x103d196c0
+2026-12-15 00:50:51.323 Df Practica[44728:1da77] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x103d196c0; contextId: 0xA5B55996; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.guillem.practica-default
+2026-12-15 00:50:51.323 Df Practica[44728:1da77] [com.apple.UIKit:EventDeferring] [0x600002915ab0] Begin local event deferring requested for token: 0x600002603d80; environments: 1; reason: UIWindowScene: 0x103f1ba30: Begin event deferring in keyboardFocus for window: 0x103d196c0
+2026-12-15 00:50:51.327 Df Practica[44728:1da77] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x103f1ba30> (D48FC516-A09B-4513-8122-EE954B11FCD3)
+2026-12-15 00:50:51.328 Df Practica[44728:1dab1] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002601560; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.guillem.practica-default; status: ancestor> was:target
+2026-12-15 00:50:51.329 Df Practica[44728:1da77] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.guillem.practica-default  persistentID: D48FC516-A09B-4513-8122-EE954B11FCD3
+2026-12-15 00:50:51.330 Df Practica[44728:1da77] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 2080
+2026-12-15 00:50:51.330 Df Practica[44728:1da77] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-15 00:50:51.330 Df Practica[44728:1da77] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-15 00:50:51.331 Df Practica[44728:1da77] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-15 00:50:51.331 Df Practica[44728:1da9f] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-15 00:50:51.332 Df Practica[44728:1da9f] [com.apple.xpc:session] [0x600002115220] Session created.
+2026-12-15 00:50:51.332 Df Practica[44728:1da9f] [com.apple.xpc:session] [0x600002115220] Session created from connection [0x10480f1b0]
+2026-12-15 00:50:51.332 Df Practica[44728:1da9f] [com.apple.xpc:connection] [0x10480f1b0] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-15 00:50:51.332 Df Practica[44728:1da9f] [com.apple.xpc:session] [0x600002115220] Session activated
+2026-12-15 00:50:51.333 Df Practica[44728:1da77] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x103f1ba30> (D48FC516-A09B-4513-8122-EE954B11FCD3)
+2026-12-15 00:50:51.343 A  Practica[44728:1da77] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-15 00:50:51.728 Df Practica[44728:1da93] [com.apple.xpc:connection] [0x10481ce60] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-15 00:50:52.112 Df Practica[44728:1da93] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-15 00:50:52.112 Df Practica[44728:1da93] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x60000170b900>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 2105 (elapsed = 1), _expireHandler: (null)
+2026-12-15 00:50:52.113 Df Practica[44728:1da93] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x600002113110> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x60000170b900>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 2105 (elapsed = 1))
+2026-12-15 00:50:52.113 Df Practica[44728:1da93] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x600002113110> for task identifier: 1
+2026-12-15 00:50:52.217 A  Practica[44728:1dab1] (RunningBoardServices) didChangeInheritances
+2026-12-15 00:50:52.476 Df Practica[44728:1da77] [PrototypeTools:domain] Not observing PTDefaults on customer install.
+2026-12-15 00:50:53.472 Df Practica[44728:1da77] [com.apple.xpc:connection] [0x103f7d600] activating connection: mach=true listener=false peer=false name=com.apple.IOSurface.Remote
+2026-12-15 00:50:53.503 Df Practica[44728:1da77] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [1ABAB558-D193-4D63-AAC4-B3221C5E1001] (reporting strategy default)>
+2026-12-15 00:50:53.503 Df Practica[44728:1da77] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [4450E906-120E-46F8-80F8-FBE1C8C93728] (reporting strategy default)>
+2026-12-15 00:50:53.503 Df Practica[44728:1da77] [com.apple.network:activity] Set activity <nw_activity 50:1 [1ABAB558-D193-4D63-AAC4-B3221C5E1001] (reporting strategy default)> as the global parent
+2026-12-15 00:50:53.504 A  Practica[44728:1dab1] (RunningBoardServices) didChangeInheritances
+2026-12-15 00:50:53.509 Df Practica[44728:1da77] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-15 00:50:53.510 Df Practica[44728:1da77] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.guillem.practica-default  persistentID: D48FC516-A09B-4513-8122-EE954B11FCD3
+2026-12-15 00:50:53.513 A  Practica[44728:1da9f] (RunningBoardServices) didChangeInheritances
+2026-12-15 00:50:53.513 Df Practica[44728:1da77] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x103f1ba30> (D48FC516-A09B-4513-8122-EE954B11FCD3)
+2026-12-15 00:50:53.526 A  Practica[44728:1da9f] (StoreKit) StoreKit/TransactionQuery
+2026-12-15 00:50:53.528 Df Practica[44728:1da9f] [com.apple.xpc:connection] [0x103c14e40] activating connection: mach=true listener=false peer=false name=com.apple.storekitd
+2026-12-15 00:50:53.529 Df Practica[44728:1da9f] [com.apple.xpc:connection] [0x103f252e0] activating connection: mach=true listener=false peer=false name=com.apple.storekitd
+2026-12-15 00:50:53.540 Df Practica[44728:1da77] [com.apple.UIKit:EventDeferring] [0x600002915ab0] Scene target of event deferring environments did update: scene: 0x103f1ba30; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-15 00:50:53.540 Df Practica[44728:1da77] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x103f1ba30; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.guillem.practica-default
+2026-12-15 00:50:53.543 Df Practica[44728:1da77] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-15 00:50:53.544 Df Practica[44728:1dab1] [com.apple.UserNotifications:Connections] [com.guillem.practica] Creating a user notification center
+2026-12-15 00:50:53.545 Df Practica[44728:1dab1] [com.apple.UserNotifications:Connections] [com.guillem.practica] Getting pending notification requests (async)
+2026-12-15 00:50:53.547 Df Practica[44728:1dab1] [com.apple.xpc:connection] [0x103c23330] activating connection: mach=true listener=false peer=false name=com.apple.usernotifications.listener
+2026-12-15 00:50:53.548 Df Practica[44728:1da9f] [com.apple.storekit:Default] [Default] Finished iterating transaction batches
+2026-12-15 00:50:53.549 Df Practica[44728:1dab1] [com.apple.xpc:connection] [0x103c14e40] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-15 00:50:53.550 Df Practica[44728:1dab1] [com.apple.storekit:Default] AAFService connection invalidated
+2026-12-15 00:50:53.558 Df Practica[44728:1da92] [com.apple.UserNotifications:Connections] [com.guillem.practica] Got 0 pending notification [ hasCompletionHandler: 1 ]
+2026-12-15 00:50:53.558 Df Practica[44728:1da92] [com.apple.UserNotifications:Connections] [com.guillem.practica] Removing 0 pending notification requests with identifiers (
+)
+2026-12-15 00:50:53.570 Df Practica[44728:1da77] [com.apple.FrontBoard:SceneExtension] Realizing settings extension SBUISecureRenderingSettingsExtension on FBSSceneSettings
+2026-12-15 00:50:53.574 Df Practica[44728:1da77] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x103f1ba30> (D48FC516-A09B-4513-8122-EE954B11FCD3)
+2026-12-15 00:50:53.575 Df Practica[44728:1da77] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x103f1ba30> (D48FC516-A09B-4513-8122-EE954B11FCD3)
+2026-12-15 00:50:53.615 A  Practica[44728:1da92] (RunningBoardServices) didChangeInheritances
+2026-12-15 00:50:53.673 Df Practica[44728:1da77] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.guillem.practica-default  persistentID: D48FC516-A09B-4513-8122-EE954B11FCD3
+2026-12-15 00:50:53.680 Df Practica[44728:1da77] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-15 00:50:53.681 Df Practica[44728:1da77] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-15 00:50:53.687 Df Practica[44728:1da77] [com.apple.runningboard:connection] Creating side-channel connection to com.apple.runningboard
+2026-12-15 00:50:53.688 Df Practica[44728:1da77] [com.apple.xpc:connection] [0x103f43a50] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-15 00:50:53.691 Df Practica[44728:1da77] [com.apple.runningboard:process] Hit the server for a process handle 178a7f8c0000aeb8 that resolved to: [app<com.guillem.practica((null))>:44728]
+2026-12-15 00:50:53.715 Df Practica[44728:1da77] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-15 00:50:53.720 A  Practica[44728:1dab1] (StoreKit) StoreKit/Products_SK2
+2026-12-15 00:50:53.722 Df Practica[44728:1dab1] [com.apple.xpc:connection] [0x104820ed0] activating connection: mach=true listener=false peer=false name=com.apple.storekitd
+2026-12-15 00:50:53.752 Df Practica[44728:1da77] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-15 00:50:53.754 Df Practica[44728:1da77] [com.apple.xpc:connection] [0x104831420] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-15 00:50:54.002 Df Practica[44728:1da92] [com.apple.xpc:connection] [0x104820ed0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-15 00:50:54.002 Df Practica[44728:1da92] [com.apple.storekit:Default] AAFService connection invalidated
+2026-12-15 00:50:54.281 Df Practica[44728:1da9f] [com.apple.UserNotifications:Connections] [com.guillem.practica] Getting pending notification requests (async)
+2026-12-15 00:50:54.282 Df Practica[44728:1da9f] [com.apple.UserNotifications:Connections] [com.guillem.practica] Got 0 pending notification [ hasCompletionHandler: 1 ]
+2026-12-15 00:50:54.283 Df Practica[44728:1da9f] [com.apple.UserNotifications:Connections] [com.guillem.practica] Removing 0 pending notification requests with identifiers (
+)
+2026-12-15 00:50:54.410 Df Practica[44728:1da77] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-15 00:50:54.412 Df Practica[44728:1da77] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-15 00:50:54.467 Df Practica[44728:1da77] [com.apple.network:activity] <nw_activity 50:1 [1ABAB558-D193-4D63-AAC4-B3221C5E1001] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 6208ms
+2026-12-15 00:50:54.467 Df Practica[44728:1da77] [com.apple.network:activity] <nw_activity 50:2 [4450E906-120E-46F8-80F8-FBE1C8C93728] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 6208ms
+2026-12-15 00:50:54.467 Df Practica[44728:1da77] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [1ABAB558-D193-4D63-AAC4-B3221C5E1001] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-15 00:50:54.467 Df Practica[44728:1da77] [com.apple.network:activity] Unset the global parent activity

@@ -119,7 +119,7 @@ struct HandStage: View {
         }
         // Nombre de los do, en la parte de arriba para que la mano no los tape
         for midi in l.keys where midi % 12 == 0 {
-            context.draw(Text(midi == 60 ? "do\ncentral" : "do").font(.system(size: 7.5, weight: .bold)).foregroundColor(Color(white: 0.45)),
+            context.draw(Text(midi == 60 ? "do\n●" : "do").font(.system(size: 7.5, weight: .bold)).foregroundColor(Color(white: 0.45)),
                          at: CGPoint(x: l.rect(midi).midX - l.white * 0.12, y: l.rain + 10))
         }
         // Lo que hay que tocar ahora

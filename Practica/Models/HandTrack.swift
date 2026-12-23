@@ -198,6 +198,13 @@ struct HandTrack {
                 x[i] += (next.x[i] - x[i]) * u
                 black[i] += (next.black[i] - black[i]) * u
             }
+            // Los dedos no se cruzan entre ellos: el que va delante espera al que aún toca
+            let d = Double(hand.direction)
+            if d * (next.x.reduce(0, +) - step.x.reduce(0, +)) > 0 {
+                for i in [3, 2, 1] { x[i] = d * min(d * x[i], d * x[i + 1] - 0.5) }
+            } else {
+                for i in [2, 3, 4] { x[i] = d * max(d * x[i], d * x[i - 1] + 0.5) }
+            }
         }
         return Frame(x: x, black: black, down: down)
     }

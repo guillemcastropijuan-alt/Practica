@@ -3,21 +3,19 @@ import SwiftUI
 /// Colores de cada mano (fijos: el teclado siempre es claro)
 struct HandInk {
     let base: Color
-    let skin: Color
     let edge: Color
-    let tip: Color
     let deep: Color
     let key: Color
+    let cuff: Color
 
     private init(_ r: Double, _ g: Double, _ b: Double) {
         func tint(_ k: Double) -> Color { Color(red: 1 - (1 - r) * k, green: 1 - (1 - g) * k, blue: 1 - (1 - b) * k) }
         func shade(_ k: Double) -> Color { Color(red: r * k, green: g * k, blue: b * k) }
         base = tint(1)
-        skin = tint(0.38)
         edge = shade(0.75)
-        tip = tint(0.68)
         deep = shade(0.8)
         key = tint(0.4)
+        cuff = tint(0.7)
     }
 
     private static let right = HandInk(0.498, 0.467, 0.867)
@@ -132,73 +130,18 @@ struct HandStage: View {
     }
 
     private func drawHand(_ track: HandTrack, _ l: StageLayout, in parent: GraphicsContext) {
-        let ink = HandInk.of(track.hand)
         let frame = track.frame(at: beat)
-        let d: CGFloat = track.hand == .right ? 1 : -1
-        let w = l.white
-        let wide = max(9, min(20, w * 0.64))
-        let knuckles = l.rain + l.keyHeight + 0.35 * w
-        let xs = frame.x.map { l.x($0) }
-        let cx = (xs[1] + xs[2] + xs[3] + xs[4]) / 4
-        func point(_ dx: CGFloat, _ dy: CGFloat) -> CGPoint { CGPoint(x: cx + d * dx * w, y: knuckles + dy * w) }
-
-        let onWhite: [CGFloat] = [0.83, 0.70, 0.66, 0.69, 0.76]
+        let onWhite: [CGFloat] = [0.86, 0.70, 0.65, 0.69, 0.78]
         let onBlack: [CGFloat] = [0.56, 0.50, 0.47, 0.49, 0.53]
-        let tips: [CGPoint] = (0..<5).map { i in
+        var tips: [CGPoint] = []
+        for i in 0..<5 {
             let depth = onWhite[i] + (onBlack[i] - onWhite[i]) * CGFloat(frame.black[i])
-            return CGPoint(x: xs[i], y: l.rain + l.keyHeight * depth + (frame.down.contains(i + 1) ? 2 : 0))
+            let press: CGFloat = frame.down.contains(i + 1) ? 2 : 0
+            tips.append(CGPoint(x: l.x(frame.x[i]), y: l.rain + l.keyHeight * depth + press))
         }
-        let roots = [point(-1.75, 1.9), point(-1.25, 0.1), point(-0.42, -0.08), point(0.42, 0.02), point(1.2, 0.3)]
-
-        func finger(_ i: Int) -> Path {
-            let a = roots[i], b = tips[i]
-            let mid = i == 0
-                ? CGPoint(x: (a.x + b.x) / 2 - d * 0.55 * w, y: (a.y + b.y) / 2 + 0.1 * w)
-                : CGPoint(x: a.x * 0.45 + b.x * 0.55, y: (a.y + b.y) / 2)
-            var path = Path()
-            path.move(to: a)
-            path.addCurve(to: b, control1: CGPoint(x: a.x + (mid.x - a.x) * 0.7, y: a.y + (mid.y - a.y) * 0.7),
-                          control2: CGPoint(x: mid.x + (b.x - mid.x) * 0.3, y: mid.y + (b.y - mid.y) * 0.3))
-            return path
-        }
-
-        let bottom = l.size.height + 20
-        let left = CGPoint(x: roots[1].x - d * 0.38 * w, y: knuckles + 0.1 * w)
-        let right = CGPoint(x: roots[4].x + d * 0.38 * w, y: knuckles + 0.35 * w)
-        var palm = Path()
-        palm.move(to: left)
-        palm.addCurve(to: right, control1: CGPoint(x: left.x + d * 0.4 * w, y: knuckles - 0.35 * w),
-                      control2: CGPoint(x: right.x - d * 0.6 * w, y: knuckles - 0.35 * w))
-        palm.addCurve(to: CGPoint(x: cx + d * 1.05 * w, y: bottom),
-                      control1: CGPoint(x: right.x + d * 0.25 * w, y: knuckles + 2 * w), control2: point(1.15, 2.8))
-        palm.addLine(to: CGPoint(x: cx - d * 1.15 * w, y: bottom))
-        palm.addCurve(to: point(-1.95, 1.7), control1: point(-1.2, 3.2), control2: point(-2.2, 2.6))
-        palm.addCurve(to: left, control1: point(-1.8, 1), control2: CGPoint(x: left.x - d * 0.1 * w, y: knuckles + 0.9 * w))
-        palm.closeSubpath()
-
-        func style(_ width: CGFloat) -> StrokeStyle { StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round) }
-        func number(_ i: Int, _ context: GraphicsContext) {
-            let on = frame.down.contains(i + 1)
-            let r = wide * 0.5
-            let circle = Path(ellipseIn: CGRect(x: tips[i].x - r, y: tips[i].y - r, width: 2 * r, height: 2 * r))
-            context.fill(circle, with: .color(on ? ink.base : ink.tip))
-            if on { context.stroke(circle, with: .color(.white), lineWidth: 1.6) }
-            context.draw(Text("\(i + 1)").font(.system(size: wide * 0.72, weight: .heavy, design: .rounded)).foregroundColor(.white), at: tips[i])
-        }
-
-        var context = parent
-        context.opacity = 0.93
-        context.drawLayer { layer in
-            // El pulgar va debajo: así se ve cómo pasa por debajo de la mano
-            layer.stroke(finger(0), with: .color(ink.edge), style: style(wide * 1.15 + 2.4))
-            layer.stroke(finger(0), with: .color(ink.skin), style: style(wide * 1.15))
-            number(0, layer)
-            for i in 1..<5 { layer.stroke(finger(i), with: .color(ink.edge), style: style(wide + 2.4)) }
-            layer.stroke(palm, with: .color(ink.edge), style: style(2.4))
-            for i in 1..<5 { layer.stroke(finger(i), with: .color(ink.skin), style: style(wide)) }
-            layer.fill(palm, with: .color(ink.skin))
-            for i in 1..<5 { number(i, layer) }
-        }
+        let drawing = HandDrawing(tips: tips, right: track.hand == .right, scale: min(l.white, 30),
+                                  keysBottom: l.rain + l.keyHeight, height: l.size.height)
+        drawing.draw(in: parent, ink: HandInk.of(track.hand), down: frame.down)
     }
 }
 

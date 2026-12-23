@@ -39,6 +39,30 @@ struct HomeView: View {
 
                     DailyPlanCard { showStart = true }
 
+                    if Calendar.current.component(.month, from: Date()) == 12 {
+                        NavigationLink {
+                            SongsView()
+                        } label: {
+                            HStack(spacing: 14) {
+                                Image(systemName: "snowflake")
+                                    .font(.system(size: 22, weight: .bold))
+                                    .foregroundStyle(.white)
+                                    .frame(width: 52, height: 52)
+                                    .background(Color.red.opacity(0.8), in: Circle())
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text("Toca villancicos").font(.headline).foregroundStyle(Theme.purpleDark)
+                                    Text("Jingle Bells y Noche de paz, con las dos manos")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+                            }
+                            .softCard()
+                        }
+                        .buttonStyle(.plain)
+                    }
+
                     TutorCard()
 
                     NavigationLink {
@@ -110,6 +134,12 @@ struct HomeView: View {
                         TutorView(demoQuestion: "¿Cómo paso el pulgar en la escala?")
                     case "tutor-fuera":
                         TutorView(demoQuestion: "Hazme los deberes de matemáticas")
+                    case "cancion":
+                        NavigationStack { SongView(song: Songs.all[0]) }
+                    case "tocar":
+                        if let item = LibraryCatalog.piece("bach-minueto-sol") {
+                            NavigationStack { PlayAlongView(item: item) }
+                        }
                     case "componer":
                         NavigationStack { ComposeStudioView(composition: DemoExercise.composition) }
                     case "entrenador":
@@ -641,7 +671,7 @@ struct FoundationPathCard: View {
 /// Para las capturas: abrir un ejercicio directamente
 enum DemoExercise {
     static var screen: String? {
-        ["guia", "guia-derecha", "manos", "tutor", "tutor-fuera", "entrenador", "tour", "componer"].contains(DemoData.requestedScreen ?? "") ? DemoData.requestedScreen : nil
+        ["guia", "guia-derecha", "manos", "tutor", "tutor-fuera", "entrenador", "tour", "componer", "cancion", "tocar"].contains(DemoData.requestedScreen ?? "") ? DemoData.requestedScreen : nil
     }
 
     static var composition: Composition {

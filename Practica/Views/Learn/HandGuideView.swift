@@ -22,8 +22,15 @@ final class HandGuidePlayer {
     var beat: Double = 0
     private(set) var playing = false
     var speed: Double = 0.6
-    var filter: HandFilter = .both
+    var filter: HandFilter = .both {
+        didSet {
+            cachedGroups = nil
+            if waitMode { setWaitMode(true) }
+        }
+    }
     var loop = false
+    /// La app toca la mano que no estás practicando
+    var accompany = true
 
     // Modo espera: la animación se para en cada nota hasta que la tocas
     private(set) var waitMode = false
@@ -33,6 +40,7 @@ final class HandGuidePlayer {
     private(set) var wrongKey: Int? = nil
     private(set) var waitFinished = false
 
+    @ObservationIgnored private var cachedGroups: [Double]?
     @ObservationIgnored private var timer: Timer?
     @ObservationIgnored private var lastTick = Date()
     @ObservationIgnored private var nextIndex = 0
@@ -76,7 +84,7 @@ final class HandGuidePlayer {
             return
         }
         beat = next
-        for note in clip.notes where note.beat == next && filter.allows(note.hand) {
+        for note in clip.notes where note.beat == next && audible(note) {
             sound(note)
         }
         nextIndex = clip.notes.firstIndex { $0.beat > next } ?? clip.notes.count
@@ -87,7 +95,27 @@ final class HandGuidePlayer {
 
     /// Momentos (tiempos) con alguna nota de las manos visibles
     var groupBeats: [Double] {
-        Array(Set(clip.notes.filter { filter.allows($0.hand) }.map(\.beat))).sorted()
+        if let cachedGroups { return cachedGroups }
+        let groups = Array(Set(clip.notes.filter { filter.allows($0.hand) }.map(\.beat))).sorted()
+        cachedGroups = groups
+        return groups
+    }
+
+    /// ¿Suena esta nota? Las de tu mano siempre; las de la otra, si la app acompaña
+    private func audible(_ note: HandNote) -> Bool {
+        filter.allows(note.hand) || accompany
+    }
+
+    /// En modo espera: la otra mano suena sola entre tu nota y la siguiente
+    private func accompanyBetween(_ from: Double, _ to: Double) {
+        guard accompany, filter != .both else { return }
+        let others = clip.notes.filter { !filter.allows($0.hand) && $0.beat >= from && $0.beat < to }
+        for note in others {
+            let delay = max(0, (note.beat - from) * 60 / bpm)
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+                MainActor.assumeIsolated { self.sound(note) }
+            }
+        }
     }
 
     /// Teclas que hay que tocar ahora
@@ -131,7 +159,10 @@ final class HandGuidePlayer {
         // Grupo completo: se ve la mano tocando y suena
         let group = targets
         if fromScreen { group.forEach(sound) }
-        beat = groupBeats[waitIndex] + 0.001
+        let here = groupBeats[waitIndex]
+        let after = waitIndex + 1 < groupBeats.count ? groupBeats[waitIndex + 1] : clip.length
+        accompanyBetween(here, after)
+        beat = here + 0.001
         found = []
         let next = waitIndex + 1
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
@@ -154,7 +185,7 @@ final class HandGuidePlayer {
         beat += dt * bpm / 60
         while nextIndex < clip.notes.count && clip.notes[nextIndex].beat <= beat {
             let note = clip.notes[nextIndex]
-            if filter.allows(note.hand) { sound(note) }
+            if audible(note) { sound(note) }
             nextIndex += 1
         }
         if beat >= clip.length + 0.4 {
@@ -168,7 +199,8 @@ final class HandGuidePlayer {
     }
 
     private func sound(_ note: HandNote) {
-        NotePlayer.shared.play(note.midi, velocity: note.hand == .left ? 70 : 85,
+        let mine = filter.allows(note.hand)
+        NotePlayer.shared.play(note.midi, velocity: mine ? (note.hand == .left ? 72 : 88) : 55,
                                duration: max(0.15, note.duration * 60 / bpm * 0.95))
     }
 }
@@ -215,6 +247,8 @@ struct HandStage: View {
     /// Modo espera: teclas que tocan ahora (parpadean) y la última equivocada
     var targets: [HandNote] = []
     var wrongKey: Int? = nil
+    /// Dibujar las manos (en las piezas completas no hay digitación, solo se ven las teclas)
+    var showHands: Bool = true
     var onTap: ((Int) -> Void)? = nil
 
     private var handArea: CGFloat { height * 0.36 }
@@ -227,7 +261,7 @@ struct HandStage: View {
             ZStack(alignment: .topLeading) {
                 keyboard(layout, pressed: sounding)
                 ForEach([Hand.left, Hand.right], id: \.self) { hand in
-                    if filter.allows(hand), let pose = pose(hand) {
+                    if showHands, filter.allows(hand), let pose = pose(hand) {
                         handShape(hand, pose: pose, pressed: sounding.filter { $0.hand == hand }, layout: layout)
                             .allowsHitTesting(false)
                             .opacity(targets.isEmpty ? 1 : 0.75)
@@ -364,10 +398,14 @@ struct HandGuideView: View {
     @State private var player: HandGuidePlayer
     @State private var listening = false
 
-    init(clip: HandClip, height: CGFloat = 230) {
+    private let showHands: Bool
+
+    init(clip: HandClip, height: CGFloat = 230, showHands: Bool = true, filter: HandFilter = .both) {
         self.clip = clip
         self.height = height
+        self.showHands = showHands
         let player = HandGuidePlayer(clip: clip)
+        player.filter = filter
         #if DEBUG
         // En las capturas, enseñar la mano a media animación
         if DemoData.requestedScreen != nil { player.beat = min(clip.length * 0.3, 2.3) }
@@ -405,8 +443,8 @@ struct HandGuideView: View {
                 }
             }
 
-            HandStage(clip: clip, beat: player.beat, filter: player.filter, height: height,
-                      targets: player.targets, wrongKey: player.wrongKey) { midi in
+            HandStage(clip: clip, beat: player.beat, filter: player.accompany ? .both : player.filter, height: height,
+                      targets: player.targets, wrongKey: player.wrongKey, showHands: showHands) { midi in
                 player.input(midi, fromScreen: true)
             }
 
@@ -470,6 +508,9 @@ struct HandGuideView: View {
                         Text("Normal").tag(1.0)
                     }
                     Toggle("Repetir", isOn: $player.loop)
+                    if clip.hands.count > 1 {
+                        Toggle("La app toca la otra mano", isOn: $player.accompany)
+                    }
                 } label: {
                     Image(systemName: "tortoise.fill").frame(width: 40, height: 40)
                 }
@@ -541,7 +582,9 @@ struct HandGuideView: View {
         let notes = lastPressed
         guard !notes.isEmpty else { return "Pulsa ▶︎ o «Nota a nota». Los números son los dedos (1 = pulgar)." }
         return notes.sorted { $0.midi < $1.midi }.map {
-            "\($0.hand == .right ? "D" : "I") dedo \($0.finger) → \(ExerciseViewNames.name($0.midi))"
+            showHands
+                ? "\($0.hand == .right ? "D" : "I") dedo \($0.finger) → \(ExerciseViewNames.name($0.midi))"
+                : "\($0.hand == .right ? "Derecha" : "Izquierda"): \(ExerciseViewNames.name($0.midi))"
         }.joined(separator: " · ")
     }
 }

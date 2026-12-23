@@ -54,7 +54,7 @@ jobs:
             xcrun simctl io "$DEVICE" screenshot "capturas/$2.png"
           }
           xcrun simctl ui "$DEVICE" appearance light
-          for s in componer today guia guia-derecha manos tutor tutor-fuera entrenador tour stats learn; do shoot "$s" "$s"; done
+          for s in tocar cancion componer today guia guia-derecha manos tutor tutor-fuera entrenador tour stats learn; do shoot "$s" "$s"; done
           xcrun simctl ui "$DEVICE" appearance dark
           shoot guia guia-oscuro
           shoot foundations foundations-oscuro

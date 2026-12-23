@@ -19,6 +19,11 @@ struct LibraryView: View {
                 } label: {
                     ComposeBanner()
                 }
+                NavigationLink {
+                    SongsView()
+                } label: {
+                    SongsBanner()
+                }
             }
             Section {
                 ForEach(Foundations.all) { lesson in
@@ -194,6 +199,29 @@ struct LessonView: View {
                     ForEach(item.focus, id: \.self) { TagChip(text: $0) }
                 }
                 .padding(.vertical, 2)
+            }
+
+            if item.hasAudio {
+                Section {
+                    NavigationLink {
+                        PlayAlongView(item: item)
+                    } label: {
+                        HStack(spacing: 14) {
+                            Image(systemName: "pianokeys.inverse")
+                                .font(.title2)
+                                .foregroundStyle(.white)
+                                .frame(width: 50, height: 50)
+                                .background(Theme.green, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text("Tócala con la app").font(.headline)
+                                Text("Te marca cada nota y te espera. Tú haces una mano y la app la otra")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        .padding(.vertical, 4)
+                    }
+                }
             }
 
             if let guide = PieceGuides.guide(for: item.id) {
@@ -522,6 +550,27 @@ struct ComposeBanner: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text("Componer").font(.headline)
                 Text("Crea tu propia música: acordes, melodía y consejos del profe")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 4)
+    }
+}
+
+/// Entrada a las canciones populares
+struct SongsBanner: View {
+    var body: some View {
+        HStack(spacing: 14) {
+            Image(systemName: "music.mic")
+                .font(.title2.weight(.bold))
+                .foregroundStyle(.white)
+                .frame(width: 54, height: 54)
+                .background(LinearGradient(colors: [Theme.green, Theme.purple], startPoint: .topLeading, endPoint: .bottomTrailing),
+                            in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Canciones").font(.headline)
+                Text("Villancicos y clásicos con las dos manos: Jingle Bells, Noche de paz, Cumpleaños feliz…")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

@@ -64,7 +64,7 @@ struct HandClip: Hashable {
         return HandClip(title: title, bpm: bpm, notes: first, tips: [])
     }
 
-    private init(title: String, bpm: Double, notes: [HandNote], tips: [ClipTip]) {
+    init(title: String, bpm: Double, notes: [HandNote], tips: [ClipTip]) {
         self.title = title
         self.bpm = bpm
         self.notes = notes

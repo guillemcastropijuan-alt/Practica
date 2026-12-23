@@ -120,10 +120,10 @@ struct HomeView: View {
             .fullScreenCover(isPresented: .constant(DemoExercise.screen != nil)) {
                 Group {
                     switch DemoExercise.screen {
-                    case "guia", "guia-derecha":
+                    case "guia", "guia-derecha", "postura":
                         if let item = LibraryCatalog.piece("bach-minueto-sol"), let guide = PieceGuides.guide(for: item.id) {
                             NavigationStack {
-                                PieceGuideView(item: item, guide: guide, startPage: DemoExercise.screen == "guia" ? 4 : 2)
+                                PieceGuideView(item: item, guide: guide, startPage: DemoExercise.screen == "guia" ? 4 : DemoExercise.screen == "postura" ? 1 : 2)
                             }
                         }
                     case "manos":
@@ -137,7 +137,7 @@ struct HomeView: View {
                     case "cancion":
                         NavigationStack { SongView(song: Songs.all[0]) }
                     case "tocar":
-                        if let item = LibraryCatalog.piece("bach-minueto-sol") {
+                        if let item = LibraryCatalog.piece("beethoven-para-elisa") {
                             NavigationStack { PlayAlongView(item: item) }
                         }
                     case "componer":
@@ -676,7 +676,7 @@ struct FoundationPathCard: View {
 /// Para las capturas: abrir un ejercicio directamente
 enum DemoExercise {
     static var screen: String? {
-        ["guia", "guia-derecha", "manos", "tutor", "tutor-fuera", "entrenador", "tour", "componer", "cancion", "tocar"].contains(DemoData.requestedScreen ?? "") ? DemoData.requestedScreen : nil
+        ["guia", "guia-derecha", "manos", "tutor", "tutor-fuera", "entrenador", "tour", "componer", "cancion", "tocar", "postura"].contains(DemoData.requestedScreen ?? "") ? DemoData.requestedScreen : nil
     }
 
     static var composition: Composition {

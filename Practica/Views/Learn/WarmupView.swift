@@ -55,7 +55,7 @@ struct WarmupView: View {
                             .buttonStyle(.plain)
                         }
                         Text(ex.text).font(.subheadline)
-                        HandGuideView(clip: ex.clip, height: 190)
+                        HandGuideView(clip: ex.clip)
                     }
                 }
                 if done.count == Warmup.exercises.count {

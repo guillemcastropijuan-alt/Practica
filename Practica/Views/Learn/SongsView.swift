@@ -62,7 +62,7 @@ struct SongView: View {
                       systemImage: "hand.tap.fill")
                     .font(.subheadline)
                     .foregroundStyle(Theme.purple)
-                HandGuideView(clip: song.clip, height: 220, filter: .right)
+                HandGuideView(clip: song.clip, filter: .right)
                 VStack(alignment: .leading, spacing: 10) {
                     Label("Trucos", systemImage: "lightbulb.fill").font(.headline).foregroundStyle(Theme.purpleDark)
                     ForEach(song.tips, id: \.self) { tip in

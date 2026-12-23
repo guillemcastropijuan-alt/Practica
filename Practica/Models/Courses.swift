@@ -72,7 +72,7 @@ enum Courses {
                           visual: .hands(HandClips.fiveLeft)),
                 IntroPage(title: "La postura",
                           text: "Siéntate a una distancia en la que los codos queden un poco por delante del cuerpo. Mano redondeada, como si sujetaras una naranja, y los dedos tocan con la yema. Hombros sueltos: si notas tensión, para y sacude las manos.",
-                          visual: .none),
+                          visual: .posture),
             ],
             exercise: .quiz([
                 q("¿Qué número es el pulgar?", ["1", "3", "5"], 0),

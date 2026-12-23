@@ -38,7 +38,8 @@ enum PieceGuides {
             pieceID: id, key: key, meter: meter, character: character,
             steps: [
                 GuideStep(title: "Coloca las manos", text: position,
-                          clip: HandClip("", bpm: bpm, right: right, left: left).opening(title: "Posición inicial")),
+                          clip: HandClip("Así empiezan las manos", bpm: bpm, right: right, left: left)
+                            .prefix(beats: togetherBeats, title: "Así empiezan las manos")),
                 GuideStep(title: "Mano derecha", text: rightText, clip: rh),
                 GuideStep(title: "Mano izquierda", text: leftText, clip: lh),
                 GuideStep(title: "Manos juntas", text: togetherText, clip: both),

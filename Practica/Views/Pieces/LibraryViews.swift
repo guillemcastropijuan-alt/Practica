@@ -213,8 +213,8 @@ struct LessonView: View {
                                 .frame(width: 50, height: 50)
                                 .background(Theme.green, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                             VStack(alignment: .leading, spacing: 3) {
-                                Text("Tócala con la app").font(.headline)
-                                Text("Te marca cada nota y te espera. Tú haces una mano y la app la otra")
+                                Text("Apréndela viendo las manos").font(.headline)
+                                Text("Qué dedo va en cada nota, cómo se mueve la mano y te espera mientras tocas")
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }

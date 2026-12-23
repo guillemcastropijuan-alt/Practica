@@ -14,10 +14,53 @@ struct MIDINotes {
     let notes: [Note]
     /// Pistas que toca la mano derecha (el resto, la izquierda)
     let rightTracks: Set<Int>
+    /// Dedo de cada nota (mismo orden que `notes`)
+    var fingers: [Int] = []
+    /// Negras de anacrusa antes del primer compás completo
+    var pickup: Double = 0
 
     var barTicks: Int { max(1, Int(beatsPerBar * Double(ticksPerQuarter))) }
     var lastTick: Int { notes.map { $0.tick + $0.length }.max() ?? 0 }
-    var bars: Int { max(1, Int(ceil(Double(lastTick) / Double(barTicks)))) }
+    private var pickupTicks: Int { Int(pickup * Double(ticksPerQuarter)) }
+    var bars: Int { max(1, Int(ceil(Double(lastTick - pickupTicks) / Double(barTicks)))) }
+
+    /// Piezas que empiezan con anacrusa (en negras)
+    private static let pickups: [String: Double] = [
+        "beethoven-claro-de-luna-1": 1, "beethoven-minueto-woo82": 1, "beethoven-para-elisa": 0.5,
+        "burgmuller-pastoral": 1.5, "chopin-nocturno-9-2": 0.5, "chopin-preludio-4": 1, "chopin-preludio-7": 1,
+        "grieg-hoja-album": 0.5, "mozart-marcha-turca": 1, "schumann-campesino": 0.5, "schumann-ensueno": 1,
+        "schumann-jinete": 0.5,
+    ]
+
+    /// Pieza de la biblioteca lista para enseñar: notas, manos, compases y dedos
+    static func piece(_ id: String, url: URL) -> MIDINotes? {
+        guard var piece = load(url) else { return nil }
+        piece.pickup = pickups[id] ?? 0
+        piece.assignFingers(guide: PieceGuides.guide(for: id))
+        return piece
+    }
+
+    /// Digitación automática; donde hay clase guiada, manda la de la clase
+    private mutating func assignFingers(guide: PieceGuide?) {
+        let q = Double(ticksPerQuarter)
+        let written = guide?.steps.compactMap(\.clip).filter { $0.hands.count == 1 }.flatMap(\.notes) ?? []
+        var result = [Int](repeating: 1, count: notes.count)
+        for hand in [Hand.right, .left] {
+            let mine = notes.indices.filter { self.hand(of: notes[$0]) == hand }
+            let list = mine.map { Fingering.Note(start: Double(notes[$0].tick) / q, duration: Double(notes[$0].length) / q, midi: notes[$0].midi) }
+            let model = written.filter { $0.hand == hand }
+            var locked: [Int: Int] = [:]
+            if let end = model.map(\.beat).max() {
+                for (k, note) in list.enumerated() where note.start <= end + 0.02 {
+                    if let match = model.first(where: { $0.midi == note.midi && abs($0.beat - note.start) < 0.02 }) {
+                        locked[k] = match.finger
+                    }
+                }
+            }
+            for (k, finger) in Fingering.assign(list, hand: hand, locked: locked).enumerated() { result[mine[k]] = finger }
+        }
+        fingers = result
+    }
 
     // MARK: Lectura del archivo
 
@@ -147,17 +190,20 @@ struct MIDINotes {
         return rightTracks.contains(note.track) ? .right : .left
     }
 
-    /// Compases [desde, hasta) como animación de manos (sin digitación)
+    /// Compases [desde, hasta) como animación de manos con su digitación
     func clip(fromBar first: Int, toBar last: Int, bpm: Double) -> HandClip {
-        let start = first * barTicks
-        let end = last * barTicks
+        let start = first == 0 ? 0 : pickupTicks + first * barTicks
+        let end = pickupTicks + last * barTicks
         let q = Double(ticksPerQuarter)
-        let list = notes.filter { $0.tick >= start && $0.tick < end }.map { n in
-            HandNote(beat: Double(n.tick - start) / q,
-                     duration: Double(min(n.length, end - n.tick)) / q,
-                     midi: n.midi, finger: 1, hand: hand(of: n))
+        var list: [HandNote] = []
+        for (i, n) in notes.enumerated() where n.tick >= start && n.tick < end {
+            list.append(HandNote(beat: Double(n.tick - start) / q,
+                                 duration: Double(min(n.length, end - n.tick)) / q,
+                                 midi: n.midi, finger: i < fingers.count ? fingers[i] : 1, hand: hand(of: n)))
         }
-        return HandClip(title: "Compases \(first + 1)-\(min(last, bars))", bpm: bpm, notes: list, tips: [])
+        var clip = HandClip(title: "Compases \(first + 1)-\(min(last, bars))", bpm: bpm, notes: list, tips: [])
+        clip.bars = ClipBars(first: first + 1, beats: beatsPerBar, pickup: first == 0 ? pickup : 0)
+        return clip
     }
 
     /// Fragmentos de 4 compases (o menos al final)

@@ -316,6 +316,8 @@ struct AppSettings: Codable, Hashable {
     var lessonDays: [String] = []
     /// Días (yyyy-MM-dd) con el calentamiento hecho
     var warmupDays: [String] = []
+    /// Fragmentos aprendidos («pieza|fragmento») y pasos hechos («pieza|fragmento|paso»)
+    var fragmentProgress: [String] = []
 
     static let defaultFocusTags = [
         "Técnica", "Escalas", "Lectura", "Memoria", "Mano derecha", "Mano izquierda",
@@ -349,6 +351,7 @@ extension AppSettings {
         tourDone = c.value(.tourDone, d.tourDone)
         lessonDays = c.value(.lessonDays, d.lessonDays)
         warmupDays = c.value(.warmupDays, d.warmupDays)
+        fragmentProgress = c.value(.fragmentProgress, d.fragmentProgress)
     }
 }
 

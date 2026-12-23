@@ -391,12 +391,12 @@ final class Store {
     /// Rehace las fichas guardadas cuando cambia cómo se dibujan (versión 2: notas visibles y ancho completo)
     func refreshLessonSheets() {
         let key = "fichasVersion"
-        guard UserDefaults.standard.integer(forKey: key) < 2 else { return }
+        guard UserDefaults.standard.integer(forKey: key) < 3 else { return }
         for piece in data.pieces {
             guard let id = piece.lessonID, let lesson = Self.allLessons.first(where: { $0.id == id }) else { continue }
             saveLessonSheet(lesson, pdf: LessonSheetView.makePDF(lesson))
         }
-        UserDefaults.standard.set(2, forKey: key)
+        UserDefaults.standard.set(3, forKey: key)
     }
 
     // MARK: Reto del día
@@ -468,6 +468,24 @@ final class Store {
     func markTourDone() {
         guard !data.settings.tourDone else { return }
         mutate(immediate: true) { $0.settings.tourDone = true }
+    }
+
+    // MARK: Piezas por fragmentos
+
+    func isStepDone(_ piece: String, _ fragment: Int, _ step: String) -> Bool {
+        data.settings.fragmentProgress.contains("\(piece)|\(fragment)|\(step)")
+    }
+
+    func isFragmentDone(_ piece: String, _ fragment: Int) -> Bool {
+        data.settings.fragmentProgress.contains("\(piece)|\(fragment)")
+    }
+
+    func markStepDone(_ piece: String, _ fragment: Int, _ step: String) { markProgress("\(piece)|\(fragment)|\(step)") }
+    func markFragmentDone(_ piece: String, _ fragment: Int) { markProgress("\(piece)|\(fragment)") }
+
+    private func markProgress(_ key: String) {
+        guard !data.settings.fragmentProgress.contains(key) else { return }
+        mutate(immediate: true) { $0.settings.fragmentProgress.append(key) }
     }
 
     var warmupDoneToday: Bool { data.settings.warmupDays.contains(Self.dayKey()) }

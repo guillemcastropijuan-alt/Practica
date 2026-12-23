@@ -125,9 +125,11 @@ struct LessonSheetView: View {
             }
         case .symbols(let items):
             SymbolsCard(items: items)
+        case .posture:
+            PostureCard()
         case .hands(let clip):
             VStack(alignment: .leading, spacing: 4) {
-                HandStage(clip: clip, beat: 0.001, height: 170)
+                HandStage(clip: clip, beat: 0.001, height: 240)
                 Text(HandSheet.fingering(clip)).font(.caption).foregroundStyle(.secondary)
             }
         case .none:
@@ -175,7 +177,7 @@ enum HandSheet {
             let groups = Dictionary(grouping: notes, by: \.beat).sorted { $0.key < $1.key }
             let text = groups.prefix(16).map { group in
                 group.value.sorted { $0.midi < $1.midi }
-                    .map { "\(ExerciseViewNames.name($0.midi)) \($0.finger)" }.joined(separator: "+")
+                    .map { "\(NoteNames.name($0.midi)) \($0.finger)" }.joined(separator: "+")
             }.joined(separator: " · ")
             lines.append("\(hand == .right ? "Derecha" : "Izquierda"): \(text)\(groups.count > 16 ? " …" : "")")
         }

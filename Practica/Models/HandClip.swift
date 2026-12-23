@@ -23,12 +23,20 @@ struct ClipTip: Hashable {
     let text: String
 }
 
+/// De qué compases de la pieza sale una animación
+struct ClipBars: Hashable {
+    let first: Int          // número del primer compás
+    let beats: Double       // negras por compás
+    let pickup: Double      // negras de anacrusa al empezar
+}
+
 /// Animación de manos sobre el teclado (posición, digitación y movimiento)
 struct HandClip: Hashable {
     let title: String
     let bpm: Double
     let notes: [HandNote]
     var tips: [ClipTip] = []
+    var bars: ClipBars? = nil
 
     /// Construye la animación a partir de una o dos líneas de texto.
     /// Formato de cada nota: `nombre:duración:dedo`, por ejemplo `mi5:1:3`.
@@ -50,18 +58,6 @@ struct HandClip: Hashable {
         copy = HandClip(title: title ?? self.title, bpm: bpm, notes: notes.filter { $0.beat < beats },
                         tips: tips.filter { $0.beat < beats })
         return copy
-    }
-
-    /// Solo la primera nota (o acorde) de cada mano: cómo se colocan al empezar
-    func opening(title: String) -> HandClip {
-        var first: [HandNote] = []
-        for hand in [Hand.right, Hand.left] {
-            let mine = notes.filter { $0.hand == hand }
-            guard let start = mine.map(\.beat).min() else { continue }
-            first += mine.filter { $0.beat == start }
-                .map { HandNote(beat: 0, duration: 2, midi: $0.midi, finger: $0.finger, hand: hand) }
-        }
-        return HandClip(title: title, bpm: bpm, notes: first, tips: [])
     }
 
     init(title: String, bpm: Double, notes: [HandNote], tips: [ClipTip]) {
@@ -106,60 +102,13 @@ struct HandClip: Hashable {
         return (octave + 1) * 12 + pc + alter
     }
 
-    // MARK: Posición de la mano en cada momento
-
-    /// Teclas bajo cada dedo (índice 0 = dedo 1)
-    typealias Pose = [Int]
-
     static func isBlack(_ midi: Int) -> Bool { [1, 3, 6, 8, 10].contains(((midi % 12) + 12) % 12) }
 
-    private static func stepWhite(_ midi: Int, _ dir: Int) -> Int {
-        var m = midi + dir
-        while isBlack(m) { m += dir }
-        return m
-    }
-
-    /// Recoloca los dedos que no tocan para que la mano quede natural (en orden y sin huecos raros)
-    private static func normalize(_ pose: Pose, anchors: Set<Int>, hand: Hand) -> Pose {
-        var p = pose
-        let d = hand.direction
-        func bad(_ lower: Int, _ upper: Int) -> Bool {
-            let gap = d * (upper - lower)
-            return gap < 1 || gap > 5
-        }
-        guard let first = anchors.min() else { return p }
-        if first + 1 < 5 {
-            for i in (first + 1)..<5 where !anchors.contains(i) && bad(p[i - 1], p[i]) {
-                p[i] = stepWhite(p[i - 1], d)
-            }
-        }
-        if first > 0 {
-            for i in stride(from: first - 1, through: 0, by: -1) where !anchors.contains(i) && bad(p[i], p[i + 1]) {
-                p[i] = stepWhite(p[i + 1], -d)
-            }
-        }
-        return p
-    }
-
-    /// Posiciones de una mano, una por cada momento en que toca algo
-    func poses(for hand: Hand) -> [(beat: Double, pose: Pose)] {
-        let mine = notes.filter { $0.hand == hand }
-        guard let first = mine.first else { return [] }
-        var pose: Pose = Array(repeating: first.midi, count: 5)
-        var out: [(beat: Double, pose: Pose)] = []
-        let groups = Dictionary(grouping: mine, by: \.beat).sorted { $0.key < $1.key }
-        for (index, group) in groups.enumerated() {
-            if index == 0 {
-                pose = Array(repeating: group.value[0].midi, count: 5)
-            }
-            var anchors = Set<Int>()
-            for note in group.value {
-                pose[note.finger - 1] = note.midi
-                anchors.insert(note.finger - 1)
-            }
-            pose = Self.normalize(pose, anchors: anchors, hand: hand)
-            out.append((beat: group.key, pose: pose))
-        }
-        return out
+    /// «Compás 3» para un momento de la animación (si se sabe de qué compás sale)
+    func barText(at beat: Double) -> String? {
+        guard let bars else { return nil }
+        let inside = beat - bars.pickup
+        if inside < -0.001 { return "Anacrusa" }
+        return "Compás \(bars.first + Int((inside + 0.001) / bars.beats))"
     }
 }

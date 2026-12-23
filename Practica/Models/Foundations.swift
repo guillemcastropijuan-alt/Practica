@@ -97,6 +97,8 @@ enum IntroVisual: Hashable {
     case symbols([MusicSymbol])
     /// Animación de las manos tocando (dedos, posición y movimiento)
     case hands(HandClip)
+    /// La mano de perfil: bien colocada y errores típicos
+    case posture
     case none
 }
 

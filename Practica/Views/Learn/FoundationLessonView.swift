@@ -227,6 +227,8 @@ struct IntroVisualView: View {
             SymbolsCard(items: items)
         case .hands(let clip):
             HandGuideView(clip: clip)
+        case .posture:
+            PostureCard()
         case .none:
             Image(systemName: "metronome.fill")
                 .font(.system(size: 60))

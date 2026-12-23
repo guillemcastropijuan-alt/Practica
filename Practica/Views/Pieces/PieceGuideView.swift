@@ -122,6 +122,10 @@ struct PieceGuideView: View {
                 if let clip = step.clip {
                     HandGuideView(clip: clip)
                 }
+                if i == 0 {
+                    Text("De perfil, la mano tiene que verse así").font(.headline).foregroundStyle(Theme.purpleDark)
+                    PostureCard()
+                }
                 ForEach(step.tips, id: \.self) { tip in
                     Label(tip, systemImage: "lightbulb.fill").font(.subheadline)
                 }
@@ -160,6 +164,18 @@ struct PieceGuideView: View {
                             .background(Theme.purple, in: Circle())
                         Text(line)
                     }
+                }
+                if item.hasAudio {
+                    NavigationLink {
+                        PlayAlongView(item: item)
+                    } label: {
+                        Label("Seguir con toda la pieza, viendo las manos", systemImage: "hand.raised.fingers.spread.fill")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .softCard()
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(Theme.purple)
                 }
                 Text("Pulsa «Empezar a practicar»: la pieza se guarda en Mis piezas con su partitura y el metrónomo a \(item.startBPM).")
                     .font(.subheadline)

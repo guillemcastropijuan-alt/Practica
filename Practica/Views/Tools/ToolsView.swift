@@ -47,6 +47,18 @@ struct ToolsView: View {
                                      systemImage: "dumbbell.fill", color: Theme.levelColor(.intermediate))
                         }
                         NavigationLink {
+                            NoteFinderView()
+                        } label: {
+                            ToolTile(title: "¿Qué nota es?", subtitle: "Toca y te la dibuja",
+                                     systemImage: "waveform.badge.magnifyingglass", color: Theme.green)
+                        }
+                        NavigationLink {
+                            WarmupView()
+                        } label: {
+                            ToolTile(title: "Calentamiento", subtitle: "3 minutos antes de tocar",
+                                     systemImage: "flame.fill", color: Theme.levelColor(.elementary))
+                        }
+                        NavigationLink {
                             CompositionsView().themedBackground()
                         } label: {
                             ToolTile(title: "Componer", subtitle: "\(store.data.compositions.count) composiciones",

@@ -455,9 +455,9 @@ struct DailyPlanCard: View {
         let practicedToday = Stats.secondsToday(store.data.sessions) > 0
         let hasPieces = !store.data.pieces.isEmpty
         let lesson = store.nextLessonToDo
-        let doneCount = [store.lessonDoneToday || lesson == nil, store.challengeDoneToday, store.trainerDoneToday]
+        let doneCount = [store.warmupDoneToday, store.lessonDoneToday || lesson == nil, store.challengeDoneToday, store.trainerDoneToday]
             .filter { $0 }.count + (hasPieces && practicedToday ? 1 : 0)
-        let total = hasPieces ? 4 : 3
+        let total = hasPieces ? 5 : 4
 
         VStack(alignment: .leading, spacing: 12) {
             HStack {
@@ -471,6 +471,11 @@ struct DailyPlanCard: View {
             }
             ProgressView(value: Double(doneCount), total: Double(total)).tint(Theme.green)
 
+            NavigationLink {
+                WarmupView()
+            } label: {
+                row("Calentamiento", "3 min · dedos despiertos y sin tensión", "flame.fill", done: store.warmupDoneToday)
+            }
             if let lesson {
                 NavigationLink {
                     FoundationLessonView(lesson: lesson)

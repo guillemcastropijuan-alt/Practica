@@ -470,6 +470,14 @@ final class Store {
         mutate(immediate: true) { $0.settings.tourDone = true }
     }
 
+    var warmupDoneToday: Bool { data.settings.warmupDays.contains(Self.dayKey()) }
+
+    func markWarmupDone() {
+        let key = Self.dayKey()
+        guard !data.settings.warmupDays.contains(key) else { return }
+        mutate(immediate: true) { $0.settings.warmupDays.append(key) }
+    }
+
     var lessonDoneToday: Bool { data.settings.lessonDays.contains(Self.dayKey()) }
 
     /// La siguiente lección que toca: primeros pasos si hacen falta, si no la primera sin hacer de Aprender

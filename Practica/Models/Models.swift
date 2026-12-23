@@ -314,6 +314,8 @@ struct AppSettings: Codable, Hashable {
     var tourDone: Bool = false
     /// Días (yyyy-MM-dd) con alguna lección superada
     var lessonDays: [String] = []
+    /// Días (yyyy-MM-dd) con el calentamiento hecho
+    var warmupDays: [String] = []
 
     static let defaultFocusTags = [
         "Técnica", "Escalas", "Lectura", "Memoria", "Mano derecha", "Mano izquierda",
@@ -346,6 +348,7 @@ extension AppSettings {
         trainerDays = c.value(.trainerDays, d.trainerDays)
         tourDone = c.value(.tourDone, d.tourDone)
         lessonDays = c.value(.lessonDays, d.lessonDays)
+        warmupDays = c.value(.warmupDays, d.warmupDays)
     }
 }
 

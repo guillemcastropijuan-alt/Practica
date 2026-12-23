@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 
 /// Un movimiento de la mano que hay que aprender
@@ -23,8 +24,8 @@ struct HandMove: Hashable, Identifiable {
 /// Las posiciones van en «teclas blancas» (do = 0,5 · do♯ = 1 · re = 1,5 …).
 struct HandTrack {
     struct Frame {
-        var x: [Double]             // un valor por dedo (0 = pulgar)
-        var black: [Double]         // 0 = sobre blanca, 1 = sobre negra
+        var pose: HandPose          // dónde está la mano y cuánto gira
+        var tips: [CGPoint]         // yemas respecto a la mano (0 = pulgar)
         var down: Set<Int>          // dedos (1-5) que están tocando
     }
 
@@ -32,9 +33,11 @@ struct HandTrack {
         let beat: Double
         let notes: [HandNote]
         let x: [Double]
-        let black: [Double]
         let anchored: [Int: Int]    // dedo → tecla
+        let keys: [Int: Int]        // dedo → tecla que aprieta ahora
         let release: [Double]       // cuándo suelta cada dedo (0 = no toca)
+        let pose: HandPose
+        let tips: [CGPoint]
         var thumbUnder = false
     }
 
@@ -74,6 +77,30 @@ struct HandTrack {
             sounding = sounding.filter { $0.beat + $0.duration > beat + 0.06 && !used.contains($0.finger) }
             var anchors: [Int: Int] = [:]
             for note in group + sounding where anchors[note.finger] == nil { anchors[note.finger] = note.midi }
+            let pressed = anchors
+            // Paso del pulgar: la mano espera a que el pulgar llegue por debajo
+            let before = i > 0 ? groups[i - 1] : []
+            let under = group.count == 1 && before.count == 1 && group[0].finger == 1 && before[0].finger > 1
+                && hand.direction * (group[0].midi - before[0].midi) > 0 && beat - before[0].beat <= 4
+            func target(_ finger: Int, _ midi: Int, _ weight: CGFloat) -> HandPose.Target {
+                HandPose.Target(finger: finger - 1, x: CGFloat(d * Self.unit(midi)), black: HandClip.isBlack(midi), weight: weight)
+            }
+            var targets = pressed.keys.sorted().map { target($0, pressed[$0] ?? 60, 1) }
+            if !under {
+                for offset in [1, -1, 2] {
+                    let j = i + offset
+                    guard groups.indices.contains(j), abs(groups[j][0].beat - beat) <= 3 else { continue }
+                    for note in groups[j] where !targets.contains(where: { $0.finger == note.finger - 1 }) {
+                        let fits = pressed.allSatisfy { finger, key in
+                            let fingers = Double(abs(note.finger - finger))
+                            let gap = d * (Self.unit(note.midi) - Self.unit(key)) * (note.finger > finger ? 1 : -1)
+                            return gap >= 0.55 * fingers && gap <= 1.6 * fingers + 0.6
+                        }
+                        if fits { targets.append(target(note.finger, note.midi, 0.12)) }
+                    }
+                }
+            }
+            let pose = HandPose.solve(targets, previous: built.last?.pose, stay: under)
             // Los dedos que no tocan se preparan sobre las teclas que tocarán (o acaban de tocar)
             for offset in [1, -1, 2, -2, 3, -3] {
                 let j = i + offset
@@ -90,9 +117,8 @@ struct HandTrack {
             }
             var release = [Double](repeating: 0, count: 5)
             for note in group + sounding { release[note.finger - 1] = max(release[note.finger - 1], note.beat + note.duration) }
-            built.append(Step(beat: beat, notes: group, x: Self.spread(anchors, d),
-                              black: (1...5).map { f in anchors[f].map { HandClip.isBlack($0) ? 1.0 : 0.0 } ?? 0 },
-                              anchored: anchors, release: release))
+            built.append(Step(beat: beat, notes: group, x: Self.spread(anchors, d), anchored: anchors, keys: pressed,
+                              release: release, pose: pose, tips: pose.tips(for: targets)))
             sounding += group
         }
 
@@ -105,8 +131,9 @@ struct HandTrack {
         }
         moves = found
         steps = built
-        minX = built.flatMap(\.x).min() ?? 0
-        maxX = built.flatMap(\.x).max() ?? 7
+        let across = built.flatMap { step in step.tips.map { d * Double(step.pose.world($0).x) } }
+        minX = across.min() ?? 0
+        maxX = across.max() ?? 7
     }
 
     /// Coloca los cinco dedos: los que tienen tecla, en ella; el resto, repartidos entre medias
@@ -171,45 +198,50 @@ struct HandTrack {
     func frame(at t: Double) -> Frame {
         let index = max(0, (steps.firstIndex { $0.beat > t + 0.0001 } ?? steps.count) - 1)
         let step = steps[index]
-        var x = step.x
-        var black = step.black
         var down = Set<Int>()
         for note in notes where note.beat <= t + 0.0001 && t < note.beat + note.duration * 0.92 { down.insert(note.finger) }
+        guard index + 1 < steps.count, t >= step.beat else { return Frame(pose: step.pose, tips: step.tips, down: down) }
 
-        // Entre una nota y la siguiente, los dedos libres viajan a su próxima tecla
-        if index + 1 < steps.count, t >= step.beat {
-            let next = steps[index + 1]
-            let gap = next.beat - step.beat
-            for i in 0..<5 {
-                var start = next.beat - min(gap * 0.6, 0.8)
-                var end = next.beat - 0.02 * gap
-                if step.thumbUnder {
-                    if i == 0 {
-                        start = step.beat + gap * 0.15      // el pulgar se prepara pronto…
-                        end = next.beat - gap * 0.25
-                    } else {
-                        start = next.beat - gap * 0.22      // …y el resto de la mano llega después
-                    }
-                }
-                if step.release[i] > step.beat {
-                    start = max(start, min(step.release[i], next.beat - gap * 0.15))
-                }
-                let u = Self.smooth((t - start) / max(0.01, end - start))
-                x[i] += (next.x[i] - x[i]) * u
-                black[i] += (next.black[i] - black[i]) * u
-            }
-            // Los dedos no se cruzan entre ellos: el que va delante espera al que aún toca
-            let d = Double(hand.direction)
-            if d * (next.x.reduce(0, +) - step.x.reduce(0, +)) > 0 {
-                for i in [3, 2, 1] { x[i] = d * min(d * x[i], d * x[i + 1] - 0.5) }
-            } else {
-                for i in [2, 3, 4] { x[i] = d * max(d * x[i], d * x[i - 1] + 0.5) }
+        // Entre una nota y la siguiente viaja la mano entera; los dedos van con ella
+        let next = steps[index + 1]
+        let gap = next.beat - step.beat
+        func progress(_ from: Double, _ to: Double) -> CGFloat { CGFloat(Self.smooth((t - from) / max(0.01, to - from))) }
+        func mix(_ a: CGPoint, _ b: CGPoint, _ u: CGFloat) -> CGPoint { CGPoint(x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u) }
+
+        let u = progress(next.beat - min(gap * 0.7, 1), next.beat - 0.03 * gap)
+        let pose = step.pose.mixed(with: next.pose, u)
+        let relaxed = (0..<5).map { mix(step.tips[$0], next.tips[$0], u) }
+        var tips = relaxed
+        for i in 0..<5 {
+            if let key = step.keys[i + 1] {
+                // Sigue apretando: la yema no se mueve de su tecla aunque la mano ya se vaya
+                let stays = next.keys[i + 1] == key && step.release[i] > next.beat + 0.06
+                let end = min(step.release[i], next.beat - 0.18 * gap)
+                let v = stays ? 0 : progress(end, next.beat)
+                tips[i] = pose.local(mix(step.pose.world(step.tips[i]), pose.world(relaxed[i]), v))
+            } else if i == 0 && step.thumbUnder {
+                // El pulgar se adelanta por debajo de la mano
+                let v = progress(step.beat + 0.12 * gap, step.beat + 0.67 * gap)
+                tips[0] = pose.local(mix(step.pose.world(step.tips[0]), next.pose.world(next.tips[0]), v))
             }
         }
-        return Frame(x: x, black: black, down: down)
+        // Los vecinos del dedo que se queda en su tecla lo acompañan
+        for i in 1..<5 where step.keys[i + 1] == nil {
+            let held = (1..<5).filter { step.keys[$0 + 1] != nil }
+            guard let j = held.min(by: { abs($0 - i) < abs($1 - i) }) else { continue }
+            let pull: CGFloat = pow(0.65, CGFloat(abs(i - j)))
+            tips[i].x += pull * (tips[j].x - relaxed[j].x)
+            tips[i].y += pull * (tips[j].y - relaxed[j].y) * 0.5
+        }
+        return Frame(pose: pose, tips: (0..<5).map { HandPose.limited($0, tips[$0]) }, down: down)
     }
 
-    func center(at t: Double) -> Double { frame(at: t).x.reduce(0, +) / 5 }
+    /// Dónde cae cada yema en el teclado, en teclas blancas
+    func across(_ frame: Frame) -> [Double] {
+        frame.tips.map { Double(hand.direction) * Double(frame.pose.world($0).x) }
+    }
+
+    func center(at t: Double) -> Double { across(frame(at: t)).reduce(0, +) / 5 }
 
     /// «1 en sol, 2 en la…»: cómo se coloca la mano al empezar
     var startText: String {

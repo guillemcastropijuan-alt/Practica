@@ -142,6 +142,8 @@ struct HomeView: View {
                         }
                     case "componer":
                         NavigationStack { ComposeStudioView(composition: DemoExercise.composition) }
+                    case "galeria":
+                        HandGallery()
                     case "entrenador":
                         NavigationStack { TrainerView(trainer: .notes) }
                     case "tour":
@@ -676,7 +678,7 @@ struct FoundationPathCard: View {
 /// Para las capturas: abrir un ejercicio directamente
 enum DemoExercise {
     static var screen: String? {
-        ["guia", "guia-derecha", "manos", "tutor", "tutor-fuera", "entrenador", "tour", "componer", "cancion", "tocar", "postura"].contains(DemoData.requestedScreen ?? "") ? DemoData.requestedScreen : nil
+        ["guia", "guia-derecha", "manos", "tutor", "tutor-fuera", "entrenador", "tour", "componer", "cancion", "tocar", "postura", "galeria"].contains(DemoData.requestedScreen ?? "") ? DemoData.requestedScreen : nil
     }
 
     static var composition: Composition {

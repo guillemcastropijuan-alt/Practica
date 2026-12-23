@@ -347,7 +347,7 @@ struct HandGuideView: View {
             header
 
             ForEach(stages) { stage in
-                HandStage(clip: clip, beat: player.beat, filter: stage, height: stages.count > 1 ? 225 : 285,
+                HandStage(clip: clip, beat: player.beat, filter: stage, height: stages.count > 1 ? 265 : 325,
                           showFalling: showFalling, tracks: player.tracks,
                           targets: player.targets, wrongKey: player.wrongKey) { midi in
                     player.input(midi, fromScreen: true)

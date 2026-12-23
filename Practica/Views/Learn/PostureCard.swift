@@ -78,24 +78,11 @@ struct PostureCard: View {
     /// Curva suave que pasa por todos los puntos, con su grosor
     private func limb(_ points: [CGPoint], _ radii: [CGFloat]) -> Limb {
         let n = 8
-        var axis: [CGPoint] = []
         var widths: [CGFloat] = []
-        func spline(_ a: CGFloat, _ b: CGFloat, _ c: CGFloat, _ d: CGFloat, _ u: CGFloat) -> CGFloat {
-            let k1: CGFloat = c - a
-            let k2: CGFloat = 2 * a - 5 * b + 4 * c - d
-            let k3: CGFloat = 3 * b - a - 3 * c + d
-            return 0.5 * (2 * b + k1 * u + k2 * u * u + k3 * u * u * u)
-        }
         for i in 0..<(points.count - 1) {
-            let a = points[max(0, i - 1)], b = points[i], c = points[i + 1], d = points[min(points.count - 1, i + 2)]
-            for k in 0..<n {
-                let u = CGFloat(k) / CGFloat(n)
-                axis.append(CGPoint(x: spline(a.x, b.x, c.x, d.x, u), y: spline(a.y, b.y, c.y, d.y, u)))
-                widths.append(radii[i] + (radii[i + 1] - radii[i]) * u)
-            }
+            for k in 0..<n { widths.append(radii[i] + (radii[i + 1] - radii[i]) * CGFloat(k) / CGFloat(n)) }
         }
-        axis.append(points[points.count - 1])
         widths.append(radii[radii.count - 1])
-        return Limb(axis: axis, radii: widths)
+        return Limb(axis: Limb.spline(points, steps: n), radii: widths)
     }
 }

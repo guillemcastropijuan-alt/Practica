@@ -29,7 +29,7 @@ struct HandStage: View {
     let clip: HandClip
     let beat: Double
     var filter: HandFilter = .both
-    var height: CGFloat = 285
+    var height: CGFloat = 325
     var showFalling = true
     /// Recorridos ya calculados (si no, se calculan al dibujar)
     var tracks: [Hand: HandTrack]? = nil
@@ -130,18 +130,11 @@ struct HandStage: View {
     }
 
     private func drawHand(_ track: HandTrack, _ l: StageLayout, in parent: GraphicsContext) {
-        let frame = track.frame(at: beat)
-        let onWhite: [CGFloat] = [0.86, 0.70, 0.65, 0.69, 0.78]
-        let onBlack: [CGFloat] = [0.56, 0.50, 0.47, 0.49, 0.53]
-        var tips: [CGPoint] = []
-        for i in 0..<5 {
-            let depth = onWhite[i] + (onBlack[i] - onWhite[i]) * CGFloat(frame.black[i])
-            let press: CGFloat = frame.down.contains(i + 1) ? 2 : 0
-            tips.append(CGPoint(x: l.x(frame.x[i]), y: l.rain + l.keyHeight * depth + press))
+        let direction: CGFloat = track.hand == .right ? 1 : -1
+        let drawing = HandDrawing(frame: track.frame(at: beat), unit: l.white) { p in
+            CGPoint(x: l.x(Double(direction * p.x)), y: l.rain + l.keyHeight + p.y * l.white)
         }
-        let drawing = HandDrawing(tips: tips, right: track.hand == .right, scale: min(l.white, 30),
-                                  keysBottom: l.rain + l.keyHeight, height: l.size.height)
-        drawing.draw(in: parent, ink: HandInk.of(track.hand), down: frame.down)
+        drawing.draw(in: parent, ink: HandInk.of(track.hand))
     }
 }
 
@@ -156,13 +149,17 @@ struct StageLayout {
 
     init(tracks: [HandTrack], beat: Double, size: CGSize, falling: Bool) {
         self.size = size
-        rain = falling ? size.height * 0.26 : 0
-        keyHeight = (size.height - rain) * 0.56
-        let low = (tracks.map(\.minX).min() ?? 28).rounded(.down) - 1
+        var low = (tracks.map(\.minX).min() ?? 28).rounded(.down) - 1
         var high = (tracks.map(\.maxX).max() ?? 36).rounded(.up) + 1
-        high = max(high, low + 12)
-        let visible = min(high - low, tracks.count == 1 ? 15 : 24)
+        while high - low < 14 {
+            high += 1
+            if high - low < 14 { low -= 1 }
+        }
+        let visible = min(high - low, tracks.count == 1 ? 16 : 24)
         white = max(1, size.width) / CGFloat(visible)
+        // Teclas y mano a la misma escala: lo que sobra es para las notas que caen
+        keyHeight = min(4.7 * white, size.height * 0.4)
+        rain = falling ? min(size.height * 0.42, max(size.height * 0.2, size.height - keyHeight - 6.4 * white)) : 0
         if high - low > visible {
             // El teclado se desliza con la mano, sin perderla de vista
             var sum = 0.0, count = 0.0, minX = Double.infinity, maxX = -Double.infinity
@@ -171,7 +168,7 @@ struct StageLayout {
                     sum += track.center(at: beat + Double(offset) * 0.5)
                     count += 1
                 }
-                let now = track.frame(at: beat).x
+                let now = track.across(track.frame(at: beat))
                 minX = min(minX, now.min() ?? 0)
                 maxX = max(maxX, now.max() ?? 0)
             }
@@ -200,7 +197,7 @@ struct StageLayout {
     func rect(_ midi: Int) -> CGRect {
         let center = x(HandTrack.unit(midi))
         if HandClip.isBlack(midi) {
-            return CGRect(x: center - white * 0.3, y: rain, width: white * 0.6, height: keyHeight * 0.6)
+            return CGRect(x: center - white * 0.3, y: rain, width: white * 0.6, height: max(keyHeight * 0.45, keyHeight - HandPose.blackFront * white))
         }
         return CGRect(x: center - white / 2 + 0.5, y: rain, width: max(1, white - 1), height: keyHeight)
     }

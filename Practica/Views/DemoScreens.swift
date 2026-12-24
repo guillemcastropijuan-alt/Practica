@@ -1,0 +1,128 @@
+#if DEBUG
+import SwiftUI
+
+/// Solo para las capturas del simulador: abre una pantalla concreta
+struct DemoScreens: View {
+    private static let names = ["bienvenida", "leccion", "nota", "ritmo", "test", "fin", "mira", "aprende", "aprende-juntas",
+                                "toca", "resultado", "componer", "profe", "adorno", "guia", "galeria", "camino-abajo"]
+    static var name: String? {
+        guard let wanted = DemoData.requestedScreen, names.contains(wanted) else { return nil }
+        return wanted
+    }
+
+    var body: some View {
+        switch Self.name {
+        case "bienvenida": OnboardingView()
+        case "leccion": lesson("p-fa-sol")
+        case "adorno": lesson("a-trino")
+        case "nota": exercise("p-pentagrama-dremi")
+        case "ritmo": exercise("p-ritmo-1")
+        case "test": exercise("a-septimas-test")
+        case "fin": DemoFinish()
+        case "mira": song("beethoven-para-elisa", .watch)
+        case "toca": song("cancion-oda", .play)
+        case "aprende": DemoLearn(id: "cancion-oda", both: false)
+        case "aprende-juntas": DemoLearn(id: "cancion-estrellita", both: true)
+        case "resultado": DemoResult()
+        case "componer": ComposeStudioView(composition: composition)
+        case "profe": TutorView(demoQuestion: "¿Cómo paso el pulgar?")
+        case "galeria": HandGallery()
+        case "camino-abajo": DemoPathEnd()
+        case "guia":
+            if let item = LibraryCatalog.piece("bach-minueto-sol"), let guide = PieceGuides.guide(for: item.id) {
+                NavigationStack { PieceGuideView(item: item, guide: guide, startPage: 4) }
+            }
+        default: EmptyView()
+        }
+    }
+
+    @ViewBuilder
+    private func lesson(_ id: String) -> some View {
+        if let lesson = Store.allLessons.first(where: { $0.id == id }) { FoundationLessonView(lesson: lesson) { _ in } }
+    }
+
+    /// La lección, ya en el ejercicio
+    @ViewBuilder
+    private func exercise(_ id: String) -> some View {
+        if id == "a-septimas-test" {
+            FoundationLessonView(lesson: FoundationLesson(id: "demo", title: "Demo", subtitle: "", symbol: "star", pages: [],
+                exercise: .quiz([QuizQuestion(text: "¿Hacia dónde va este mordente?", options: ["A la nota de arriba", "A la nota de abajo"],
+                                              correct: 0, glyph: "\u{E56C}")]), questions: 1))
+        } else if let base = Store.allLessons.first(where: { $0.id == id }) {
+            let kind: ExerciseKind = id == "p-pentagrama-dremi" ? .noteToKey(.treble, [0, 1, 2, 3, 4]) : base.exercise
+            FoundationLessonView(lesson: FoundationLesson(id: base.id, title: base.title, subtitle: base.subtitle, symbol: base.symbol,
+                                                          pages: [], exercise: kind, questions: base.questions))
+        }
+    }
+
+    @ViewBuilder
+    private func song(_ id: String, _ mode: SongMode) -> some View {
+        if let step = Journey.steps.first(where: { $0.id == id }), let song = Playable(step) { SongScreen(song: song, mode: mode) }
+    }
+
+    private var composition: Composition {
+        var c = Mood.adventure.start("Aventura en el bosque")
+        let notes: [(Int?, Double)] = [(64, 1), (67, 1), (72, 2), (71, 1), (67, 0.5), (69, 0.5), (71, 2)]
+        c.melody = notes.map { MelodyNote(midi: $0.0, beats: $0.1) }
+        return c
+    }
+}
+
+private struct DemoFinish: View {
+    var body: some View {
+        VStack(spacing: 24) {
+            BigStars(stars: 3).padding(.top, 100)
+            Text("¡Fa y sol!\nYa lo tienes").heavy(.largeTitle).multilineTextAlignment(.center)
+            Text("10 de 10, sin fallos").strong(.title3).foregroundStyle(Theme.onEbony)
+            if let next = Journey.steps.first(where: { $0.id == "cancion-oda" }) { NextStepCard(step: next) }
+            Spacer()
+            Button("Tocarla ahora") {}.buttonStyle(KeyButtonStyle(tone: .red))
+        }
+        .padding(24)
+        .foregroundStyle(.white)
+        .frame(maxWidth: .infinity)
+        .background(Theme.ebony.ignoresSafeArea())
+    }
+}
+
+private struct DemoLearn: View {
+    let id: String
+    let both: Bool
+    @Environment(Store.self) private var store
+    @State private var data: PlayableData?
+
+    private var song: Playable? { Journey.steps.first { $0.id == id }.flatMap { Playable($0) } }
+
+    var body: some View {
+        if let song {
+            if let data {
+                LearnView(song: song, data: data, chunk: 0) { _ in }
+            } else {
+                Color.black.task {
+                    store.updateSettings { $0.fragmentProgress = both ? ["\(id)|0|Derecha", "\(id)|0|Izquierda"] : [] }
+                    data = PlayableData.load(id, song: song.song?.clip, bpm: 90)
+                }
+            }
+        }
+    }
+}
+
+private struct DemoResult: View {
+    var body: some View {
+        if let step = Journey.steps.first(where: { $0.id == "cancion-oda" }), let song = Playable(step),
+           let data = PlayableData.load(song.id, song: song.song?.clip, bpm: 90) {
+            SongResultView(song: song, data: data, result: SongResult(total: 62, errors: [7: 60], filter: .right), hasNext: false,
+                           onReview: { _ in }, onAgain: {}, onClose: {}, onNext: { _ in })
+        }
+    }
+}
+
+/// El camino colocado en una parte avanzada
+private struct DemoPathEnd: View {
+    @Environment(Store.self) private var store
+
+    var body: some View {
+        PathView().onAppear { store.updateSettings { $0.startPart = 3 } }
+    }
+}
+#endif

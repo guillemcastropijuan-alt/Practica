@@ -40,6 +40,8 @@ final class HandGuidePlayer {
     private(set) var mistakes = 0
     private(set) var wrongKey: Int? = nil
     private(set) var waitFinished = false
+    /// Notas falladas: en qué momento de la pieza y qué tecla se tocó (la primera equivocada)
+    private(set) var errors: [Double: Int] = [:]
 
     /// Al acabar el modo espera: fallos y número de notas
     @ObservationIgnored var onWaitFinished: ((Int, Int) -> Void)?
@@ -222,6 +224,7 @@ final class HandGuidePlayer {
         waitIndex = 0
         found = []
         mistakes = 0
+        errors = [:]
         waitFinished = false
         restart()
         if on { beat = (groupBeats.first ?? 0) - 0.001 }
@@ -238,6 +241,7 @@ final class HandGuidePlayer {
         let wanted = Set(group.map { (($0.midi % 12) + 12) % 12 })
         guard wanted.contains(pc) else {
             mistakes += 1
+            if waitIndex < groupBeats.count, errors[groupBeats[waitIndex]] == nil { errors[groupBeats[waitIndex]] = midi }
             wrongKey = midi
             if fromScreen { NotePlayer.shared.play(midi, velocity: 50, duration: 0.3) }
             let key = midi
@@ -247,7 +251,8 @@ final class HandGuidePlayer {
             return
         }
         found.insert(pc)
-        guard found == wanted else { return }
+        // El micrófono solo distingue una nota a la vez: en un acorde basta con oír una de las suyas
+        guard found == wanted || !fromScreen else { return }
         // Grupo completo: se ve la mano tocando, suena, y viaja a la posición siguiente
         if fromScreen { group.forEach(sound) }
         let groups = groupBeats

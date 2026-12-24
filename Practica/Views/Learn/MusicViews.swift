@@ -176,6 +176,8 @@ struct PianoKeyboard: View {
     var lowMidi: Int = 60
     var octaves: Int = 1
     var labels: Bool = false
+    /// Sin nombres, salvo los do (para orientarse)
+    var onlyDo: Bool = false
     /// Teclas que se usan: en blanco. El resto de blancas se apagan (gris oscuro). Vacío = todas normales
     var highlight: Set<Int> = []
     /// Colores de respuesta (verde/rojo) por tecla
@@ -183,6 +185,8 @@ struct PianoKeyboard: View {
     var height: CGFloat = 150
     /// Número de dedo sobre cada tecla
     var fingers: [Int: Int] = [:]
+    /// No suena al tocar (cuando ya se encarga quien la usa)
+    var silent: Bool = false
     var onTap: ((Int) -> Void)? = nil
 
     private static let whiteOffsets = [0, 2, 4, 5, 7, 9, 11]
@@ -215,39 +219,54 @@ struct PianoKeyboard: View {
 
     private func whiteKey(_ midi: Int, width: CGFloat) -> some View {
         let used = highlight.isEmpty || highlight.contains(midi)
-        let fill: Color = marks[midi] ?? (used ? Color.white : Color(white: 0.32))
+        let mark = marks[midi]
+        let fill: Color = mark ?? (used ? Color.white : Color(white: 0.32))
+        let shape = UnevenRoundedRectangle(bottomLeadingRadius: 9, bottomTrailingRadius: 9, style: .continuous)
+        let named = labels || (onlyDo && midi % 12 == 0)
         return ZStack(alignment: .bottom) {
-            RoundedRectangle(cornerRadius: 6, style: .continuous)
-                .fill(fill)
-                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).stroke(Color.black.opacity(0.25), lineWidth: 1))
-            if labels {
-                Text(WrittenNote(step: whiteStep(midi)).name)
-                    .font(.caption2.weight(.semibold))
-                    .foregroundStyle(used ? (midi == 60 ? Theme.purple : Color.black.opacity(0.65)) : Color.white.opacity(0.45))
-                    .padding(.bottom, 8)
+            // El canto de la tecla y, encima, la cara
+            shape.fill(fill)
+            shape.fill(Color.black.opacity(mark == nil ? 0.17 : 0.28))
+            shape.fill(fill).padding(.bottom, 8)
+            VStack(spacing: 6) {
+                if let f = fingers[midi] {
+                    Text("\(f)")
+                        .font(.system(.callout, design: .rounded, weight: .black))
+                        .foregroundStyle(.white)
+                        .frame(width: 28, height: 28)
+                        .background(Theme.violet, in: Circle())
+                        .overlay(Circle().stroke(Color.white, lineWidth: 2))
+                }
+                if named {
+                    Text(WrittenNote(step: whiteStep(midi)).name.lowercased())
+                        .font(.system(width > 34 ? .subheadline : .caption2, design: .rounded, weight: .heavy))
+                        .foregroundStyle(mark != nil || !used ? Color.white : Theme.ebony)
+                }
             }
-            if let f = fingers[midi] {
-                Text("\(f)")
-                    .font(.caption.weight(.heavy))
-                    .foregroundStyle(.white)
-                    .frame(width: 22, height: 22)
-                    .background(Theme.purple, in: Circle())
-                    .padding(.bottom, labels ? 30 : 12)
-            } else if midi == 60 && used {
-                Circle().fill(Theme.purple).frame(width: 8, height: 8).padding(.bottom, labels ? 28 : 10)
-            }
+            .padding(.bottom, 16)
         }
+        .padding(.horizontal, 1.5)
         .frame(width: width)
         .contentShape(Rectangle())
         .onTapGesture { tap(midi) }
+        .accessibilityElement()
+        .accessibilityLabel(WrittenNote(step: whiteStep(midi)).name)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityAction { tap(midi) }
     }
 
     private func blackKey(_ midi: Int, width: CGFloat) -> some View {
-        ZStack(alignment: .bottom) {
-            RoundedRectangle(cornerRadius: 4, style: .continuous)
-                .fill(marks[midi] ?? (highlight.contains(midi) ? Theme.purple : Color(white: 0.12)))
+        let shape = UnevenRoundedRectangle(bottomLeadingRadius: 6, bottomTrailingRadius: 6, style: .continuous)
+        return ZStack(alignment: .bottom) {
+            shape.fill(Color.black)
+            shape.fill(marks[midi] ?? (highlight.contains(midi) ? Theme.violet : Theme.ebony))
+                .padding(.bottom, 7)
+                .padding(.horizontal, 1.5)
             if let f = fingers[midi] {
-                Text("\(f)").font(.caption2.weight(.heavy)).foregroundStyle(.white).padding(.bottom, 6)
+                Text("\(f)")
+                    .font(.system(.footnote, design: .rounded, weight: .black))
+                    .foregroundStyle(.white)
+                    .padding(.bottom, 14)
             }
         }
         .frame(width: width, height: height * 0.6)
@@ -263,7 +282,7 @@ struct PianoKeyboard: View {
     }
 
     private func tap(_ midi: Int) {
-        NotePlayer.shared.play(midi)
+        if !silent { NotePlayer.shared.play(midi) }
         onTap?(midi)
     }
 }

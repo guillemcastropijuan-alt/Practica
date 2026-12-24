@@ -59,6 +59,7 @@ struct PieceGuideView: View {
                         withAnimation { page += 1 }
                     } else {
                         onStart()
+                        dismiss()
                     }
                 } label: {
                     Text(page < pages.count - 1 ? "Siguiente" : "Empezar a practicar")
@@ -172,19 +173,7 @@ struct PieceGuideView: View {
                         Text(line)
                     }
                 }
-                if item.hasAudio {
-                    NavigationLink {
-                        PlayAlongView(item: item)
-                    } label: {
-                        Label("Seguir con toda la pieza, viendo las manos", systemImage: "hand.raised.fingers.spread.fill")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .softCard()
-                    }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(Theme.purple)
-                }
-                Text("Pulsa «Empezar a practicar»: la pieza se guarda en Mis piezas con su partitura y el metrónomo a \(item.startBPM).")
+                Text("Ahora vuelve a la canción y entra en «Aprende»: la app te espera en cada nota, trozo a trozo.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .padding(.top, 6)

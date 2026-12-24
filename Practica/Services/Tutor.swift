@@ -147,7 +147,7 @@ final class TutorEngine {
         }
 
         let docs = KnowledgeBase.search(q + " " + (context ?? ""), limit: 3)
-        let sources = Array(Set(docs.map(\.source)))
+        let sources = docs.map(\.source).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
 
         if status.available {
             let previous = messages.dropLast().suffix(2).map { ($0.fromUser ? "Alumno: " : "Profe: ") + $0.text }
@@ -167,7 +167,7 @@ final class TutorEngine {
 
     private func offlineAnswer(_ docs: [KnowledgeDoc]) -> String {
         guard let best = docs.first else {
-            return "No tengo esa respuesta guardada. Prueba con otras palabras (por ejemplo «pulgar», «arpegio», «manos juntas», «acorde») o busca la lección en Aprender."
+            return "No tengo esa respuesta guardada. Prueba con otras palabras (por ejemplo «pulgar», «arpegio», «manos juntas», «acorde») o busca el tema en el camino."
         }
         var text = "\(best.title): \(best.text)"
         let more = docs.dropFirst().map { "«\($0.title)» (\($0.source))" }

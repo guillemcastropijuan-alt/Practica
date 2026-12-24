@@ -75,6 +75,12 @@ struct ComposeStudioView: View {
     @State private var challenge: String?
     @State private var exportURL: URL?
     @State private var savedToPieces = false
+    @State private var showMore = false
+    @State private var bar: Int?
+    @State private var high = false
+    @State private var tipIndex = 0
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var scheme
 
     init(composition: Composition) {
         _c = State(initialValue: composition)
@@ -83,27 +89,185 @@ struct ComposeStudioView: View {
     private let durations: [(String, Double)] = [("Corchea", 0.5), ("Negra", 1), ("Negra.", 1.5), ("Blanca", 2), ("Redonda", 4)]
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 16) {
-                settingsCard
-                chordsCard
-                melodyCard
-                inputCard
-                coachCard
-                exportCard
+        VStack(spacing: 0) {
+            topBar
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 20) {
+                        melodyCard
+                        chordKeys
+                        tipCard
+                        Color.clear.frame(height: 1).id("final")
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.top, 14)
+                }
+                .onChange(of: c.melody.count) { if melodyBars.count > 2 { withAnimation { proxy.scrollTo("final", anchor: .bottom) } } }
             }
-            .padding(16)
+            inputBar
+            KeyboardDock {
+                PianoKeyboard(lowMidi: high ? 72 : 60, octaves: 1, labels: true,
+                              highlight: Set(c.key.scaleMidis(from: 60, to: 84)), height: 170) { midi in
+                    add(midi)
+                }
+            }
         }
-        .themedBackground()
-        .navigationTitle(c.title.isEmpty ? "Composición" : c.title)
-        .navigationBarTitleDisplayMode(.inline)
-        .safeAreaInset(edge: .bottom) { playBar }
+        .foregroundStyle(Theme.ink)
+        .background(Theme.background.ignoresSafeArea())
+        .toolbar(.hidden, for: .navigationBar, .tabBar)
+        .sheet(isPresented: $showMore) { moreSheet }
         .onChange(of: c) { store.saveComposition(c) }
         .onDisappear {
             player.stop()
             stopListening()
             store.saveComposition(c)
         }
+    }
+
+    // MARK: Pantalla principal
+
+    private var topBar: some View {
+        HStack(spacing: 6) {
+            RoundIconButton(symbol: "chevron.left", label: "Volver") { dismiss() }
+            TextField("Ponle nombre", text: $c.title)
+                .heavy(.title3)
+                .multilineTextAlignment(.center)
+                .submitLabel(.done)
+            RoundIconButton(symbol: "ellipsis", label: "Tono, tempo y guardar") { showMore = true }
+            Button { player.playing ? player.stop() : player.play(c) } label: {
+                Image(systemName: player.playing ? "stop.fill" : "play.fill")
+            }
+            .buttonStyle(KeyButtonStyle(tone: .red, height: 46, radius: 16, font: .headline, fill: false))
+            .frame(width: 60)
+            .accessibilityLabel(player.playing ? "Parar" : "Escuchar tu canción")
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+    }
+
+    /// Compás al que se le está poniendo acorde
+    private var chosenBar: Int {
+        let writing = Int(c.melodyBeats) / max(1, c.beatsPerBar)
+        let full = c.melodyBeats > 0 && c.melodyBeats.truncatingRemainder(dividingBy: Double(c.beatsPerBar)) == 0
+        return min(max(0, c.bars - 1), bar ?? (full ? writing - 1 : writing))
+    }
+
+    private var chordKeys: some View {
+        let now = c.chord(atBar: chosenBar)
+        return VStack(alignment: .leading, spacing: 10) {
+            Text("Acorde del compás \(chosenBar + 1)").heavy(.headline)
+            HStack(spacing: 10) {
+                ForEach([0, 3, 4, 5], id: \.self) { degree in
+                    Button(c.key.chordName(degree)) { setChord(degree) }
+                        .buttonStyle(KeyButtonStyle(tone: now == degree ? .green : .white, height: 52, radius: 16, font: .headline))
+                        .accessibilityAddTraits(now == degree ? .isSelected : [])
+                }
+                Menu {
+                    ForEach([1, 2, 6], id: \.self) { degree in
+                        Button(c.key.chordName(degree)) { setChord(degree) }
+                    }
+                } label: {
+                    Image(systemName: [1, 2, 6].contains(now) ? "checkmark" : "plus")
+                        .font(.headline.weight(.black))
+                        .foregroundStyle([1, 2, 6].contains(now) ? Color.white : Theme.ink)
+                        .frame(width: 46, height: 52)
+                        .keyShape([1, 2, 6].contains(now) ? .green : .white, radius: 16)
+                }
+                .accessibilityLabel("Más acordes")
+            }
+        }
+    }
+
+    private func setChord(_ degree: Int) {
+        let index = chosenBar
+        while c.chords.count <= index { c.chords.append(c.chord(atBar: c.chords.count)) }
+        c.chords[index] = degree
+        NotePlayer.shared.play(SoundClip(notes: c.key.chordMidis(degree), together: true, length: 1.2))
+    }
+
+    private var tipCard: some View {
+        let all = CompositionCoach.analyze(c)
+        let useful = all.filter { $0.kind != .good }
+        let tips = useful.isEmpty ? all : useful
+        return Group {
+            if !tips.isEmpty {
+                Button { tipIndex += 1 } label: {
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack {
+                            Text("Consejo del profe").heavy(.subheadline)
+                            Spacer()
+                            if tips.count > 1 { Text("Otro").strong(.subheadline).underline() }
+                        }
+                        Text(tips[tipIndex % tips.count].text).strong(.headline).multilineTextAlignment(.leading)
+                    }
+                    .foregroundStyle(Theme.ebony)
+                    .padding(16)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Theme.gold, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .disabled(tips.count < 2)
+            }
+        }
+    }
+
+    /// Cuánto dura la próxima nota, silencio y borrar
+    private var inputBar: some View {
+        HStack(spacing: 7) {
+            ForEach(durations.indices, id: \.self) { i in
+                Button { duration = durations[i].1 } label: {
+                    FigureGlyph(glyph: glyph(durations[i].1), size: 30).frame(height: 36)
+                }
+                .buttonStyle(KeyButtonStyle(tone: duration == durations[i].1 ? .yellow : .white, height: 44, radius: 12, edge: 4))
+                .environment(\.colorScheme, duration == durations[i].1 ? .light : scheme)
+                .accessibilityLabel(durations[i].0)
+                .accessibilityAddTraits(duration == durations[i].1 ? .isSelected : [])
+            }
+            Button { high.toggle() } label: { Image(systemName: high ? "arrow.down" : "arrow.up") }
+                .buttonStyle(KeyButtonStyle(tone: .white, height: 44, radius: 12, edge: 4, font: .callout))
+                .accessibilityLabel(high ? "Octava grave" : "Octava aguda")
+            Button { if !c.melody.isEmpty { c.melody.removeLast() } } label: { Image(systemName: "delete.left.fill") }
+                .buttonStyle(KeyButtonStyle(tone: .white, height: 44, radius: 12, edge: 4, font: .callout))
+                .disabled(c.melody.isEmpty)
+                .accessibilityLabel("Borrar la última nota")
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
+    }
+
+    private func glyph(_ beats: Double) -> String {
+        beats == 1.5 ? Glyph.dottedQuarter : (NoteFigure.allCases.first { $0.beats == beats } ?? .quarter).glyph
+    }
+
+    private var moreSheet: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 20) {
+                    settingsCard
+                    Button { c.melody.append(MelodyNote(midi: nil, beats: duration)) } label: { Label("Añadir un silencio", systemImage: "pause.fill") }
+                        .buttonStyle(KeyButtonStyle(tone: .white, font: .headline))
+                    Button { listening ? stopListening() : startListening() } label: {
+                        Label(listening ? "Te escucho: cierra y toca" : "Escribir tocando en mi piano", systemImage: listening ? "waveform" : "mic.fill")
+                    }
+                    .buttonStyle(KeyButtonStyle(tone: listening ? .green : .white, font: .headline))
+                    chordsCard
+                    coachCard
+                    exportCard
+                    if !c.melody.isEmpty {
+                        Button("Borrar toda la melodía", role: .destructive) { c.melody.removeAll() }
+                            .strong(.headline)
+                            .foregroundStyle(Theme.red)
+                            .frame(minHeight: 44)
+                    }
+                }
+                .padding(20)
+            }
+            .themedBackground()
+            .navigationTitle("Tu canción")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Listo") { showMore = false } } }
+        }
+        .fontDesign(.rounded)
     }
 
     // MARK: Ajustes
@@ -227,98 +391,37 @@ struct ComposeStudioView: View {
     }
 
     private var melodyCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Label("Melodía", systemImage: "music.note").font(.headline).foregroundStyle(Theme.purpleDark)
+        VStack(alignment: .leading, spacing: 6) {
             if c.melody.isEmpty {
-                Text("Elige una duración y toca el teclado de abajo (o tu piano con el micrófono). Cada nota se añade al final.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                StaffView(clef: .treble, notes: [], height: 110)
+                Text("Toca el teclado y se escribe sola").strong(.headline).foregroundStyle(Theme.grey)
             } else {
-                ForEach(Array(melodyBars.enumerated()), id: \.offset) { bar, notes in
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Compás \(bar + 1) · \(c.key.chordName(c.chord(atBar: bar)))")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(currentBar == bar && player.playing ? Theme.purple : .secondary)
-                        StaffView(clef: .treble, notes: notes.compactMap { $0.midi.map { WrittenNote(step: writtenStep(for: $0)) } },
-                                  height: 90)
-                        FlowLayout(spacing: 4) {
-                            ForEach(notes) { n in
-                                Text(label(n))
-                                    .font(.caption2.weight(.semibold))
-                                    .padding(.horizontal, 6)
-                                    .padding(.vertical, 3)
-                                    .background(Theme.purple.opacity(0.1), in: Capsule())
-                            }
+                ForEach(Array(melodyBars.enumerated()), id: \.offset) { i, notes in
+                    let playing = player.playing && currentBar == i
+                    Button { bar = i } label: {
+                        VStack(alignment: .leading, spacing: 0) {
+                            Text("\(i + 1) · \(c.key.chordName(c.chord(atBar: i)))")
+                                .heavy(.subheadline)
+                                .foregroundStyle(playing ? Theme.red : chosenBar == i ? Theme.greenText : Theme.grey)
+                            StaffView(clef: .treble, notes: notes.compactMap { $0.midi.map { WrittenNote(step: writtenStep(for: $0)) } },
+                                      height: 92)
                         }
+                        .contentShape(Rectangle())
                     }
-                }
-            }
-            HStack {
-                Text("Llevas \(beatsText(c.melodyBeats)) · compás \(Int(c.melodyBeats) / max(1, c.beatsPerBar) + 1)")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                Spacer()
-                if !c.melody.isEmpty {
-                    Button("Borrar todo", role: .destructive) { c.melody.removeAll() }
-                        .font(.caption)
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Compás \(i + 1), acorde \(c.key.chordName(c.chord(atBar: i)))")
                 }
             }
         }
-        .softCard()
-    }
-
-    private func label(_ n: MelodyNote) -> String {
-        let d = durations.first { $0.1 == n.beats }?.0 ?? "\(n.beats)"
-        guard let m = n.midi else { return "silencio · \(d.lowercased())" }
-        return "\(MusicKey.noteNames[((m % 12) + 12) % 12]) · \(d.lowercased())"
-    }
-
-    private func beatsText(_ b: Double) -> String {
-        b == 1 ? "1 tiempo" : "\(b.formatted(.number.precision(.fractionLength(0...1)))) tiempos"
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card(padding: 14)
     }
 
     // MARK: Entrada de notas
 
-    private var inputCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Picker("Duración", selection: $duration) {
-                ForEach(durations.indices, id: \.self) { i in
-                    Text(durations[i].0).tag(durations[i].1)
-                }
-            }
-            .pickerStyle(.segmented)
-            PianoKeyboard(lowMidi: 60, octaves: 2, labels: true,
-                          highlight: Set(c.key.scaleMidis(from: 60, to: 84)), height: 150) { midi in
-                add(midi)
-            }
-            Text("En blanco, las notas de \(c.key.name): con ellas casi todo suena bien.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            HStack(spacing: 8) {
-                Button { c.melody.append(MelodyNote(midi: nil, beats: duration)) } label: {
-                    Label("Silencio", systemImage: "pause").font(.caption.weight(.semibold))
-                }
-                Button { if !c.melody.isEmpty { c.melody.removeLast() } } label: {
-                    Label("Deshacer", systemImage: "arrow.uturn.backward").font(.caption.weight(.semibold))
-                }
-                Spacer()
-                Button { listening ? stopListening() : startListening() } label: {
-                    Label(listening ? "Te escucho" : "Desde mi piano", systemImage: listening ? "waveform" : "mic.fill")
-                        .font(.caption.weight(.semibold))
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 6)
-                        .foregroundStyle(listening ? Color.white : Theme.purple)
-                        .background(listening ? Theme.green : Theme.purple.opacity(0.1), in: Capsule())
-                }
-            }
-            .buttonStyle(.plain)
-            .foregroundStyle(Theme.purple)
-        }
-        .softCard()
-    }
-
     private func add(_ midi: Int) {
         c.melody.append(MelodyNote(midi: midi, beats: duration))
+        bar = nil
         if !listening { NotePlayer.shared.play(midi, duration: duration * 60 / Double(c.bpm)) }
     }
 
@@ -467,35 +570,6 @@ struct ComposeStudioView: View {
         }
         savedToPieces = true
     }
-
-    // MARK: Reproducción
-
-    private var playBar: some View {
-        HStack(spacing: 14) {
-            Button {
-                player.playing ? player.stop() : player.play(c)
-            } label: {
-                Image(systemName: player.playing ? "stop.fill" : "play.fill")
-                    .font(.title3)
-                    .foregroundStyle(.white)
-                    .frame(width: 52, height: 52)
-                    .background(Theme.purple, in: Circle())
-            }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(player.playing ? "Compás \(currentBar + 1) de \(c.bars)" : "Escuchar tu composición")
-                    .font(.subheadline.weight(.semibold))
-                Text("\(c.bars) compases · \(c.key.name) · \(c.bpm) BPM").font(.caption).foregroundStyle(.secondary)
-            }
-            Spacer()
-            Toggle(isOn: $player.loop) {
-                Image(systemName: "repeat")
-            }
-            .toggleStyle(.button)
-        }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
-        .background(.bar)
-    }
 }
 
 /// Partitura sencilla de una composición (para el PDF de Mis piezas)
@@ -543,87 +617,149 @@ struct CompositionSheet: View {
     }
 }
 
-/// Lista de composiciones y entrada al Estudio
-struct CompositionsView: View {
-    @Environment(Store.self) private var store
-    @State private var openNew: Composition?
+/// Cómo quiere que suene: elige por él tono, acordes y velocidad
+enum Mood: String, CaseIterable, Identifiable {
+    case happy = "Alegre", sad = "Triste", mystery = "Misteriosa", adventure = "Aventura"
+    var id: String { rawValue }
 
-    var body: some View {
-        List {
-            Section {
-                Button {
-                    var c = Composition()
-                    c.title = "Composición \(store.data.compositions.count + 1)"
-                    store.saveComposition(c)
-                    openNew = c
-                } label: {
-                    Label("Nueva composición", systemImage: "plus.circle.fill").font(.headline)
-                }
-                NavigationLink {
-                    FoundationCourseList(section: Courses.composeSection)
-                } label: {
-                    Label("Curso: aprende a componer", systemImage: "graduationcap.fill")
-                }
-            } footer: {
-                Text("Elige acordes, escribe la melodía tocando, escúchala con acompañamiento y pide consejos al profe. Se guarda sola.")
-            }
-            if !store.data.compositions.isEmpty {
-                Section("Tus composiciones") {
-                    ForEach(store.data.compositions) { comp in
-                        NavigationLink {
-                            ComposeStudioView(composition: comp)
-                        } label: {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(comp.title).font(.headline)
-                                Text("\(comp.key.name) · \(comp.bars) compases · \(Fmt.date(comp.updated, "d MMM"))")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                        }
-                    }
-                    .onDelete { offsets in
-                        for i in offsets { store.deleteComposition(store.data.compositions[i].id) }
-                    }
-                }
-            }
+    var hint: String {
+        switch self {
+        case .happy: return "Te pongo acordes mayores y un ritmo animado. Tú inventas la melodía."
+        case .sad: return "Te pongo acordes menores y un acompañamiento lento. Tú inventas la melodía."
+        case .mystery: return "Te pongo un tono menor y notas que flotan. Tú inventas la melodía."
+        case .adventure: return "Te pongo una progresión de película y pulso rápido. Tú inventas la melodía."
         }
-        .navigationTitle("Componer")
-        .navigationDestination(item: $openNew) { ComposeStudioView(composition: $0) }
-        .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                AskTutorButton(context: "El alumno está aprendiendo a componer.").labelStyle(.iconOnly)
-            }
+    }
+
+    func start(_ title: String) -> Composition {
+        var c = Composition()
+        c.title = title
+        switch self {
+        case .happy:
+            c.key = MusicKey(tonic: 0, minor: false)
+            c.chords = [0, 3, 4, 0, 5, 3, 4, 0]
+            c.bpm = 112
+            c.pattern = .bassChord
+        case .sad:
+            c.key = MusicKey(tonic: 9, minor: true)
+            c.chords = [0, 3, 0, 4, 5, 3, 4, 0]
+            c.bpm = 66
+            c.pattern = .arpeggio
+        case .mystery:
+            c.key = MusicKey(tonic: 2, minor: true)
+            c.chords = [0, 5, 0, 5, 3, 0, 4, 0]
+            c.bpm = 76
+            c.pattern = .alberti
+        case .adventure:
+            c.key = MusicKey(tonic: 0, minor: false)
+            c.chords = [5, 3, 0, 4, 5, 3, 4, 0]
+            c.bpm = 126
+            c.pattern = .bassChord
         }
+        return c
     }
 }
 
-/// Lista de lecciones de un bloque (para el curso de composición)
-struct FoundationCourseList: View {
-    let section: LessonSection
+/// Crear: elegir cómo suena, empezar, y las canciones propias
+struct CreateView: View {
     @Environment(Store.self) private var store
+    @State private var mood: Mood = .happy
+    @State private var open: Composition?
+    @State private var toDelete: Composition?
+    @State private var player = CompositionPlayer()
+    @State private var playingID: UUID?
 
     var body: some View {
-        List {
-            Section {
-                ForEach(section.lessons) { lesson in
-                    NavigationLink {
-                        FoundationLessonView(lesson: lesson)
-                    } label: {
-                        HStack(spacing: 12) {
-                            Image(systemName: lesson.symbol).foregroundStyle(Theme.purple).frame(width: 28)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(lesson.title)
-                                Text(lesson.subtitle).font(.caption).foregroundStyle(.secondary)
-                            }
-                            Spacer()
-                            if store.isFoundationDone(lesson.id) { StarsBadge(stars: store.stars(lesson.id)) }
+        VStack(spacing: 0) {
+            EbonyHeader {
+                Text("Crea tu propia música").heavy(.title).accessibilityAddTraits(.isHeader)
+            }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 24) {
+                    starter
+                    if !store.data.compositions.isEmpty {
+                        VStack(alignment: .leading, spacing: 14) {
+                            Text("Tus canciones").heavy(.title3).accessibilityAddTraits(.isHeader)
+                            ForEach(store.data.compositions) { row($0) }
                         }
                     }
                 }
-            } footer: {
-                Text(section.footer)
+                .padding(20)
             }
         }
-        .navigationTitle(section.title)
+        .foregroundStyle(Theme.ink)
+        .background(Theme.background.ignoresSafeArea())
+        .onDisappear { player.stop() }
+        .fullScreenCover(item: $open) { c in
+            ComposeStudioView(composition: c).fontDesign(.rounded).tint(Theme.red)
+        }
+        .confirmationDialog("¿Borrar «\(toDelete?.title ?? "")»?", isPresented: Binding(get: { toDelete != nil }, set: { if !$0 { toDelete = nil } }),
+                            titleVisibility: .visible, presenting: toDelete) { c in
+            Button("Borrar", role: .destructive) { store.deleteComposition(c.id) }
+        } message: { _ in
+            Text("No se puede deshacer.")
+        }
+    }
+
+    private var starter: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("¿Cómo quieres que suene?").heavy(.title2)
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible())], spacing: 10) {
+                ForEach(Mood.allCases) { m in
+                    Button(m.rawValue) { mood = m }
+                        .buttonStyle(KeyButtonStyle(tone: mood == m ? .purple : .white, height: 60, font: .headline))
+                        .accessibilityAddTraits(mood == m ? .isSelected : [])
+                }
+            }
+            Text(mood.hint).strong(.callout).foregroundStyle(Theme.grey).fixedSize(horizontal: false, vertical: true)
+            Button("Empezar a componer") {
+                player.stop()
+                let count = store.data.compositions.count
+                let c = mood.start(count == 0 ? "Mi primera canción" : "Canción \(count + 1)")
+                store.saveComposition(c)
+                open = c
+            }
+            .buttonStyle(KeyButtonStyle(tone: .red))
+        }
+        .softCard()
+    }
+
+    private func row(_ c: Composition) -> some View {
+        let playing = player.playing && playingID == c.id
+        return HStack(spacing: 14) {
+            Button {
+                if playing {
+                    player.stop()
+                } else {
+                    player.play(c)
+                    playingID = c.id
+                }
+            } label: {
+                Image(systemName: playing ? "stop.fill" : "play.fill")
+            }
+            .buttonStyle(KeyButtonStyle(tone: .purple, height: 50, radius: 16, font: .headline))
+            .frame(width: 54)
+            .accessibilityLabel(playing ? "Parar" : "Escuchar \(c.title)")
+            Button {
+                player.stop()
+                open = c
+            } label: {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(c.title.isEmpty ? "Sin nombre" : c.title).heavy(.headline).multilineTextAlignment(.leading)
+                    Text("\(c.bars) compases en \(c.key.name.lowercased())").strong(.subheadline).foregroundStyle(Theme.grey)
+                }
+                .frame(maxWidth: .infinity, minHeight: 50, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            Menu {
+                Button("Borrar", systemImage: "trash", role: .destructive) { toDelete = c }
+            } label: {
+                RoundIcon(symbol: "ellipsis")
+            }
+            .accessibilityLabel("Opciones de \(c.title)")
+        }
+        .padding(12)
+        .keyShape(.white, radius: 20)
     }
 }

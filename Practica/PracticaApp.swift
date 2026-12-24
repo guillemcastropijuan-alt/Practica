@@ -1,14 +1,16 @@
 import SwiftUI
 
 enum AppTab: Hashable {
-    case today, learn, pieces, metronome, stats, more
+    case path, songs, create, me
 }
 
 /// Estado de la interfaz compartido entre pantallas
 @MainActor
 @Observable
 final class UIState {
-    var tab: AppTab = .today
+    var tab: AppTab = .path
+    /// Paso del camino que hay que abrir al cerrar el actual
+    var nextStepID: String?
     var showLiveSession = false
 }
 
@@ -60,10 +62,9 @@ struct PracticaApp: App {
         store.rescheduleReminders()
         #if DEBUG
         switch DemoData.requestedScreen {
-        case "pieces": ui.tab = .pieces
-        case "metronome": ui.tab = .metronome
-        case "stats": ui.tab = .stats
-        case "learn": ui.tab = .learn
+        case "canciones": ui.tab = .songs
+        case "crear": ui.tab = .create
+        case "yo": ui.tab = .me
         default: break
         }
         #endif
@@ -77,27 +78,27 @@ struct RootView: View {
     var body: some View {
         @Bindable var ui = ui
         TabView(selection: $ui.tab) {
-            HomeView()
-                .tabItem { Label("Inicio", systemImage: "house.fill") }
-                .tag(AppTab.today)
-            NavigationStack { LibraryView() }
-                .tabItem { Label("Aprender", systemImage: "graduationcap.fill") }
-                .tag(AppTab.learn)
-            PiecesView()
-                .tabItem { Label("Mis piezas", systemImage: "music.note.list") }
-                .tag(AppTab.pieces)
-            ToolsView()
-                .tabItem { Label("Herramientas", systemImage: "metronome.fill") }
-                .tag(AppTab.metronome)
-            StatsView()
-                .tabItem { Label("Progreso", systemImage: "chart.bar.fill") }
-                .tag(AppTab.stats)
+            PathView()
+                .tabItem { Label("Camino", systemImage: "point.topleft.down.curvedto.point.bottomright.up") }
+                .tag(AppTab.path)
+            SongListView()
+                .tabItem { Label("Canciones", systemImage: "music.note.list") }
+                .tag(AppTab.songs)
+            CreateView()
+                .tabItem { Label("Crear", systemImage: "pencil") }
+                .tag(AppTab.create)
+            MeView()
+                .tabItem { Label("Yo", systemImage: "person.fill") }
+                .tag(AppTab.me)
         }
-        .tint(Theme.purple)
+        .tint(Theme.red)
         .fontDesign(.rounded)
         .fullScreenCover(isPresented: $ui.showLiveSession) {
-            LiveSessionView().fontDesign(.rounded).tint(Theme.purple)
+            LiveSessionView().fontDesign(.rounded).tint(Theme.red)
         }
+        #if DEBUG
+        .fullScreenCover(isPresented: .constant(DemoScreens.name != nil)) { DemoScreens().fontDesign(.rounded) }
+        #endif
         .fullScreenCover(isPresented: onboardingBinding) {
             OnboardingView()
         }

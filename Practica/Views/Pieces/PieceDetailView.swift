@@ -18,6 +18,7 @@ struct PieceDetailView: View {
     @State private var paywall: ProFeature?
     @State private var confirmDelete = false
     @State private var showRecorder = false
+    @State private var showMetronome = false
     @State private var errorText: String?
 
     var body: some View {
@@ -66,10 +67,6 @@ struct PieceDetailView: View {
                 }
             }
 
-            if let item = LibraryCatalog.piece(piece.lessonID) {
-                LessonProgressSection(piece: piece, item: item)
-            }
-
             summarySection(piece)
             tempoSection(piece)
             scoresSection(piece)
@@ -110,6 +107,16 @@ struct PieceDetailView: View {
             }
         }
         .sheet(isPresented: $showEdit) { PieceEditorView(piece: piece) }
+        .sheet(isPresented: $showMetronome) {
+            NavigationStack {
+                MetronomeControls()
+                    .themedBackground()
+                    .navigationTitle("Metrónomo")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cerrar") { showMetronome = false } } }
+            }
+            .fontDesign(.rounded)
+        }
         .sheet(isPresented: $showRecorder) { RecorderSheet(pieceID: piece.id) }
         .sheet(item: $paywall) { PaywallView(highlight: $0) }
         .fullScreenCover(item: $scoreToShow) { ScoreViewer(attachment: $0) }
@@ -160,7 +167,7 @@ struct PieceDetailView: View {
                 }
                 Button {
                     metronome.setBPM(bpm)
-                    ui.tab = .metronome
+                    showMetronome = true
                 } label: {
                     Label("Abrir el metrónomo a \(bpm)", systemImage: "metronome")
                 }

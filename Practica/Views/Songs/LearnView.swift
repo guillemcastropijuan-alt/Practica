@@ -1,0 +1,355 @@
+import SwiftUI
+
+/// Aprender una canción a trozos: derecha, izquierda y juntas. La app espera en cada nota.
+struct LearnView: View {
+    let song: Playable
+    let data: PlayableData
+    /// true = se la sabe entera y quiere tocarla
+    let onClose: (Bool) -> Void
+
+    @Environment(Store.self) private var store
+    @AppStorage("escucharPiano") private var prefersPiano = false
+    @State private var chunk: Int
+    @State private var step: HandFilter = .right
+    @State private var player: HandGuidePlayer?
+    @State private var listening = false
+    @State private var showHands = false
+    @State private var passed: Bool?
+    @State private var showTutor = false
+
+    init(song: Playable, data: PlayableData, chunk: Int, onClose: @escaping (Bool) -> Void) {
+        self.song = song
+        self.data = data
+        self.onClose = onClose
+        _chunk = State(initialValue: chunk)
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            header
+            if let player {
+                stepKeys(player)
+                if let place = player.clip.score {
+                    ScoreLinesView(score: data.score, beat: place.start + max(0, player.beat),
+                                   range: place.start...(place.start + max(0.1, player.clip.length)), filter: player.filter)
+                        .frame(minHeight: 110, maxHeight: 190)
+                        .padding(.horizontal, 16)
+                        .padding(.top, 14)
+                }
+                Spacer(minLength: 8)
+                if let passed { finished(passed) } else { now(player) }
+                Spacer(minLength: 8)
+                if passed == nil {
+                    helpers(player)
+                    keyboard(player)
+                }
+            }
+        }
+        .foregroundStyle(.white)
+        .background(Theme.ebony.ignoresSafeArea())
+        .onAppear { if player == nil { open(chunk) } }
+        .onDisappear {
+            player?.pause()
+            stopListening()
+            UIApplication.shared.isIdleTimerDisabled = false
+        }
+        .sheet(isPresented: $showTutor) { TutorView(context: "Está aprendiendo «\(song.title)» de \(song.author).") }
+    }
+
+    // MARK: Arriba
+
+    private var header: some View {
+        HStack(spacing: 4) {
+            RoundIconButton(symbol: "chevron.left", label: "Volver", onDark: true) { onClose(false) }
+            Menu {
+                ForEach(data.chunks.indices, id: \.self) { i in
+                    Button { open(i) } label: {
+                        if store.isFragmentDone(song.id, i) {
+                            Label("Trozo \(i + 1)", systemImage: "checkmark")
+                        } else {
+                            Text("Trozo \(i + 1)")
+                        }
+                    }
+                }
+            } label: {
+                VStack(spacing: 1) {
+                    Text(song.title).heavy(.headline).lineLimit(1)
+                    HStack(spacing: 4) {
+                        Text("Trozo \(chunk + 1) de \(data.chunks.count)")
+                        Image(systemName: "chevron.down").font(.caption2.weight(.black))
+                    }
+                    .strong(.subheadline)
+                    .foregroundStyle(Theme.onEbony)
+                }
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity)
+            }
+            .accessibilityLabel("Trozo \(chunk + 1) de \(data.chunks.count). Cambiar de trozo")
+            RoundIconButton(symbol: "questionmark", label: "Preguntar al profe", filled: true, onDark: true) { showTutor = true }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+    }
+
+    private func stepKeys(_ player: HandGuidePlayer) -> some View {
+        HStack(spacing: 10) {
+            ForEach(steps(player.clip)) { s in
+                Button {
+                    choose(s)
+                } label: {
+                    HStack(spacing: 5) {
+                        if isDone(s) { Image(systemName: "checkmark") }
+                        Text(name(s))
+                    }
+                }
+                .buttonStyle(KeyButtonStyle(tone: step == s ? .yellow : isDone(s) ? .green : .dark, height: 46, radius: 14, font: .callout))
+                .accessibilityAddTraits(step == s ? .isSelected : [])
+            }
+        }
+        .padding(.horizontal, 16)
+    }
+
+    // MARK: En medio
+
+    private func now(_ player: HandGuidePlayer) -> some View {
+        let notes = player.targets.sorted { $0.midi < $1.midi }
+        return VStack(spacing: 10) {
+            if player.waitMode {
+                Text("Ahora, \(list(notes.map { NoteNames.name($0.midi) }))")
+                    .heavy(.largeTitle)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.6)
+                    .multilineTextAlignment(.center)
+                HStack(spacing: 8) {
+                    Text(notes.count > 1 ? "con los dedos" : "con el dedo").strong(.title3).foregroundStyle(Theme.onEbony)
+                    ForEach(Array(notes.enumerated()), id: \.offset) { _, note in
+                        Text("\(note.finger)")
+                            .heavy(.title3)
+                            .frame(width: 38, height: 38)
+                            .background(HandInk.of(note.hand).base, in: Circle())
+                            .overlay(Circle().stroke(Color.white, lineWidth: 3))
+                    }
+                }
+                Text(player.mistakes == 0 ? "No corro: espero a que la toques" : "Sin prisa. Mira la tecla marcada")
+                    .strong(.callout)
+                    .foregroundStyle(Theme.onEbony)
+            } else {
+                Text(player.playing ? "Así suena" : "¿Lista la mano?").heavy(.largeTitle)
+                Text("Cuando acabe, te toca a ti").strong(.callout).foregroundStyle(Theme.onEbony)
+            }
+        }
+        .padding(.horizontal, 20)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func list(_ names: [String]) -> String {
+        guard names.count > 1 else { return names.first ?? "" }
+        return names.dropLast().joined(separator: ", ") + " y " + (names.last ?? "")
+    }
+
+    private func finished(_ ok: Bool) -> some View {
+        let next = nextStep()
+        let last = chunk >= data.chunks.count - 1
+        return VStack(spacing: 16) {
+            Image(systemName: ok ? "checkmark" : "arrow.counterclockwise")
+                .font(.system(size: 38, weight: .black))
+                .frame(width: 84, height: 78)
+                .keyShape(ok ? .green : .yellow, radius: 24, edge: 7)
+            Text(ok ? (player?.mistakes == 0 ? "¡Perfecto!" : "¡Bien!") : "¡Casi!").heavy(.largeTitle)
+            Text(ok ? (next == nil ? "Este trozo ya es tuyo" : "Ahora, \(name(next ?? .both).lowercased())")
+                    : "Repítelo con algún fallo menos y pasamos")
+                .strong(.title3)
+                .foregroundStyle(Theme.onEbony)
+                .multilineTextAlignment(.center)
+            VStack(spacing: 12) {
+                if ok {
+                    Button(next != nil ? "Seguir" : last ? "Tocarla entera" : "Siguiente trozo") {
+                        if let next {
+                            choose(next)
+                        } else if last {
+                            onClose(true)
+                        } else {
+                            open(chunk + 1)
+                        }
+                    }
+                    .buttonStyle(KeyButtonStyle(tone: .red))
+                }
+                Button("Repetir") { choose(step) }
+                    .buttonStyle(KeyButtonStyle(tone: ok ? .dark : .red))
+            }
+            .padding(.top, 10)
+        }
+        .padding(.horizontal, 24)
+    }
+
+    // MARK: Abajo
+
+    private func helpers(_ player: HandGuidePlayer) -> some View {
+        HStack(spacing: 10) {
+            Button {
+                if player.playing { wait(player) } else { hear(player) }
+            } label: {
+                Label(player.playing ? "Parar" : "Oír", systemImage: player.playing ? "stop.fill" : "speaker.wave.2.fill")
+            }
+            Button { showHands.toggle() } label: {
+                Label(showHands ? "Teclas" : "Manos", systemImage: showHands ? "pianokeys" : "hand.raised.fill")
+            }
+            .opacity(step == .both ? 0.4 : 1)
+            .disabled(step == .both)
+            Button { listening ? turnOffPiano() : startListening() } label: {
+                Label(listening ? "Te oigo" : "Piano", systemImage: listening ? "waveform" : "mic.fill")
+            }
+            .accessibilityLabel(listening ? "Dejar de escuchar mi piano" : "Tocar en mi piano")
+        }
+        .buttonStyle(KeyButtonStyle(tone: .dark, height: 44, radius: 14, edge: 4, font: .callout))
+        .padding(.horizontal, 16)
+        .padding(.bottom, 14)
+    }
+
+    @ViewBuilder
+    private func keyboard(_ player: HandGuidePlayer) -> some View {
+        if showHands || step == .both {
+            let stages = stages(player)
+            VStack(spacing: 6) {
+                ForEach(stages) { stage in
+                    HandStage(clip: player.clip, beat: player.beat, filter: stage, height: stages.count > 1 ? 150 : 215,
+                              showFalling: false, tracks: player.tracks,
+                              targets: player.targets, wrongKey: player.wrongKey) { midi in
+                        player.input(midi, fromScreen: true)
+                    }
+                }
+            }
+        } else {
+            let range = keys(player)
+            KeyboardDock {
+                PianoKeyboard(lowMidi: range.low, octaves: range.octaves, labels: true,
+                              marks: marks(player), height: range.octaves > 1 ? 165 : 185, fingers: fingers(player),
+                              silent: true) { midi in
+                    player.input(midi, fromScreen: true)
+                }
+            }
+        }
+    }
+
+    private func stages(_ player: HandGuidePlayer) -> [HandFilter] {
+        guard player.filter == .both else { return [player.filter] }
+        guard let r = player.tracks[.right], let l = player.tracks[.left] else { return [.both] }
+        return max(r.maxX, l.maxX) - min(r.minX, l.minX) > 21 ? [.right, .left] : [.both]
+    }
+
+    /// Octavas enteras: las del trozo si caben dos como mucho; si no, las de la nota que toca
+    private func keys(_ player: HandGuidePlayer) -> (low: Int, octaves: Int) {
+        func span(_ midis: [Int]) -> (low: Int, octaves: Int) {
+            let low = (midis.min() ?? 60) / 12 * 12
+            return (low, max(1, Int((Double((midis.max() ?? 72) - low) / 12).rounded(.up))))
+        }
+        let all = span(player.clip.notes.filter { player.filter.allows($0.hand) }.map(\.midi))
+        if all.octaves <= 2 { return all }
+        let here = player.targets.isEmpty
+            ? player.clip.notes.filter { player.filter.allows($0.hand) && $0.beat >= player.beat - 0.01 }.prefix(1).map(\.midi)
+            : player.targets.map(\.midi)
+        let near = span(here)
+        return (near.low, min(2, max(2, near.octaves)))
+    }
+
+    private func marks(_ player: HandGuidePlayer) -> [Int: Color] {
+        var out: [Int: Color] = [:]
+        for note in player.targets { out[note.midi] = HandInk.of(note.hand).base }
+        if player.playing {
+            for note in player.clip.notes where player.filter.allows(note.hand) && note.beat <= player.beat && player.beat < note.beat + note.duration * 0.9 {
+                out[note.midi] = HandInk.of(note.hand).base
+            }
+        }
+        if let wrong = player.wrongKey { out[wrong] = Theme.felt }
+        return out
+    }
+
+    private func fingers(_ player: HandGuidePlayer) -> [Int: Int] {
+        Dictionary(player.targets.map { ($0.midi, $0.finger) }, uniquingKeysWith: { a, _ in a })
+    }
+
+    // MARK: Pasos
+
+    private func steps(_ clip: HandClip) -> [HandFilter] {
+        if clip.hands.count == 2 { return [.right, .left, .both] }
+        return clip.hands.contains(.left) ? [.left] : [.right]
+    }
+
+    private func name(_ s: HandFilter) -> String {
+        switch s {
+        case .right: return "Derecha"
+        case .left: return "Izquierda"
+        case .both: return "Juntas"
+        }
+    }
+
+    private func isDone(_ s: HandFilter) -> Bool { store.isStepDone(song.id, chunk, name(s)) }
+
+    private func nextStep() -> HandFilter? {
+        guard let player else { return nil }
+        return steps(player.clip).first { !isDone($0) }
+    }
+
+    private func open(_ index: Int) {
+        player?.pause()
+        chunk = max(0, min(data.chunks.count - 1, index))
+        let slow = Double(song.item?.startBPM ?? Int((song.song?.clip.bpm ?? 90) * 0.7))
+        let new = HandGuidePlayer(clip: data.part(chunk, bpm: slow))
+        new.speed = 1
+        new.onWaitFinished = { mistakes, total in done(mistakes, total) }
+        new.onWatched = { after(0.4) { if player?.playing == false && player?.waitMode == false { wait(new) } } }
+        player = new
+        choose(steps(new.clip).first { !isDone($0) } ?? steps(new.clip)[0])
+        if prefersPiano { startListening() }
+        UIApplication.shared.isIdleTimerDisabled = true
+    }
+
+    private func choose(_ s: HandFilter) {
+        guard let player else { return }
+        step = s
+        passed = nil
+        player.filter = s
+        wait(player)
+    }
+
+    private func wait(_ player: HandGuidePlayer) { player.setWaitMode(true) }
+
+    private func hear(_ player: HandGuidePlayer) {
+        player.setWaitMode(false)
+        player.play()
+    }
+
+    private func done(_ mistakes: Int, _ total: Int) {
+        let ok = mistakes <= max(1, total / 10)
+        if ok {
+            store.markStepDone(song.id, chunk, name(step))
+            if nextStep() == nil { store.markFragmentDone(song.id, chunk) }
+        }
+        UINotificationFeedbackGenerator().notificationOccurred(ok ? .success : .warning)
+        after(0.6) { passed = ok }
+    }
+
+    private func after(_ seconds: Double, _ action: @escaping @MainActor () -> Void) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { MainActor.assumeIsolated { action() } }
+    }
+
+    private func startListening() {
+        listening = true
+        Task {
+            await PitchDetector.shared.start { midi in player?.input(midi, fromScreen: false) }
+            listening = PitchDetector.shared.isListening
+            prefersPiano = listening
+        }
+    }
+
+    private func turnOffPiano() {
+        prefersPiano = false
+        stopListening()
+    }
+
+    private func stopListening() {
+        guard listening else { return }
+        PitchDetector.shared.stop()
+        listening = false
+    }
+}

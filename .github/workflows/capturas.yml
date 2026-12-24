@@ -50,17 +50,13 @@ jobs:
           shoot () {
             xcrun simctl terminate "$DEVICE" com.guillem.practica 2>/dev/null || true
             xcrun simctl launch "$DEVICE" com.guillem.practica -capturas "$1" -AppleLanguages "(es)" -AppleLocale es_ES
-            sleep 16
+            sleep 9
             xcrun simctl io "$DEVICE" screenshot "capturas/$2.png"
           }
           xcrun simctl ui "$DEVICE" appearance light
-          shoot concierto concierto
-          shoot concierto-dos concierto-dos
-          sleep 25
-          xcrun simctl io "$DEVICE" screenshot capturas/concierto-dos-tarde.png
-          for s in cancion guia; do shoot "$s" "$s"; done
+          for s in camino camino-abajo canciones crear yo bienvenida leccion nota ritmo test fin mira aprende aprende-juntas toca resultado componer profe adorno; do shoot "$s" "$s"; done
           xcrun simctl ui "$DEVICE" appearance dark
-          shoot guia guia-oscuro
+          for s in camino nota yo aprende; do shoot "$s" "$s-oscuro"; done
           ls -la capturas
           cp ~/Library/Logs/DiagnosticReports/Practica*.ips capturas/ 2>/dev/null || true
           xcrun simctl spawn "$DEVICE" log show --last 8m --predicate 'eventMessage CONTAINS "PRACTICA"' --style compact 2>/dev/null | tail -20 > capturas/tiempos.txt || true

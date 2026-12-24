@@ -4,7 +4,7 @@ import Foundation
 /// Datos de ejemplo para sacar capturas en el simulador (solo en compilaciones Debug,
 /// nunca en la IPA ni en el App Store). Se activa abriendo la app con `-capturas <pantalla>`.
 enum DemoData {
-    /// today, pieces, metronome, stats, more o live
+    /// camino, canciones, crear, yo… (ver DemoScreens)
     static var requestedScreen: String? { UserDefaults.standard.string(forKey: "capturas") }
 
     static func make(live: Bool, onboarding: Bool = false) -> AppData {
@@ -12,8 +12,14 @@ enum DemoData {
         d.settings.onboardingDone = !onboarding
         d.settings.tourDone = true
         d.settings.learningLevel = 3
-        d.settings.needsFoundations = UserDefaults.standard.string(forKey: "capturas") == "foundations"
-        d.settings.foundationsDone = ["p-teclado-dremi", "p-pentagrama-dremi"]
+        d.settings.needsFoundations = true
+        d.settings.startPart = 1
+        d.settings.foundationsDone = ["p-teclado-dremi", "c-dedos", "p-pentagrama-dremi", "p-melodias-dremi"]
+        d.settings.lessonStars = ["p-teclado-dremi": 3, "c-dedos": 2, "p-pentagrama-dremi": 3, "p-melodias-dremi": 3]
+        d.settings.fragmentProgress = ["cancion-oda|0", "cancion-oda|0|Derecha", "cancion-estrellita|tocada"]
+        var song = Composition()
+        song.title = "Mi primera canción"
+        d.compositions = [song]
         d.settings.userName = "Guillem"
         d.settings.dailyGoalMinutes = 20
         let cal = Calendar.practice

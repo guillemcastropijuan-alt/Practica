@@ -1,7 +1,8 @@
 import SwiftUI
 import UIKit
 
-/// Colores de la app: lila suave, violeta, verde para lo completado y ámbar para la racha
+/// Colores de la app, sacados del piano: marfil, ébano y el fieltro rojo.
+/// Morado = mano derecha, verde = mano izquierda (y lo que ya está hecho).
 enum Theme {
     private static func dynamic(_ light: UInt32, _ dark: UInt32) -> Color {
         Color(UIColor { trait in
@@ -12,60 +13,284 @@ enum Theme {
         })
     }
 
-    static let background = dynamic(0xF4F1FF, 0x14121F)
-    static let card = dynamic(0xFFFFFF, 0x221F33)
-    static let purple = dynamic(0x7F77DD, 0x9C95EE)
-    static let purpleDark = dynamic(0x3C3489, 0xCECBF6)
-    static let purpleSoft = dynamic(0xE3E0F7, 0x2F2A4D)
-    static let green = dynamic(0x1D9E75, 0x3DBE93)
-    static let greenSoft = dynamic(0xE1F5EE, 0x173D31)
-    static let greenText = dynamic(0x085041, 0x9FE1CB)
-    static let amberSoft = dynamic(0xFAEEDA, 0x3D2D12)
-    static let amberText = dynamic(0x633806, 0xFAC775)
-    static let line = dynamic(0xAFA9EC, 0x4A4470)
+    static let background = dynamic(0xF4F5F8, 0x141417)
+    static let card = dynamic(0xFFFFFF, 0x2A2A30)
+    static let cardEdge = dynamic(0xD5D8E2, 0x0A0A0C)
+    /// Texto principal
+    static let ink = dynamic(0x1E1E22, 0xF4F5F8)
+    /// Texto secundario
+    static let grey = dynamic(0x5B5E6B, 0xB4B7C4)
+    static let inkEdge = dynamic(0x000000, 0xA4A8B6)
+    static let track = dynamic(0xDDE0E9, 0x3A3A42)
+    static let staffLine = dynamic(0xC3C6D1, 0x45464F)
+
+    // Iguales de día y de noche
+    static let ebony = Color(red: 0x1E / 255, green: 0x1E / 255, blue: 0x22 / 255)
+    static let ebonyKey = Color(red: 0x3A / 255, green: 0x3A / 255, blue: 0x42 / 255)
+    static let onEbony = Color(red: 0xD9 / 255, green: 0xD9 / 255, blue: 0xE0 / 255)
+    static let felt = Color(red: 0xD2 / 255, green: 0x29 / 255, blue: 0x3A / 255)
+    static let feltEdge = Color(red: 0x96 / 255, green: 0x18 / 255, blue: 0x2A / 255)
+    static let violet = Color(red: 0x6F / 255, green: 0x5B / 255, blue: 0xD8 / 255)
+    static let violetEdge = Color(red: 0x4B / 255, green: 0x3A / 255, blue: 0xA6 / 255)
+    static let leaf = Color(red: 0x16 / 255, green: 0x98 / 255, blue: 0x6C / 255)
+    static let leafEdge = Color(red: 0x0E / 255, green: 0x6B / 255, blue: 0x4B / 255)
+    static let gold = Color(red: 0xFF / 255, green: 0xD2 / 255, blue: 0x5E / 255)
+    static let goldEdge = Color(red: 0xC2 / 255, green: 0x93 / 255, blue: 0x2A / 255)
+    static let lock = Color(red: 0xA4 / 255, green: 0xA8 / 255, blue: 0xB6 / 255)
+
+    // Nombres que usan las pantallas interiores
+    static let purple = dynamic(0x6F5BD8, 0xA396F2)
+    static let purpleDark = ink
+    static let purpleSoft = dynamic(0xE8E4FA, 0x3A3558)
+    static let green = dynamic(0x16986C, 0x3DBE93)
+    static let greenSoft = dynamic(0xDDF3EB, 0x173D31)
+    static let greenText = dynamic(0x0E6B4B, 0x9FE1CB)
+    static let amberSoft = dynamic(0xFFEFC4, 0x3D2D12)
+    static let amberText = dynamic(0x6A4A00, 0xFAC775)
+    static let line = staffLine
+    static let red = dynamic(0xC4202F, 0xF0717C)
 
     static func levelColor(_ level: LibraryLevel) -> Color {
         switch level {
-        case .beginner: return dynamic(0x1D9E75, 0x3DBE93)
-        case .elementary: return dynamic(0x378ADD, 0x6AA8EA)
-        case .intermediate: return dynamic(0x7F77DD, 0x9C95EE)
-        case .advanced: return dynamic(0xD85A30, 0xF0997B)
+        case .beginner: return leaf
+        case .elementary: return Color(red: 0x2F / 255, green: 0x6F / 255, blue: 0xB5 / 255)
+        case .intermediate: return violet
+        case .advanced: return felt
         }
     }
 }
 
-/// Tarjeta blanca redondeada sobre el fondo lila
+// MARK: - Formas de tecla
+
+/// Colores de una tecla: la cara, el borde de abajo y el texto
+struct KeyTone {
+    let face: Color
+    let edge: Color
+    let text: Color
+
+    static let red = KeyTone(face: Theme.felt, edge: Theme.feltEdge, text: .white)
+    static let white = KeyTone(face: Theme.card, edge: Theme.cardEdge, text: Theme.ink)
+    static let green = KeyTone(face: Theme.leaf, edge: Theme.leafEdge, text: .white)
+    static let purple = KeyTone(face: Theme.violet, edge: Theme.violetEdge, text: .white)
+    static let yellow = KeyTone(face: Theme.gold, edge: Theme.goldEdge, text: Theme.ebony)
+    static let dark = KeyTone(face: Theme.ebonyKey, edge: .black, text: .white)
+    /// La elegida en un grupo de opciones
+    static let selected = KeyTone(face: Theme.ink, edge: Theme.inkEdge, text: Theme.background)
+    /// Blanca sobre fondo negro
+    static let ivory = KeyTone(face: .white, edge: Theme.lock, text: Theme.ebony)
+}
+
+/// Fondo de tecla de piano: un borde macizo debajo que se hunde al pulsar
+struct KeyShape: ViewModifier {
+    let tone: KeyTone
+    var radius: CGFloat = 18
+    var edge: CGFloat = 5
+    var pressed = false
+    /// Como una tecla de verdad: recta por arriba
+    var flatTop = false
+
+    func body(content: Content) -> some View {
+        let top = flatTop ? 0 : radius
+        let shape = UnevenRoundedRectangle(topLeadingRadius: top, bottomLeadingRadius: radius,
+                                           bottomTrailingRadius: radius, topTrailingRadius: top, style: .continuous)
+        content
+            .background(tone.face, in: shape)
+            .offset(y: pressed ? edge - 1 : 0)
+            .background(shape.fill(tone.edge).offset(y: edge))
+            .padding(.bottom, edge)
+    }
+}
+
+extension View {
+    func keyShape(_ tone: KeyTone, radius: CGFloat = 18, edge: CGFloat = 5, pressed: Bool = false, flatTop: Bool = false) -> some View {
+        modifier(KeyShape(tone: tone, radius: radius, edge: edge, pressed: pressed, flatTop: flatTop))
+    }
+
+    /// Letra redonda y gorda de los títulos
+    func heavy(_ style: Font.TextStyle) -> some View {
+        font(.system(style, design: .rounded, weight: .black))
+    }
+
+    func strong(_ style: Font.TextStyle) -> some View {
+        font(.system(style, design: .rounded, weight: .bold))
+    }
+}
+
+/// Botón con forma de tecla
+struct KeyButtonStyle: ButtonStyle {
+    var tone: KeyTone = .red
+    var height: CGFloat = 56
+    var radius: CGFloat = 18
+    var edge: CGFloat = 5
+    var font: Font.TextStyle = .title3
+    var fill = true
+    var flatTop = false
+    @Environment(\.isEnabled) private var enabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(font, design: .rounded, weight: .black))
+            .lineLimit(2)
+            .minimumScaleFactor(0.7)
+            .multilineTextAlignment(.center)
+            .foregroundStyle(tone.text)
+            .padding(.horizontal, 10)
+            .frame(maxWidth: fill ? .infinity : nil, minHeight: height)
+            .keyShape(tone, radius: radius, edge: edge, pressed: configuration.isPressed, flatTop: flatTop)
+            .opacity(enabled ? 1 : 0.45)
+            .animation(.easeOut(duration: 0.08), value: configuration.isPressed)
+    }
+}
+
+/// Botón grande de las pantallas interiores, ahora con forma de tecla
+struct PillButtonStyle: ButtonStyle {
+    var color: Color = Theme.felt
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(.headline, design: .rounded, weight: .black))
+            .foregroundStyle(.white)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 15)
+            .background(color, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .offset(y: configuration.isPressed ? 4 : 0)
+            .background {
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .fill(color)
+                    .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Color.black.opacity(0.32)))
+                    .offset(y: 5)
+            }
+            .padding(.bottom, 5)
+            .animation(.easeOut(duration: 0.08), value: configuration.isPressed)
+    }
+}
+
+/// Tarjeta blanca con el canto de una tecla
 struct SoftCard: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .padding(16)
+            .padding(18)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .keyShape(.white, radius: 26, edge: 6)
     }
 }
 
 extension View {
     func softCard() -> some View { modifier(SoftCard()) }
 
-    /// Fondo lila para listas y pantallas
+    /// Tarjeta blanca con el margen que se le diga
+    func card(padding: CGFloat) -> some View {
+        self.padding(padding)
+            .frame(maxWidth: .infinity)
+            .keyShape(.white, radius: 26, edge: 6)
+    }
+
+    /// Fondo de la app para listas y pantallas
     func themedBackground() -> some View {
         scrollContentBackground(.hidden).background(Theme.background)
     }
 }
 
-/// Botón grande en forma de píldora
-struct PillButtonStyle: ButtonStyle {
-    var color: Color = Theme.purple
+/// Cabecera negra con el fieltro rojo debajo
+struct EbonyHeader<Content: View>: View {
+    @ViewBuilder var content: Content
 
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.headline)
+    var body: some View {
+        content
             .foregroundStyle(.white)
+            .padding(.horizontal, 20)
+            .padding(.top, 10)
+            .padding(.bottom, 18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Theme.ebony.ignoresSafeArea(edges: .top))
+            .overlay(alignment: .bottom) { Rectangle().fill(Theme.felt).frame(height: 5) }
+            .environment(\.colorScheme, .dark)
+    }
+}
+
+/// Teclado pegado abajo, sobre ébano y con el fieltro rojo
+struct KeyboardDock<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        content
+            .padding(.horizontal, 6)
+            .padding(.bottom, 10)
+            .padding(.top, 5)
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 14)
-            .background(color, in: Capsule())
-            .scaleEffect(configuration.isPressed ? 0.97 : 1)
-            .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
+            .background(Theme.ebony.ignoresSafeArea(edges: .bottom))
+            .overlay(alignment: .top) { Rectangle().fill(Theme.felt).frame(height: 5) }
+    }
+}
+
+/// Barra fina de avance
+struct KeyProgress: View {
+    let value: Double
+    var color: Color = Theme.leaf
+    var track: Color = Theme.track
+    var height: CGFloat = 14
+
+    var body: some View {
+        GeometryReader { geo in
+            Capsule().fill(track)
+                .overlay(alignment: .leading) {
+                    Capsule().fill(color).frame(width: max(0, min(1, value)) * geo.size.width)
+                }
+        }
+        .frame(height: height)
+        .animation(.easeOut(duration: 0.3), value: value)
+        .accessibilityElement()
+        .accessibilityLabel("Avance")
+        .accessibilityValue("\(Int(max(0, min(1, value)) * 100)) por ciento")
+    }
+}
+
+/// Botón redondo de icono (volver, cerrar, profe…)
+struct RoundIconButton: View {
+    let symbol: String
+    let label: String
+    var filled = false
+    var onDark = false
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) { RoundIcon(symbol: symbol, filled: filled, onDark: onDark) }
+            .buttonStyle(.plain)
+            .accessibilityLabel(label)
+    }
+}
+
+struct RoundIcon: View {
+    let symbol: String
+    var filled = false
+    var onDark = false
+
+    var body: some View {
+        Image(systemName: symbol)
+            .font(.system(size: 20, weight: .black, design: .rounded))
+            .foregroundStyle(onDark ? Color.white : filled ? Theme.ink : Theme.grey)
+            .frame(width: 44, height: 44)
+            .background(filled ? (onDark ? Theme.ebonyKey : Theme.card) : Color.clear, in: Circle())
+            .contentShape(Rectangle())
+    }
+}
+
+/// Tres estrellas
+struct StarRow: View {
+    let stars: Int
+    var size: CGFloat = 26
+    var empty: Color = Theme.track
+
+    var body: some View {
+        HStack(spacing: size * 0.12) {
+            ForEach(1...3, id: \.self) { i in
+                Image(systemName: "star.fill")
+                    .font(.system(size: size))
+                    .foregroundStyle(i <= stars ? Theme.gold : empty)
+            }
+        }
+        .accessibilityElement()
+        .accessibilityLabel("\(stars) de 3 estrellas")
     }
 }
 

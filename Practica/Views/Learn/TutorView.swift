@@ -14,137 +14,148 @@ struct TutorView: View {
         self.demoQuestion = demoQuestion
     }
 
+    @State private var lesson: FoundationLesson?
+
     private let suggestions = [
-        "¿Cómo paso el pulgar en la escala?",
-        "¿Cómo muevo la mano en un arpegio?",
-        "¿Cómo practico con las manos juntas?",
-        "¿Qué es un acorde y cómo se forma?",
+        "¿Cómo paso el pulgar?",
+        "¿Qué es un compás?",
+        "¿Qué es el pedal?",
+        "¿Cómo junto las manos?",
         "Me duele la muñeca al tocar",
-        "¿Cuánto tengo que practicar al día?",
+        "¿Qué es un acorde?",
     ]
 
     var body: some View {
-        NavigationStack {
+        VStack(spacing: 0) {
+            HStack {
+                RoundIconButton(symbol: "xmark", label: "Cerrar") { dismiss() }
+                Text("Pregúntale al profe").heavy(.title3).frame(maxWidth: .infinity).accessibilityAddTraits(.isHeader)
+                Color.clear.frame(width: 44, height: 44)
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 12)
             ScrollViewReader { proxy in
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 12) {
-                        header
-                        if engine.messages.isEmpty {
-                            Text("Prueba con:")
-                                .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(.secondary)
-                            FlowLayout(spacing: 8) {
-                                ForEach(suggestions, id: \.self) { s in
-                                    Button { send(s) } label: {
-                                        Text(s)
-                                            .font(.subheadline)
-                                            .padding(.horizontal, 12)
-                                            .padding(.vertical, 8)
-                                            .background(Theme.card, in: Capsule())
-                                            .overlay(Capsule().stroke(Theme.purple.opacity(0.3)))
-                                    }
-                                    .buttonStyle(.plain)
-                                }
-                            }
-                        }
+                    VStack(alignment: .leading, spacing: 18) {
+                        if engine.messages.isEmpty { welcome }
                         ForEach(engine.messages) { message in
                             bubble(message).id(message.id)
                         }
                         if engine.thinking {
                             HStack(spacing: 8) {
                                 ProgressView()
-                                Text("El profe está pensando…").font(.subheadline).foregroundStyle(.secondary)
+                                Text("Pensando…").strong(.headline).foregroundStyle(Theme.grey)
                             }
-                            .id("thinking")
                         }
                     }
-                    .padding(16)
+                    .padding(20)
                 }
+                .scrollDismissesKeyboard(.interactively)
                 .onChange(of: engine.messages.count) {
                     if let last = engine.messages.last?.id {
-                        withAnimation { proxy.scrollTo(last, anchor: .bottom) }
+                        withAnimation { proxy.scrollTo(last, anchor: .top) }
                     }
                 }
             }
-            .safeAreaInset(edge: .bottom) { inputBar }
-            .task {
-                if let demoQuestion, engine.messages.isEmpty { await engine.ask(demoQuestion) }
-            }
-            .themedBackground()
-            .navigationTitle("Pregúntale al profe")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Cerrar") { dismiss() }
-                }
-            }
+            bottomBar
+        }
+        .fontDesign(.rounded)
+        .foregroundStyle(Theme.ink)
+        .background(Theme.background.ignoresSafeArea())
+        .task {
+            if let demoQuestion, engine.messages.isEmpty { await engine.ask(demoQuestion) }
+        }
+        .fullScreenCover(item: $lesson) { FoundationLessonView(lesson: $0).fontDesign(.rounded) }
+    }
+
+    private var welcome: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("¿Qué duda tienes?").heavy(.title2)
+            Text(engine.status.available
+                 ? "Respondo dentro de tu iPhone, sin internet y solo de música. Me puedo equivocar: si algo no te cuadra, mira la lección."
+                 : "Respondo solo de música, con lo que hay en las lecciones. \(engine.status.reason)")
+                .strong(.callout)
+                .foregroundStyle(Theme.grey)
         }
     }
 
-    private var header: some View {
-        HStack(alignment: .top, spacing: 12) {
-            Image(systemName: engine.status.available ? "sparkles" : "book.fill")
-                .font(.title3)
-                .foregroundStyle(.white)
-                .frame(width: 44, height: 44)
-                .background(Theme.purple, in: Circle())
-            VStack(alignment: .leading, spacing: 4) {
-                Text(engine.status.available ? "IA de Apple en tu iPhone" : "Modo sin IA")
-                    .font(.headline)
-                    .foregroundStyle(Theme.purpleDark)
-                Text(engine.status.available
-                     ? "Responde dentro del iPhone, sin internet. Puede equivocarse: si algo no cuadra, mira la lección."
-                     : engine.status.reason)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-        }
-        .softCard()
-    }
-
+    @ViewBuilder
     private func bubble(_ message: TutorEngine.Message) -> some View {
-        HStack {
-            if message.fromUser { Spacer(minLength: 40) }
-            VStack(alignment: .leading, spacing: 6) {
+        if message.fromUser {
+            Text(message.text)
+                .strong(.headline)
+                .foregroundStyle(.white)
+                .padding(.horizontal, 18)
+                .padding(.vertical, 13)
+                .background(Theme.violet, in: UnevenRoundedRectangle(topLeadingRadius: 22, bottomLeadingRadius: 22, bottomTrailingRadius: 6, topTrailingRadius: 22, style: .continuous))
+                .frame(maxWidth: .infinity, alignment: .trailing)
+                .padding(.leading, 50)
+        } else {
+            let related = Self.lesson(for: message)
+            VStack(alignment: .leading, spacing: 14) {
+                if let clip = related.flatMap(Self.clip) {
+                    HandStage(clip: clip, beat: min(clip.length * 0.4, 2.7), height: 190, showFalling: false)
+                        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                }
                 Text(message.text)
-                    .font(.body)
-                    .foregroundStyle(message.fromUser ? Color.white : Color.primary)
+                    .font(.system(.body, design: .rounded, weight: .semibold))
+                    .lineSpacing(3)
                     .textSelection(.enabled)
-                if !message.sources.isEmpty {
-                    Text("De: " + message.sources.joined(separator: ", "))
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
+                if let related {
+                    Button("Practicarlo ahora") { lesson = related }
+                        .buttonStyle(KeyButtonStyle(tone: .red, height: 52, font: .headline))
                 }
             }
-            .padding(12)
-            .background(message.fromUser ? Theme.purple : Theme.card,
-                        in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-            if !message.fromUser { Spacer(minLength: 40) }
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .keyShape(.white, radius: 22, edge: 6)
         }
     }
 
-    private var inputBar: some View {
-        HStack(spacing: 10) {
-            TextField("Escribe tu duda…", text: $input, axis: .vertical)
-                .lineLimit(1...4)
-                .focused($focused)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 10)
-                .background(Theme.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-                .submitLabel(.send)
-                .onSubmit { send(input) }
-            Button { send(input) } label: {
-                Image(systemName: "arrow.up")
-                    .font(.headline)
-                    .foregroundStyle(.white)
-                    .frame(width: 40, height: 40)
-                    .background(input.isEmpty || engine.thinking ? Color.gray : Theme.purple, in: Circle())
-            }
-            .disabled(input.isEmpty || engine.thinking)
+    /// La lección de la que sale la respuesta
+    private static func lesson(for message: TutorEngine.Message) -> FoundationLesson? {
+        message.sources.lazy.compactMap { source in Store.allLessons.first { $0.title == source } }.first
+    }
+
+    private static func clip(_ lesson: FoundationLesson) -> HandClip? {
+        for page in lesson.pages {
+            if case .hands(let clip) = page.visual { return clip }
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
-        .background(.bar)
+        return nil
+    }
+
+    private var bottomBar: some View {
+        VStack(spacing: 14) {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 10) {
+                    ForEach(suggestions, id: \.self) { s in
+                        Button(s) { send(s) }
+                            .buttonStyle(KeyButtonStyle(tone: .white, height: 46, radius: 16, font: .subheadline, fill: false))
+                            .disabled(engine.thinking)
+                    }
+                }
+                .padding(.horizontal, 20)
+            }
+            HStack(spacing: 10) {
+                TextField("Escribe tu duda de música", text: $input, axis: .vertical)
+                    .lineLimit(1...4)
+                    .strong(.callout)
+                    .focused($focused)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 14)
+                    .background(Theme.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Theme.cardEdge, lineWidth: 2))
+                    .submitLabel(.send)
+                    .onSubmit { send(input) }
+                Button { send(input) } label: { Image(systemName: "arrow.up") }
+                    .buttonStyle(KeyButtonStyle(tone: .red, height: 48, radius: 16, font: .headline))
+                    .frame(width: 54)
+                    .disabled(input.isEmpty || engine.thinking)
+                    .accessibilityLabel("Enviar")
+            }
+            .padding(.horizontal, 20)
+        }
+        .padding(.vertical, 12)
     }
 
     private func send(_ text: String) {

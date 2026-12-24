@@ -1,0 +1,73 @@
+import SwiftUI
+
+/// Cómo ha salido: la partitura en verde, los fallos en rojo y qué repasar
+struct SongResultView: View {
+    let song: Playable
+    let data: PlayableData
+    let result: SongResult
+    let hasNext: Bool
+    let onReview: (Int) -> Void
+    let onAgain: () -> Void
+    let onClose: () -> Void
+    let onNext: (JourneyStep) -> Void
+
+    @Environment(Store.self) private var store
+    @Environment(ProStore.self) private var pro
+
+    private var firstError: Double? { result.errors.keys.min() }
+
+    var body: some View {
+        let next = hasNext && result.ratio >= 0.7 ? store.nextStep(after: song.id, pro: pro.canUse(.library)) : nil
+        VStack(spacing: 0) {
+            LessonTopBar(progress: 1, context: "Acaba de tocar «\(song.title)».", onClose: onClose)
+            VStack(alignment: .leading, spacing: 18) {
+                HStack {
+                    Text(title).heavy(.largeTitle).minimumScaleFactor(0.7).lineLimit(2).accessibilityAddTraits(.isHeader)
+                    Spacer(minLength: 8)
+                    StarRow(stars: result.stars, size: 28)
+                }
+                ScoreLinesView(score: data.score, beat: firstError ?? 0, range: 0...max(0.1, data.clip.length),
+                               filter: result.filter, marks: ScoreMarks(result.errors.keys))
+                    .frame(maxHeight: .infinity)
+                    .padding(8)
+                    .background(Color.white, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+                    .keyShape(.white, radius: 26, edge: 6)
+                Text(explanation)
+                    .strong(.title3)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .foregroundStyle(Theme.ink)
+            .padding(.horizontal, 24)
+            .padding(.top, 18)
+
+            VStack(spacing: 12) {
+                if let next {
+                    Button("Seguir el camino") { onNext(next) }.buttonStyle(KeyButtonStyle(tone: .red))
+                }
+                if let beat = firstError {
+                    Button("Repasar ese trozo") { onReview(data.chunk(at: beat)) }
+                        .buttonStyle(KeyButtonStyle(tone: next == nil ? .red : .white))
+                }
+                Button("Tocarla otra vez", action: onAgain)
+                    .buttonStyle(KeyButtonStyle(tone: next == nil && firstError == nil ? .red : .white))
+            }
+            .padding(24)
+        }
+        .background(Theme.background.ignoresSafeArea())
+    }
+
+    private var title: String {
+        if result.errors.isEmpty { return "¡Perfecta!" }
+        if result.ratio >= 0.85 { return "¡Casi perfecta!" }
+        return result.ratio >= 0.7 ? "¡Muy bien!" : "¡Vas por buen camino!"
+    }
+
+    private var explanation: String {
+        let score = "\(result.good) de \(result.total) notas bien."
+        guard let beat = firstError, let played = result.errors[beat] else { return score }
+        guard result.errors.count == 1 else { return score + " Las rojas son las que hay que repasar." }
+        let right = data.clip.notes.filter { abs($0.beat - beat) < 0.001 && result.filter.allows($0.hand) }
+            .map { NoteNames.name($0.midi) }.joined(separator: " y ")
+        return score + " En la que está en rojo tocaste \(NoteNames.name(played)) y era \(right)."
+    }
+}

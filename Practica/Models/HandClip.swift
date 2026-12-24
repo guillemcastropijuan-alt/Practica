@@ -63,6 +63,16 @@ struct HandClip: Hashable {
         return copy
     }
 
+    /// Un trozo, contado desde cero
+    func slice(from start: Double, to end: Double, title: String) -> HandClip {
+        let inside = notes.filter { $0.beat >= start - 0.001 && $0.beat < end - 0.001 }.map {
+            HandNote(beat: $0.beat - start, duration: min($0.duration, end - $0.beat), midi: $0.midi, finger: $0.finger, hand: $0.hand)
+        }
+        var copy = HandClip(title: title, bpm: bpm, notes: inside, tips: [])
+        copy.score = score.map { ClipScore(id: $0.id, start: $0.start + start) }
+        return copy
+    }
+
     init(title: String, bpm: Double, notes: [HandNote], tips: [ClipTip]) {
         self.title = title
         self.bpm = bpm

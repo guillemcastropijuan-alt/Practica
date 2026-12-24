@@ -20,8 +20,8 @@ struct HandInk {
         cuffShade = tint(0.86)
     }
 
-    private static let right = HandInk(0.498, 0.467, 0.867)
-    private static let left = HandInk(0.114, 0.62, 0.459)
+    private static let right = HandInk(0.435, 0.357, 0.847)
+    private static let left = HandInk(0.086, 0.596, 0.424)
     static func of(_ hand: Hand) -> HandInk { hand == .right ? right : left }
 }
 

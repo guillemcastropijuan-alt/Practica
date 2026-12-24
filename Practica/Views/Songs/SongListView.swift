@@ -1,0 +1,252 @@
+import PhotosUI
+import SwiftUI
+import UniformTypeIdentifiers
+
+/// Todas las canciones, por dificultad, y las partituras propias
+struct SongListView: View {
+    @Environment(Store.self) private var store
+    @Environment(ProStore.self) private var pro
+    @State private var level: Level = .easy
+    @State private var search = ""
+    @State private var open: Playable?
+    @State private var mine: Piece?
+    @State private var paywall: ProFeature?
+    @State private var importing = false
+    @State private var pickingPhoto = false
+    @State private var photo: PhotosPickerItem?
+    @State private var asking = false
+    @State private var errorText: String?
+
+    private enum Level: String, CaseIterable, Identifiable {
+        case easy = "Fácil", medium = "Medio", hard = "Difícil", mine = "Mías"
+        var id: String { rawValue }
+    }
+
+    private var isChristmas: Bool { Calendar.current.component(.month, from: Date()) == 12 }
+
+    private var songs: [Playable] {
+        // En diciembre, los villancicos primero
+        let simple = Songs.all.sorted { a, b in
+            if isChristmas, a.christmas != b.christmas { return a.christmas }
+            return a.level < b.level
+        }.map(Playable.init)
+        let pieces = LibraryCatalog.all
+        let query = search.trimmingCharacters(in: .whitespaces)
+        if !query.isEmpty {
+            return (simple + pieces.map(Playable.init)).filter {
+                $0.title.localizedStandardContains(query) || $0.author.localizedStandardContains(query)
+                    || ($0.item?.composer.localizedStandardContains(query) ?? false)
+            }
+        }
+        switch level {
+        case .easy: return simple + pieces.filter { $0.level == .beginner }.map(Playable.init)
+        case .medium: return pieces.filter { $0.level == .elementary }.map(Playable.init)
+        case .hard: return pieces.filter { $0.level == .intermediate || $0.level == .advanced }.map(Playable.init)
+        case .mine: return []
+        }
+    }
+
+    /// Solo lo que ha añadido él: ni obras de la biblioteca ni resúmenes de lecciones
+    private var own: [Piece] {
+        let query = search.trimmingCharacters(in: .whitespaces)
+        guard level == .mine || !query.isEmpty else { return [] }
+        return store.visiblePieces.filter { $0.lessonID == nil }
+            .filter { query.isEmpty || $0.title.localizedStandardContains(query) || $0.composer.localizedStandardContains(query) }
+            .sorted { $0.createdAt > $1.createdAt }
+    }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 0) {
+                EbonyHeader {
+                    VStack(alignment: .leading, spacing: 14) {
+                        Text("¿Qué te apetece tocar?").heavy(.title).accessibilityAddTraits(.isHeader)
+                        searchField
+                    }
+                }
+                ScrollView {
+                    LazyVStack(spacing: 14) {
+                        if search.isEmpty { levels }
+                        ForEach(songs) { song in
+                            Button { tap(song) } label: { row(song) }.buttonStyle(.plain)
+                        }
+                        ForEach(own) { piece in
+                            Button { mine = piece } label: { row(piece) }.buttonStyle(.plain)
+                        }
+                        if level == .mine && own.isEmpty && search.isEmpty {
+                            Text("Añade el PDF o una foto de una partitura y la tendrás aquí para leerla, con tus notas y grabaciones.")
+                                .strong(.headline)
+                                .foregroundStyle(Theme.grey)
+                                .multilineTextAlignment(.center)
+                                .padding(.vertical, 24)
+                        }
+                        if songs.isEmpty && own.isEmpty && !search.isEmpty {
+                            Text("No encuentro «\(search)». Prueba con el autor.")
+                                .strong(.headline)
+                                .foregroundStyle(Theme.grey)
+                                .padding(.vertical, 24)
+                        }
+                        addButton
+                    }
+                    .padding(20)
+                }
+                .scrollDismissesKeyboard(.immediately)
+            }
+            .foregroundStyle(Theme.ink)
+            .background(Theme.background.ignoresSafeArea())
+            .toolbar(.hidden, for: .navigationBar)
+            .navigationDestination(item: $mine) { PieceDetailView(pieceID: $0.id) }
+        }
+        .fullScreenCover(item: $open) { song in
+            SongScreen(song: song).fontDesign(.rounded).tint(Theme.red)
+        }
+        .sheet(item: $paywall) { PaywallView(highlight: $0) }
+        .confirmationDialog("¿De dónde la sacas?", isPresented: $asking, titleVisibility: .visible) {
+            Button("PDF o imagen de Archivos") { importing = true }
+            Button("Foto") { pickingPhoto = true }
+        }
+        .fileImporter(isPresented: $importing, allowedContentTypes: [.pdf, .image]) { result in
+            switch result {
+            case .success(let url): add(url)
+            case .failure(let error): errorText = error.localizedDescription
+            }
+        }
+        .photosPicker(isPresented: $pickingPhoto, selection: $photo, matching: .images)
+        .onChange(of: photo) { _, item in
+            guard let item else { return }
+            Task { await add(item) }
+        }
+        .alert("No se ha podido añadir", isPresented: Binding(get: { errorText != nil }, set: { if !$0 { errorText = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(errorText ?? "")
+        }
+    }
+
+    // MARK: Partes
+
+    private var searchField: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "magnifyingglass").font(.headline.weight(.black)).foregroundStyle(Theme.lock)
+            TextField("", text: $search, prompt: Text("Busca una canción o un autor").foregroundStyle(Color.gray))
+                .strong(.callout)
+                .foregroundStyle(Theme.ebony)
+                .autocorrectionDisabled()
+                .submitLabel(.search)
+                .accessibilityLabel("Buscar canción o autor")
+            if !search.isEmpty {
+                Button { search = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.lock).frame(width: 32, height: 44) }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Borrar la búsqueda")
+            }
+        }
+        .padding(.horizontal, 14)
+        .frame(height: 48)
+        .background(Color.white, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .environment(\.colorScheme, .light)
+    }
+
+    private var levels: some View {
+        HStack(spacing: 8) {
+            ForEach(Level.allCases) { l in
+                Button(l.rawValue) { level = l }
+                    .buttonStyle(KeyButtonStyle(tone: level == l ? .selected : .white, height: 46, radius: 14, edge: 4, font: .callout))
+                    .accessibilityAddTraits(level == l ? .isSelected : [])
+            }
+        }
+        .padding(.bottom, 4)
+    }
+
+    private func row(_ song: Playable) -> some View {
+        let done = store.isPlayed(song.id)
+        let blocked = isLocked(song)
+        return rowBody(title: song.title,
+                       subtitle: song.author,
+                       icon: blocked ? "lock.fill" : done ? "checkmark" : (song.song?.christmas ?? false) ? "snowflake" : "music.note",
+                       tone: done ? .green : song.song?.christmas == true ? .red : .purple,
+                       stars: done ? store.stars(song.id) : 0)
+    }
+
+    private func row(_ piece: Piece) -> some View {
+        rowBody(title: piece.title, subtitle: piece.composer.isEmpty ? "Añadida por ti" : piece.composer,
+                icon: "doc.richtext.fill", tone: .purple, stars: 0)
+    }
+
+    private func rowBody(title: String, subtitle: String, icon: String, tone: KeyTone, stars: Int) -> some View {
+        HStack(spacing: 14) {
+            Image(systemName: icon)
+                .font(.system(size: 22, weight: .black))
+                .foregroundStyle(.white)
+                .frame(width: 54, height: 54)
+                .background(tone.face, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).heavy(.headline).foregroundStyle(Theme.ink).multilineTextAlignment(.leading)
+                Text(subtitle).strong(.subheadline).foregroundStyle(Theme.grey).lineLimit(1)
+            }
+            Spacer(minLength: 4)
+            if stars > 0 { StarRow(stars: stars, size: 13) }
+            Image(systemName: "chevron.right").font(.headline.weight(.black)).foregroundStyle(Theme.lock)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .keyShape(.white, radius: 20)
+        .contentShape(Rectangle())
+    }
+
+    private var addButton: some View {
+        Button { pro.canUse(.scores) ? (asking = true) : (paywall = .scores) } label: {
+            Label("Añadir una partitura mía", systemImage: "plus")
+                .strong(.headline)
+                .foregroundStyle(Theme.ink)
+                .frame(maxWidth: .infinity, minHeight: 54)
+                .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .stroke(Theme.lock, style: StrokeStyle(lineWidth: 2, dash: [7, 6])))
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(.top, 4)
+    }
+
+    // MARK: Acciones
+
+    private func isLocked(_ song: Playable) -> Bool {
+        guard let item = song.item else { return false }
+        return item.level != .beginner && !pro.canUse(.library)
+    }
+
+    private func tap(_ song: Playable) {
+        if isLocked(song) { paywall = .library } else { open = song }
+    }
+
+    private func add(_ url: URL) {
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        let name = url.deletingPathExtension().lastPathComponent
+        let isPDF = UTType(filenameExtension: url.pathExtension)?.conforms(to: .pdf) ?? false
+        let piece = Piece(title: name)
+        store.addPiece(piece)
+        do {
+            try store.addScore(to: piece.id, from: url, displayName: name, kind: isPDF ? .pdf : .image)
+            level = .mine
+            mine = store.piece(piece.id)
+        } catch {
+            store.deletePiece(piece.id)
+            errorText = error.localizedDescription
+        }
+    }
+
+    private func add(_ item: PhotosPickerItem) async {
+        defer { photo = nil }
+        do {
+            guard let raw = try await item.loadTransferable(type: Data.self) else { return }
+            let jpeg = UIImage(data: raw)?.jpegData(compressionQuality: 0.85) ?? raw
+            let piece = Piece(title: "Partitura del \(Fmt.date(Date(), "d MMM"))")
+            store.addPiece(piece)
+            try store.addScore(to: piece.id, imageData: jpeg, displayName: "Foto 1")
+            level = .mine
+            mine = store.piece(piece.id)
+        } catch {
+            errorText = error.localizedDescription
+        }
+    }
+}

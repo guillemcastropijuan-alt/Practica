@@ -484,8 +484,63 @@ final class Store {
     func markFragmentDone(_ piece: String, _ fragment: Int) { markProgress("\(piece)|\(fragment)") }
 
     private func markProgress(_ key: String) {
+        let day = Self.dayKey()
+        if !data.settings.lessonDays.contains(day) {
+            mutate { $0.settings.lessonDays.append(day) }
+        }
         guard !data.settings.fragmentProgress.contains(key) else { return }
         mutate(immediate: true) { $0.settings.fragmentProgress.append(key) }
+    }
+
+    // MARK: Camino
+
+    /// Canción u obra tocada entera con buena nota
+    func isPlayed(_ scoreID: String) -> Bool { data.settings.fragmentProgress.contains("\(scoreID)|tocada") }
+    func markPlayed(_ scoreID: String) { markProgress("\(scoreID)|tocada") }
+
+    /// Pasos que se dejan para más tarde (no frenan el camino)
+    func isPostponed(_ stepID: String) -> Bool { data.settings.fragmentProgress.contains("\(stepID)|luego") }
+    func postpone(_ stepID: String) {
+        guard !isPostponed(stepID) else { return }
+        mutate(immediate: true) { $0.settings.fragmentProgress.append("\(stepID)|luego") }
+    }
+
+    /// Parte del camino por la que empieza (1...8)
+    var startPart: Int {
+        let s = data.settings
+        if s.startPart > 0 { return min(Journey.parts.count, s.startPart) }
+        if s.needsFoundations { return 1 }
+        return [1: 1, 2: 4, 3: 6, 4: 7][s.learningLevel] ?? 1
+    }
+
+    /// Días (yyyy-MM-dd) en los que ha hecho algo: practicar, una lección, una canción…
+    var activeDays: Set<String> {
+        let s = data.settings
+        var days = Set(s.lessonDays + s.challengeDays + s.trainerDays + s.warmupDays)
+        for session in data.sessions { days.insert(Self.dayKey(session.start)) }
+        return days
+    }
+
+    /// Días seguidos con actividad (si hoy aún no hay, cuenta hasta ayer)
+    var activityStreak: Int {
+        let days = activeDays
+        var date = Date()
+        func back() { date = Calendar.current.date(byAdding: .day, value: -1, to: date) ?? date.addingTimeInterval(-86_400) }
+        if !days.contains(Self.dayKey(date)) { back() }
+        var streak = 0
+        while days.contains(Self.dayKey(date)) {
+            streak += 1
+            back()
+        }
+        return streak
+    }
+
+    /// Apunta solo el tiempo de una lección o canción (a partir de un minuto y como mucho 45)
+    func logPractice(_ title: String, since start: Date) {
+        let seconds = min(45 * 60, Int(Date().timeIntervalSince(start)))
+        guard activeSession == nil, seconds >= 60 else { return }
+        addSession(PracticeSession(start: start, end: start.addingTimeInterval(Double(seconds)),
+                                   segments: [Segment(label: title, seconds: seconds)]))
     }
 
     var warmupDoneToday: Bool { data.settings.warmupDays.contains(Self.dayKey()) }

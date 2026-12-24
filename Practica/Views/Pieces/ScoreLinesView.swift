@@ -1,5 +1,18 @@
 import SwiftUI
 
+/// Cómo ha salido una canción: lo que se ha tocado bien, en verde; lo demás, en rojo y con un círculo
+struct ScoreMarks: Equatable {
+    /// Momentos fallados, en milésimas de negra
+    let wrong: Set<Int>
+
+    init(_ beats: some Sequence<Double>) { wrong = Set(beats.map { Int(($0 * 1000).rounded()) }) }
+
+    func isWrong(_ beat: Double) -> Bool {
+        let here = Int((beat * 1000).rounded())
+        return (-3...3).contains { wrong.contains(here + $0) }
+    }
+}
+
 /// La partitura de verdad, línea a línea, que se va iluminando mientras suena.
 /// Como la letra de una canción: la línea de ahora, entera; las demás, atenuadas.
 struct ScoreLinesView: View {
@@ -9,6 +22,8 @@ struct ScoreLinesView: View {
     /// Trozo que se está tocando
     let range: ClosedRange<Double>
     var filter: HandFilter = .both
+    /// Para enseñar el resultado en vez de seguir la música
+    var marks: ScoreMarks? = nil
     /// Al tocar una línea, saltar a ella
     var onSelect: ((Double) -> Void)? = nil
 
@@ -28,8 +43,9 @@ struct ScoreLinesView: View {
                     LazyVStack(spacing: 6) {
                         ForEach(shown, id: \.self) { i in
                             ScoreRow(score: score, visit: i, width: geo.size.width - 12,
-                                     beat: i == now ? beat : i < now ? .infinity : -.infinity,
-                                     active: i == now, start: range.lowerBound, filter: filter)
+                                     beat: marks != nil ? .infinity : i == now ? beat : i < now ? .infinity : -.infinity,
+                                     active: marks != nil || i == now, start: range.lowerBound, end: range.upperBound,
+                                     filter: filter, marks: marks)
                                 .contentShape(Rectangle())
                                 .onTapGesture { onSelect?(max(range.lowerBound, score.visits[i].beat)) }
                                 .id(i)
@@ -60,7 +76,9 @@ private struct ScoreRow: View {
     let beat: Double
     let active: Bool
     let start: Double
+    let end: Double
     let filter: HandFilter
+    let marks: ScoreMarks?
     @State private var image: UIImage?
 
     private var line: ScoreFollow.Line { score.lines[score.visits[visit].line] }
@@ -91,10 +109,20 @@ private struct ScoreRow: View {
         let left = inset + line.prefixWidth * k
         // Primero los halos de lo que suena; encima, las cabezas de color
         var sounding: [(CGRect, Color)] = []
-        for note in score.visits[visit].notes where note.beat <= beat + 0.002 && note.beat >= start - 0.01 && filter.allows(note.hand) {
+        for note in score.visits[visit].notes where note.beat <= beat + 0.002 && note.beat >= start - 0.01 && note.beat < end && filter.allows(note.hand) {
             let ink = HandInk.of(note.hand)
             let head = CGRect(x: left + (note.head.minX - line.rect.minX) * k, y: (note.head.minY - line.rect.minY) * k,
                               width: note.head.width * k, height: note.head.height * k)
+            if let marks {
+                let wrong = marks.isWrong(note.beat)
+                context.fill(Path(ellipseIn: head), with: .color(wrong ? Theme.felt : Theme.leaf))
+                if wrong {
+                    let r = head.width * 1.25
+                    context.stroke(Path(ellipseIn: CGRect(x: head.midX - r, y: head.midY - r, width: 2 * r, height: 2 * r)),
+                                   with: .color(Theme.felt), lineWidth: 2.5)
+                }
+                continue
+            }
             if beat < note.beat + max(0.12, note.duration * 0.95) {
                 let halo = head.insetBy(dx: -0.45 * head.width, dy: -0.6 * head.height)
                 context.fill(Path(ellipseIn: halo), with: .color(ink.base.opacity(0.35)))

@@ -369,6 +369,7 @@ struct SongScreen: View {
         let id = song.id
         let clip = song.song?.clip
         let bpm = Double(song.item?.targetBPM ?? 90)
+        let start = Date()
         let ready = await Task.detached { PlayableData.load(id, song: clip, bpm: bpm) }.value
         guard let ready else {
             failed = true
@@ -377,6 +378,7 @@ struct SongScreen: View {
         let new = HandGuidePlayer(clip: ready.clip, tracks: ready.tracks)
         new.speed = 0.8
         #if DEBUG
+        NSLog("PRACTICA preparada %@ en %.2f s", id, Date().timeIntervalSince(start))
         if DemoData.requestedScreen != nil && mode == .watch { new.beat = min(ready.clip.length * 0.5, 13.1) }
         #endif
         data = ready

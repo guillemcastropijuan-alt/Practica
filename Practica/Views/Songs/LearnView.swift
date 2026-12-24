@@ -99,7 +99,7 @@ struct LearnView: View {
                 } label: {
                     HStack(spacing: 5) {
                         if isDone(s) { Image(systemName: "checkmark") }
-                        Text(name(s))
+                        Text(name(s)).lineLimit(1)
                     }
                 }
                 .buttonStyle(KeyButtonStyle(tone: step == s ? .yellow : isDone(s) ? .green : .dark, height: 46, radius: 14, font: .callout))

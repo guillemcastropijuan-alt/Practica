@@ -25,7 +25,7 @@ jobs:
           xcodebuild -version
 
       - name: Instalar XcodeGen
-        run: brew install xcodegen
+        run: curl -fsSL --retry 3 --max-time 120 -o /tmp/xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip && unzip -q /tmp/xcodegen.zip -d /tmp && echo "/tmp/xcodegen/bin" >> "$GITHUB_PATH" && export PATH="/tmp/xcodegen/bin:$PATH" || brew install xcodegen
 
       - name: Generar proyecto de Xcode
         run: xcodegen generate

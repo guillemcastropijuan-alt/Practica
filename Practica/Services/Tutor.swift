@@ -102,7 +102,7 @@ enum KnowledgeBase {
         ("Para qué sirven las escalas",
          "Las escalas entrenan el paso del pulgar, la igualdad de los dedos y te enseñan qué notas tiene cada tonalidad. Con 5 minutos al día de una escala (manos separadas y lento) notarás que las piezas se leen y se tocan mejor."),
         ("Cómo escuchar si suena bien",
-         "Grábate con la app (Herramientas) y escúchalo al día siguiente con la partitura delante. Fíjate en si la melodía se oye por encima del acompañamiento, si el ritmo es regular y si las notas ligadas suenan unidas."),
+         "Grábate con la app (en Yo, «Grabarme») y escúchalo al día siguiente con la partitura delante. Fíjate en si la melodía se oye por encima del acompañamiento, si el ritmo es regular y si las notas ligadas suenan unidas."),
     ]
 }
 

@@ -222,7 +222,7 @@ struct PianoKeyboard: View {
         let mark = marks[midi]
         let fill: Color = mark ?? (used ? Color.white : Color(white: 0.32))
         let shape = UnevenRoundedRectangle(bottomLeadingRadius: 9, bottomTrailingRadius: 9, style: .continuous)
-        let named = labels || (onlyDo && midi % 12 == 0)
+        let named = width >= 18 && (labels || (onlyDo && midi % 12 == 0))
         return ZStack(alignment: .bottom) {
             // El canto de la tecla y, encima, la cara
             shape.fill(fill)

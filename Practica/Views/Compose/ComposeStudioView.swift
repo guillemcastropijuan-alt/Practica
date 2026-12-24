@@ -520,7 +520,7 @@ struct ComposeStudioView: View {
             Button {
                 saveToPieces()
             } label: {
-                Label(savedToPieces ? "Guardada en Mis piezas" : "Guardar partitura en Mis piezas",
+                Label(savedToPieces ? "Guardada en Canciones, en «Mías»" : "Guardar la partitura en Canciones",
                       systemImage: savedToPieces ? "checkmark.circle.fill" : "music.note.house.fill")
             }
             Text("El MIDI se abre en MuseScore con las dos manos: ahí puedes seguir editándola y sacar la partitura bonita.")

@@ -42,7 +42,7 @@ struct Achievement: Identifiable {
             Achievement(id: "racha30", title: "Imparable", detail: "Practica 30 días seguidos", symbol: "bolt.heart.fill", current: bestStreak, goal: 30),
             Achievement(id: "hora", title: "Primera hora", detail: "Suma 60 minutos de práctica", symbol: "clock.fill", current: minutes, goal: 60),
             Achievement(id: "diez", title: "Diez horas", detail: "Suma 10 horas de práctica", symbol: "hourglass", current: minutes, goal: 600),
-            Achievement(id: "repertorio", title: "Repertorio", detail: "Ten 5 piezas en Mis piezas", symbol: "music.note.list", current: pieces, goal: 5),
+            Achievement(id: "repertorio", title: "Repertorio", detail: "Reúne 5 partituras", symbol: "music.note.list", current: pieces, goal: 5),
             Achievement(id: "dominada", title: "¡Dominada!", detail: "Marca una pieza como dominada", symbol: "checkmark.seal.fill", current: mastered, goal: 1),
             Achievement(id: "vista", title: "Ojo de lince", detail: "Haz el reto de lectura 7 días seguidos", symbol: "eye.fill", current: challengeStreak, goal: 7),
             Achievement(id: "retos", title: "Lector diario", detail: "Haz 30 retos de lectura", symbol: "calendar", current: challengeDays, goal: 30),

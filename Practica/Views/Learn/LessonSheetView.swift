@@ -103,7 +103,8 @@ struct LessonSheetView: View {
     private func sheetVisual(_ visual: IntroVisual) -> some View {
         switch visual {
         case .sound(let clip, let low):
-            PianoKeyboard(lowMidi: low, octaves: 1, labels: true, highlight: Set(clip.notes), height: 100)
+            PianoKeyboard(lowMidi: low, octaves: max(1, Int(ceil(Double((clip.notes.max() ?? low) - low + 1) / 12))),
+                          labels: true, highlight: Set(clip.notes), height: 100)
         case .chord(let clef, let steps, let arpeggio):
             StaffView(clef: clef, notes: steps.map { WrittenNote(step: $0) }, labels: true, height: 120, stacked: !arpeggio)
         case .staff(let clef, let notes, let labels):

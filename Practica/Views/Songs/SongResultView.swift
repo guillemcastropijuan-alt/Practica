@@ -22,7 +22,7 @@ struct SongResultView: View {
             LessonTopBar(progress: 1, context: "Acaba de tocar «\(song.title)».", onClose: onClose)
             VStack(alignment: .leading, spacing: 18) {
                 HStack {
-                    Text(title).heavy(.largeTitle).minimumScaleFactor(0.7).lineLimit(2).accessibilityAddTraits(.isHeader)
+                    Text(title).heavy(.title).minimumScaleFactor(0.7).lineLimit(1).accessibilityAddTraits(.isHeader)
                     Spacer(minLength: 8)
                     StarRow(stars: result.stars, size: 28)
                 }

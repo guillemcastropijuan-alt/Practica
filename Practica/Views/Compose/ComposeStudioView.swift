@@ -707,7 +707,7 @@ struct CreateView: View {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible())], spacing: 10) {
                 ForEach(Mood.allCases) { m in
                     Button(m.rawValue) { mood = m }
-                        .buttonStyle(KeyButtonStyle(tone: mood == m ? .purple : .white, height: 60, font: .headline))
+                        .buttonStyle(KeyButtonStyle(tone: mood == m ? .purple : .soft, height: 60, font: .headline))
                         .accessibilityAddTraits(mood == m ? .isSelected : [])
                 }
             }

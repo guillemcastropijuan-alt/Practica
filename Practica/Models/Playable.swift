@@ -11,7 +11,7 @@ struct Playable: Identifiable {
     init(_ song: Song) {
         id = song.scoreID
         title = song.title
-        author = song.origin
+        author = song.origin.components(separatedBy: " (").first ?? song.origin
         self.song = song
         item = nil
     }

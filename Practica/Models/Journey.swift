@@ -36,7 +36,7 @@ enum JourneyStep: Identifiable {
     var detail: String {
         switch self {
         case .lesson(let l): return "\(l.subtitle). \(l.questions > 6 ? 5 : 3) minutos"
-        case .song(let s): return s.origin
+        case .song(let s): return s.origin.components(separatedBy: " (").first ?? s.origin
         case .piece(let p): return p.shortComposer
         case .challenge(let l): return l.subtitle
         }

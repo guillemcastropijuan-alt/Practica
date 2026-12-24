@@ -70,6 +70,8 @@ struct KeyTone {
 
     static let red = KeyTone(face: Theme.felt, edge: Theme.feltEdge, text: .white)
     static let white = KeyTone(face: Theme.card, edge: Theme.cardEdge, text: Theme.ink)
+    /// Blanca encima de una tarjeta blanca
+    static let soft = KeyTone(face: Theme.background, edge: Theme.cardEdge, text: Theme.ink)
     static let green = KeyTone(face: Theme.leaf, edge: Theme.leafEdge, text: .white)
     static let purple = KeyTone(face: Theme.violet, edge: Theme.violetEdge, text: .white)
     static let yellow = KeyTone(face: Theme.gold, edge: Theme.goldEdge, text: Theme.ebony)

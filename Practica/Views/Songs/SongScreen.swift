@@ -15,7 +15,7 @@ struct SongResult: Identifiable {
 
     var good: Int { max(0, total - errors.count) }
     var ratio: Double { total == 0 ? 0 : Double(good) / Double(total) }
-    var stars: Int { ratio >= 0.97 ? 3 : ratio >= 0.85 ? 2 : ratio >= 0.6 ? 1 : 0 }
+    var stars: Int { errors.isEmpty ? 3 : ratio >= 0.85 ? 2 : ratio >= 0.6 ? 1 : 0 }
 }
 
 /// Una canción: la miras, la aprendes por trozos y la tocas
@@ -212,19 +212,19 @@ struct SongScreen: View {
                         Image(systemName: listening ? "waveform" : "mic.fill")
                     }
                     .buttonStyle(KeyButtonStyle(tone: listening ? .green : .dark, font: .headline))
-                    .frame(width: 84)
+                    .frame(width: 94)
                     .accessibilityLabel(listening ? "Dejar de escuchar mi piano" : "Tocar en mi piano")
                 } else {
-                    Button(speedName(player)) { changeSpeed(player) }
+                    Button { changeSpeed(player) } label: { Text(speedName(player)).lineLimit(1) }
                         .buttonStyle(KeyButtonStyle(tone: .dark, font: .callout))
-                        .frame(width: 84)
+                        .frame(width: 94)
                         .accessibilityLabel("Velocidad: \(speedName(player))")
                 }
                 Button(action(player)) { press(player, data) }
                     .buttonStyle(KeyButtonStyle(tone: .red))
-                Button(handsName) { changeHands(player) }
+                Button { changeHands(player) } label: { Text(handsName).lineLimit(1) }
                     .buttonStyle(KeyButtonStyle(tone: .dark, font: .callout))
-                    .frame(width: 84)
+                    .frame(width: 94)
                     .accessibilityLabel("Manos: \(handsName)")
                     .disabled(player.clip.hands.count < 2)
             }

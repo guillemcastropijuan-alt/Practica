@@ -68,7 +68,7 @@ private struct ScoreRow: View {
     private var inset: CGFloat { (width - line.width * scale) / 2 }
 
     var body: some View {
-        let height = line.rect.height * scale
+        let height = ScoreImages.height(line, scale)
         ZStack {
             if let image {
                 Image(uiImage: image).resizable()
@@ -115,6 +115,11 @@ actor ScoreImages {
 
     init() { cache.countLimit = 40 }
 
+    /// Alto en píxeles enteros, para que no quede una raya al final
+    static func height(_ line: ScoreFollow.Line, _ scale: CGFloat) -> CGFloat {
+        (line.rect.height * scale).rounded(.down)
+    }
+
     func image(_ score: ScoreFollow, line index: Int, width: CGFloat, scale: CGFloat, inset: CGFloat) -> UIImage? {
         let key = "\(score.id)-\(index)-\(Int(width))" as NSString
         if let ready = cache.object(forKey: key) { return ready }
@@ -125,7 +130,7 @@ actor ScoreImages {
         }
         guard let page = documents[score.pdfURL]?.page(at: line.page + 1) else { return nil }
         let box = page.getBoxRect(.cropBox)
-        let size = CGSize(width: width, height: line.rect.height * scale)
+        let size = CGSize(width: width, height: Self.height(line, scale))
         let format = UIGraphicsImageRendererFormat()
         format.scale = 3
         format.opaque = true

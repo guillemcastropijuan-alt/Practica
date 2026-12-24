@@ -55,6 +55,8 @@ def lines(P,cols,S,pdf):
             y0=min([s['top']-1.2*sp]+[t[0]-.5*sp for t in ys]);y1=max([s['bot']+1.2*sp]+[t[1]+.6*sp for t in ys])
             for r in spans:
                 if r.x1<x0 or r.x0>x1: continue
+                if r.y1<s['top']+sp and r.x1>s['x1']-4*sp and r.width>12*sp:   # autor, arriba a la derecha
+                    y0=max(y0,r.y1+.3);continue
                 if r.y0<y0<r.y1 and y0-r.y0<3*sp: y0=r.y0-1
                 if r.y0<y1<r.y1 and r.y1-y1<3*sp: y1=r.y1+1
             y0=max(y0,s['up']-6*sp);y1=min(y1,s['dn']+2*sp)

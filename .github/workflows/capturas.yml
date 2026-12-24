@@ -54,10 +54,16 @@ jobs:
             xcrun simctl io "$DEVICE" screenshot "capturas/$2.png"
           }
           xcrun simctl ui "$DEVICE" appearance light
-          for s in concierto concierto-dos tocar cancion guia manos; do shoot "$s" "$s"; done
+          shoot concierto concierto
+          shoot concierto-dos concierto-dos
+          sleep 25
+          xcrun simctl io "$DEVICE" screenshot capturas/concierto-dos-tarde.png
+          for s in cancion guia; do shoot "$s" "$s"; done
           xcrun simctl ui "$DEVICE" appearance dark
           shoot guia guia-oscuro
           ls -la capturas
+          cp ~/Library/Logs/DiagnosticReports/Practica*.ips capturas/ 2>/dev/null || true
+          xcrun simctl spawn "$DEVICE" log show --last 8m --predicate 'eventMessage CONTAINS "PRACTICA"' --style compact 2>/dev/null | tail -20 > capturas/tiempos.txt || true
 
       - name: Registro de la app (por si se cierra)
         if: always()

@@ -151,6 +151,7 @@ struct PerformanceView: View {
         guard player == nil else { return }
         let id = scoreID
         let make = clip
+        let began = Date()
         let ready = await Task.detached { () -> (ScoreFollow, HandClip, [Hand: HandTrack])? in
             guard let score = ScoreFollow.load(id), let clip = make() else { return nil }
             var tracks: [Hand: HandTrack] = [:]
@@ -164,6 +165,7 @@ struct PerformanceView: View {
         let new = HandGuidePlayer(clip: ready.1, tracks: ready.2)
         new.speed = 0.8
         #if DEBUG
+        NSLog("PRACTICA preparada %@ en %.2f s", id, Date().timeIntervalSince(began))
         if DemoData.requestedScreen != nil { new.beat = min(ready.1.length * 0.5, 13.1) }
         #endif
         score = ready.0

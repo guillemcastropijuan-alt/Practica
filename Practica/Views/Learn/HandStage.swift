@@ -7,6 +7,7 @@ struct HandInk {
     let deep: Color
     let key: Color
     let cuff: Color
+    let cuffShade: Color
 
     private init(_ r: Double, _ g: Double, _ b: Double) {
         func tint(_ k: Double) -> Color { Color(red: 1 - (1 - r) * k, green: 1 - (1 - g) * k, blue: 1 - (1 - b) * k) }
@@ -15,12 +16,23 @@ struct HandInk {
         edge = shade(0.75)
         deep = shade(0.8)
         key = tint(0.4)
-        cuff = tint(0.7)
+        cuff = tint(0.72)
+        cuffShade = tint(0.86)
     }
 
     private static let right = HandInk(0.498, 0.467, 0.867)
     private static let left = HandInk(0.114, 0.62, 0.459)
     static func of(_ hand: Hand) -> HandInk { hand == .right ? right : left }
+}
+
+/// Colores del piano
+enum PianoInk {
+    static let body = Color(red: 0.17, green: 0.17, blue: 0.185)
+    static let panel = Color(red: 0.13, green: 0.13, blue: 0.145)
+    static let slip = Color(red: 0.09, green: 0.09, blue: 0.10)
+    static let ebony = Color(red: 0.20, green: 0.20, blue: 0.21)
+    static let ivory = Color(red: 0.955, green: 0.955, blue: 0.965)
+    static let felt = Color(red: 0.80, green: 0.16, blue: 0.22)
 }
 
 /// Teclado visto desde arriba con las manos encima en un instante concreto.
@@ -51,7 +63,7 @@ struct HandStage: View {
             })
         }
         .frame(height: height)
-        .background(Color.white)
+        .background(PianoInk.body)
         .environment(\.colorScheme, .light)
         .accessibilityLabel("Teclado con las manos")
     }
@@ -67,8 +79,12 @@ struct HandStage: View {
     // MARK: Dibujo
 
     private func draw(_ list: [HandTrack], _ l: StageLayout, in context: inout GraphicsContext) {
+        context.fill(Path(CGRect(x: 0, y: l.rain + l.keyHeight, width: l.size.width, height: 0.55 * l.white)), with: .color(PianoInk.slip))
         if l.rain > 0 { drawFalling(list, l, in: context) }
         drawKeys(list, l, in: context)
+        // Sombra de la tapa y tira de fieltro rojo, como en un piano
+        context.fill(Path(CGRect(x: 0, y: l.rain, width: l.size.width, height: 0.9 * l.white)), with: .color(.black.opacity(0.10)))
+        context.fill(Path(CGRect(x: 0, y: l.rain - 1.5, width: l.size.width, height: 3)), with: .color(PianoInk.felt))
         for track in list { drawHand(track, l, in: context) }
     }
 
@@ -76,7 +92,7 @@ struct HandStage: View {
         var context = parent
         let area = CGRect(x: 0, y: 0, width: l.size.width, height: l.rain)
         context.clip(to: Path(area))
-        context.fill(Path(area), with: .color(Color(red: 0.96, green: 0.95, blue: 1)))
+        context.fill(Path(area), with: .color(PianoInk.panel))
         for track in list {
             let ink = HandInk.of(track.hand)
             for note in track.notes {
@@ -104,7 +120,7 @@ struct HandStage: View {
         let line = Color(white: 0.72)
         for midi in l.keys where !HandClip.isBlack(midi) {
             let rect = l.rect(midi)
-            var fill = Color.white
+            var fill = PianoInk.ivory
             if let hand = pressed[midi] { fill = HandInk.of(hand).key }
             if wrongKey == midi { fill = Color(red: 1, green: 0.6, blue: 0.6) }
             let path = Path(roundedRect: rect, cornerRadius: 4)
@@ -112,15 +128,22 @@ struct HandStage: View {
             context.stroke(path, with: .color(line), lineWidth: 1)
         }
         for midi in l.keys where HandClip.isBlack(midi) {
-            var fill = Color(white: 0.14)
-            if let hand = pressed[midi] { fill = HandInk.of(hand).base }
+            var fill = PianoInk.ebony
+            var front = PianoInk.slip
+            if let hand = pressed[midi] {
+                fill = HandInk.of(hand).base
+                front = HandInk.of(hand).deep
+            }
             if wrongKey == midi { fill = .red }
-            context.fill(Path(roundedRect: l.rect(midi), cornerRadius: 3), with: .color(fill))
+            let rect = l.rect(midi)
+            let lip: CGFloat = 0.35 * l.white
+            context.fill(Path(roundedRect: rect, cornerRadius: 2), with: .color(fill))
+            context.fill(Path(CGRect(x: rect.minX, y: rect.maxY - lip, width: rect.width, height: lip)), with: .color(front))
         }
         // Nombre de los do, en la parte de arriba para que la mano no los tape
         for midi in l.keys where midi % 12 == 0 {
             context.draw(Text(midi == 60 ? "do\n●" : "do").font(.system(size: 7.5, weight: .bold)).foregroundColor(Color(white: 0.45)),
-                         at: CGPoint(x: l.rect(midi).midX - l.white * 0.12, y: l.rain + 10))
+                         at: CGPoint(x: l.rect(midi).midX - l.white * 0.12, y: l.rain + 14))
         }
         // Lo que hay que tocar ahora
         for note in targets where filter.allows(note.hand) {
@@ -131,7 +154,7 @@ struct HandStage: View {
 
     private func drawHand(_ track: HandTrack, _ l: StageLayout, in parent: GraphicsContext) {
         let direction: CGFloat = track.hand == .right ? 1 : -1
-        let drawing = HandDrawing(frame: track.frame(at: beat), unit: l.white) { p in
+        let drawing = HandDrawing(hand: track.hand, frame: track.frame(at: beat), unit: l.white) { p in
             CGPoint(x: l.x(Double(direction * p.x)), y: l.rain + l.keyHeight + p.y * l.white)
         }
         drawing.draw(in: parent, ink: HandInk.of(track.hand))
@@ -159,7 +182,7 @@ struct StageLayout {
         white = max(1, size.width) / CGFloat(visible)
         // Teclas y mano a la misma escala: lo que sobra es para las notas que caen
         keyHeight = min(4.7 * white, size.height * 0.4)
-        rain = falling ? min(size.height * 0.42, max(size.height * 0.2, size.height - keyHeight - 6.4 * white)) : 0
+        rain = falling ? min(size.height * 0.42, max(size.height * 0.2, size.height - keyHeight - 5.6 * white)) : 0
         if high - low > visible {
             // El teclado se desliza con la mano, sin perderla de vista
             var sum = 0.0, count = 0.0, minX = Double.infinity, maxX = -Double.infinity

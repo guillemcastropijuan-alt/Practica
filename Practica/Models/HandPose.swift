@@ -10,22 +10,26 @@ struct HandPose {
 
     /// Nudillos del índice al meñique
     static let knuckles: [CGPoint] = [CGPoint(x: -0.92, y: 0.12), CGPoint(x: 0, y: 0), CGPoint(x: 0.84, y: 0.16), CGPoint(x: 1.58, y: 0.52)]
-    static let thumbBase = CGPoint(x: -1.12, y: 2.75)
+    static let thumbBase = CGPoint(x: -0.95, y: 2.15)
     /// Dónde empiezan las teclas negras, desde el borde
     static let blackFront: CGFloat = 2.25
 
+    /// Yemas con la mano relajada
     static let rest: [CGPoint] = [
-        CGPoint(x: -2.05, y: -1.35), CGPoint(x: -1.0692, y: -2.7261), CGPoint(x: 0, y: -3.12),
-        CGPoint(x: 0.9907, y: -2.7161), CGPoint(x: 1.932, y: -1.7023),
+        CGPoint(x: -2.0000, y: -1.1500),
+        CGPoint(x: -1.0535, y: -2.4265),
+        CGPoint(x: 0.0000, y: -2.8000),
+        CGPoint(x: 0.9750, y: -2.4165),
+        CGPoint(x: 1.9116, y: -1.5739),
     ]
     private static let restPolar: [(angle: CGFloat, length: CGFloat)] = (0..<5).map { polar($0, rest[$0]) }
     private static let spread: [ClosedRange<CGFloat>] = {
         let limits: [(CGFloat, CGFloat)] = [(0, 0), (-0.42, 0.30), (-0.30, 0.30), (-0.30, 0.38), (-0.25, 0.55)]
         return (0..<5).map { i in
-            i == 0 ? -1.0...0.80 : (restPolar[i].angle + limits[i].0)...(restPolar[i].angle + limits[i].1)
+            i == 0 ? -1.12...0.85 : (restPolar[i].angle + limits[i].0)...(restPolar[i].angle + limits[i].1)
         }
     }()
-    private static let reach: [ClosedRange<CGFloat>] = [2.6...4.62, 2.08...3.76, 2.288...4.136, 2.132...3.854, 1.69...3.055]
+    private static let reach: [ClosedRange<CGFloat>] = [2.200...4.050, 1.976...3.572, 2.132...3.854, 2.002...3.619, 1.716...3.102]
     private static let angleEase: [CGFloat] = [0.55, 0.20, 0.17, 0.18, 0.30]
     private static let lengthEase: [CGFloat] = [0.75, 0.55, 0.60, 0.55, 0.45]
 
@@ -84,8 +88,8 @@ struct HandPose {
     }
 
     private func cost(_ targets: [Target], previous: HandPose?, stay: Bool) -> CGFloat {
-        let a: CGFloat = turn / 0.15
-        let b: CGFloat = (y - 1.05) / 0.55
+        let a: CGFloat = (turn + 0.07) / 0.15
+        let b: CGFloat = (y - 0.72) / 0.5
         var total: CGFloat = a * a + b * b
         if let p = previous {
             let dx: CGFloat = x - p.x
@@ -119,7 +123,7 @@ struct HandPose {
             sum += k * (t.x - rest[t.finger].x)
             count += k
         }
-        var best = HandPose(x: sum / max(1, count), y: 1.05, turn: 0)
+        var best = HandPose(x: sum / max(1, count), y: 0.72, turn: -0.07)
         var bestCost = best.cost(targets, previous: previous, stay: stay)
         var sx: CGFloat = 1.2, sy: CGFloat = 0.6, st: CGFloat = 0.24
         let wide: [CGFloat] = [-1, -0.5, 0, 0.5, 1]

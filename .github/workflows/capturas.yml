@@ -4,13 +4,17 @@ name: Capturas (simulador)
 # Sirve para revisar cambios y, más adelante, para las capturas del App Store.
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: Mac
+        default: macos-26-intel
 
 permissions:
   contents: write
 
 jobs:
   capturas:
-    runs-on: macos-26-intel
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
     env:
       HOMEBREW_NO_AUTO_UPDATE: 1
       HOMEBREW_NO_INSTALL_CLEANUP: 1

@@ -95,7 +95,7 @@ struct HandStage: View {
         context.fill(Path(area), with: .color(PianoInk.panel))
         for track in list {
             let ink = HandInk.of(track.hand)
-            for note in track.notes {
+            for note in track.sounding(from: beat, to: beat + l.look) {
                 let bottom = l.rain * CGFloat(1 - (note.beat - beat) / l.look)
                 let tall = max(17, CGFloat(note.duration / l.look) * l.rain - 2)
                 guard bottom > 0, bottom - tall < l.rain - 12 else { continue }
@@ -113,7 +113,7 @@ struct HandStage: View {
     private func drawKeys(_ list: [HandTrack], _ l: StageLayout, in context: GraphicsContext) {
         var pressed: [Int: Hand] = [:]
         for track in list {
-            for note in track.notes where note.beat <= beat + 0.0001 && beat < note.beat + note.duration * 0.92 {
+            for note in track.sounding(from: beat, to: beat) where note.beat <= beat + 0.0001 && beat < note.beat + note.duration * 0.92 {
                 pressed[note.midi] = track.hand
             }
         }

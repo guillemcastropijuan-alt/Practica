@@ -204,6 +204,24 @@ struct LessonView: View {
             if item.hasAudio {
                 Section {
                     NavigationLink {
+                        PerformanceView(item: item)
+                    } label: {
+                        HStack(spacing: 14) {
+                            Image(systemName: "music.note.list")
+                                .font(.title2)
+                                .foregroundStyle(.white)
+                                .frame(width: 50, height: 50)
+                                .background(Theme.purple, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text("Partitura y manos a la vez").font(.headline)
+                                Text("La pieza entera: la partitura se ilumina mientras suena y ves qué dedos la tocan")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        .padding(.vertical, 4)
+                    }
+                    NavigationLink {
                         PlayAlongView(item: item)
                     } label: {
                         HStack(spacing: 14) {

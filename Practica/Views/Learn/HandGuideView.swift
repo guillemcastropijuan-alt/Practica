@@ -57,6 +57,11 @@ final class HandGuidePlayer {
     @ObservationIgnored private var glideTarget = 0.0
     @ObservationIgnored private var afterGlide: (() -> Void)?
 
+    init(clip: HandClip, tracks: [Hand: HandTrack]) {
+        self.clip = clip
+        self.tracks = tracks
+    }
+
     init(clip: HandClip) {
         self.clip = clip
         var tracks: [Hand: HandTrack] = [:]
@@ -110,6 +115,14 @@ final class HandGuidePlayer {
         pause()
         beat = max(0, target)
         lastSounded = beat - 0.001
+    }
+
+    /// Va a otro momento y sigue sonando si ya sonaba
+    func jump(to target: Double) {
+        let resume = playing
+        if waitMode { setWaitMode(false) }
+        seek(target)
+        if resume { run() }
     }
 
     /// Enseña un movimiento muy despacio: un poco antes y un poco después
@@ -301,6 +314,8 @@ struct HandGuideView: View {
     @State private var listening = false
     @State private var showFalling = true
     @State private var showAllMoves = false
+    @State private var score: ScoreFollow?
+    @AppStorage("partituraConManos") private var showScore = true
 
     init(clip: HandClip, filter: HandFilter = .both,
          onWaitFinished: ((Int, Int) -> Void)? = nil, onWatched: (() -> Void)? = nil) {
@@ -315,6 +330,8 @@ struct HandGuideView: View {
         #endif
         _player = State(initialValue: player)
     }
+
+    private var scoreVisible: Bool { score != nil && showScore }
 
     private var visibleHands: [Hand] {
         [Hand.right, .left].filter { player.filter.allows($0) && player.tracks[$0] != nil }
@@ -346,9 +363,17 @@ struct HandGuideView: View {
         VStack(spacing: 10) {
             header
 
+            if let score, let place = clip.score, showScore {
+                ScoreLinesView(score: score, beat: place.start + max(0, player.beat),
+                               range: place.start...(place.start + max(0.1, clip.length)), filter: player.filter) { beat in
+                    player.jump(to: beat - place.start)
+                }
+                .frame(height: 190)
+            }
+
             ForEach(stages) { stage in
-                HandStage(clip: clip, beat: player.beat, filter: stage, height: stages.count > 1 ? 265 : 325,
-                          showFalling: showFalling, tracks: player.tracks,
+                HandStage(clip: clip, beat: player.beat, filter: stage, height: stages.count > 1 ? (scoreVisible ? 190 : 265) : (scoreVisible ? 290 : 325),
+                          showFalling: showFalling && !(scoreVisible && stages.count > 1), tracks: player.tracks,
                           targets: player.targets, wrongKey: player.wrongKey) { midi in
                     player.input(midi, fromScreen: true)
                 }
@@ -377,6 +402,14 @@ struct HandGuideView: View {
         }
         .padding(12)
         .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .task {
+            guard score == nil, let place = clip.score else { return }
+            let clip = clip
+            score = await Task.detached { () -> ScoreFollow? in
+                guard let score = ScoreFollow.load(place.id), score.matches(clip, from: place.start) else { return nil }
+                return score
+            }.value
+        }
         .onAppear {
             player.onWaitFinished = onWaitFinished
             player.onWatched = onWatched
@@ -470,6 +503,7 @@ struct HandGuideView: View {
                 }
                 Toggle("Repetir", isOn: $player.loop)
                 Toggle("Notas que caen", isOn: $showFalling)
+                if score != nil { Toggle("Partitura", isOn: $showScore) }
                 if clip.hands.count > 1 {
                     Toggle("La app toca la otra mano", isOn: $player.accompany)
                 }

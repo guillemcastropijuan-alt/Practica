@@ -18,6 +18,8 @@ struct MIDINotes {
     var fingers: [Int] = []
     /// Negras de anacrusa antes del primer compás completo
     var pickup: Double = 0
+    /// Pieza de la biblioteca (para seguir su partitura)
+    var id: String?
 
     var barTicks: Int { max(1, Int(beatsPerBar * Double(ticksPerQuarter))) }
     var lastTick: Int { notes.map { $0.tick + $0.length }.max() ?? 0 }
@@ -36,6 +38,7 @@ struct MIDINotes {
     static func piece(_ id: String, url: URL) -> MIDINotes? {
         guard var piece = load(url) else { return nil }
         piece.pickup = pickups[id] ?? 0
+        piece.id = id
         piece.assignFingers(guide: PieceGuides.guide(for: id))
         return piece
     }
@@ -203,6 +206,7 @@ struct MIDINotes {
         }
         var clip = HandClip(title: "Compases \(first + 1)-\(min(last, bars))", bpm: bpm, notes: list, tips: [])
         clip.bars = ClipBars(first: first + 1, beats: beatsPerBar, pickup: first == 0 ? pickup : 0)
+        clip.score = id.map { ClipScore(id: $0, start: Double(start) / q) }
         return clip
     }
 

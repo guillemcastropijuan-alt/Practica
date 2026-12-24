@@ -37,6 +37,8 @@ struct HandClip: Hashable {
     let notes: [HandNote]
     var tips: [ClipTip] = []
     var bars: ClipBars? = nil
+    /// Partitura que acompaña a la animación, si la hay
+    var score: ClipScore? = nil
 
     /// Construye la animación a partir de una o dos líneas de texto.
     /// Formato de cada nota: `nombre:duración:dedo`, por ejemplo `mi5:1:3`.
@@ -57,6 +59,7 @@ struct HandClip: Hashable {
         var copy = self
         copy = HandClip(title: title ?? self.title, bpm: bpm, notes: notes.filter { $0.beat < beats },
                         tips: tips.filter { $0.beat < beats })
+        copy.score = score
         return copy
     }
 

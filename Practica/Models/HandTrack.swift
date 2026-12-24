@@ -46,6 +46,7 @@ struct HandTrack {
     let moves: [HandMove]
     let minX: Double
     let maxX: Double
+    private let longest: Double
     private let steps: [Step]
 
     static func unit(_ midi: Int) -> Double {
@@ -58,6 +59,7 @@ struct HandTrack {
         guard !mine.isEmpty else { return nil }
         self.hand = hand
         notes = mine
+        longest = mine.map(\.duration).max() ?? 1
         let d = Double(hand.direction)
 
         // Grupos que empiezan a la vez y notas que siguen sonando
@@ -195,11 +197,29 @@ struct HandTrack {
         return v * v * (3 - 2 * v)
     }
 
+    /// Cuántos elementos del principio cumplen la condición (búsqueda binaria)
+    private static func count(_ total: Int, _ holds: (Int) -> Bool) -> Int {
+        var low = 0
+        var high = total
+        while low < high {
+            let mid = (low + high) / 2
+            if holds(mid) { low = mid + 1 } else { high = mid }
+        }
+        return low
+    }
+
+    /// Notas que pueden sonar entre dos momentos (sin recorrer la pieza entera)
+    func sounding(from a: Double, to b: Double) -> ArraySlice<HandNote> {
+        let first = Self.count(notes.count) { notes[$0].beat < a - longest - 0.01 }
+        let last = Self.count(notes.count) { notes[$0].beat <= b + 0.01 }
+        return notes[first..<max(first, last)]
+    }
+
     func frame(at t: Double) -> Frame {
-        let index = max(0, (steps.firstIndex { $0.beat > t + 0.0001 } ?? steps.count) - 1)
+        let index = max(0, Self.count(steps.count) { steps[$0].beat <= t + 0.0001 } - 1)
         let step = steps[index]
         var down = Set<Int>()
-        for note in notes where note.beat <= t + 0.0001 && t < note.beat + note.duration * 0.92 { down.insert(note.finger) }
+        for note in sounding(from: t, to: t) where note.beat <= t + 0.0001 && t < note.beat + note.duration * 0.92 { down.insert(note.finger) }
         guard index + 1 < steps.count, t >= step.beat else { return Frame(pose: step.pose, tips: step.tips, down: down) }
 
         // Entre una nota y la siguiente viaja la mano entera; los dedos van con ella

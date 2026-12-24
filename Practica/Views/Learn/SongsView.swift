@@ -53,6 +53,12 @@ struct SongRow: View {
 struct SongView: View {
     let song: Song
 
+    private var followed: HandClip {
+        var clip = song.clip
+        clip.score = ClipScore(id: song.scoreID, start: 0)
+        return clip
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
@@ -62,7 +68,11 @@ struct SongView: View {
                       systemImage: "hand.tap.fill")
                     .font(.subheadline)
                     .foregroundStyle(Theme.purple)
-                HandGuideView(clip: song.clip, filter: .right)
+                NavigationLink { PerformanceView(song: song) } label: {
+                    Label("Partitura y manos a la vez", systemImage: "music.note.list")
+                }
+                .buttonStyle(PillButtonStyle(color: Theme.green))
+                HandGuideView(clip: followed, filter: .right)
                 VStack(alignment: .leading, spacing: 10) {
                     Label("Trucos", systemImage: "lightbulb.fill").font(.headline).foregroundStyle(Theme.purpleDark)
                     ForEach(song.tips, id: \.self) { tip in

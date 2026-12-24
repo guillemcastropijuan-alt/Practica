@@ -10,6 +10,7 @@ struct Song: Identifiable {
     let about: String
     let tips: [String]
     let clip: HandClip
+    var scoreID: String { "cancion-\(id)" }
 }
 
 enum Songs {

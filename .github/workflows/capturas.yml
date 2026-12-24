@@ -54,7 +54,7 @@ jobs:
             xcrun simctl io "$DEVICE" screenshot "capturas/$2.png"
           }
           xcrun simctl ui "$DEVICE" appearance light
-          for s in galeria tocar cancion guia guia-derecha manos; do shoot "$s" "$s"; done
+          for s in concierto concierto-dos tocar cancion guia manos; do shoot "$s" "$s"; done
           xcrun simctl ui "$DEVICE" appearance dark
           shoot guia guia-oscuro
           ls -la capturas

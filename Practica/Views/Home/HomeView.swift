@@ -142,6 +142,10 @@ struct HomeView: View {
                         }
                     case "componer":
                         NavigationStack { ComposeStudioView(composition: DemoExercise.composition) }
+                    case "concierto", "concierto-dos":
+                        if let item = LibraryCatalog.piece(DemoExercise.screen == "concierto" ? "bach-minueto-sol" : "beethoven-para-elisa") {
+                            NavigationStack { PerformanceView(item: item) }
+                        }
                     case "galeria":
                         HandGallery()
                     case "entrenador":
@@ -678,7 +682,7 @@ struct FoundationPathCard: View {
 /// Para las capturas: abrir un ejercicio directamente
 enum DemoExercise {
     static var screen: String? {
-        ["guia", "guia-derecha", "manos", "tutor", "tutor-fuera", "entrenador", "tour", "componer", "cancion", "tocar", "postura", "galeria"].contains(DemoData.requestedScreen ?? "") ? DemoData.requestedScreen : nil
+        ["guia", "guia-derecha", "manos", "tutor", "tutor-fuera", "entrenador", "tour", "componer", "cancion", "tocar", "postura", "galeria", "concierto", "concierto-dos"].contains(DemoData.requestedScreen ?? "") ? DemoData.requestedScreen : nil
     }
 
     static var composition: Composition {

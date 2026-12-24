@@ -84,6 +84,13 @@ struct PieceGuideView: View {
         }
     }
 
+    /// La clase guiada empieza donde empieza la pieza
+    private func followed(_ clip: HandClip) -> HandClip {
+        var copy = clip
+        copy.score = ClipScore(id: item.id, start: 0)
+        return copy
+    }
+
     @ViewBuilder
     private func content(_ p: Page) -> some View {
         switch p {
@@ -120,7 +127,7 @@ struct PieceGuideView: View {
                 Text(step.title).font(.title2.weight(.bold)).foregroundStyle(Theme.purpleDark)
                 Text(step.text).font(.body)
                 if let clip = step.clip {
-                    HandGuideView(clip: clip)
+                    HandGuideView(clip: followed(clip))
                 }
                 if i == 0 {
                     Text("De perfil, la mano tiene que verse así").font(.headline).foregroundStyle(Theme.purpleDark)

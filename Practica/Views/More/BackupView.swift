@@ -21,7 +21,7 @@ struct BackupView: View {
         List {
             if let error = store.lastSaveError {
                 Section {
-                    Label("Error al guardar: \(error)", systemImage: "exclamationmark.triangle.fill")
+                    Label(L("Error al guardar: {0}", error), systemImage: "exclamationmark.triangle.fill")
                         .foregroundStyle(.red)
                 }
             }
@@ -29,19 +29,19 @@ struct BackupView: View {
             Section {
                 Button {
                     if BackupManager.makeBackupNow(label: "manual") != nil {
-                        info = "Copia hecha."
+                        info = L("Copia hecha.")
                     } else {
-                        info = "Aún no hay datos que copiar."
+                        info = L("Aún no hay datos que copiar.")
                     }
                     reload()
                 } label: {
-                    Label("Hacer una copia ahora", systemImage: "doc.on.doc")
+                    Label(L("Hacer una copia ahora"), systemImage: "doc.on.doc")
                 }
                 Button {
                     exportAll()
                 } label: {
                     HStack {
-                        Label("Exportar copia completa…", systemImage: "square.and.arrow.up")
+                        Label(L("Exportar copia completa…"), systemImage: "square.and.arrow.up")
                         if working { Spacer(); ProgressView() }
                     }
                 }
@@ -49,21 +49,21 @@ struct BackupView: View {
                 Button {
                     exportCSV()
                 } label: {
-                    Label("Exportar sesiones a Excel (CSV)…", systemImage: "tablecells")
+                    Label(L("Exportar sesiones a Excel (CSV)…"), systemImage: "tablecells")
                 }
                 .disabled(store.data.sessions.isEmpty)
                 Button {
                     showImporter = true
                 } label: {
-                    Label("Restaurar desde Archivos…", systemImage: "arrow.counterclockwise")
+                    Label(L("Restaurar desde Archivos…"), systemImage: "arrow.counterclockwise")
                 }
             } footer: {
-                Text("Cada día se guarda una copia automática en Archivos › En mi iPhone › Práctica › Copias de seguridad (las últimas 30). La copia completa incluye también las grabaciones y las partituras: guárdala en iCloud Drive o en tu ordenador. Si borras la app, se borra todo lo que hay dentro, así que exporta antes una copia completa.")
+                Text(L("Cada día se guarda una copia automática en Archivos › En mi iPhone › Práctica › Copias de seguridad (las últimas 30). La copia completa incluye también las grabaciones y las partituras: guárdala en iCloud Drive o en tu ordenador. Si borras la app, se borra todo lo que hay dentro, así que exporta antes una copia completa."))
             }
 
-            Section("Copias automáticas") {
+            Section(L("Copias automáticas")) {
                 if backups.isEmpty {
-                    Text("Aún no hay copias.").foregroundStyle(.secondary)
+                    Text(L("Aún no hay copias.")).foregroundStyle(.secondary)
                 }
                 ForEach(backups) { b in
                     Button {
@@ -83,19 +83,19 @@ struct BackupView: View {
                 }
             }
 
-            Section("Espacio") {
-                LabeledContent("Sesiones", value: "\(store.data.sessions.count)")
-                LabeledContent("Piezas", value: "\(store.data.pieces.count)")
-                LabeledContent("Grabaciones", value: "\(store.data.recordings.count) · \(Fmt.bytes(recordingsSize))")
-                LabeledContent("Partituras", value: Fmt.bytes(scoresSize))
+            Section(L("Espacio")) {
+                LabeledContent(L("Sesiones"), value: "\(store.data.sessions.count)")
+                LabeledContent(L("Piezas"), value: "\(store.data.pieces.count)")
+                LabeledContent(L("Grabaciones"), value: "\(store.data.recordings.count) · \(Fmt.bytes(recordingsSize))")
+                LabeledContent(L("Partituras"), value: Fmt.bytes(scoresSize))
             }
         }
-        .navigationTitle("Copias de seguridad")
+        .navigationTitle(L("Copias de seguridad"))
         .onAppear(perform: reload)
         .sheet(item: $exportItem) { item in
             DocumentExporter(url: item.url) { saved in
                 exportItem = nil
-                if saved { info = "Copia completa guardada." }
+                if saved { info = L("Copia completa guardada.") }
             }
             .ignoresSafeArea()
         }
@@ -105,17 +105,17 @@ struct BackupView: View {
             case .failure(let error): info = error.localizedDescription
             }
         }
-        .confirmationDialog("¿Restaurar esta copia?", isPresented: candidateBinding, titleVisibility: .visible,
+        .confirmationDialog(L("¿Restaurar esta copia?"), isPresented: candidateBinding, titleVisibility: .visible,
                             presenting: candidate) { c in
-            Button("Restaurar", role: .destructive) {
+            Button(L("Restaurar"), role: .destructive) {
                 store.restore(c)
-                info = "Datos restaurados."
+                info = L("Datos restaurados.")
                 reload()
             }
         } message: { c in
-            Text("La copia tiene \(c.data.pieces.count) piezas, \(c.data.sessions.count) sesiones y \(c.data.recordings.count) grabaciones. Sustituirá tus datos actuales; antes se guarda una copia de lo que tienes ahora.")
+            Text(L("La copia tiene {0} piezas, {1} sesiones y {2} grabaciones. Sustituirá tus datos actuales; antes se guarda una copia de lo que tienes ahora.", c.data.pieces.count, c.data.sessions.count, c.data.recordings.count))
         }
-        .alert("Copias de seguridad", isPresented: infoBinding) {
+        .alert(L("Copias de seguridad"), isPresented: infoBinding) {
             Button("OK", role: .cancel) {}
         } message: {
             Text(info ?? "")
@@ -139,7 +139,7 @@ struct BackupView: View {
             working = false
             switch result {
             case .success(let url): exportItem = ExportItem(url: url)
-            case .failure(let error): info = "No se ha podido preparar la copia: \(error.localizedDescription)"
+            case .failure(let error): info = L("No se ha podido preparar la copia: {0}", error.localizedDescription)
             }
         }
     }
@@ -149,7 +149,7 @@ struct BackupView: View {
             let url = try BackupManager.makeCSV(of: store.data) { store.title(for: $0) }
             exportItem = ExportItem(url: url)
         } catch {
-            info = "No se ha podido crear el CSV: \(error.localizedDescription)"
+            info = L("No se ha podido crear el CSV: {0}", error.localizedDescription)
         }
     }
 

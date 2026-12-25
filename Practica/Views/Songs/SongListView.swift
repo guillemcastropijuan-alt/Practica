@@ -95,6 +95,8 @@ struct SongListView: View {
         song.title.localizedStandardContains(query) || song.author.localizedStandardContains(query)
             || (song.item?.composer.localizedStandardContains(query) ?? false)
             || (song.item?.title.localizedStandardContains(query) ?? false)
+            || (song.item?.titleES.localizedStandardContains(query) ?? false)
+            || (song.item?.artist.localizedStandardContains(query) ?? false)
             || (song.item?.festival?.title.localizedStandardContains(query) ?? song.song?.festival?.title.localizedStandardContains(query) ?? false)
     }
 
@@ -111,7 +113,7 @@ struct SongListView: View {
             VStack(spacing: 0) {
                 EbonyHeader {
                     VStack(alignment: .leading, spacing: 14) {
-                        Text("¿Qué te apetece tocar?").heavy(.title).accessibilityAddTraits(.isHeader)
+                        Text(L("¿Qué te apetece tocar?")).heavy(.title).accessibilityAddTraits(.isHeader)
                         searchField
                     }
                 }
@@ -130,14 +132,14 @@ struct SongListView: View {
                                 }
                             }
                             if level != .mine, festivals.contains(where: { !festive($0, level: level).isEmpty }) {
-                                sectionTitle("Todo el año", "music.note")
+                                sectionTitle(L("Todo el año"), "music.note")
                             }
                         }
                         ForEach(songs) { song in
                             Button { tap(song) } label: { row(song) }.buttonStyle(.plain)
                         }
                         if !concert.isEmpty {
-                            sectionTitle("De concierto", "star.fill")
+                            sectionTitle(L("De concierto"), "star.fill")
                             ForEach(concert) { song in
                                 Button { tap(song) } label: { row(song) }.buttonStyle(.plain)
                             }
@@ -146,14 +148,14 @@ struct SongListView: View {
                             Button { tap(piece) } label: { row(piece) }.buttonStyle(.plain)
                         }
                         if level == .mine && own.isEmpty && search.isEmpty {
-                            Text("Añade el PDF, una foto o el archivo de MuseScore. La app lee las notas y te enseña a tocarla con las manos, como las demás.")
+                            Text(L("Añade el PDF, una foto o el archivo de MuseScore. La app lee las notas y te enseña a tocarla con las manos, como las demás."))
                                 .strong(.headline)
                                 .foregroundStyle(Theme.grey)
                                 .multilineTextAlignment(.center)
                                 .padding(.vertical, 24)
                         }
                         if songs.isEmpty && own.isEmpty && !search.isEmpty {
-                            Text("No encuentro «\(search)». Prueba con el autor.")
+                            Text(L("No encuentro «{0}». Prueba con el autor.", search))
                                 .strong(.headline)
                                 .foregroundStyle(Theme.grey)
                                 .padding(.vertical, 24)
@@ -185,10 +187,10 @@ struct SongListView: View {
             .ignoresSafeArea()
         }
         .sheet(item: $paywall) { PaywallView(highlight: $0) }
-        .confirmationDialog("¿De dónde la sacas?", isPresented: $asking, titleVisibility: .visible) {
-            if VNDocumentCameraViewController.isSupported { Button("Escanear el papel con la cámara") { scanning = true } }
-            Button("PDF, MIDI o MusicXML de Archivos") { importing = true }
-            Button("Una foto que ya tengo") { pickingPhoto = true }
+        .confirmationDialog(L("¿De dónde la sacas?"), isPresented: $asking, titleVisibility: .visible) {
+            if VNDocumentCameraViewController.isSupported { Button(L("Escanear el papel con la cámara")) { scanning = true } }
+            Button(L("PDF, MIDI o MusicXML de Archivos")) { importing = true }
+            Button(L("Una foto que ya tengo")) { pickingPhoto = true }
         }
         .fileImporter(isPresented: $importing, allowedContentTypes: Self.types) { result in
             switch result {
@@ -201,7 +203,7 @@ struct SongListView: View {
             guard let item else { return }
             Task { await add(item) }
         }
-        .alert("No se ha podido añadir", isPresented: Binding(get: { errorText != nil }, set: { if !$0 { errorText = nil } })) {
+        .alert(L("No se ha podido añadir"), isPresented: Binding(get: { errorText != nil }, set: { if !$0 { errorText = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {
             Text(errorText ?? "")
@@ -213,16 +215,16 @@ struct SongListView: View {
     private var searchField: some View {
         HStack(spacing: 10) {
             Image(systemName: "magnifyingglass").font(.headline.weight(.black)).foregroundStyle(Theme.lock)
-            TextField("", text: $search, prompt: Text("Busca una canción o un autor").foregroundStyle(Color.gray))
+            TextField("", text: $search, prompt: Text(L("Busca una canción o un autor")).foregroundStyle(Color.gray))
                 .strong(.callout)
                 .foregroundStyle(Theme.ebony)
                 .autocorrectionDisabled()
                 .submitLabel(.search)
-                .accessibilityLabel("Buscar canción o autor")
+                .accessibilityLabel(L("Buscar canción o autor"))
             if !search.isEmpty {
                 Button { search = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.lock).frame(width: 32, height: 44) }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Borrar la búsqueda")
+                    .accessibilityLabel(L("Borrar la búsqueda"))
             }
         }
         .padding(.horizontal, 14)
@@ -234,7 +236,7 @@ struct SongListView: View {
     private var levels: some View {
         HStack(spacing: 8) {
             ForEach(Level.allCases) { l in
-                Button { level = l } label: { Text(l.rawValue).lineLimit(1).fixedSize(horizontal: true, vertical: false) }
+                Button { level = l } label: { Text(L(l.rawValue)).lineLimit(1).fixedSize(horizontal: true, vertical: false) }
                     .buttonStyle(KeyButtonStyle(tone: level == l ? .selected : .white, height: 46, radius: 14, edge: 4, font: .callout))
                     .accessibilityAddTraits(level == l ? .isSelected : [])
             }
@@ -246,7 +248,7 @@ struct SongListView: View {
         Button { browsing = true } label: {
             HStack(spacing: 10) {
                 Image(systemName: "person.2.fill")
-                Text("Buscar por autor")
+                Text(L("Buscar por autor"))
                 Spacer(minLength: 4)
                 Image(systemName: "chevron.right").foregroundStyle(Theme.lock)
             }
@@ -269,13 +271,13 @@ struct SongListView: View {
     }
 
     private func row(_ piece: Piece) -> some View {
-        SongRowBody(title: piece.title, subtitle: piece.composer.isEmpty ? "Añadida por ti" : piece.composer,
+        SongRowBody(title: piece.title, subtitle: piece.composer.isEmpty ? L("Añadida por ti") : piece.composer,
                 icon: "doc.richtext.fill", tone: .purple, stars: 0)
     }
 
     private var addButton: some View {
         Button { pro.canUse(.scores) ? (asking = true) : (paywall = .scores) } label: {
-            Label("Añadir una partitura mía", systemImage: "plus")
+            Label(L("Añadir una partitura mía"), systemImage: "plus")
                 .strong(.headline)
                 .foregroundStyle(Theme.ink)
                 .frame(maxWidth: .infinity, minHeight: 54)
@@ -304,12 +306,12 @@ struct SongListView: View {
 
     private func add(_ images: [UIImage]) {
         guard !images.isEmpty else { return }
-        let piece = Piece(title: "Partitura del \(Fmt.date(Date(), "d MMM"))")
+        let piece = Piece(title: L("Partitura del {0}", Fmt.date(Date(), "d MMM")))
         store.addPiece(piece)
         do {
             for (i, image) in images.enumerated() {
                 guard let jpeg = image.jpegData(compressionQuality: 0.9) else { continue }
-                try store.addScore(to: piece.id, imageData: jpeg, displayName: "Página \(i + 1)")
+                try store.addScore(to: piece.id, imageData: jpeg, displayName: L("Página {0}", i + 1))
             }
             open(piece)
         } catch {
@@ -327,7 +329,7 @@ struct SongListView: View {
         let name = url.deletingPathExtension().lastPathComponent
         if MusicImport.extensions.contains(url.pathExtension.lowercased()) {
             guard let reading = MusicImport.read(url), !reading.notes.isEmpty else {
-                errorText = "Este archivo no tiene notas que pueda leer."
+                errorText = L("Este archivo no tiene notas que pueda leer.")
                 return
             }
             let piece = Piece(title: name)
@@ -357,9 +359,9 @@ struct SongListView: View {
         do {
             guard let raw = try await item.loadTransferable(type: Data.self) else { return }
             let jpeg = UIImage(data: raw)?.jpegData(compressionQuality: 0.85) ?? raw
-            let piece = Piece(title: "Partitura del \(Fmt.date(Date(), "d MMM"))")
+            let piece = Piece(title: L("Partitura del {0}", Fmt.date(Date(), "d MMM")))
             store.addPiece(piece)
-            try store.addScore(to: piece.id, imageData: jpeg, displayName: "Foto 1")
+            try store.addScore(to: piece.id, imageData: jpeg, displayName: L("Foto 1"))
             open(piece)
         } catch {
             errorText = error.localizedDescription

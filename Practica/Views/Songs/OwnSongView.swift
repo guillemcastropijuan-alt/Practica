@@ -39,25 +39,25 @@ struct OwnSongView: View {
     private var waiting: some View {
         VStack(spacing: 22) {
             HStack {
-                RoundIconButton(symbol: "xmark", label: "Cerrar", onDark: true) { dismiss() }
+                RoundIconButton(symbol: "xmark", label: L("Cerrar"), onDark: true) { dismiss() }
                 Spacer()
             }
             Spacer()
             if let problem {
                 Image(systemName: "eye.slash.fill").font(.system(size: 60, weight: .black)).foregroundStyle(Theme.gold)
-                Text("No la he podido leer").heavy(.largeTitle).multilineTextAlignment(.center)
+                Text(L("No la he podido leer")).heavy(.largeTitle).multilineTextAlignment(.center)
                 Text(problem).strong(.headline).foregroundStyle(Theme.onEbony).multilineTextAlignment(.center)
             } else {
                 ReadingKeys(value: pages == 0 ? 0 : Double(page) / Double(pages + 1))
-                Text("Leyendo tu partitura").heavy(.largeTitle).multilineTextAlignment(.center)
-                Text(pages < 2 ? "Busco las notas, el ritmo y qué dedo va en cada una. Es solo la primera vez."
-                               : "Página \(max(1, page)) de \(pages). Es solo la primera vez.")
+                Text(L("Leyendo tu partitura")).heavy(.largeTitle).multilineTextAlignment(.center)
+                Text(pages < 2 ? L("Busco las notas, el ritmo y qué dedo va en cada una. Es solo la primera vez.")
+                               : L("Página {0} de {1}. Es solo la primera vez.", max(1, page), pages))
                     .strong(.headline)
                     .foregroundStyle(Theme.onEbony)
                     .multilineTextAlignment(.center)
             }
             Spacer()
-            Button(problem == nil ? "Ver la partitura mientras" : "Abrir la partitura sin manos") {
+            Button(problem == nil ? L("Ver la partitura mientras") : L("Abrir la partitura sin manos")) {
                 dismiss()
                 onDetail()
             }
@@ -81,7 +81,7 @@ struct OwnSongView: View {
             return
         }
         guard let files = piece?.scores, !files.isEmpty else {
-            problem = "Esta pieza todavía no tiene partitura. Añade un PDF o una foto en su ficha."
+            problem = L("Esta pieza todavía no tiene partitura. Añade un PDF o una foto en su ficha.")
             return
         }
         let id = pieceID
@@ -154,7 +154,7 @@ struct ReadingReviewView: View {
         let reading = own.reading
         VStack(spacing: 14) {
             VStack(spacing: 4) {
-                Text(isNew ? "¡Leída!" : "Corregir").heavy(.largeTitle).accessibilityAddTraits(.isHeader)
+                Text(isNew ? L("¡Leída!") : L("Corregir")).heavy(.largeTitle).accessibilityAddTraits(.isHeader)
                 Text(summary(reading)).strong(.callout).foregroundStyle(Theme.grey).multilineTextAlignment(.center)
             }
             .padding(.top, 18)
@@ -162,7 +162,7 @@ struct ReadingReviewView: View {
                 tempoKey("minus", -4)
                 VStack(spacing: 0) {
                     Text("\(Int(reading.bpm))").heavy(.title).monospacedDigit()
-                    Text(reading.bpmFound ? "tempo escrito" : "tempo aproximado").strong(.caption).foregroundStyle(Theme.grey)
+                    Text(reading.bpmFound ? L("tempo escrito") : L("tempo aproximado")).strong(.caption).foregroundStyle(Theme.grey)
                 }
                 .frame(minWidth: 130)
                 tempoKey("plus", 4)
@@ -179,13 +179,13 @@ struct ReadingReviewView: View {
                 Spacer()
             }
             if selected != nil { editor } else {
-                Text(score == nil ? "Este archivo trae las notas, pero no el dibujo: las verás caer sobre el teclado."
-                                  : "¿Ves algo mal? Toca esa nota y corrígela.")
+                Text(score == nil ? L("Este archivo trae las notas, pero no el dibujo: las verás caer sobre el teclado.")
+                                  : L("¿Ves algo mal? Toca esa nota y corrígela."))
                     .strong(.callout)
                     .foregroundStyle(Theme.grey)
                     .multilineTextAlignment(.center)
             }
-            Button(isNew ? "A tocar" : "Listo", action: finish).buttonStyle(KeyButtonStyle(tone: .red))
+            Button(isNew ? L("A tocar") : L("Listo"), action: finish).buttonStyle(KeyButtonStyle(tone: .red))
         }
         .padding(.horizontal, 20)
         .padding(.bottom, 14)
@@ -195,26 +195,26 @@ struct ReadingReviewView: View {
     }
 
     private func summary(_ r: ScoreReading) -> String {
-        let bars = "\(r.notes.count) notas en \(r.bars.count) compases de \(r.beats)/\(r.unit)."
+        let bars = L("{0} notas en {1} compases de {2}/{3}.", r.notes.count, r.bars.count, r.beats, r.unit)
         let doubtful = r.doubtful.count
-        if doubtful == 0 { return bars + " Todo cuadra." }
-        return bars + (doubtful == 1 ? " Dudo en 1, está en amarillo." : " Dudo en \(doubtful), están en amarillo.")
+        if doubtful == 0 { return bars + L(" Todo cuadra.") }
+        return bars + (doubtful == 1 ? L(" Dudo en 1, está en amarillo.") : L(" Dudo en {0}, están en amarillo.", doubtful))
     }
 
     private func tempoKey(_ symbol: String, _ step: Double) -> some View {
         Button { own.reading.bpm = min(300, max(24, own.reading.bpm + step)) } label: { Image(systemName: symbol) }
             .buttonStyle(KeyButtonStyle(tone: .white, height: 48, radius: 14, font: .headline, fill: false))
             .buttonRepeatBehavior(.enabled)
-            .accessibilityLabel(step < 0 ? "Más lento" : "Más rápido")
+            .accessibilityLabel(step < 0 ? L("Más lento") : L("Más rápido"))
     }
 
     private var editor: some View {
         HStack(spacing: 10) {
             Text(selected.map { NoteNames.name($0.midi) } ?? "").heavy(.title2).frame(width: 64)
-            Button { change(1) } label: { Image(systemName: "arrow.up") }.accessibilityLabel("Medio tono arriba")
-            Button { change(-1) } label: { Image(systemName: "arrow.down") }.accessibilityLabel("Medio tono abajo")
-            Button { otherHand() } label: { Text("Mano") }.accessibilityLabel("Pasar a la otra mano")
-            Button { remove() } label: { Image(systemName: "trash.fill") }.accessibilityLabel("Quitar esta nota")
+            Button { change(1) } label: { Image(systemName: "arrow.up") }.accessibilityLabel(L("Medio tono arriba"))
+            Button { change(-1) } label: { Image(systemName: "arrow.down") }.accessibilityLabel(L("Medio tono abajo"))
+            Button { otherHand() } label: { Text(L("Mano")) }.accessibilityLabel(L("Pasar a la otra mano"))
+            Button { remove() } label: { Image(systemName: "trash.fill") }.accessibilityLabel(L("Quitar esta nota"))
         }
         .buttonStyle(KeyButtonStyle(tone: .white, height: 48, radius: 14, font: .callout))
     }

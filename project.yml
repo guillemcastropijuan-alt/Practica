@@ -1,7 +1,7 @@
 name: Practica
 options:
   bundleIdPrefix: com.guillem
-  developmentLanguage: es
+  developmentLanguage: en
   deploymentTarget:
     iOS: "17.0"
 targets:
@@ -14,8 +14,8 @@ targets:
       path: Practica/Info.plist
       properties:
         CFBundleDisplayName: Práctica
-        CFBundleDevelopmentRegion: es
-        CFBundleLocalizations: [es]
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, es, fr, de, it, pt]
         CFBundleShortVersionString: "1.0"
         CFBundleVersion: "1"
         UILaunchScreen: {}

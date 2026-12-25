@@ -5,7 +5,7 @@ struct MetronomeView: View {
         NavigationStack {
             MetronomeControls()
                 .background(Color(.systemGroupedBackground))
-                .navigationTitle("Metrónomo")
+                .navigationTitle(L("Metrónomo"))
         }
     }
 }
@@ -47,7 +47,7 @@ struct MetronomeControls: View {
                     Button {
                         metronome.tap()
                     } label: {
-                        Text("Marcar")
+                        Text(L("Marcar"))
                             .font(.headline)
                             .frame(width: 84, height: 84)
                             .background(Color(.tertiarySystemFill), in: Circle())
@@ -71,24 +71,24 @@ struct MetronomeControls: View {
 
                 VStack(spacing: 0) {
                     Stepper(value: binding(\.beatsPerBar), in: 1...12) {
-                        LabeledContent("Tiempos por compás", value: "\(s.beatsPerBar)")
+                        LabeledContent(L("Tiempos por compás"), value: "\(s.beatsPerBar)")
                     }
                     .padding(.vertical, 10)
                     Divider()
-                    Picker("Subdivisión", selection: binding(\.subdivision)) {
-                        Text("Negras").tag(1)
-                        Text("Corcheas").tag(2)
-                        Text("Tresillos").tag(3)
-                        Text("Semicorcheas").tag(4)
+                    Picker(L("Subdivisión"), selection: binding(\.subdivision)) {
+                        Text(L("Negras")).tag(1)
+                        Text(L("Corcheas")).tag(2)
+                        Text(L("Tresillos")).tag(3)
+                        Text(L("Semicorcheas")).tag(4)
                     }
                     .pickerStyle(.menu)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.vertical, 6)
                     Divider()
-                    Toggle("Acentuar el primer tiempo", isOn: binding(\.accentFirstBeat))
+                    Toggle(L("Acentuar el primer tiempo"), isOn: binding(\.accentFirstBeat))
                         .padding(.vertical, 10)
                     Divider()
-                    Picker("Sonido", selection: binding(\.sound)) {
+                    Picker(L("Sonido"), selection: binding(\.sound)) {
                         ForEach(ClickSound.allCases) { Text($0.title).tag($0) }
                     }
                     .pickerStyle(.segmented)
@@ -105,7 +105,7 @@ struct MetronomeControls: View {
                 .background(Color(.secondarySystemGroupedBackground),
                             in: RoundedRectangle(cornerRadius: 16, style: .continuous))
 
-                Text("Sigue sonando con la pantalla bloqueada. Si grabas a la vez, se oirá en la grabación: usa auriculares si no lo quieres.")
+                Text(L("Sigue sonando con la pantalla bloqueada. Si grabas a la vez, se oirá en la grabación: usa auriculares si no lo quieres."))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)

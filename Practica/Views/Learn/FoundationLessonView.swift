@@ -10,9 +10,9 @@ struct LessonTopBar: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            RoundIconButton(symbol: "xmark", label: "Salir", action: onClose)
+            RoundIconButton(symbol: "xmark", label: L("Salir"), action: onClose)
             KeyProgress(value: progress)
-            RoundIconButton(symbol: "questionmark", label: "Preguntar al profe", filled: true) { showTutor = true }
+            RoundIconButton(symbol: "questionmark", label: L("Preguntar al profe"), filled: true) { showTutor = true }
         }
         .padding(.horizontal, 16)
         .padding(.top, 6)
@@ -50,7 +50,7 @@ struct FoundationLessonView: View {
     var body: some View {
         VStack(spacing: 0) {
             if !isResult {
-                LessonTopBar(progress: progress, context: "Está haciendo la lección «\(lesson.title)».") { dismiss() }
+                LessonTopBar(progress: progress, context: L("Está haciendo la lección «{0}».", lesson.title)) { dismiss() }
             }
             switch phase {
             case .intro(let index):
@@ -103,7 +103,7 @@ struct FoundationLessonView: View {
                 .padding(.vertical, 20)
             }
             .id(index)
-            Button(index + 1 < lesson.pages.count ? "Seguir" : "¡A practicar!") {
+            Button(index + 1 < lesson.pages.count ? L("Seguir") : L("¡A practicar!")) {
                 withAnimation {
                     phase = index + 1 < lesson.pages.count ? .intro(index + 1) : .exercise
                 }
@@ -136,19 +136,19 @@ struct FoundationLessonView: View {
                         .heavy(.largeTitle)
                         .multilineTextAlignment(.center)
                         .accessibilityAddTraits(.isHeader)
-                    Text(passed ? resultText(score) : "\(score) de \(lesson.questions) bien. Necesitas \(lesson.passMark) para pasar.")
+                    Text(passed ? resultText(score) : L("{0} de {1} bien. Necesitas {2} para pasar.", score, lesson.questions, lesson.passMark))
                         .strong(.title3)
                         .foregroundStyle(Theme.onEbony)
                         .multilineTextAlignment(.center)
                     if passed && isDaily {
-                        Text("Llevas \(store.challengeStreak) \(store.challengeStreak == 1 ? "día" : "días") leyendo música. Mañana, 5 melodías nuevas.")
+                        Text(L("Llevas {0} {1} leyendo música. Mañana, 5 melodías nuevas.", store.challengeStreak, store.challengeStreak == 1 ? L("día") : L("días")))
                             .strong(.headline)
                             .foregroundStyle(Theme.gold)
                             .multilineTextAlignment(.center)
                     }
                     if let next { NextStepCard(step: next).padding(.top, 14) }
                     if passed && !isDaily && !isPartChallenge {
-                        Button("Ver el resumen de la lección") { showSheet = true }
+                        Button(L("Ver el resumen de la lección")) { showSheet = true }
                             .strong(.headline)
                             .foregroundStyle(.white)
                             .frame(minHeight: 44)
@@ -161,23 +161,23 @@ struct FoundationLessonView: View {
             VStack(spacing: 12) {
                 if passed {
                     if let next, let onNext {
-                        Button(next.isMusic ? "Tocarla ahora" : "Seguir") { onNext(next) }
+                        Button(next.isMusic ? L("Tocarla ahora") : L("Seguir")) { onNext(next) }
                             .buttonStyle(KeyButtonStyle(tone: .red))
-                        plainButton("Volver al camino") { dismiss() }
+                        plainButton(L("Volver al camino")) { dismiss() }
                     } else {
-                        Button("Seguir") { dismiss() }.buttonStyle(KeyButtonStyle(tone: .red))
+                        Button(L("Seguir")) { dismiss() }.buttonStyle(KeyButtonStyle(tone: .red))
                     }
                 } else {
-                    Button("Probar otra vez") {
+                    Button(L("Probar otra vez")) {
                         attempt += 1
                         question = 0
                         withAnimation { phase = .exercise }
                     }
                     .buttonStyle(KeyButtonStyle(tone: .red))
                     if lesson.pages.isEmpty {
-                        plainButton("Volver") { dismiss() }
+                        plainButton(L("Volver")) { dismiss() }
                     } else {
-                        plainButton("Ver la explicación") {
+                        plainButton(L("Ver la explicación")) {
                             question = 0
                             withAnimation { phase = .intro(0) }
                         }
@@ -196,9 +196,9 @@ struct FoundationLessonView: View {
                         .padding(16)
                 }
                 .themedBackground()
-                .navigationTitle("Resumen")
+                .navigationTitle(L("Resumen"))
                 .navigationBarTitleDisplayMode(.inline)
-                .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Cerrar") { showSheet = false } } }
+                .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Cerrar")) { showSheet = false } } }
             }
             .fontDesign(.rounded)
         }
@@ -206,14 +206,14 @@ struct FoundationLessonView: View {
     }
 
     private func headline(_ passed: Bool) -> String {
-        if !passed { return "¡Casi lo tienes!" }
-        if isPartChallenge { return "¡Parte completada!" }
-        if isDaily { return "¡Reto superado!" }
-        return "¡\(lesson.title)!\nYa lo tienes"
+        if !passed { return L("¡Casi lo tienes!") }
+        if isPartChallenge { return L("¡Parte completada!") }
+        if isDaily { return L("¡Reto superado!") }
+        return L("¡{0}!\nYa lo tienes", lesson.title)
     }
 
     private func resultText(_ score: Int) -> String {
-        score == lesson.questions ? "\(score) de \(score), sin fallos" : "\(score) de \(lesson.questions) bien. Repítela sin fallos y ganas las 3 estrellas"
+        score == lesson.questions ? L("{0} de {1}, sin fallos", score, score) : L("{0} de {1} bien. Repítela sin fallos y ganas las 3 estrellas", score, lesson.questions)
     }
 
     private func plainButton(_ title: String, action: @escaping () -> Void) -> some View {
@@ -249,7 +249,7 @@ struct BigStars: View {
         }
         .onAppear { withAnimation(.spring(duration: 0.5, bounce: 0.5)) { shown = true } }
         .accessibilityElement()
-        .accessibilityLabel("\(stars) de 3 estrellas")
+        .accessibilityLabel(L("{0} de 3 estrellas", stars))
     }
 
     private func star(_ i: Int) -> some View {
@@ -272,7 +272,7 @@ struct NextStepCard: View {
                 .frame(width: 60, height: 60)
                 .keyShape(.purple, radius: 20)
             VStack(alignment: .leading, spacing: 2) {
-                Text(step.isMusic ? "Canción nueva" : "Lo siguiente").strong(.subheadline).foregroundStyle(Theme.grey)
+                Text(step.isMusic ? L("Canción nueva") : L("Lo siguiente")).strong(.subheadline).foregroundStyle(Theme.grey)
                 Text(step.title).heavy(.title3).foregroundStyle(Theme.ebony)
             }
             Spacer(minLength: 0)
@@ -429,7 +429,7 @@ struct ExerciseView: View {
             }
 
             if answered != nil {
-                Button("Seguir") { next() }
+                Button(L("Seguir")) { next() }
                     .buttonStyle(KeyButtonStyle(tone: answered == true ? .green : .red))
                     .padding(.horizontal, 24)
                     .padding(.bottom, usesKeyboard ? 14 : 16)
@@ -445,19 +445,19 @@ struct ExerciseView: View {
         }
         .onDisappear { detector.stop() }
         .onKeyboardPlugged { if usesKeyboard && !listen { startListening() } }
-        .alert("Micrófono desactivado", isPresented: Binding(get: { detector.permissionDenied },
+        .alert(L("Micrófono desactivado"), isPresented: Binding(get: { detector.permissionDenied },
                                                              set: { detector.permissionDenied = $0 })) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Para que la app te escuche, activa el micrófono en Ajustes › Privacidad y seguridad › Micrófono › Práctica.")
+            Text(L("Para que la app te escuche, activa el micrófono en Ajustes › Privacidad y seguridad › Micrófono › Práctica."))
         }
     }
 
     /// Tocar en tu piano de verdad: la app escucha por el micrófono
     private var micBar: some View {
         Button { toggleListening() } label: {
-            Label(listen ? (detector.heardMidi.map { "Oigo un \(Self.noteName($0).lowercased())" } ?? "Te escucho: toca en tu piano")
-                         : "Tocar en mi piano",
+            Label(listen ? (detector.heardMidi.map { L("Oigo un {0}", Self.noteName($0).inSentence) } ?? L("Te escucho: toca en tu piano"))
+                         : L("Tocar en mi piano"),
                   systemImage: PianoEar.symbol(listen))
         }
         .buttonStyle(KeyButtonStyle(tone: listen ? .green : .white, height: 44, radius: 14, edge: 4, font: .callout, fill: false))
@@ -475,7 +475,7 @@ struct ExerciseView: View {
     }
 
     static func noteName(_ midi: Int) -> String {
-        let names = ["Do", "Do♯", "Re", "Re♯", "Mi", "Fa", "Fa♯", "Sol", "Sol♯", "La", "La♯", "Si"]
+        let names = [L("Do"), L("Do♯"), L("Re"), L("Re♯"), L("Mi"), L("Fa"), L("Fa♯"), L("Sol"), L("Sol♯"), L("La"), L("La♯"), L("Si")]
         return names[((midi % 12) + 12) % 12]
     }
 
@@ -521,16 +521,16 @@ struct ExerciseView: View {
 
     private var title: String {
         switch kind {
-        case .findKey: return "Toca el \(question.note?.name.lowercased() ?? "")"
-        case .readNote: return "¿Qué nota es?"
-        case .noteToKey: return "Toca esta nota"
-        case .melody: return answered == nil ? "Toca la melodía" : "¡Melodía terminada!"
-        case .figureBeats: return question.isRest ? "¿Cuánto dura este silencio?" : "¿Cuánto dura esta figura?"
-        case .barBeats: return "¿Cuántos tiempos suman?"
-        case .buildChord: return "Toca el acorde \(question.tuneTitle)"
+        case .findKey: return L("Toca el {0}", question.note?.name.inSentence ?? "")
+        case .readNote: return L("¿Qué nota es?")
+        case .noteToKey: return L("Toca esta nota")
+        case .melody: return answered == nil ? L("Toca la melodía") : L("¡Melodía terminada!")
+        case .figureBeats: return question.isRest ? L("¿Cuánto dura este silencio?") : L("¿Cuánto dura esta figura?")
+        case .barBeats: return L("¿Cuántos tiempos suman?")
+        case .buildChord: return L("Toca el acorde {0}", question.tuneTitle)
         case .quiz: return question.quiz?.text ?? ""
-        case .tapRhythm: return "Toca este ritmo"
-        case .pedal: return "Pon el pedal"
+        case .tapRhythm: return L("Toca este ritmo")
+        case .pedal: return L("Pon el pedal")
         }
     }
 
@@ -540,13 +540,13 @@ struct ExerciseView: View {
         switch kind {
         case .findKey, .noteToKey:
             guard let note = question.note else { return nil }
-            if note.nameIndex == 0 { return "Pista: está justo a la izquierda de las dos negras" }
-            return "Pista: va justo después de \(WrittenNote.names[(note.nameIndex + 6) % 7].lowercased())"
+            if note.nameIndex == 0 { return L("Pista: está justo a la izquierda de las dos negras") }
+            return L("Pista: va justo después de {0}", WrittenNote.names[(note.nameIndex + 6) % 7].inSentence)
         case .melody:
-            if mistakes >= 2 { return "Te dejo los nombres a la vista" }
-            return mistakes == 1 ? "Casi. Mira bien la nota morada" : "Toca la nota morada. Sin prisa"
+            if mistakes >= 2 { return L("Te dejo los nombres a la vista") }
+            return mistakes == 1 ? L("Casi. Mira bien la nota morada") : L("Toca la nota morada. Sin prisa")
         case .buildChord:
-            return "\(chordFound.count) de \(question.chordTarget.count) notas. De una en una o todas a la vez"
+            return L("{0} de {1} notas. De una en una o todas a la vez", chordFound.count, question.chordTarget.count)
         default: return nil
         }
     }
@@ -568,7 +568,7 @@ struct ExerciseView: View {
                 HStack {
                     Text(question.tuneTitle).strong(.headline).foregroundStyle(Theme.grey)
                     Spacer()
-                    Button { playMelody() } label: { Label("Oírla", systemImage: "speaker.wave.2.fill") }
+                    Button { playMelody() } label: { Label(L("Oírla"), systemImage: "speaker.wave.2.fill") }
                         .strong(.headline)
                         .foregroundStyle(Theme.purple)
                         .frame(minHeight: 44)
@@ -595,7 +595,7 @@ struct ExerciseView: View {
             Button {
                 NotePlayer.shared.play(SoundClip(notes: question.chordMidis, together: true, length: 1.2))
             } label: {
-                Label("Oírlo", systemImage: "speaker.wave.2.fill")
+                Label(L("Oírlo"), systemImage: "speaker.wave.2.fill")
             }
             .buttonStyle(KeyButtonStyle(tone: .white, height: 52, font: .headline))
         case .quiz:
@@ -612,7 +612,7 @@ struct ExerciseView: View {
                     ChordCard(clef: .treble, steps: steps, arpeggio: question.quiz?.arpeggio ?? false)
                 }
                 if let clip = question.quiz?.sound {
-                    Button { NotePlayer.shared.play(clip) } label: { Label("Escuchar", systemImage: "speaker.wave.2.fill") }
+                    Button { NotePlayer.shared.play(clip) } label: { Label(L("Escuchar"), systemImage: "speaker.wave.2.fill") }
                         .buttonStyle(KeyButtonStyle(tone: .purple))
                 }
             }
@@ -646,7 +646,7 @@ struct ExerciseView: View {
     @ViewBuilder
     private var feedback: some View {
         if let ok = answered {
-            Label(ok ? "¡Bien!" : feedbackText, systemImage: ok ? "checkmark.circle.fill" : "xmark.circle.fill")
+            Label(ok ? L("¡Bien!") : feedbackText, systemImage: ok ? "checkmark.circle.fill" : "xmark.circle.fill")
                 .heavy(.headline)
                 .foregroundStyle(ok ? Theme.greenText : Theme.red)
         } else if let hint {
@@ -656,12 +656,12 @@ struct ExerciseView: View {
 
     private var feedbackText: String {
         switch kind {
-        case .findKey, .readNote, .noteToKey: return "Era un \(question.note?.name.lowercased() ?? "")"
-        case .melody: return "Terminada con \(mistakes) fallos. ¡Repítela cuando quieras!"
-        case .figureBeats, .barBeats, .quiz: return "Era: \(question.options[question.correctOption ?? 0].lowercased())"
-        case .tapRhythm: return "Casi: escúchalo otra vez y cuenta en voz alta"
-        case .pedal: return "Casi: míralo otra vez y prueba más tranquilo"
-        case .buildChord: return "Esa nota no es del acorde. Mira las teclas en verde"
+        case .findKey, .readNote, .noteToKey: return L("Era un {0}", question.note?.name.inSentence ?? "")
+        case .melody: return L("Terminada con {0} fallos. ¡Repítela cuando quieras!", mistakes)
+        case .figureBeats, .barBeats, .quiz: return L("Era: {0}", question.options[question.correctOption ?? 0].inSentence)
+        case .tapRhythm: return L("Casi: escúchalo otra vez y cuenta en voz alta")
+        case .pedal: return L("Casi: míralo otra vez y prueba más tranquilo")
+        case .buildChord: return L("Esa nota no es del acorde. Mira las teclas en verde")
         }
     }
 
@@ -809,7 +809,7 @@ struct ExerciseView: View {
                 q.tuneTitle = tunes[number].title
             } else {
                 q.melody = randomMelody(pool).map { WrittenNote(step: $0) }
-                q.tuneTitle = "Melodía nueva"
+                q.tuneTitle = L("Melodía nueva")
             }
         case .buildChord(let chords):
             let target = number < chords.count ? chords[number] : chords[randomIndex(chords.count)]
@@ -841,7 +841,7 @@ struct ExerciseView: View {
             q.bar = bar
             let beats = bar.reduce(0) { $0 + $1.beats }
             let choices: [Double] = [2, 3, 4, 5]
-            q.options = choices.map { "\(Int($0)) tiempos" }
+            q.options = choices.map { L("{0} tiempos", Int($0)) }
             q.correctOption = choices.firstIndex(of: beats)
         case .tapRhythm(let patterns):
             // Del más fácil al más difícil
@@ -901,30 +901,30 @@ struct RhythmTapper: View {
 
     private var message: String {
         switch mode {
-        case .idle: return "Escúchalo o dale a la tecla grande y repítelo"
-        case .listening: return "Escucha y sigue el pulso"
-        case .countIn: return "Cuenta cuatro y entra"
-        case .recording: return "¡Ahora tú!"
-        case .done: return hits.allSatisfy { $0 } ? "¡Clavado!" : "Casi: escúchalo otra vez y cuenta en voz alta"
+        case .idle: return L("Escúchalo o dale a la tecla grande y repítelo")
+        case .listening: return L("Escucha y sigue el pulso")
+        case .countIn: return L("Cuenta cuatro y entra")
+        case .recording: return L("¡Ahora tú!")
+        case .done: return hits.allSatisfy { $0 } ? L("¡Clavado!") : L("Casi: escúchalo otra vez y cuenta en voz alta")
         }
     }
 
     private var padTitle: String {
         switch mode {
-        case .idle: return "Empezar"
-        case .listening: return "Escucha…"
-        case .countIn: return "Prepárate…"
-        case .recording: return "Toca aquí"
-        case .done: return "Otra vez"
+        case .idle: return L("Empezar")
+        case .listening: return L("Escucha…")
+        case .countIn: return L("Prepárate…")
+        case .recording: return L("Toca aquí")
+        case .done: return L("Otra vez")
         }
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             HStack {
-                Text("Toca este ritmo").heavy(.title).foregroundStyle(Theme.ink).accessibilityAddTraits(.isHeader)
+                Text(L("Toca este ritmo")).heavy(.title).foregroundStyle(Theme.ink).accessibilityAddTraits(.isHeader)
                 Spacer()
-                Button { listen() } label: { Label("Oírlo", systemImage: "speaker.wave.2.fill") }
+                Button { listen() } label: { Label(L("Oírlo"), systemImage: "speaker.wave.2.fill") }
                     .strong(.headline)
                     .foregroundStyle(Theme.purple)
                     .frame(minHeight: 44)
@@ -952,7 +952,7 @@ struct RhythmTapper: View {
                 }
             }
             .accessibilityElement()
-            .accessibilityLabel("Pulso")
+            .accessibilityLabel(L("Pulso"))
             Text(message).strong(.headline).foregroundStyle(Theme.greenText)
             pad
         }
@@ -1066,7 +1066,7 @@ struct RhythmTapper: View {
 
 struct PlayClipButton: View {
     let clip: SoundClip
-    var title = "Escuchar"
+    var title = L("Escuchar")
 
     var body: some View {
         Button {

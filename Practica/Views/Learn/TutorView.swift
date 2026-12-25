@@ -17,19 +17,19 @@ struct TutorView: View {
     @State private var lesson: FoundationLesson?
 
     private let suggestions = [
-        "¿Cómo paso el pulgar?",
-        "¿Qué es un compás?",
-        "¿Qué es el pedal?",
-        "¿Cómo junto las manos?",
-        "Me duele la muñeca al tocar",
-        "¿Qué es un acorde?",
+        L("¿Cómo paso el pulgar?"),
+        L("¿Qué es un compás?"),
+        L("¿Qué es el pedal?"),
+        L("¿Cómo junto las manos?"),
+        L("Me duele la muñeca al tocar"),
+        L("¿Qué es un acorde?"),
     ]
 
     var body: some View {
         VStack(spacing: 0) {
             HStack {
-                RoundIconButton(symbol: "xmark", label: "Cerrar") { dismiss() }
-                Text("Pregúntale al profe").heavy(.title3).frame(maxWidth: .infinity).accessibilityAddTraits(.isHeader)
+                RoundIconButton(symbol: "xmark", label: L("Cerrar")) { dismiss() }
+                Text(L("Pregúntale al profe")).heavy(.title3).frame(maxWidth: .infinity).accessibilityAddTraits(.isHeader)
                 Color.clear.frame(width: 44, height: 44)
             }
             .padding(.horizontal, 16)
@@ -44,7 +44,7 @@ struct TutorView: View {
                         if engine.thinking {
                             HStack(spacing: 8) {
                                 ProgressView()
-                                Text("Pensando…").strong(.headline).foregroundStyle(Theme.grey)
+                                Text(L("Pensando…")).strong(.headline).foregroundStyle(Theme.grey)
                             }
                         }
                     }
@@ -70,10 +70,10 @@ struct TutorView: View {
 
     private var welcome: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("¿Qué duda tienes?").heavy(.title2)
+            Text(L("¿Qué duda tienes?")).heavy(.title2)
             Text(engine.status.available
-                 ? "Respondo dentro de tu iPhone, sin internet y solo de música. Me puedo equivocar: si algo no te cuadra, mira la lección."
-                 : "Respondo solo de música, con lo que hay en las lecciones. \(engine.status.reason)")
+                 ? L("Respondo dentro de tu iPhone, sin internet y solo de música. Me puedo equivocar: si algo no te cuadra, mira la lección.")
+                 : L("Respondo solo de música, con lo que hay en las lecciones. {0}", engine.status.reason))
                 .strong(.callout)
                 .foregroundStyle(Theme.grey)
         }
@@ -102,7 +102,7 @@ struct TutorView: View {
                     .lineSpacing(3)
                     .textSelection(.enabled)
                 if let related {
-                    Button("Practicarlo ahora") { lesson = related }
+                    Button(L("Practicarlo ahora")) { lesson = related }
                         .buttonStyle(KeyButtonStyle(tone: .red, height: 52, font: .headline))
                 }
             }
@@ -137,7 +137,7 @@ struct TutorView: View {
                 .padding(.horizontal, 20)
             }
             HStack(spacing: 10) {
-                TextField("Escribe tu duda de música", text: $input, axis: .vertical)
+                TextField(L("Escribe tu duda de música"), text: $input, axis: .vertical)
                     .lineLimit(1...4)
                     .strong(.callout)
                     .focused($focused)
@@ -151,7 +151,7 @@ struct TutorView: View {
                     .buttonStyle(KeyButtonStyle(tone: .red, height: 48, radius: 16, font: .headline))
                     .frame(width: 54)
                     .disabled(input.isEmpty || engine.thinking)
-                    .accessibilityLabel("Enviar")
+                    .accessibilityLabel(L("Enviar"))
             }
             .padding(.horizontal, 20)
         }
@@ -172,7 +172,7 @@ struct AskTutorButton: View {
 
     var body: some View {
         Button { show = true } label: {
-            Label("Pregúntale al profe", systemImage: "bubble.left.and.text.bubble.right.fill")
+            Label(L("Pregúntale al profe"), systemImage: "bubble.left.and.text.bubble.right.fill")
         }
         .sheet(isPresented: $show) { TutorView(context: context) }
     }

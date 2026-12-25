@@ -206,8 +206,8 @@ struct StaffView: View {
             }
         }
         .frame(height: height)
-        .accessibilityLabel(notes.isEmpty ? "Pentagrama en \(clef.name)" :
-                            "Notas en \(clef.name): " + notes.map(\.name).joined(separator: ", "))
+        .accessibilityLabel(notes.isEmpty ? L("Pentagrama en {0}", clef.name) :
+                            L("Notas en {0}: ", clef.name) + notes.map(\.name).joined(separator: ", "))
     }
 }
 
@@ -279,7 +279,7 @@ struct PianoKeyboard: View {
                         .overlay(Circle().stroke(Color.white, lineWidth: 2))
                 }
                 if named {
-                    Text(WrittenNote(step: whiteStep(midi)).name.lowercased())
+                    Text(WrittenNote(step: whiteStep(midi)).name.inSentence)
                         .font(.system(width > 34 ? .subheadline : .caption2, design: .rounded, weight: .heavy))
                         .foregroundStyle(mark != nil || !used ? Color.white : Theme.ebony)
                     // El número de octava, debajo de cada do (el central es el 4)

@@ -70,7 +70,7 @@ struct ScoreLinesView: View {
         .background(Color.white)
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .environment(\.colorScheme, .light)
-        .accessibilityLabel("Partitura")
+        .accessibilityLabel(L("Partitura"))
     }
 }
 

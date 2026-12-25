@@ -5,11 +5,11 @@ struct GlossaryView: View {
     @State private var search = ""
 
     private var results: [Glossary.Term] {
-        let q = search.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "es_ES"))
+        let q = search.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Language.locale)
         guard !q.isEmpty else { return Glossary.terms }
         return Glossary.terms.filter {
             ($0.word + " " + $0.meaning).folding(options: [.diacriticInsensitive, .caseInsensitive],
-                                                  locale: Locale(identifier: "es_ES")).contains(q)
+                                                  locale: Language.locale).contains(q)
         }
     }
 
@@ -23,12 +23,12 @@ struct GlossaryView: View {
                 .padding(.vertical, 2)
             }
             if results.isEmpty {
-                Text("No está en el diccionario. Pregúntaselo al profe.")
+                Text(L("No está en el diccionario. Pregúntaselo al profe."))
                     .foregroundStyle(.secondary)
             }
         }
-        .searchable(text: $search, prompt: "Buscar una palabra")
-        .navigationTitle("Diccionario")
+        .searchable(text: $search, prompt: L("Buscar una palabra"))
+        .navigationTitle(L("Diccionario"))
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 AskTutorButton().labelStyle(.iconOnly)

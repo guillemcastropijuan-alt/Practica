@@ -42,6 +42,6 @@ struct PedalStrip: View {
         }
         .frame(height: height)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(down ? "Pedal pisado" : "Pedal suelto")
+        .accessibilityLabel(down ? L("Pedal pisado") : L("Pedal suelto"))
     }
 }

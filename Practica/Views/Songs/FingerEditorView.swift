@@ -23,13 +23,13 @@ struct FingerEditorView: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 8) {
-                RoundIconButton(symbol: "xmark", label: "Salir sin guardar", onDark: true) { dismiss() }
+                RoundIconButton(symbol: "xmark", label: L("Salir sin guardar"), onDark: true) { dismiss() }
                 VStack(spacing: 1) {
-                    Text("Cambiar los dedos").heavy(.headline)
+                    Text(L("Cambiar los dedos")).heavy(.headline)
                     Text(title).strong(.subheadline).foregroundStyle(Theme.onEbony).lineLimit(1)
                 }
                 .frame(maxWidth: .infinity)
-                Button("Guardar") {
+                Button(L("Guardar")) {
                     onSave(map, data.refingered(now))
                     dismiss()
                 }
@@ -58,8 +58,8 @@ struct FingerEditorView: View {
             now = Dictionary(data.clip.notes.map { ($0.key, $0.finger) }, uniquingKeysWith: { a, _ in a })
             if let demoBeat { picked = data.score?.visits.flatMap(\.notes).first { $0.beat >= demoBeat && $0.hand == .right } }
         }
-        .confirmationDialog("¿Quitar todos tus cambios de esta canción?", isPresented: $askReset, titleVisibility: .visible) {
-            Button("Volver a los dedos de la app", role: .destructive) {
+        .confirmationDialog(L("¿Quitar todos tus cambios de esta canción?"), isPresented: $askReset, titleVisibility: .visible) {
+            Button(L("Volver a los dedos de la app"), role: .destructive) {
                 onSave([:], data)
                 dismiss()
             }
@@ -70,24 +70,24 @@ struct FingerEditorView: View {
     private var panel: some View {
         VStack(spacing: 12) {
             if let note {
-                Text("\(NoteNames.name(note.midi).capitalized), \(note.hand == .right ? "mano derecha" : "mano izquierda")").heavy(.title3)
+                Text("\(NoteNames.name(note.midi).capitalized), \(note.hand == .right ? L("mano derecha") : L("mano izquierda"))").heavy(.title3)
                 HandStage(clip: near(note), beat: min(note.beat, 2) + 0.01, filter: note.hand == .right ? .right : .left, height: vertical == .compact ? 110 : 175, showFalling: false)
                     .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                 HStack(spacing: 8) {
                     ForEach(1...5, id: \.self) { finger in
                         Button("\(finger)") { set(finger, note) }
                             .buttonStyle(KeyButtonStyle(tone: now[note.key] == finger ? .yellow : .ivory, height: 52, radius: 14, font: .title2, flatTop: true))
-                            .accessibilityLabel("Dedo \(finger)")
+                            .accessibilityLabel(L("Dedo {0}", finger))
                             .accessibilityAddTraits(now[note.key] == finger ? .isSelected : [])
                     }
                 }
-                Text(crossed(note) ? "Ojo: en este acorde los dedos se cruzan" : "1 es el pulgar y 5 el meñique")
+                Text(crossed(note) ? L("Ojo: en este acorde los dedos se cruzan") : L("1 es el pulgar y 5 el meñique"))
                     .strong(.subheadline)
                     .foregroundStyle(crossed(note) ? Theme.gold : Theme.onEbony)
             } else {
-                Text("Toca una nota y elige el dedo que te vaya mejor").strong(.headline).multilineTextAlignment(.center)
+                Text(L("Toca una nota y elige el dedo que te vaya mejor")).strong(.headline).multilineTextAlignment(.center)
                 if !custom.isEmpty {
-                    Button("Volver a los dedos de la app") { askReset = true }
+                    Button(L("Volver a los dedos de la app")) { askReset = true }
                         .buttonStyle(KeyButtonStyle(tone: .dark, height: 46, radius: 14, font: .callout))
                 }
             }

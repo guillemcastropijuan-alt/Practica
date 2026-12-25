@@ -86,7 +86,7 @@ struct ComposeStudioView: View {
         _c = State(initialValue: composition)
     }
 
-    private let durations: [(String, Double)] = [("Corchea", 0.5), ("Negra", 1), ("Negra.", 1.5), ("Blanca", 2), ("Redonda", 4)]
+    private let durations: [(String, Double)] = [(L("Corchea"), 0.5), (L("Negra"), 1), (L("Negra."), 1.5), (L("Blanca"), 2), (L("Redonda"), 4)]
 
     var body: some View {
         VStack(spacing: 0) {
@@ -97,12 +97,12 @@ struct ComposeStudioView: View {
                         melodyCard
                         chordKeys
                         tipCard
-                        Color.clear.frame(height: 1).id("final")
+                        Color.clear.frame(height: 1).id(L("final"))
                     }
                     .padding(.horizontal, 20)
                     .padding(.top, 14)
                 }
-                .onChange(of: c.melody.count) { if melodyBars.count > 2 { withAnimation { proxy.scrollTo("final", anchor: .bottom) } } }
+                .onChange(of: c.melody.count) { if melodyBars.count > 2 { withAnimation { proxy.scrollTo(L("final"), anchor: .bottom) } } }
             }
             inputBar
             KeyboardDock {
@@ -128,18 +128,18 @@ struct ComposeStudioView: View {
 
     private var topBar: some View {
         HStack(spacing: 6) {
-            RoundIconButton(symbol: "chevron.left", label: "Volver") { dismiss() }
-            TextField("Ponle nombre", text: $c.title)
+            RoundIconButton(symbol: "chevron.left", label: L("Volver")) { dismiss() }
+            TextField(L("Ponle nombre"), text: $c.title)
                 .heavy(.title3)
                 .multilineTextAlignment(.center)
                 .submitLabel(.done)
-            RoundIconButton(symbol: "ellipsis", label: "Tono, tempo y guardar") { showMore = true }
+            RoundIconButton(symbol: "ellipsis", label: L("Tono, tempo y guardar")) { showMore = true }
             Button { player.playing ? player.stop() : player.play(c) } label: {
                 Image(systemName: player.playing ? "stop.fill" : "play.fill")
             }
             .buttonStyle(KeyButtonStyle(tone: .red, height: 46, radius: 16, font: .headline, fill: false))
             .frame(width: 60)
-            .accessibilityLabel(player.playing ? "Parar" : "Escuchar tu canción")
+            .accessibilityLabel(player.playing ? L("Parar") : L("Escuchar tu canción"))
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 6)
@@ -155,7 +155,7 @@ struct ComposeStudioView: View {
     private var chordKeys: some View {
         let now = c.chord(atBar: chosenBar)
         return VStack(alignment: .leading, spacing: 10) {
-            Text("Acorde del compás \(chosenBar + 1)").heavy(.headline)
+            Text(L("Acorde del compás {0}", chosenBar + 1)).heavy(.headline)
             HStack(spacing: 10) {
                 ForEach([0, 3, 4, 5], id: \.self) { degree in
                     Button(c.key.chordName(degree)) { setChord(degree) }
@@ -173,7 +173,7 @@ struct ComposeStudioView: View {
                         .frame(width: 46, height: 52)
                         .keyShape([1, 2, 6].contains(now) ? .green : .white, radius: 16)
                 }
-                .accessibilityLabel("Más acordes")
+                .accessibilityLabel(L("Más acordes"))
             }
         }
     }
@@ -194,9 +194,9 @@ struct ComposeStudioView: View {
                 Button { tipIndex += 1 } label: {
                     VStack(alignment: .leading, spacing: 4) {
                         HStack {
-                            Text("Consejo del profe").heavy(.subheadline)
+                            Text(L("Consejo del profe")).heavy(.subheadline)
                             Spacer()
-                            if tips.count > 1 { Text("Otro").strong(.subheadline).underline() }
+                            if tips.count > 1 { Text(L("Otro")).strong(.subheadline).underline() }
                         }
                         Text(tips[tipIndex % tips.count].text).strong(.headline).multilineTextAlignment(.leading)
                     }
@@ -225,11 +225,11 @@ struct ComposeStudioView: View {
             }
             Button { high.toggle() } label: { Image(systemName: high ? "arrow.down" : "arrow.up") }
                 .buttonStyle(KeyButtonStyle(tone: .white, height: 44, radius: 12, edge: 4, font: .callout))
-                .accessibilityLabel(high ? "Octava grave" : "Octava aguda")
+                .accessibilityLabel(high ? L("Octava grave") : L("Octava aguda"))
             Button { if !c.melody.isEmpty { c.melody.removeLast() } } label: { Image(systemName: "delete.left.fill") }
                 .buttonStyle(KeyButtonStyle(tone: .white, height: 44, radius: 12, edge: 4, font: .callout))
                 .disabled(c.melody.isEmpty)
-                .accessibilityLabel("Borrar la última nota")
+                .accessibilityLabel(L("Borrar la última nota"))
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
@@ -244,17 +244,17 @@ struct ComposeStudioView: View {
             ScrollView {
                 VStack(spacing: 20) {
                     settingsCard
-                    Button { c.melody.append(MelodyNote(midi: nil, beats: duration)) } label: { Label("Añadir un silencio", systemImage: "pause.fill") }
+                    Button { c.melody.append(MelodyNote(midi: nil, beats: duration)) } label: { Label(L("Añadir un silencio"), systemImage: "pause.fill") }
                         .buttonStyle(KeyButtonStyle(tone: .white, font: .headline))
                     Button { listening ? stopListening() : startListening() } label: {
-                        Label(listening ? "Te escucho: cierra y toca" : "Escribir tocando en mi piano", systemImage: PianoEar.symbol(listening))
+                        Label(listening ? L("Te escucho: cierra y toca") : L("Escribir tocando en mi piano"), systemImage: PianoEar.symbol(listening))
                     }
                     .buttonStyle(KeyButtonStyle(tone: listening ? .green : .white, font: .headline))
                     chordsCard
                     coachCard
                     exportCard
                     if !c.melody.isEmpty {
-                        Button("Borrar toda la melodía", role: .destructive) { c.melody.removeAll() }
+                        Button(L("Borrar toda la melodía"), role: .destructive) { c.melody.removeAll() }
                             .strong(.headline)
                             .foregroundStyle(Theme.red)
                             .frame(minHeight: 44)
@@ -263,9 +263,9 @@ struct ComposeStudioView: View {
                 .padding(20)
             }
             .themedBackground()
-            .navigationTitle("Tu canción")
+            .navigationTitle(L("Tu canción"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Listo") { showMore = false } } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Listo")) { showMore = false } } }
         }
         .fontDesign(.rounded)
     }
@@ -274,7 +274,7 @@ struct ComposeStudioView: View {
 
     private var settingsCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            TextField("Título", text: $c.title)
+            TextField(L("Título"), text: $c.title)
                 .font(.title3.weight(.bold))
                 .foregroundStyle(Theme.purpleDark)
             HStack {
@@ -283,21 +283,21 @@ struct ComposeStudioView: View {
                         Button(key.name) { c.key = key }
                     }
                 } label: {
-                    chip("Tonalidad", c.key.name, "key.fill")
+                    chip(L("Tonalidad"), c.key.name, "key.fill")
                 }
                 Menu {
-                    Button("4/4 (cuatro tiempos)") { c.beatsPerBar = 4 }
-                    Button("3/4 (vals)") { c.beatsPerBar = 3 }
-                    Button("2/4 (marcha)") { c.beatsPerBar = 2 }
+                    Button(L("4/4 (cuatro tiempos)")) { c.beatsPerBar = 4 }
+                    Button(L("3/4 (vals)")) { c.beatsPerBar = 3 }
+                    Button(L("2/4 (marcha)")) { c.beatsPerBar = 2 }
                 } label: {
-                    chip("Compás", "\(c.beatsPerBar)/4", "metronome")
+                    chip(L("Compás"), "\(c.beatsPerBar)/4", "metronome")
                 }
             }
             HStack {
-                Stepper("Tempo: \(c.bpm) BPM", value: $c.bpm, in: 40...180, step: 4)
+                Stepper(L("Tempo: {0} BPM", c.bpm), value: $c.bpm, in: 40...180, step: 4)
                     .font(.subheadline)
             }
-            Picker("Acompañamiento", selection: $c.pattern) {
+            Picker(L("Acompañamiento"), selection: $c.pattern) {
                 ForEach(AccompanimentPattern.allCases) { Text($0.title).tag($0) }
             }
             .pickerStyle(.menu)
@@ -320,17 +320,17 @@ struct ComposeStudioView: View {
     private var chordsCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Label("Acordes", systemImage: "square.stack.3d.up.fill").font(.headline).foregroundStyle(Theme.purpleDark)
+                Label(L("Acordes"), systemImage: "square.stack.3d.up.fill").font(.headline).foregroundStyle(Theme.purpleDark)
                 Spacer()
                 Menu {
                     ForEach(CompositionCoach.progressions.indices, id: \.self) { i in
                         Button(CompositionCoach.progressions[i].0) { c.chords = CompositionCoach.progressions[i].1 }
                     }
                 } label: {
-                    Label("Progresiones", systemImage: "wand.and.stars").font(.caption.weight(.semibold))
+                    Label(L("Progresiones"), systemImage: "wand.and.stars").font(.caption.weight(.semibold))
                 }
             }
-            Text("Un acorde por compás. Toca uno para cambiarlo.")
+            Text(L("Un acorde por compás. Toca uno para cambiarlo."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
@@ -340,11 +340,11 @@ struct ComposeStudioView: View {
                             Button("\(c.key.roman(d)) · \(c.key.chordName(d))") { c.chords[bar] = d }
                         }
                         Divider()
-                        Button("Escuchar") {
+                        Button(L("Escuchar")) {
                             NotePlayer.shared.play(SoundClip(notes: c.key.chordMidis(degree), together: true, length: 1.2))
                         }
                         if c.chords.count > 1 {
-                            Button("Quitar compás", role: .destructive) { c.chords.remove(at: bar) }
+                            Button(L("Quitar compás"), role: .destructive) { c.chords.remove(at: bar) }
                         }
                     } label: {
                         VStack(spacing: 2) {
@@ -394,7 +394,7 @@ struct ComposeStudioView: View {
         VStack(alignment: .leading, spacing: 6) {
             if c.melody.isEmpty {
                 StaffView(clef: .treble, notes: [], height: 110)
-                Text("Toca el teclado y se escribe sola").strong(.headline).foregroundStyle(Theme.grey)
+                Text(L("Toca el teclado y se escribe sola")).strong(.headline).foregroundStyle(Theme.grey)
             } else {
                 ForEach(Array(melodyBars.enumerated()), id: \.offset) { i, notes in
                     let playing = player.playing && currentBar == i
@@ -409,7 +409,7 @@ struct ComposeStudioView: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Compás \(i + 1), acorde \(c.key.chordName(c.chord(atBar: i)))")
+                    .accessibilityLabel(L("Compás {0}, acorde {1}", i + 1, c.key.chordName(c.chord(atBar: i))))
                 }
             }
         }
@@ -444,7 +444,7 @@ struct ComposeStudioView: View {
     private var coachCard: some View {
         let tips = CompositionCoach.analyze(c)
         return VStack(alignment: .leading, spacing: 10) {
-            Label("Consejos del profe", systemImage: "lightbulb.fill").font(.headline).foregroundStyle(Theme.purpleDark)
+            Label(L("Consejos del profe"), systemImage: "lightbulb.fill").font(.headline).foregroundStyle(Theme.purpleDark)
             ForEach(tips) { tip in
                 HStack(alignment: .top, spacing: 10) {
                     Image(systemName: tip.kind == .good ? "checkmark.circle.fill" : tip.kind == .improve ? "arrow.up.circle.fill" : "sparkles")
@@ -458,13 +458,13 @@ struct ComposeStudioView: View {
                 } label: {
                     HStack {
                         if askingAI { ProgressView() }
-                        Label(askingAI ? "El profe está escuchando…" : "Pedir consejos a la IA", systemImage: "sparkles")
+                        Label(askingAI ? L("El profe está escuchando…") : L("Pedir consejos a la IA"), systemImage: "sparkles")
                     }
                 }
                 .buttonStyle(PillButtonStyle(color: Theme.levelColor(.advanced)))
                 .disabled(askingAI)
             } else {
-                Text(TutorAI.status.reason.replacingOccurrences(of: "Te respondo con el contenido de las lecciones.", with: "Mientras, tienes los consejos de arriba."))
+                Text(TutorAI.status.reason.replacingOccurrences(of: L("Te respondo con el contenido de las lecciones."), with: L("Mientras, tienes los consejos de arriba.")))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -480,7 +480,7 @@ struct ComposeStudioView: View {
             Button {
                 challenge = CompositionCoach.challenges.randomElement()
             } label: {
-                Label("Dame un reto de composición", systemImage: "dice.fill").font(.subheadline.weight(.semibold))
+                Label(L("Dame un reto de composición"), systemImage: "dice.fill").font(.subheadline.weight(.semibold))
             }
             if let challenge {
                 Text(challenge).font(.subheadline).foregroundStyle(Theme.amberText)
@@ -496,7 +496,7 @@ struct ComposeStudioView: View {
             do {
                 aiAdvice = try await TutorAI.compositionAdvice(snapshot, analysis: tips)
             } catch {
-                aiAdvice = "No he podido usar la IA ahora mismo. Los consejos de arriba siguen valiendo."
+                aiAdvice = L("No he podido usar la IA ahora mismo. Los consejos de arriba siguen valiendo.")
             }
             askingAI = false
         }
@@ -506,24 +506,24 @@ struct ComposeStudioView: View {
 
     private var exportCard: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Label("Guardar y compartir", systemImage: "square.and.arrow.up").font(.headline).foregroundStyle(Theme.purpleDark)
+            Label(L("Guardar y compartir"), systemImage: "square.and.arrow.up").font(.headline).foregroundStyle(Theme.purpleDark)
             if let exportURL {
                 ShareLink(item: exportURL) {
-                    Label("Enviar archivo MIDI (MuseScore, GarageBand…)", systemImage: "music.note.list")
+                    Label(L("Enviar archivo MIDI (MuseScore, GarageBand…)"), systemImage: "music.note.list")
                 }
             }
             Button {
                 exportURL = writeMIDI()
             } label: {
-                Label(exportURL == nil ? "Crear archivo MIDI" : "Actualizar archivo MIDI", systemImage: "doc.badge.plus")
+                Label(exportURL == nil ? L("Crear archivo MIDI") : L("Actualizar archivo MIDI"), systemImage: "doc.badge.plus")
             }
             Button {
                 saveToPieces()
             } label: {
-                Label(savedToPieces ? "Guardada en Canciones, en «Mías»" : "Guardar la partitura en Canciones",
+                Label(savedToPieces ? L("Guardada en Canciones, en «Mías»") : L("Guardar la partitura en Canciones"),
                       systemImage: savedToPieces ? "checkmark.circle.fill" : "music.note.house.fill")
             }
-            Text("El MIDI se abre en MuseScore con las dos manos: ahí puedes seguir editándola y sacar la partitura bonita.")
+            Text(L("El MIDI se abre en MuseScore con las dos manos: ahí puedes seguir editándola y sacar la partitura bonita."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -531,7 +531,7 @@ struct ComposeStudioView: View {
     }
 
     private func writeMIDI() -> URL? {
-        let name = Paths.sanitize(c.title.isEmpty ? "Composición" : c.title)
+        let name = Paths.sanitize(c.title.isEmpty ? L("Composición") : c.title)
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(name).mid")
         do {
             try MIDIWriter.data(for: c).write(to: url, options: .atomic)
@@ -557,14 +557,14 @@ struct ComposeStudioView: View {
         }
         let fileName = "Composición \(Paths.sanitize(c.title)) \(c.id.uuidString.prefix(4)).pdf"
         try? (data as Data).write(to: Paths.scores.appendingPathComponent(fileName), options: .atomic)
-        let attachment = Attachment(fileName: fileName, displayName: "Partitura", kind: .pdf)
+        let attachment = Attachment(fileName: fileName, displayName: L("Partitura"), kind: .pdf)
         if var existing = store.data.pieces.first(where: { $0.notes.contains(c.id.uuidString) }) {
             existing.scores = [attachment]
             existing.title = c.title
             store.updatePiece(existing)
         } else {
-            var piece = Piece(title: c.title, composer: "Composición propia", status: .learning)
-            piece.notes = "Compuesta en el Estudio de Práctica. Ref: \(c.id.uuidString)"
+            var piece = Piece(title: c.title, composer: L("Composición propia"), status: .learning)
+            piece.notes = L("Compuesta en el Estudio de Práctica. Ref: {0}", c.id.uuidString)
             piece.scores = [attachment]
             store.addPiece(piece)
         }
@@ -579,7 +579,7 @@ struct CompositionSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(c.title).font(.title.weight(.bold))
-            Text("\(c.key.name) · \(c.beatsPerBar)/4 · \(c.bpm) BPM · Acompañamiento: \(c.pattern.title.lowercased())")
+            Text(L("{0} · {1}/4 · {2} BPM · Acompañamiento: {3}", c.key.name, c.beatsPerBar, c.bpm, c.pattern.title.inSentence))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             let bars = barsNotes
@@ -596,7 +596,7 @@ struct CompositionSheet: View {
                 }
             }
             if !c.notes.isEmpty { Text(c.notes).font(.footnote) }
-            Text("Compuesta con Práctica").font(.caption2).foregroundStyle(.secondary)
+            Text(L("Compuesta con Práctica")).font(.caption2).foregroundStyle(.secondary)
         }
         .padding(24)
         .frame(width: 560, alignment: .leading)
@@ -624,10 +624,10 @@ enum Mood: String, CaseIterable, Identifiable {
 
     var hint: String {
         switch self {
-        case .happy: return "Te pongo acordes mayores y un ritmo animado. Tú inventas la melodía."
-        case .sad: return "Te pongo acordes menores y un acompañamiento lento. Tú inventas la melodía."
-        case .mystery: return "Te pongo un tono menor y notas que flotan. Tú inventas la melodía."
-        case .adventure: return "Te pongo una progresión de película y pulso rápido. Tú inventas la melodía."
+        case .happy: return L("Te pongo acordes mayores y un ritmo animado. Tú inventas la melodía.")
+        case .sad: return L("Te pongo acordes menores y un acompañamiento lento. Tú inventas la melodía.")
+        case .mystery: return L("Te pongo un tono menor y notas que flotan. Tú inventas la melodía.")
+        case .adventure: return L("Te pongo una progresión de película y pulso rápido. Tú inventas la melodía.")
         }
     }
 
@@ -672,14 +672,14 @@ struct CreateView: View {
     var body: some View {
         VStack(spacing: 0) {
             EbonyHeader {
-                Text("Crea tu propia música").heavy(.title).accessibilityAddTraits(.isHeader)
+                Text(L("Crea tu propia música")).heavy(.title).accessibilityAddTraits(.isHeader)
             }
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     starter
                     if !store.data.compositions.isEmpty {
                         VStack(alignment: .leading, spacing: 14) {
-                            Text("Tus canciones").heavy(.title3).accessibilityAddTraits(.isHeader)
+                            Text(L("Tus canciones")).heavy(.title3).accessibilityAddTraits(.isHeader)
                             ForEach(store.data.compositions) { row($0) }
                         }
                     }
@@ -693,29 +693,29 @@ struct CreateView: View {
         .fullScreenCover(item: $open) { c in
             ComposeStudioView(composition: c).fontDesign(.rounded).tint(Theme.red)
         }
-        .confirmationDialog("¿Borrar «\(toDelete?.title ?? "")»?", isPresented: Binding(get: { toDelete != nil }, set: { if !$0 { toDelete = nil } }),
+        .confirmationDialog(L("¿Borrar «{0}»?", toDelete?.title ?? ""), isPresented: Binding(get: { toDelete != nil }, set: { if !$0 { toDelete = nil } }),
                             titleVisibility: .visible, presenting: toDelete) { c in
-            Button("Borrar", role: .destructive) { store.deleteComposition(c.id) }
+            Button(L("Borrar"), role: .destructive) { store.deleteComposition(c.id) }
         } message: { _ in
-            Text("No se puede deshacer.")
+            Text(L("No se puede deshacer."))
         }
     }
 
     private var starter: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("¿Cómo quieres que suene?").heavy(.title2)
+            Text(L("¿Cómo quieres que suene?")).heavy(.title2)
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible())], spacing: 10) {
                 ForEach(Mood.allCases) { m in
-                    Button(m.rawValue) { mood = m }
+                    Button(L(m.rawValue)) { mood = m }
                         .buttonStyle(KeyButtonStyle(tone: mood == m ? .purple : .soft, height: 60, font: .headline))
                         .accessibilityAddTraits(mood == m ? .isSelected : [])
                 }
             }
             Text(mood.hint).strong(.callout).foregroundStyle(Theme.grey).fixedSize(horizontal: false, vertical: true)
-            Button("Empezar a componer") {
+            Button(L("Empezar a componer")) {
                 player.stop()
                 let count = store.data.compositions.count
-                let c = mood.start(count == 0 ? "Mi primera canción" : "Canción \(count + 1)")
+                let c = mood.start(count == 0 ? L("Mi primera canción") : L("Canción {0}", count + 1))
                 store.saveComposition(c)
                 open = c
             }
@@ -739,25 +739,25 @@ struct CreateView: View {
             }
             .buttonStyle(KeyButtonStyle(tone: .purple, height: 50, radius: 16, font: .headline))
             .frame(width: 54)
-            .accessibilityLabel(playing ? "Parar" : "Escuchar \(c.title)")
+            .accessibilityLabel(playing ? L("Parar") : L("Escuchar {0}", c.title))
             Button {
                 player.stop()
                 open = c
             } label: {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(c.title.isEmpty ? "Sin nombre" : c.title).heavy(.headline).multilineTextAlignment(.leading)
-                    Text("\(c.bars) compases en \(c.key.name.lowercased())").strong(.subheadline).foregroundStyle(Theme.grey)
+                    Text(c.title.isEmpty ? L("Sin nombre") : c.title).heavy(.headline).multilineTextAlignment(.leading)
+                    Text(L("{0} compases en {1}", c.bars, c.key.name.inSentence)).strong(.subheadline).foregroundStyle(Theme.grey)
                 }
                 .frame(maxWidth: .infinity, minHeight: 50, alignment: .leading)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             Menu {
-                Button("Borrar", systemImage: "trash", role: .destructive) { toDelete = c }
+                Button(L("Borrar"), systemImage: "trash", role: .destructive) { toDelete = c }
             } label: {
                 RoundIcon(symbol: "ellipsis")
             }
-            .accessibilityLabel("Opciones de \(c.title)")
+            .accessibilityLabel(L("Opciones de {0}", c.title))
         }
         .padding(12)
         .keyShape(.white, radius: 20)

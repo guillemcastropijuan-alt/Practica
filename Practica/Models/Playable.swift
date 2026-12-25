@@ -29,7 +29,7 @@ struct Playable: Identifiable {
     init(_ piece: Piece, _ own: OwnScore) {
         id = own.id
         title = piece.title
-        author = piece.composer.isEmpty ? "Añadida por ti" : piece.composer
+        author = piece.composer.isEmpty ? L("Añadida por ti") : piece.composer
         song = nil
         item = nil
         self.own = own
@@ -115,7 +115,7 @@ struct PlayableData {
         let notes = MIDINotes.fingered(r.notes.map {
             HandNote(beat: $0.beat, duration: $0.duration, midi: $0.midi, finger: 1, hand: $0.left ? .left : .right)
         }.sorted { ($0.beat, $0.midi) < ($1.beat, $1.midi) })
-        var clip = HandClip(title: "Mi partitura", bpm: r.bpm, notes: notes, tips: [])
+        var clip = HandClip(title: L("Mi partitura"), bpm: r.bpm, notes: notes, tips: [])
         let score = ScoreFollow(reading: r, id: own.id + "-\(r.revision)", pdf: own.pdf)
         if score != nil { clip.score = ClipScore(id: own.id, start: 0) }
         // La partitura no dice nada del pedal que sepamos leer: se propone uno por acorde
@@ -127,7 +127,7 @@ struct PlayableData {
         let starts = r.bars.map(\.beat).filter { $0 < end - 0.01 }
         let chunks = stride(from: 0, to: max(1, starts.count), by: 4).map { i in
             Chunk(start: i < starts.count ? starts[i] : 0, end: i + 4 < starts.count ? starts[i + 4] : end,
-                  label: "Compases \(i + 1)-\(min(max(1, starts.count), i + 4))")
+                  label: L("Compases {0}-{1}", i + 1, min(max(1, starts.count), i + 4)))
         }
         var tracks: [Hand: HandTrack] = [:]
         for hand in clip.hands { tracks[hand] = HandTrack(clip: clip, hand: hand) }
@@ -159,7 +159,7 @@ struct PlayableData {
         let chunks = stride(from: 0, to: bars, by: 4).map { first in
             Chunk(start: first == 0 ? 0 : pickup + Double(first) * bar,
                   end: pickup + Double(min(bars, first + 4)) * bar,
-                  label: "Compases \(first + 1)-\(min(bars, first + 4))")
+                  label: L("Compases {0}-{1}", first + 1, min(bars, first + 4)))
         }
         var tracks: [Hand: HandTrack] = [:]
         for hand in clip.hands { tracks[hand] = HandTrack(clip: clip, hand: hand) }

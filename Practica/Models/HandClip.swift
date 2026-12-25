@@ -3,7 +3,7 @@ import Foundation
 /// Mano que toca una nota
 enum Hand: String, Hashable {
     case right, left
-    var name: String { self == .right ? "Mano derecha" : "Mano izquierda" }
+    var name: String { self == .right ? L("Mano derecha") : L("Mano izquierda") }
     /// +1: en la derecha el dedo 1 (pulgar) es el más grave; en la izquierda, el más agudo
     var direction: Int { self == .right ? 1 : -1 }
 }
@@ -158,7 +158,7 @@ struct HandClip: Hashable {
     func barText(at beat: Double) -> String? {
         guard let bars else { return nil }
         let inside = beat - bars.pickup
-        if inside < -0.001 { return "Anacrusa" }
-        return "Compás \(bars.first + Int((inside + 0.001) / bars.beats))"
+        if inside < -0.001 { return L("Anacrusa") }
+        return L("Compás {0}", bars.first + Int((inside + 0.001) / bars.beats))
     }
 }

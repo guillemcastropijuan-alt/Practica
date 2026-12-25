@@ -9,17 +9,17 @@ enum Festival: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .christmas: return "Navidad"
-        case .newYear: return "Nochevieja"
-        case .kings: return "Reyes"
-        case .valentine: return "San Valentín"
-        case .carnival: return "Carnaval"
-        case .patrick: return "San Patricio"
-        case .easter: return "Semana Santa y Pascua"
-        case .mother: return "Día de la Madre"
-        case .halloween: return "Halloween"
-        case .hanukkah: return "Janucá"
-        case .lunar: return "Año Nuevo chino"
+        case .christmas: return L("Navidad")
+        case .newYear: return L("Nochevieja")
+        case .kings: return L("Reyes")
+        case .valentine: return L("San Valentín")
+        case .carnival: return L("Carnaval")
+        case .patrick: return L("San Patricio")
+        case .easter: return L("Semana Santa y Pascua")
+        case .mother: return L("Día de la Madre")
+        case .halloween: return L("Halloween")
+        case .hanukkah: return L("Janucá")
+        case .lunar: return L("Año Nuevo chino")
         }
     }
 

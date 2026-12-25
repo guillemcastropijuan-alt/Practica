@@ -136,12 +136,12 @@ struct RatingPicker: View {
 
     private var ratingText: String {
         switch rating {
-        case 1: return "Mal"
-        case 2: return "Regular"
-        case 3: return "Bien"
-        case 4: return "Muy bien"
-        case 5: return "Genial"
-        default: return "Sin valorar"
+        case 1: return L("Mal")
+        case 2: return L("Regular")
+        case 3: return L("Bien")
+        case 4: return L("Muy bien")
+        case 5: return L("Genial")
+        default: return L("Sin valorar")
         }
     }
 }
@@ -232,12 +232,12 @@ struct ProLockedCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Label("Práctica Pro", systemImage: "lock.fill")
+            Label(L("Práctica Pro"), systemImage: "lock.fill")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Color.accentColor)
             Text(feature.title).font(.headline)
             Text(feature.detail).font(.subheadline).foregroundStyle(.secondary)
-            Button("Ver Práctica Pro", action: action)
+            Button(L("Ver Práctica Pro"), action: action)
                 .buttonStyle(.borderedProminent)
         }
         .card()

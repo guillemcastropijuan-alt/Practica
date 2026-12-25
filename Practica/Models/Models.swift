@@ -21,9 +21,9 @@ enum PieceStatus: String, Codable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .learning: return "Aprendiendo"
-        case .polishing: return "Puliendo"
-        case .mastered: return "Dominada"
+        case .learning: return L("Aprendiendo")
+        case .polishing: return L("Puliendo")
+        case .mastered: return L("Dominada")
         }
     }
 
@@ -93,7 +93,7 @@ extension Piece {
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         id = c.value(.id, UUID())
-        title = c.value(.title, "Sin título")
+        title = c.value(.title, L("Sin título"))
         composer = c.value(.composer, "")
         status = c.value(.status, .learning)
         notes = c.value(.notes, "")
@@ -206,7 +206,7 @@ extension RoutineBlock {
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         id = c.value(.id, UUID())
-        title = c.value(.title, "Bloque")
+        title = c.value(.title, L("Bloque"))
         minutes = max(1, c.value(.minutes, 5))
         pieceID = c.value(.pieceID, nil)
     }
@@ -220,10 +220,10 @@ struct Routine: Identifiable, Codable, Hashable {
     var totalMinutes: Int { blocks.reduce(0) { $0 + $1.minutes } }
 
     static var sample: Routine {
-        Routine(name: "Rutina diaria", blocks: [
-            RoutineBlock(title: "Calentamiento", minutes: 5),
-            RoutineBlock(title: "Escalas y arpegios", minutes: 10),
-            RoutineBlock(title: "Repertorio", minutes: 15),
+        Routine(name: L("Rutina diaria"), blocks: [
+            RoutineBlock(title: L("Calentamiento"), minutes: 5),
+            RoutineBlock(title: L("Escalas y arpegios"), minutes: 10),
+            RoutineBlock(title: L("Repertorio"), minutes: 15),
         ])
     }
 }
@@ -232,7 +232,7 @@ extension Routine {
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         id = c.value(.id, UUID())
-        name = c.value(.name, "Rutina")
+        name = c.value(.name, L("Rutina"))
         blocks = c.value(.blocks, [])
     }
 }
@@ -246,9 +246,9 @@ enum ClickSound: String, Codable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .wood: return "Madera"
-        case .click: return "Clic"
-        case .beep: return "Pitido"
+        case .wood: return L("Madera")
+        case .click: return L("Clic")
+        case .beep: return L("Pitido")
         }
     }
 
@@ -290,7 +290,7 @@ struct AppSettings: Codable, Hashable {
     var reminderEnabled: Bool = false
     var reminderHour: Int = 19
     var reminderMinute: Int = 0
-    var instrument: String = "Piano"
+    var instrument: String = L("Piano")
     var focusTags: [String] = AppSettings.defaultFocusTags
     var metronome: MetronomeSettings = MetronomeSettings()
     /// Aviso para descansar cada X minutos seguidos (0 = no avisar)
@@ -329,8 +329,8 @@ struct AppSettings: Codable, Hashable {
     var customFingers: [String: [String: Int]] = [:]
 
     static let defaultFocusTags = [
-        "Técnica", "Escalas", "Lectura", "Memoria", "Mano derecha", "Mano izquierda",
-        "Manos juntas", "Ritmo", "Pedal", "Dinámicas", "Pasaje difícil", "Interpretación",
+        L("Técnica"), L("Escalas"), L("Lectura"), L("Memoria"), L("Mano derecha"), L("Mano izquierda"),
+        L("Manos juntas"), L("Ritmo"), L("Pedal"), L("Dinámicas"), L("Pasaje difícil"), L("Interpretación"),
     ]
 
     init() {}

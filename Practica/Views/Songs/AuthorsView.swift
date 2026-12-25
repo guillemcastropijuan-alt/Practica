@@ -9,10 +9,10 @@ extension Playable {
 
     var levelName: String {
         switch item?.level {
-        case nil, .beginner: return "Fácil"
-        case .elementary: return "Medio"
-        case .intermediate: return "Difícil"
-        case .advanced: return "De concierto"
+        case nil, .beginner: return L("Fácil")
+        case .elementary: return L("Medio")
+        case .intermediate: return L("Difícil")
+        case .advanced: return L("De concierto")
         }
     }
 }
@@ -78,7 +78,7 @@ struct AuthorsView: View {
             LazyVStack(spacing: 12) {
                 ForEach(authors) { author in
                     NavigationLink { AuthorSongsView(author: author, tap: tap) } label: {
-                        SongRowBody(title: author.title, subtitle: author.count == 1 ? "1 pieza" : "\(author.count) piezas",
+                        SongRowBody(title: author.title, subtitle: author.count == 1 ? L("1 pieza") : L("{0} piezas", author.count),
                                     icon: author.name == LibraryCatalog.popular ? "globe.europe.africa.fill" : "person.fill",
                                     tone: .purple, stars: 0)
                     }
@@ -88,7 +88,7 @@ struct AuthorsView: View {
             .padding(20)
         }
         .background(Theme.background.ignoresSafeArea())
-        .navigationTitle("Autores")
+        .navigationTitle(L("Autores"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
         .onAppear { if authors.isEmpty { authors = LibraryCatalog.authors() } }

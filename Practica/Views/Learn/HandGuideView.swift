@@ -493,11 +493,11 @@ struct HandGuideView: View {
             Spacer()
             if clip.hands.count > 1 {
                 Menu {
-                    Picker("Manos", selection: $player.filter) {
-                        ForEach(HandFilter.allCases) { Text($0.rawValue).tag($0) }
+                    Picker(L("Manos"), selection: $player.filter) {
+                        ForEach(HandFilter.allCases) { Text(L($0.rawValue)).tag($0) }
                     }
                 } label: {
-                    Label(player.filter.rawValue, systemImage: "hands.sparkles")
+                    Label(L(player.filter.rawValue), systemImage: "hands.sparkles")
                         .font(.caption.weight(.semibold))
                 }
             }
@@ -534,7 +534,7 @@ struct HandGuideView: View {
             } label: {
                 Image(systemName: "backward.end.fill").frame(width: 40, height: 40)
             }
-            .accessibilityLabel("Volver al principio")
+            .accessibilityLabel(L("Volver al principio"))
             Button { player.toggle() } label: {
                 Image(systemName: player.playing ? "pause.fill" : "play.fill")
                     .font(.title3)
@@ -542,16 +542,16 @@ struct HandGuideView: View {
                     .frame(width: 52, height: 52)
                     .background(Theme.purple, in: Circle())
             }
-            .accessibilityLabel(player.playing ? "Pausa" : "Ver la animación")
+            .accessibilityLabel(player.playing ? L("Pausa") : L("Ver la animación"))
             Button { player.step() } label: {
                 Image(systemName: "forward.frame.fill").frame(width: 40, height: 40)
             }
-            .accessibilityLabel("Nota a nota")
+            .accessibilityLabel(L("Nota a nota"))
             Button {
                 player.setWaitMode(!player.waitMode)
                 if !player.waitMode { stopListening() }
             } label: {
-                Label("Tócala tú", systemImage: "hand.tap.fill")
+                Label(L("Tócala tú"), systemImage: "hand.tap.fill")
                     .font(.caption.weight(.semibold))
                     .padding(.horizontal, 10)
                     .frame(height: 40)
@@ -560,21 +560,21 @@ struct HandGuideView: View {
             }
             Spacer(minLength: 0)
             Menu {
-                Picker("Velocidad", selection: $player.speed) {
-                    Text("Muy lento").tag(0.4)
-                    Text("Lento").tag(0.6)
-                    Text("Normal").tag(1.0)
+                Picker(L("Velocidad"), selection: $player.speed) {
+                    Text(L("Muy lento")).tag(0.4)
+                    Text(L("Lento")).tag(0.6)
+                    Text(L("Normal")).tag(1.0)
                 }
-                Toggle("Repetir", isOn: $player.loop)
-                Toggle("Notas que caen", isOn: $showFalling)
-                if score != nil { Toggle("Partitura", isOn: $showScore) }
+                Toggle(L("Repetir"), isOn: $player.loop)
+                Toggle(L("Notas que caen"), isOn: $showFalling)
+                if score != nil { Toggle(L("Partitura"), isOn: $showScore) }
                 if clip.hands.count > 1 {
-                    Toggle("La app toca la otra mano", isOn: $player.accompany)
+                    Toggle(L("La app toca la otra mano"), isOn: $player.accompany)
                 }
             } label: {
                 Image(systemName: "tortoise.fill").frame(width: 40, height: 40)
             }
-            .accessibilityLabel("Velocidad y opciones")
+            .accessibilityLabel(L("Velocidad y opciones"))
         }
         .buttonStyle(.plain)
         .foregroundStyle(Theme.purple)
@@ -590,13 +590,13 @@ struct HandGuideView: View {
                 HStack(alignment: .top, spacing: 8) {
                     Circle().fill(HandInk.of(hand).base).frame(width: 10, height: 10).padding(.top, 4)
                     VStack(alignment: .leading, spacing: 1) {
-                        Text("Coloca la \(hand == .right ? "derecha" : "izquierda")").font(.footnote.weight(.semibold))
+                        Text(L("Coloca la {0}", hand == .right ? L("derecha") : L("izquierda"))).font(.footnote.weight(.semibold))
                         Text(player.tracks[hand]?.startText ?? "").font(.footnote).foregroundStyle(.secondary)
                     }
                 }
             }
             if !moves.isEmpty {
-                Text("Movimientos: toca uno para verlo a cámara lenta")
+                Text(L("Movimientos: toca uno para verlo a cámara lenta"))
                     .font(.footnote.weight(.semibold))
                 ForEach(shown) { move in
                     Button { player.demo(move) } label: {
@@ -619,7 +619,7 @@ struct HandGuideView: View {
                     .buttonStyle(.plain)
                 }
                 if moves.count > 3 {
-                    Button(showAllMoves ? "Ver menos" : "Ver los \(moves.count) movimientos") { showAllMoves.toggle() }
+                    Button(showAllMoves ? L("Ver menos") : L("Ver los {0} movimientos", moves.count)) { showAllMoves.toggle() }
                         .font(.footnote.weight(.semibold))
                 }
             }
@@ -631,25 +631,25 @@ struct HandGuideView: View {
     private var waitPanel: some View {
         VStack(spacing: 8) {
             if player.waitFinished {
-                Label(player.mistakes == 0 ? "¡Perfecto, sin fallos!" : "¡Hecho! \(player.mistakes) \(player.mistakes == 1 ? "fallo" : "fallos")",
+                Label(player.mistakes == 0 ? L("¡Perfecto, sin fallos!") : L("¡Hecho! {0} {1}", player.mistakes, player.mistakes == 1 ? L("fallo") : L("fallos")),
                       systemImage: "checkmark.seal.fill")
                     .font(.headline)
                     .foregroundStyle(Theme.green)
-                Button("Otra vez") { player.setWaitMode(true) }
+                Button(L("Otra vez")) { player.setWaitMode(true) }
                     .font(.subheadline.weight(.semibold))
             } else {
-                Text("Toca la tecla marcada: en la pantalla o en tu piano. La app te espera.")
+                Text(L("Toca la tecla marcada: en la pantalla o en tu piano. La app te espera."))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                 HStack {
-                    Text("Nota \(min(player.waitIndex + 1, player.groupBeats.count)) de \(player.groupBeats.count)")
+                    Text(L("Nota {0} de {1}", min(player.waitIndex + 1, player.groupBeats.count), player.groupBeats.count))
                     Spacer()
-                    Text("\(player.mistakes) fallos").foregroundStyle(player.mistakes == 0 ? Color.secondary : Color.red)
+                    Text(L("{0} fallos", player.mistakes)).foregroundStyle(player.mistakes == 0 ? Color.secondary : Color.red)
                 }
                 .font(.caption.weight(.semibold))
                 Button { listening ? stopListening() : startListening() } label: {
-                    Label(listening ? "Te escucho (toca en tu piano)" : "Escuchar mi piano", systemImage: PianoEar.symbol(listening))
+                    Label(listening ? L("Te escucho (toca en tu piano)") : L("Escuchar mi piano"), systemImage: PianoEar.symbol(listening))
                         .font(.caption.weight(.semibold))
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)
@@ -681,10 +681,10 @@ struct HandGuideView: View {
 
     private var nowPlaying: String {
         let notes = lastPressed
-        guard !notes.isEmpty else { return "Los números son los dedos: 1 es el pulgar y 5 el meñique." }
+        guard !notes.isEmpty else { return L("Los números son los dedos: 1 es el pulgar y 5 el meñique.") }
         let both = visibleHands.count > 1
         return notes.sorted { $0.midi < $1.midi }.map {
-            "\(both ? ($0.hand == .right ? "Der. " : "Izq. ") : "")dedo \($0.finger) → \(NoteNames.name($0.midi))"
+            L("{0}dedo {1} → {2}", both ? ($0.hand == .right ? L("Der. ") : L("Izq. ")) : "", $0.finger, NoteNames.name($0.midi))
         }.joined(separator: " · ")
     }
 }

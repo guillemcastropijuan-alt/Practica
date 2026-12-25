@@ -14,7 +14,7 @@ struct StatsView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
-                    Picker("Periodo", selection: $period) {
+                    Picker(L("Periodo"), selection: $period) {
                         ForEach(StatsPeriod.allCases) { Text($0.title).tag($0) }
                     }
                     .pickerStyle(.segmented)
@@ -38,17 +38,17 @@ struct StatsView: View {
                 .padding()
             }
             .background(Theme.background)
-            .navigationTitle("Progreso")
+            .navigationTitle(L("Progreso"))
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     NavigationLink {
                         HistoryView().themedBackground()
                     } label: {
-                        Label("Historial", systemImage: "clock.arrow.circlepath")
+                        Label(L("Historial"), systemImage: "clock.arrow.circlepath")
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button { showSettings = true } label: { Label("Ajustes", systemImage: "gearshape") }
+                    Button { showSettings = true } label: { Label(L("Ajustes"), systemImage: "gearshape") }
                 }
             }
             .sheet(isPresented: $showSettings) { MoreView() }
@@ -83,14 +83,14 @@ struct PeriodStats: View {
             navigator(interval)
 
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
-                StatTile(title: "Total", value: Fmt.duration(total), systemImage: "clock.fill")
-                StatTile(title: "Media al día", value: Fmt.duration(total / elapsedDays), systemImage: "chart.line.uptrend.xyaxis")
-                StatTile(title: "Días practicados", value: "\(daysPracticed)", systemImage: "checkmark.circle.fill", tint: .green)
-                StatTile(title: "Sesiones", value: "\(sessions.count)", systemImage: "music.note", tint: .orange)
+                StatTile(title: L("Total"), value: Fmt.duration(total), systemImage: "clock.fill")
+                StatTile(title: L("Media al día"), value: Fmt.duration(total / elapsedDays), systemImage: "chart.line.uptrend.xyaxis")
+                StatTile(title: L("Días practicados"), value: "\(daysPracticed)", systemImage: "checkmark.circle.fill", tint: .green)
+                StatTile(title: L("Sesiones"), value: "\(sessions.count)", systemImage: "music.note", tint: .orange)
             }
 
             VStack(alignment: .leading, spacing: 12) {
-                Text(period == .year ? "Minutos por mes" : "Minutos por día").font(.headline)
+                Text(period == .year ? L("Minutos por mes") : L("Minutos por día")).font(.headline)
                 switch period {
                 case .week:
                     DailyChart(series: Stats.dailySeries(byDay, in: interval),
@@ -107,7 +107,7 @@ struct PeriodStats: View {
             let pieces = Stats.timeByPiece(sessions) { store.title(for: $0) }
             if !pieces.isEmpty {
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("Tiempo por pieza").font(.headline)
+                    Text(L("Tiempo por pieza")).font(.headline)
                     ForEach(pieces.prefix(10)) { item in
                         ShareBar(title: item.title, seconds: item.seconds, maxSeconds: pieces.first?.seconds ?? 1)
                     }
@@ -123,7 +123,7 @@ struct PeriodStats: View {
             let focus = Stats.timeByFocus(sessions)
             if !focus.isEmpty {
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("Qué has trabajado").font(.headline)
+                    Text(L("Qué has trabajado")).font(.headline)
                     ForEach(focus.prefix(10)) { item in
                         ShareBar(title: item.title, seconds: item.seconds, maxSeconds: focus.first?.seconds ?? 1)
                     }
@@ -175,16 +175,16 @@ struct DailyChart: View {
     var body: some View {
         Chart {
             ForEach(series) { day in
-                BarMark(x: .value("Día", day.date, unit: .day),
-                        y: .value("Minutos", day.minutes))
+                BarMark(x: .value(L("Día"), day.date, unit: .day),
+                        y: .value(L("Minutos"), day.minutes))
                     .foregroundStyle(day.minutes >= Double(goal) ? Color.accentColor : Color.accentColor.opacity(0.55))
                     .cornerRadius(4)
             }
-            RuleMark(y: .value("Objetivo", Double(goal)))
+            RuleMark(y: .value(L("Objetivo"), Double(goal)))
                 .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4]))
                 .foregroundStyle(Color.secondary)
                 .annotation(position: .top, alignment: .trailing) {
-                    Text("Objetivo").font(.caption2).foregroundStyle(.secondary)
+                    Text(L("Objetivo")).font(.caption2).foregroundStyle(.secondary)
                 }
         }
         .chartXAxis {
@@ -210,8 +210,8 @@ struct MonthlyChart: View {
     var body: some View {
         Chart {
             ForEach(series) { month in
-                BarMark(x: .value("Mes", month.date, unit: .month),
-                        y: .value("Horas", month.minutes / 60))
+                BarMark(x: .value(L("Mes"), month.date, unit: .month),
+                        y: .value(L("Horas"), month.minutes / 60))
                     .foregroundStyle(Color.accentColor.gradient)
                     .cornerRadius(4)
             }
@@ -224,7 +224,7 @@ struct MonthlyChart: View {
         .chartYAxis {
             AxisMarks(position: .leading)
         }
-        .chartYAxisLabel("horas")
+        .chartYAxisLabel(L("horas"))
         .frame(height: 200)
     }
 }
@@ -235,12 +235,12 @@ struct StreakCard: View {
     var body: some View {
         let byDay = Stats.secondsByDay(store.data.sessions)
         HStack(spacing: 12) {
-            StatTile(title: "Racha actual", value: days(Stats.currentStreak(byDay)), systemImage: "flame.fill", tint: .orange)
-            StatTile(title: "Mejor racha", value: days(Stats.bestStreak(byDay)), systemImage: "trophy.fill", tint: .yellow)
+            StatTile(title: L("Racha actual"), value: days(Stats.currentStreak(byDay)), systemImage: "flame.fill", tint: .orange)
+            StatTile(title: L("Mejor racha"), value: days(Stats.bestStreak(byDay)), systemImage: "trophy.fill", tint: .yellow)
         }
     }
 
-    private func days(_ n: Int) -> String { n == 1 ? "1 día" : "\(n) días" }
+    private func days(_ n: Int) -> String { n == 1 ? L("1 día") : L("{0} días", n) }
 }
 
 /// Cuándo practicas y cuándo te sale mejor (según tu valoración)
@@ -250,7 +250,7 @@ struct TimeOfDayCard: View {
     var body: some View {
         let best = parts.filter { $0.averageRating > 0 }.max { $0.averageRating < $1.averageRating }
         VStack(alignment: .leading, spacing: 12) {
-            Text("Cuándo te sale mejor").font(.headline)
+            Text(L("Cuándo te sale mejor")).font(.headline)
             ForEach(parts) { part in
                 HStack(spacing: 12) {
                     Image(systemName: part.symbol)
@@ -258,7 +258,7 @@ struct TimeOfDayCard: View {
                         .frame(width: 24)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(part.name).font(.subheadline.weight(.medium))
-                        Text("\(part.sessions) sesiones · \(Fmt.duration(part.seconds))")
+                        Text(L("{0} sesiones · {1}", part.sessions, Fmt.duration(part.seconds)))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -272,7 +272,7 @@ struct TimeOfDayCard: View {
                 }
             }
             if let best {
-                Text("Tus sesiones de \(best.name.lowercased()) son las que mejor valoras.")
+                Text(L("Tus sesiones de {0} son las que mejor valoras.", best.name.inSentence))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
@@ -291,13 +291,13 @@ struct AchievementsCard: View {
         let done = list.filter(\.done).count
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Label("Medallas", systemImage: "medal.fill").font(.headline).foregroundStyle(Theme.purpleDark)
+                Label(L("Medallas"), systemImage: "medal.fill").font(.headline).foregroundStyle(Theme.purpleDark)
                 Spacer()
-                Text("\(done) de \(list.count)").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                Text(L("{0} de {1}", done, list.count)).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
             }
             HStack(spacing: 6) {
                 Image(systemName: "star.fill").foregroundStyle(.yellow)
-                Text("\(store.totalStars) estrellas en lecciones").font(.subheadline)
+                Text(L("{0} estrellas en lecciones", store.totalStars)).font(.subheadline)
             }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 4), spacing: 14) {
                 ForEach(list) { a in
@@ -332,7 +332,7 @@ struct AchievementsCard: View {
             Button("OK", role: .cancel) {}
         } message: {
             if let a = selected {
-                Text(a.done ? "\(a.detail). ¡Conseguida!" : "\(a.detail). Llevas \(min(a.current, a.goal)) de \(a.goal).")
+                Text(a.done ? L("{0}. ¡Conseguida!", a.detail) : L("{0}. Llevas {1} de {2}.", a.detail, min(a.current, a.goal), a.goal))
             }
         }
     }

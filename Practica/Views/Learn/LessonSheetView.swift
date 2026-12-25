@@ -13,7 +13,7 @@ struct LessonSheetView: View {
                 Text(lesson.subtitle).font(.subheadline).foregroundStyle(.secondary)
             }
             content
-            Text("Práctica · fichas de aprendizaje")
+            Text(L("Práctica · fichas de aprendizaje"))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         }
@@ -28,14 +28,14 @@ struct LessonSheetView: View {
     private var content: some View {
         switch lesson.exercise {
         case .findKey(let pool):
-            section("Las teclas") {
+            section(L("Las teclas")) {
                 PianoKeyboard(lowMidi: 60, octaves: 1, labels: true, highlight: Set(pool.map { WrittenNote(step: $0).midi }), height: 120)
             }
-            section("En la partitura") {
+            section(L("En la partitura")) {
                 StaffView(clef: .treble, notes: pool.sorted().map { WrittenNote(step: $0) }, labels: true, height: 130)
             }
         case .readNote(let clef, let pool), .noteToKey(let clef, let pool):
-            section("Notas en \(clef.name)") {
+            section(L("Notas en {0}", clef.name)) {
                 StaffView(clef: clef, notes: pool.sorted().map { WrittenNote(step: $0) }, labels: true, height: 140)
             }
         case .melody(let clef, _, let tunes):
@@ -50,10 +50,10 @@ struct LessonSheetView: View {
                 }
             }
         case .figureBeats(_, let rests):
-            section("Figuras") { FiguresRow() }
-            if rests { section("Silencios") { FiguresRow(rests: true) } }
+            section(L("Figuras")) { FiguresRow() }
+            if rests { section(L("Silencios")) { FiguresRow(rests: true) } }
         case .tapRhythm(let patterns):
-            section("Ritmos") {
+            section(L("Ritmos")) {
                 VStack(alignment: .leading, spacing: 6) {
                     ForEach(Array(patterns.enumerated()), id: \.offset) { i, pattern in
                         HStack(spacing: 4) {
@@ -66,9 +66,9 @@ struct LessonSheetView: View {
                 }
             }
         case .barBeats:
-            section("Compases") { TimeSignaturesRow() }
+            section(L("Compases")) { TimeSignaturesRow() }
         case .pedal(let drills):
-            section("Acordes para practicar el pedal") {
+            section(L("Acordes para practicar el pedal")) {
                 VStack(alignment: .leading, spacing: 6) {
                     ForEach(Array(drills.enumerated()), id: \.offset) { i, drill in
                         Text("\(i + 1).  \(drill.chords.map(\.name).joined(separator: "   "))").font(.headline)
@@ -76,7 +76,7 @@ struct LessonSheetView: View {
                 }
             }
         case .buildChord(let chords):
-            section("Acordes") {
+            section(L("Acordes")) {
                 VStack(alignment: .leading, spacing: 8) {
                     ForEach(chords, id: \.self) { chord in
                         HStack(spacing: 12) {
@@ -188,7 +188,7 @@ enum HandSheet {
                 group.value.sorted { $0.midi < $1.midi }
                     .map { "\(NoteNames.name($0.midi)) \($0.finger)" }.joined(separator: "+")
             }.joined(separator: " · ")
-            lines.append("\(hand == .right ? "Derecha" : "Izquierda"): \(text)\(groups.count > 16 ? " …" : "")")
+            lines.append("\(hand == .right ? L("Derecha") : L("Izquierda")): \(text)\(groups.count > 16 ? " …" : "")")
         }
         return lines.joined(separator: "\n")
     }

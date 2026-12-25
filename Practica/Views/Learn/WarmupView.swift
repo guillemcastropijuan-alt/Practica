@@ -3,27 +3,27 @@ import SwiftUI
 /// Calentamiento diario: 4 ejercicios cortos con las manos animadas
 enum Warmup {
     static let exercises: [(title: String, text: String, clip: HandClip)] = [
-        ("Despertar los dedos",
-         "Cinco notas arriba y abajo, cada mano sola. Lento y con los dedos redondos.",
-         HandClip("Cinco dedos", bpm: 96,
+        (L("Despertar los dedos"),
+         L("Cinco notas arriba y abajo, cada mano sola. Lento y con los dedos redondos."),
+         HandClip(L("Cinco dedos"), bpm: 96,
                   right: "do4:0.5:1 re4:0.5:2 mi4:0.5:3 fa4:0.5:4 sol4:0.5:5 fa4:0.5:4 mi4:0.5:3 re4:0.5:2 do4:2:1",
                   left: "-:4 do3:0.5:5 re3:0.5:4 mi3:0.5:3 fa3:0.5:2 sol3:0.5:1 fa3:0.5:2 mi3:0.5:3 re3:0.5:4 do3:2:5",
-                  tips: [ClipTip(beat: 0, text: "Primero la derecha…"), ClipTip(beat: 4, text: "…y ahora la izquierda.")])),
-        ("Hanon n.º 1",
-         "El ejercicio de dedos más famoso (Charles-Louis Hanon, 1873). El mismo dibujo sube un escalón cada vez.",
-         HandClip("Hanon n.º 1 · derecha", bpm: 80,
+                  tips: [ClipTip(beat: 0, text: L("Primero la derecha…")), ClipTip(beat: 4, text: L("…y ahora la izquierda."))])),
+        (L("Hanon n.º 1"),
+         L("El ejercicio de dedos más famoso (Charles-Louis Hanon, 1873). El mismo dibujo sube un escalón cada vez."),
+         HandClip(L("Hanon n.º 1 · derecha"), bpm: 80,
                   right: "do4:0.5:1 mi4:0.5:2 fa4:0.5:3 sol4:0.5:4 la4:0.5:5 sol4:0.5:4 fa4:0.5:3 mi4:0.5:2 re4:0.5:1 fa4:0.5:2 sol4:0.5:3 la4:0.5:4 si4:0.5:5 la4:0.5:4 sol4:0.5:3 fa4:0.5:2 mi4:0.5:1 sol4:0.5:2 la4:0.5:3 si4:0.5:4 do5:0.5:5 si4:0.5:4 la4:0.5:3 sol4:0.5:2 fa4:0.5:1 la4:0.5:2 si4:0.5:3 do5:0.5:4 re5:0.5:5 do5:0.5:4 si4:0.5:3 la4:0.5:2 sol4:2:1",
-                  tips: [ClipTip(beat: 0, text: "1-2-3-4-5-4-3-2 y la mano sube un escalón."),
-                         ClipTip(beat: 4, text: "Todas las notas iguales de fuerza: escucha que ninguna sobresalga.")])),
-        ("Movimiento contrario",
-         "Las dos manos a la vez, alejándose desde el do y volviendo. Los dos pulgares empiezan en el mismo sitio.",
-         HandClip("Movimiento contrario", bpm: 76,
+                  tips: [ClipTip(beat: 0, text: L("1-2-3-4-5-4-3-2 y la mano sube un escalón.")),
+                         ClipTip(beat: 4, text: L("Todas las notas iguales de fuerza: escucha que ninguna sobresalga."))])),
+        (L("Movimiento contrario"),
+         L("Las dos manos a la vez, alejándose desde el do y volviendo. Los dos pulgares empiezan en el mismo sitio."),
+         HandClip(L("Movimiento contrario"), bpm: 76,
                   right: "do4:1:1 re4:1:2 mi4:1:3 fa4:1:4 sol4:1:5 fa4:1:4 mi4:1:3 re4:1:2 do4:2:1",
                   left: "do3:1:1 si2:1:2 la2:1:3 sol2:1:4 fa2:1:5 sol2:1:4 la2:1:3 si2:1:2 do3:2:1",
-                  tips: [ClipTip(beat: 0, text: "Mismo dedo en las dos manos a la vez: 1-1, 2-2, 3-3…"),
-                         ClipTip(beat: 4, text: "Es como un espejo: fácil para el cerebro.")])),
-        ("La escala de do",
-         "Con el paso del pulgar. Cada mano sola, despacio.",
+                  tips: [ClipTip(beat: 0, text: L("Mismo dedo en las dos manos a la vez: 1-1, 2-2, 3-3…")),
+                         ClipTip(beat: 4, text: L("Es como un espejo: fácil para el cerebro."))])),
+        (L("La escala de do"),
+         L("Con el paso del pulgar. Cada mano sola, despacio."),
          HandClips.thumbUnder),
     ]
 }
@@ -35,7 +35,7 @@ struct WarmupView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                Text("Tres minutos antes de practicar: despierta los dedos, coordina las manos y evita tensiones. Marca cada ejercicio al terminarlo.")
+                Text(L("Tres minutos antes de practicar: despierta los dedos, coordina las manos y evita tensiones. Marca cada ejercicio al terminarlo."))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 ForEach(Warmup.exercises.indices, id: \.self) { i in
@@ -59,7 +59,7 @@ struct WarmupView: View {
                     }
                 }
                 if done.count == Warmup.exercises.count {
-                    Label("¡Calentamiento hecho! Ya puedes practicar.", systemImage: "flame.fill")
+                    Label(L("¡Calentamiento hecho! Ya puedes practicar."), systemImage: "flame.fill")
                         .font(.headline)
                         .foregroundStyle(Theme.green)
                 }
@@ -67,7 +67,7 @@ struct WarmupView: View {
             .padding(16)
         }
         .themedBackground()
-        .navigationTitle("Calentamiento")
+        .navigationTitle(L("Calentamiento"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -81,7 +81,7 @@ struct NoteFinderView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 18) {
-                Text("Toca una nota en tu piano (o cántala) y te digo cuál es, dónde se escribe y dónde está en el teclado.")
+                Text(L("Toca una nota en tu piano (o cántala) y te digo cuál es, dónde se escribe y dónde está en el teclado."))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -91,7 +91,7 @@ struct NoteFinderView: View {
                         .foregroundStyle(Theme.purple)
                         .contentTransition(.numericText())
                     if let m = current {
-                        Text(m == 60 ? "Do central" : "Octava \(m / 12 - 1)")
+                        Text(m == 60 ? L("Do central") : L("Octava {0}", m / 12 - 1))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -109,7 +109,7 @@ struct NoteFinderView: View {
 
                 if !history.isEmpty {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("Últimas notas").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                        Text(L("Últimas notas")).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                         FlowLayout(spacing: 6) {
                             ForEach(Array(history.enumerated()), id: \.offset) { _, m in
                                 Text(MusicKey.noteNames[((m % 12) + 12) % 12])
@@ -126,14 +126,14 @@ struct NoteFinderView: View {
                 Button {
                     listening ? stop() : start()
                 } label: {
-                    Label(listening ? "Parar" : "Escuchar mi piano", systemImage: listening ? "stop.fill" : "mic.fill")
+                    Label(listening ? L("Parar") : L("Escuchar mi piano"), systemImage: listening ? "stop.fill" : "mic.fill")
                 }
                 .buttonStyle(PillButtonStyle(color: listening ? .red : Theme.purple))
             }
             .padding(16)
         }
         .themedBackground()
-        .navigationTitle("¿Qué nota es?")
+        .navigationTitle(L("¿Qué nota es?"))
         .navigationBarTitleDisplayMode(.inline)
         .onDisappear { stop() }
     }

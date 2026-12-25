@@ -11,9 +11,9 @@ enum ScoreReader {
 
         var errorDescription: String? {
             switch self {
-            case .noModel: return "Falta el lector de partituras en esta versión de la app."
-            case .noPages: return "No he podido abrir ninguna página."
-            case .noStaves: return "No encuentro pentagramas. Prueba con un PDF, o con una foto recta, con luz y que ocupe toda la hoja."
+            case .noModel: return L("Falta el lector de partituras en esta versión de la app.")
+            case .noPages: return L("No he podido abrir ninguna página.")
+            case .noStaves: return L("No encuentro pentagramas. Prueba con un PDF, o con una foto recta, con luz y que ocupe toda la hoja.")
             }
         }
     }

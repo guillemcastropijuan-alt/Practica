@@ -61,7 +61,7 @@ final class Store {
             // Sin datos pero con copias: recupera la más reciente
             if let restored = restoreFromBackups() {
                 return LoadResult(data: restored.data,
-                                  message: "Se han recuperado tus datos de la copia de seguridad del \(Fmt.date(restored.date, "dMMMMyyyy")).",
+                                  message: L("Se han recuperado tus datos de la copia de seguridad del {0}.", Fmt.date(restored.date, "dMMMMyyyy")),
                                   isFirstLaunch: false)
             }
             return LoadResult(data: AppData(), message: nil, isFirstLaunch: true)
@@ -76,11 +76,11 @@ final class Store {
             try? fm.copyItem(at: url, to: Paths.backups.appendingPathComponent("datos ilegibles \(stamp).json"))
             if let restored = restoreFromBackups() {
                 return LoadResult(data: restored.data,
-                                  message: "No se han podido leer los datos actuales y se han cargado los de la copia del \(Fmt.date(restored.date, "dMMMMyyyy")). El archivo original está guardado en Copias de seguridad.",
+                                  message: L("No se han podido leer los datos actuales y se han cargado los de la copia del {0}. El archivo original está guardado en Copias de seguridad.", Fmt.date(restored.date, "dMMMMyyyy")),
                                   isFirstLaunch: false)
             }
             return LoadResult(data: AppData(),
-                              message: "No se han podido leer tus datos. El archivo original está guardado en Archivos › Práctica › Copias de seguridad.",
+                              message: L("No se han podido leer tus datos. El archivo original está guardado en Archivos › Práctica › Copias de seguridad."),
                               isFirstLaunch: false)
         }
     }
@@ -153,7 +153,7 @@ final class Store {
         case (true, let name?): return name
         case (false, let name?): return "\(segment.label) · \(name)"
         case (false, nil): return segment.label
-        case (true, nil): return "Práctica libre"
+        case (true, nil): return L("Práctica libre")
         }
     }
 
@@ -259,7 +259,7 @@ final class Store {
     /// Copia un PDF o una imagen a Partituras y lo añade a la pieza
     func addScore(to pieceID: UUID, from source: URL, displayName: String, kind: Attachment.Kind) throws {
         let ext = source.pathExtension.isEmpty ? (kind == .pdf ? "pdf" : "jpg") : source.pathExtension.lowercased()
-        let title = piece(pieceID)?.title ?? "Partitura"
+        let title = piece(pieceID)?.title ?? L("Partitura")
         let name = Paths.uniqueFileName(in: Paths.scores, base: "\(title) - \(displayName)", ext: ext)
         try FileManager.default.copyItem(at: source, to: Paths.scores.appendingPathComponent(name))
         let att = Attachment(fileName: name, displayName: displayName, kind: kind)
@@ -270,7 +270,7 @@ final class Store {
     }
 
     func addScore(to pieceID: UUID, imageData: Data, displayName: String) throws {
-        let title = piece(pieceID)?.title ?? "Partitura"
+        let title = piece(pieceID)?.title ?? L("Partitura")
         let name = Paths.uniqueFileName(in: Paths.scores, base: "\(title) - \(displayName)", ext: "jpg")
         try imageData.write(to: Paths.scores.appendingPathComponent(name), options: .atomic)
         let att = Attachment(fileName: name, displayName: displayName, kind: .image)
@@ -303,7 +303,7 @@ final class Store {
         if let src = item.pdfURL {
             let name = Paths.uniqueFileName(in: Paths.scores, base: item.title, ext: "pdf")
             if (try? FileManager.default.copyItem(at: src, to: Paths.scores.appendingPathComponent(name))) != nil {
-                piece.scores = [Attachment(fileName: name, displayName: "Partitura (Mutopia)", kind: .pdf)]
+                piece.scores = [Attachment(fileName: name, displayName: L("Partitura (Mutopia)"), kind: .pdf)]
             }
         }
         addPiece(piece)
@@ -370,8 +370,8 @@ final class Store {
     func saveLessonSheet(_ lesson: FoundationLesson, pdf: Data?) -> Piece {
         let fileName = "Lección \(Paths.sanitize(lesson.title)).pdf"
         if let pdf { try? pdf.write(to: Paths.scores.appendingPathComponent(fileName), options: .atomic) }
-        let attachment = Attachment(fileName: fileName, displayName: "Ficha de la lección", kind: .pdf)
-        let composer = Courses.section(of: lesson.id)?.title ?? "Primeros pasos"
+        let attachment = Attachment(fileName: fileName, displayName: L("Ficha de la lección"), kind: .pdf)
+        let composer = Courses.section(of: lesson.id)?.title ?? L("Primeros pasos")
         if var existing = data.pieces.first(where: { $0.lessonID == lesson.id }) {
             existing.scores = pdf == nil ? existing.scores : [attachment]
             existing.archived = false
@@ -444,10 +444,10 @@ final class Store {
         let clef: Clef = bassDay ? .bass : .treble
         let pool = bassDay ? Array(-9 ... -3) : treble
         return FoundationLesson(
-            id: "reto-\(Self.dayKey())", title: "Reto del día", subtitle: "5 melodías a primera vista",
+            id: "reto-\(Self.dayKey())", title: L("Reto del día"), subtitle: L("5 melodías a primera vista"),
             symbol: "eye.fill",
-            pages: [IntroPage(title: "Leer sin haberlo visto antes",
-                              text: "Cinco melodías cortas y nuevas, en \(clef.name), con las notas que ya conoces. Lee una nota por delante, sin parar y sin mirar las manos. Si tienes tu piano cerca, activa el micrófono. Hacerlo cada día es lo que más mejora la lectura.",
+            pages: [IntroPage(title: L("Leer sin haberlo visto antes"),
+                              text: L("Cinco melodías cortas y nuevas, en {0}, con las notas que ya conoces. Lee una nota por delante, sin parar y sin mirar las manos. Si tienes tu piano cerca, activa el micrófono. Hacerlo cada día es lo que más mejora la lectura.", clef.name),
                               visual: .staff(clef, pool.map { WrittenNote(step: $0) }, labels: true))],
             exercise: .melody(clef, pool, []), questions: 5)
     }
@@ -824,7 +824,7 @@ final class Store {
     // MARK: Restaurar copia
 
     func restore(_ candidate: ImportCandidate) {
-        BackupManager.makeBackupNow(label: "antes de restaurar")
+        BackupManager.makeBackupNow(label: L("antes de restaurar"))
         if let media = candidate.mediaFolder { BackupManager.copyMedia(from: media) }
         var newData = candidate.data
         newData.activeSession = nil

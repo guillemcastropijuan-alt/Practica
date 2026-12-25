@@ -21,7 +21,7 @@ struct SongResultView: View {
     var body: some View {
         let next = hasNext && result.ratio >= 0.7 ? store.nextStep(after: song.id, pro: pro.canUse(.library)) : nil
         VStack(spacing: 0) {
-            LessonTopBar(progress: 1, context: "Acaba de tocar «\(song.title)».", onClose: onClose)
+            LessonTopBar(progress: 1, context: L("Acaba de tocar «{0}».", song.title), onClose: onClose)
             let stack = vertical == .compact ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
             stack {
             VStack(alignment: .leading, spacing: 18) {
@@ -50,13 +50,13 @@ struct SongResultView: View {
 
             VStack(spacing: 12) {
                 if let next {
-                    Button("Seguir el camino") { onNext(next) }.buttonStyle(KeyButtonStyle(tone: .red))
+                    Button(L("Seguir el camino")) { onNext(next) }.buttonStyle(KeyButtonStyle(tone: .red))
                 }
                 if let beat = firstError {
-                    Button("Repasar ese trozo") { onReview(data.chunk(at: beat)) }
+                    Button(L("Repasar ese trozo")) { onReview(data.chunk(at: beat)) }
                         .buttonStyle(KeyButtonStyle(tone: next == nil ? .red : .white))
                 }
-                Button("Tocarla otra vez", action: onAgain)
+                Button(L("Tocarla otra vez"), action: onAgain)
                     .buttonStyle(KeyButtonStyle(tone: next == nil && firstError == nil ? .red : .white))
             }
             .padding(24)
@@ -67,17 +67,17 @@ struct SongResultView: View {
     }
 
     private var title: String {
-        if result.errors.isEmpty { return "¡Perfecta!" }
-        if result.ratio >= 0.85 { return "¡Casi perfecta!" }
-        return result.ratio >= 0.7 ? "¡Muy bien!" : "¡Vas por buen camino!"
+        if result.errors.isEmpty { return L("¡Perfecta!") }
+        if result.ratio >= 0.85 { return L("¡Casi perfecta!") }
+        return result.ratio >= 0.7 ? L("¡Muy bien!") : L("¡Vas por buen camino!")
     }
 
     private var explanation: String {
-        let score = "\(result.good) de \(result.total) notas bien."
+        let score = L("{0} de {1} notas bien.", result.good, result.total)
         guard let beat = firstError, let played = result.errors[beat] else { return score }
-        guard result.errors.count == 1 else { return score + " Las rojas son las que hay que repasar." }
+        guard result.errors.count == 1 else { return score + L(" Las rojas son las que hay que repasar.") }
         let right = data.clip.notes.filter { abs($0.beat - beat) < 0.001 && result.filter.allows($0.hand) }
             .map { NoteNames.name($0.midi) }.joined(separator: " y ")
-        return score + " En la que está en rojo tocaste \(NoteNames.name(played)) y era \(right)."
+        return score + L(" En la que está en rojo tocaste {0} y era {1}.", NoteNames.name(played), right)
     }
 }

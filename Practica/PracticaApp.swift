@@ -36,7 +36,7 @@ struct PracticaApp: App {
                 .environment(pro)
                 .environment(scorePlayer)
                 .environment(ui)
-                .environment(\.locale, Locale(identifier: "es_ES"))
+                .environment(\.locale, Language.locale)
                 .onAppear(perform: setUp)
                 .onChange(of: scenePhase) { _, phase in
                     switch phase {
@@ -81,16 +81,16 @@ struct RootView: View {
         @Bindable var ui = ui
         TabView(selection: $ui.tab) {
             PathView()
-                .tabItem { Label("Camino", systemImage: "point.topleft.down.curvedto.point.bottomright.up") }
+                .tabItem { Label(L("Camino"), systemImage: "point.topleft.down.curvedto.point.bottomright.up") }
                 .tag(AppTab.path)
             SongListView()
-                .tabItem { Label("Canciones", systemImage: "music.note.list") }
+                .tabItem { Label(L("Canciones"), systemImage: "music.note.list") }
                 .tag(AppTab.songs)
             CreateView()
-                .tabItem { Label("Crear", systemImage: "pencil") }
+                .tabItem { Label(L("Crear"), systemImage: "pencil") }
                 .tag(AppTab.create)
             MeView()
-                .tabItem { Label("Yo", systemImage: "person.fill") }
+                .tabItem { Label(L("Yo"), systemImage: "person.fill") }
                 .tag(AppTab.me)
         }
         .tint(Theme.red)
@@ -105,8 +105,8 @@ struct RootView: View {
             OnboardingView()
         }
         .task { store.refreshLessonSheets() }
-        .alert("Tus datos", isPresented: startupAlert) {
-            Button("Entendido") { store.startupMessage = nil }
+        .alert(L("Tus datos"), isPresented: startupAlert) {
+            Button(L("Entendido")) { store.startupMessage = nil }
         } message: {
             Text(store.startupMessage ?? "")
         }

@@ -18,9 +18,9 @@ struct CalendarHeatmapCard: View {
 
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text("Calendario").font(.headline)
+                Text(L("Calendario")).font(.headline)
                 Spacer()
-                Text(practiced == 1 ? "1 día en el último año" : "\(practiced) días en el último año")
+                Text(practiced == 1 ? L("1 día en el último año") : L("{0} días en el último año", practiced))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -56,15 +56,15 @@ struct CalendarHeatmapCard: View {
 
             HStack(spacing: 4) {
                 Spacer()
-                Text("Menos").font(.caption2).foregroundStyle(.secondary)
+                Text(L("Menos")).font(.caption2).foregroundStyle(.secondary)
                 ForEach([0.0, 0.3, 0.6, 0.9, 1.2], id: \.self) { f in
                     RoundedRectangle(cornerRadius: 3, style: .continuous)
                         .fill(color(seconds: Int(f * goal), goal: goal, future: false))
                         .frame(width: 12, height: 12)
                 }
-                Text("Más").font(.caption2).foregroundStyle(.secondary)
+                Text(L("Más")).font(.caption2).foregroundStyle(.secondary)
             }
-            Text("Toca un día para ver sus sesiones. Lleno = objetivo cumplido.")
+            Text(L("Toca un día para ver sus sesiones. Lleno = objetivo cumplido."))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         }

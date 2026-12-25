@@ -12,9 +12,9 @@ struct MusicKey: Hashable, Codable, Identifiable {
         MusicKey(tonic: 2, minor: true),
     ]
 
-    static let noteNames = ["Do", "Do♯", "Re", "Mi♭", "Mi", "Fa", "Fa♯", "Sol", "La♭", "La", "Si♭", "Si"]
+    static let noteNames = [L("Do"), L("Do♯"), L("Re"), L("Mi♭"), L("Mi"), L("Fa"), L("Fa♯"), L("Sol"), L("La♭"), L("La"), L("Si♭"), L("Si")]
 
-    var name: String { "\(Self.noteNames[tonic]) \(minor ? "menor" : "mayor")" }
+    var name: String { "\(Self.noteNames[tonic]) \(minor ? L("menor") : L("mayor"))" }
 
     /// Escala (clases de nota). En menor se usa la armónica para que el V sea mayor
     var scale: [Int] {
@@ -65,8 +65,8 @@ struct MusicKey: Hashable, Codable, Identifiable {
         switch quality(degree) {
         case .major: return root
         case .minor: return root + " m"
-        case .diminished: return root + " dim"
-        case .augmented: return root + " aum"
+        case .diminished: return root + L(" dim")
+        case .augmented: return root + L(" aum")
         }
     }
 
@@ -95,10 +95,10 @@ enum AccompanimentPattern: String, Codable, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .block: return "Acorde largo"
-        case .bassChord: return "Bajo y acorde"
-        case .alberti: return "Bajo Alberti"
-        case .arpeggio: return "Arpegio"
+        case .block: return L("Acorde largo")
+        case .bassChord: return L("Bajo y acorde")
+        case .alberti: return L("Bajo Alberti")
+        case .arpeggio: return L("Arpegio")
         }
     }
 }
@@ -106,7 +106,7 @@ enum AccompanimentPattern: String, Codable, CaseIterable, Identifiable {
 /// Una composición del alumno
 struct Composition: Identifiable, Codable, Hashable {
     var id = UUID()
-    var title: String = "Mi composición"
+    var title: String = L("Mi composición")
     var key: MusicKey = MusicKey(tonic: 0, minor: false)
     var beatsPerBar: Int = 4
     var bpm: Int = 80
@@ -168,18 +168,18 @@ struct Composition: Identifiable, Codable, Hashable {
         let mel = melody.map { n -> String in
             let dur: String
             switch n.beats {
-            case 0.5: dur = "corchea"
-            case 1: dur = "negra"
-            case 1.5: dur = "negra con puntillo"
-            case 2: dur = "blanca"
-            case 3: dur = "blanca con puntillo"
-            case 4: dur = "redonda"
-            default: dur = "\(n.beats) tiempos"
+            case 0.5: dur = L("corchea")
+            case 1: dur = L("negra")
+            case 1.5: dur = L("negra con puntillo")
+            case 2: dur = L("blanca")
+            case 3: dur = L("blanca con puntillo")
+            case 4: dur = L("redonda")
+            default: dur = L("{0} tiempos", n.beats)
             }
-            guard let m = n.midi else { return "silencio de \(dur)" }
+            guard let m = n.midi else { return L("silencio de {0}", dur) }
             return "\(MusicKey.noteNames[((m % 12) + 12) % 12])\(m / 12 - 1) (\(dur))"
         }.joined(separator: ", ")
-        return "Tonalidad: \(key.name). Compás: \(beatsPerBar)/4. Tempo: \(bpm) BPM. Acordes por compás: \(prog). Melodía: \(mel.isEmpty ? "todavía vacía" : mel)."
+        return L("Tonalidad: {0}. Compás: {1}/4. Tempo: {2} BPM. Acordes por compás: {3}. Melodía: {4}.", key.name, beatsPerBar, bpm, prog, mel.isEmpty ? L("todavía vacía") : mel)
     }
 }
 
@@ -202,35 +202,35 @@ enum CompositionCoach {
         // Acordes
         let degrees = (0..<c.bars).map { c.chord(atBar: $0) }
         if Set(degrees).count == 1 {
-            tips.append(.init(kind: .improve, text: "Todos los compases tienen el mismo acorde. Prueba a cambiar: I – V – vi – IV es una progresión que funciona casi siempre."))
+            tips.append(.init(kind: .improve, text: L("Todos los compases tienen el mismo acorde. Prueba a cambiar: I – V – vi – IV es una progresión que funciona casi siempre.")))
         }
         if let last = degrees.last {
             if last == 0 {
                 if degrees.count >= 2 && degrees[degrees.count - 2] == 4 {
-                    tips.append(.init(kind: .good, text: "Terminas con V → I (cadencia perfecta): suena a final de verdad."))
+                    tips.append(.init(kind: .good, text: L("Terminas con V → I (cadencia perfecta): suena a final de verdad.")))
                 } else {
-                    tips.append(.init(kind: .good, text: "Terminas en el acorde de \(tonicName): la pieza suena cerrada. Si pones el V justo antes, el final será aún más rotundo."))
+                    tips.append(.init(kind: .good, text: L("Terminas en el acorde de {0}: la pieza suena cerrada. Si pones el V justo antes, el final será aún más rotundo.", tonicName)))
                 }
             } else if last == 4 {
-                tips.append(.init(kind: .idea, text: "Acabas en el V: suena a pregunta, como un final abierto. Perfecto si luego viene otra frase; para terminar, añade un compás con el I."))
+                tips.append(.init(kind: .idea, text: L("Acabas en el V: suena a pregunta, como un final abierto. Perfecto si luego viene otra frase; para terminar, añade un compás con el I.")))
             } else {
-                tips.append(.init(kind: .improve, text: "El último acorde no es el de \(tonicName). Para que suene a final, termina con V → I."))
+                tips.append(.init(kind: .improve, text: L("El último acorde no es el de {0}. Para que suene a final, termina con V → I.", tonicName)))
             }
         }
         if !degrees.contains(4) && degrees.count >= 4 {
-            tips.append(.init(kind: .idea, text: "No usas el acorde V (\(c.key.chordName(4))). Es el que crea tensión y empuja a volver a casa: pruébalo antes del final."))
+            tips.append(.init(kind: .idea, text: L("No usas el acorde V ({0}). Es el que crea tensión y empuja a volver a casa: pruébalo antes del final.", c.key.chordName(4))))
         }
 
         // Melodía
         guard !notes.isEmpty else {
-            tips.append(.init(kind: .idea, text: "Empieza por un motivo corto: 3 o 4 notas con un ritmo que te guste. Luego repítelo y cámbialo un poco."))
+            tips.append(.init(kind: .idea, text: L("Empieza por un motivo corto: 3 o 4 notas con un ritmo que te guste. Luego repítelo y cámbialo un poco.")))
             return tips
         }
         if let lastNote = notes.last {
             if pc(lastNote) == c.key.tonic {
-                tips.append(.init(kind: .good, text: "La melodía acaba en \(tonicName), la tónica: da sensación de reposo."))
+                tips.append(.init(kind: .good, text: L("La melodía acaba en {0}, la tónica: da sensación de reposo.", tonicName)))
             } else {
-                tips.append(.init(kind: .improve, text: "La melodía no termina en \(tonicName). Si quieres que suene a final, acaba en esa nota (sobre el acorde I)."))
+                tips.append(.init(kind: .improve, text: L("La melodía no termina en {0}. Si quieres que suene a final, acaba en esa nota (sobre el acorde I).", tonicName)))
             }
         }
         // Notas del acorde en el primer tiempo de cada compás
@@ -245,32 +245,32 @@ enum CompositionCoach {
         }
         if onBeat >= 2 {
             if Double(inChord) / Double(onBeat) >= 0.7 {
-                tips.append(.init(kind: .good, text: "En los tiempos fuertes usas notas del acorde: melodía y armonía encajan."))
+                tips.append(.init(kind: .good, text: L("En los tiempos fuertes usas notas del acorde: melodía y armonía encajan.")))
             } else {
-                tips.append(.init(kind: .improve, text: "En varios primeros tiempos la nota no es del acorde y puede chocar. Truco: en el tiempo 1 pon una nota del acorde y entre medias, notas de paso."))
+                tips.append(.init(kind: .improve, text: L("En varios primeros tiempos la nota no es del acorde y puede chocar. Truco: en el tiempo 1 pon una nota del acorde y entre medias, notas de paso.")))
             }
         }
         // Saltos y ámbito
         let leaps = zip(notes, notes.dropFirst()).map { abs($1 - $0) }
         let big = leaps.filter { $0 > 7 }.count
         if big > max(1, notes.count / 5) {
-            tips.append(.init(kind: .improve, text: "Hay muchos saltos grandes. Las melodías fáciles de cantar van sobre todo por grados conjuntos; después de un salto, vuelve por pasos en dirección contraria."))
+            tips.append(.init(kind: .improve, text: L("Hay muchos saltos grandes. Las melodías fáciles de cantar van sobre todo por grados conjuntos; después de un salto, vuelve por pasos en dirección contraria.")))
         } else if leaps.allSatisfy({ $0 <= 2 }) && notes.count >= 6 {
-            tips.append(.init(kind: .idea, text: "Todo va por pasos. Un salto (de 3ª, 4ª o 5ª) en el punto culminante le dará más interés."))
+            tips.append(.init(kind: .idea, text: L("Todo va por pasos. Un salto (de 3ª, 4ª o 5ª) en el punto culminante le dará más interés.")))
         }
         if let lo = notes.min(), let hi = notes.max() {
             if hi - lo > 16 {
-                tips.append(.init(kind: .improve, text: "La melodía abarca más de una octava y media: cuesta cantarla. Intenta mantenerla en una octava."))
+                tips.append(.init(kind: .improve, text: L("La melodía abarca más de una octava y media: cuesta cantarla. Intenta mantenerla en una octava.")))
             } else if hi - lo < 5 && notes.count >= 6 {
-                tips.append(.init(kind: .idea, text: "La melodía se mueve en muy pocas notas. Dale un punto más agudo (el clímax), mejor hacia el final de la frase."))
+                tips.append(.init(kind: .idea, text: L("La melodía se mueve en muy pocas notas. Dale un punto más agudo (el clímax), mejor hacia el final de la frase.")))
             }
         }
         // Ritmo
         let durations = Set(c.melody.map(\.beats))
         if durations.count == 1 && c.melody.count >= 6 {
-            tips.append(.init(kind: .improve, text: "Todas las notas duran lo mismo. Mezcla negras con corcheas y una nota larga al final de cada frase: sonará mucho más viva."))
+            tips.append(.init(kind: .improve, text: L("Todas las notas duran lo mismo. Mezcla negras con corcheas y una nota larga al final de cada frase: sonará mucho más viva.")))
         } else if durations.count >= 3 {
-            tips.append(.init(kind: .good, text: "Buen contraste de ritmos."))
+            tips.append(.init(kind: .good, text: L("Buen contraste de ritmos.")))
         }
         // Repetición del motivo
         if c.melody.count >= 8 {
@@ -279,40 +279,40 @@ enum CompositionCoach {
                 Array(c.melody[i..<(i + 4)].map(\.beats)) == first
             }
             if reused {
-                tips.append(.init(kind: .good, text: "Repites el ritmo del motivo inicial: eso da unidad. Las melodías que se recuerdan repiten y varían."))
+                tips.append(.init(kind: .good, text: L("Repites el ritmo del motivo inicial: eso da unidad. Las melodías que se recuerdan repiten y varían.")))
             } else {
-                tips.append(.init(kind: .idea, text: "Prueba a repetir el ritmo de tus primeras 4 notas más adelante (pregunta y respuesta). Es el truco número uno para que una melodía se recuerde."))
+                tips.append(.init(kind: .idea, text: L("Prueba a repetir el ritmo de tus primeras 4 notas más adelante (pregunta y respuesta). Es el truco número uno para que una melodía se recuerde.")))
             }
         }
         // Longitud
         if c.bars % 4 != 0 {
-            tips.append(.init(kind: .idea, text: "Tienes \(c.bars) compases. Las frases suelen ser de 4 u 8: completar hasta \(((c.bars / 4) + 1) * 4) hará que suene más redonda."))
+            tips.append(.init(kind: .idea, text: L("Tienes {0} compases. Las frases suelen ser de 4 u 8: completar hasta {1} hará que suene más redonda.", c.bars, ((c.bars / 4) + 1) * 4)))
         }
         return tips
     }
 
     /// Progresiones famosas (grados)
     static let progressions: [(String, [Int])] = [
-        ("Pop (I–V–vi–IV)", [0, 4, 5, 3]),
-        ("Clásica (I–IV–V–I)", [0, 3, 4, 0]),
-        ("Melancólica (vi–IV–I–V)", [5, 3, 0, 4]),
-        ("Canon de Pachelbel", [0, 4, 5, 2, 3, 0, 3, 4]),
-        ("Años 50 (I–vi–IV–V)", [0, 5, 3, 4]),
-        ("Jazz (ii–V–I–I)", [1, 4, 0, 0]),
+        (L("Pop (I–V–vi–IV)"), [0, 4, 5, 3]),
+        (L("Clásica (I–IV–V–I)"), [0, 3, 4, 0]),
+        (L("Melancólica (vi–IV–I–V)"), [5, 3, 0, 4]),
+        (L("Canon de Pachelbel"), [0, 4, 5, 2, 3, 0, 3, 4]),
+        (L("Años 50 (I–vi–IV–V)"), [0, 5, 3, 4]),
+        (L("Jazz (ii–V–I–I)"), [1, 4, 0, 0]),
     ]
 
     /// Retos para empezar cuando no sabes qué componer
     static let challenges: [String] = [
-        "Compón 4 compases en Do mayor que empiecen con un salto de 5ª hacia arriba.",
-        "Una melodía de 8 compases: los 4 primeros son la pregunta (acaban en el V) y los 4 últimos la respuesta (acaban en el I).",
-        "Usa solo 5 notas (do-re-mi-fa-sol) y haz que suene a canción de cuna.",
-        "Escribe una melodía triste en La menor con el acorde de Mi al final de la primera frase.",
-        "Un vals: compás de 3/4, bajo y acorde, y una melodía con negras y blancas.",
-        "Toma el motivo «sol-sol-la-sol» y repítelo tres veces cambiando una nota cada vez.",
-        "Compón la música de un videojuego de aventuras: tempo rápido, saltos hacia arriba y final en el I.",
-        "Haz una melodía donde la nota más aguda llegue en el compás 6 de 8.",
-        "Usa la progresión del Canon de Pachelbel y crea una melodía nueva encima.",
-        "Escribe 4 compases solo con negras y luego reescríbelos cambiando el ritmo: ¿cuál suena mejor?",
+        L("Compón 4 compases en Do mayor que empiecen con un salto de 5ª hacia arriba."),
+        L("Una melodía de 8 compases: los 4 primeros son la pregunta (acaban en el V) y los 4 últimos la respuesta (acaban en el I)."),
+        L("Usa solo 5 notas (do-re-mi-fa-sol) y haz que suene a canción de cuna."),
+        L("Escribe una melodía triste en La menor con el acorde de Mi al final de la primera frase."),
+        L("Un vals: compás de 3/4, bajo y acorde, y una melodía con negras y blancas."),
+        L("Toma el motivo «sol-sol-la-sol» y repítelo tres veces cambiando una nota cada vez."),
+        L("Compón la música de un videojuego de aventuras: tempo rápido, saltos hacia arriba y final en el I."),
+        L("Haz una melodía donde la nota más aguda llegue en el compás 6 de 8."),
+        L("Usa la progresión del Canon de Pachelbel y crea una melodía nueva encima."),
+        L("Escribe 4 compases solo con negras y luego reescríbelos cambiando el ritmo: ¿cuál suena mejor?"),
     ]
 }
 
@@ -373,8 +373,8 @@ enum MIDIWriter {
         // La melodía va con velocidad 90; el acompañamiento, más suave
         let accompaniment = c.events().filter { $0.velocity != 90 }
         let header: [UInt8] = Array("MThd".utf8) + [0, 0, 0, 6, 0, 1, 0, 2, UInt8(tpq >> 8), UInt8(tpq & 0xFF)]
-        let bytes = header + track(melody, channel: 0, name: "Mano derecha", meta: true)
-            + track(accompaniment, channel: 1, name: "Mano izquierda", meta: false)
+        let bytes = header + track(melody, channel: 0, name: L("Mano derecha"), meta: true)
+            + track(accompaniment, channel: 1, name: L("Mano izquierda"), meta: false)
         return Data(bytes)
     }
 }

@@ -50,7 +50,7 @@ final class ScorePlayer {
         stop()
         errorText = nil
         guard let midi = Self.midiURL(for: id) else {
-            errorText = "Esta obra no tiene audio."
+            errorText = L("Esta obra no tiene audio.")
             return
         }
         AudioSessionConfig.activate()
@@ -78,7 +78,7 @@ final class ScorePlayer {
             applyHands()
             startTimer()
         } catch {
-            errorText = "No se ha podido reproducir: \(error.localizedDescription)"
+            errorText = L("No se ha podido reproducir: {0}", error.localizedDescription)
             stop()
         }
     }

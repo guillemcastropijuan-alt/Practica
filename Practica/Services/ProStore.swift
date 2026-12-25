@@ -10,21 +10,21 @@ enum ProFeature: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .library: return "Biblioteca completa con clases"
-        case .scores: return "Partituras en cada pieza"
-        case .unlimitedRoutines: return "Rutinas ilimitadas"
-        case .unlimitedRecordings: return "Grabaciones ilimitadas"
-        case .fullStats: return "Calendario y estadísticas completas"
+        case .library: return L("Biblioteca completa con clases")
+        case .scores: return L("Partituras en cada pieza")
+        case .unlimitedRoutines: return L("Rutinas ilimitadas")
+        case .unlimitedRecordings: return L("Grabaciones ilimitadas")
+        case .fullStats: return L("Calendario y estadísticas completas")
         }
     }
 
     var detail: String {
         switch self {
-        case .library: return "Más de 40 obras clásicas en cuatro niveles, cada una con su clase paso a paso."
-        case .scores: return "Adjunta PDF o fotos y léelas mientras practicas."
-        case .unlimitedRoutines: return "Crea todas las rutinas por bloques que quieras."
-        case .unlimitedRecordings: return "Graba todas tus sesiones y escucha cómo mejoras."
-        case .fullStats: return "Meses, años, tiempo por pieza, qué trabajas y el calendario del año."
+        case .library: return L("Más de 40 obras clásicas en cuatro niveles, cada una con su clase paso a paso.")
+        case .scores: return L("Adjunta PDF o fotos y léelas mientras practicas.")
+        case .unlimitedRoutines: return L("Crea todas las rutinas por bloques que quieras.")
+        case .unlimitedRecordings: return L("Graba todas tus sesiones y escucha cómo mejoras.")
+        case .fullStats: return L("Meses, años, tiempo por pieza, qué trabajas y el calendario del año.")
         }
     }
 
@@ -116,7 +116,7 @@ final class ProStore {
         guard !isSideloadBuild else { return }
         if product == nil { await loadProduct() }
         guard let product else {
-            message = "La compra no está disponible ahora mismo. Inténtalo más tarde."
+            message = L("La compra no está disponible ahora mismo. Inténtalo más tarde.")
             return
         }
         isWorking = true
@@ -130,17 +130,17 @@ final class ProStore {
                     isPro = true
                     UserDefaults.standard.set(true, forKey: "pro.desbloqueado")
                 } else {
-                    message = "No se ha podido verificar la compra."
+                    message = L("No se ha podido verificar la compra.")
                 }
             case .pending:
-                message = "La compra está pendiente de aprobación."
+                message = L("La compra está pendiente de aprobación.")
             case .userCancelled:
                 break
             @unknown default:
                 break
             }
         } catch {
-            message = "Error en la compra: \(error.localizedDescription)"
+            message = L("Error en la compra: {0}", error.localizedDescription)
         }
     }
 
@@ -151,9 +151,9 @@ final class ProStore {
         do {
             try await AppStore.sync()
         } catch {
-            message = "No se han podido restaurar las compras."
+            message = L("No se han podido restaurar las compras.")
         }
         await refresh()
-        if !isPro && message == nil { message = "No hay ninguna compra de Práctica Pro en esta cuenta." }
+        if !isPro && message == nil { message = L("No hay ninguna compra de Práctica Pro en esta cuenta.") }
     }
 }

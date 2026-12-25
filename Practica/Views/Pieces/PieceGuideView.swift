@@ -62,7 +62,7 @@ struct PieceGuideView: View {
                         dismiss()
                     }
                 } label: {
-                    Text(page < pages.count - 1 ? "Siguiente" : "Empezar a practicar")
+                    Text(page < pages.count - 1 ? L("Siguiente") : L("Empezar a practicar"))
                 }
                 .buttonStyle(PillButtonStyle(color: page < pages.count - 1 ? Theme.purple : Theme.green))
             }
@@ -70,18 +70,18 @@ struct PieceGuideView: View {
             .padding(.bottom, 10)
         }
         .themedBackground()
-        .navigationTitle("Clase guiada")
+        .navigationTitle(L("Clase guiada"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button { showTutor = true } label: {
                     Image(systemName: "bubble.left.and.text.bubble.right.fill")
                 }
-                .accessibilityLabel("Pregúntale al profe")
+                .accessibilityLabel(L("Pregúntale al profe"))
             }
         }
         .sheet(isPresented: $showTutor) {
-            TutorView(context: "El alumno está aprendiendo «\(item.title)» de \(item.composer) (\(guide.key), \(guide.meter)).")
+            TutorView(context: L("El alumno está aprendiendo «{0}» de {1} ({2}, {3}).", item.title, item.composer, guide.key, guide.meter))
         }
     }
 
@@ -100,20 +100,20 @@ struct PieceGuideView: View {
                 Text(item.title).font(.title.weight(.bold)).foregroundStyle(Theme.purpleDark)
                 Text(item.composer).foregroundStyle(.secondary)
                 HStack(spacing: 10) {
-                    infoChip("Tonalidad", guide.key, "key.fill")
-                    infoChip("Compás", guide.meter, "metronome")
+                    infoChip(L("Tonalidad"), guide.key, "key.fill")
+                    infoChip(L("Compás"), guide.meter, "metronome")
                 }
                 Text(guide.character).font(.body)
                 if item.hasAudio {
                     VStack(alignment: .leading, spacing: 8) {
-                        Label("Escúchala antes de tocar", systemImage: "headphones")
+                        Label(L("Escúchala antes de tocar"), systemImage: "headphones")
                             .font(.headline)
                             .foregroundStyle(Theme.purpleDark)
                         ListenControls(item: item)
                     }
                     .softCard()
                 }
-                Label("En esta clase: cómo colocar las manos, cada mano con su digitación animada, manos juntas, trucos y errores típicos.",
+                Label(L("En esta clase: cómo colocar las manos, cada mano con su digitación animada, manos juntas, trucos y errores típicos."),
                       systemImage: "list.bullet.rectangle")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -122,7 +122,7 @@ struct PieceGuideView: View {
         case .step(let i):
             let step = guide.steps[i]
             VStack(alignment: .leading, spacing: 14) {
-                Text("Paso \(i + 1) de \(guide.steps.count)")
+                Text(L("Paso {0} de {1}", i + 1, guide.steps.count))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Theme.purple)
                 Text(step.title).font(.title2.weight(.bold)).foregroundStyle(Theme.purpleDark)
@@ -131,7 +131,7 @@ struct PieceGuideView: View {
                     HandGuideView(clip: followed(clip))
                 }
                 if i == 0 {
-                    Text("De perfil, la mano tiene que verse así").font(.headline).foregroundStyle(Theme.purpleDark)
+                    Text(L("De perfil, la mano tiene que verse así")).font(.headline).foregroundStyle(Theme.purpleDark)
                     PostureCard()
                 }
                 ForEach(step.tips, id: \.self) { tip in
@@ -141,7 +141,7 @@ struct PieceGuideView: View {
             .padding(.top, 8)
         case .tricks:
             VStack(alignment: .leading, spacing: 16) {
-                Text("Trucos del profe").font(.title2.weight(.bold)).foregroundStyle(Theme.purpleDark)
+                Text(L("Trucos del profe")).font(.title2.weight(.bold)).foregroundStyle(Theme.purpleDark)
                 ForEach(guide.tricks, id: \.self) { trick in
                     HStack(alignment: .top, spacing: 12) {
                         Image(systemName: "lightbulb.fill").foregroundStyle(Theme.amberText)
@@ -150,7 +150,7 @@ struct PieceGuideView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .softCard()
                 }
-                Text("Errores típicos").font(.title3.weight(.bold)).foregroundStyle(Theme.purpleDark).padding(.top, 6)
+                Text(L("Errores típicos")).font(.title3.weight(.bold)).foregroundStyle(Theme.purpleDark).padding(.top, 6)
                 ForEach(guide.mistakes, id: \.self) { mistake in
                     HStack(alignment: .top, spacing: 12) {
                         Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
@@ -162,7 +162,7 @@ struct PieceGuideView: View {
             .padding(.top, 8)
         case .finish:
             VStack(alignment: .leading, spacing: 16) {
-                Text("Tu plan").font(.title2.weight(.bold)).foregroundStyle(Theme.purpleDark)
+                Text(L("Tu plan")).font(.title2.weight(.bold)).foregroundStyle(Theme.purpleDark)
                 ForEach(Array(plan.enumerated()), id: \.offset) { index, line in
                     HStack(alignment: .top, spacing: 12) {
                         Text("\(index + 1)")
@@ -173,7 +173,7 @@ struct PieceGuideView: View {
                         Text(line)
                     }
                 }
-                Text("Ahora vuelve a la canción y entra en «Aprende»: la app te espera en cada nota, trozo a trozo.")
+                Text(L("Ahora vuelve a la canción y entra en «Aprende»: la app te espera en cada nota, trozo a trozo."))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .padding(.top, 6)
@@ -184,11 +184,11 @@ struct PieceGuideView: View {
 
     private var plan: [String] {
         [
-            "Mano derecha sola, fragmento a fragmento, con la animación delante.",
-            "Mano izquierda sola, igual de lento.",
-            "Manos juntas en trozos de 2 compases, a \(item.startBPM) BPM.",
-            "Cuando salga tres veces seguidas sin fallo, sube 4 BPM. Objetivo: \(item.targetBPM).",
-            "Unos \(item.minutesPerDay) minutos al día. Mejor cada día que mucho un solo día.",
+            L("Mano derecha sola, fragmento a fragmento, con la animación delante."),
+            L("Mano izquierda sola, igual de lento."),
+            L("Manos juntas en trozos de 2 compases, a {0} BPM.", item.startBPM),
+            L("Cuando salga tres veces seguidas sin fallo, sube 4 BPM. Objetivo: {0}.", item.targetBPM),
+            L("Unos {0} minutos al día. Mejor cada día que mucho un solo día.", item.minutesPerDay),
         ]
     }
 

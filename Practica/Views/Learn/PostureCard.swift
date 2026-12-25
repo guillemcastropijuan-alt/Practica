@@ -12,11 +12,11 @@ struct PostureCard: View {
     }
 
     private let poses: [Pose] = [
-        Pose(id: 0, title: "Así", text: "Dedos redondos, tocan con la yema. Muñeca a la altura de las teclas, en línea con el brazo.", good: true,
+        Pose(id: 0, title: L("Así"), text: L("Dedos redondos, tocan con la yema. Muñeca a la altura de las teclas, en línea con el brazo."), good: true,
              points: [CGPoint(x: 118, y: 33), CGPoint(x: 80, y: 34), CGPoint(x: 56, y: 25), CGPoint(x: 39, y: 25), CGPoint(x: 32, y: 37), CGPoint(x: 30, y: 48)]),
-        Pose(id: 1, title: "Muñeca hundida", text: "Si cae por debajo del teclado, los dedos hacen toda la fuerza y se cansan.", good: false,
+        Pose(id: 1, title: L("Muñeca hundida"), text: L("Si cae por debajo del teclado, los dedos hacen toda la fuerza y se cansan."), good: false,
              points: [CGPoint(x: 118, y: 38), CGPoint(x: 82, y: 54), CGPoint(x: 57, y: 43), CGPoint(x: 41, y: 34), CGPoint(x: 33, y: 40), CGPoint(x: 30, y: 48)]),
-        Pose(id: 2, title: "Dedos planos", text: "Estirados pierdes control y el pulgar no puede pasar por debajo.", good: false,
+        Pose(id: 2, title: L("Dedos planos"), text: L("Estirados pierdes control y el pulgar no puede pasar por debajo."), good: false,
              points: [CGPoint(x: 118, y: 38), CGPoint(x: 80, y: 41), CGPoint(x: 58, y: 40), CGPoint(x: 42, y: 42), CGPoint(x: 29, y: 46), CGPoint(x: 18, y: 48)]),
     ]
 

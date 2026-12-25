@@ -37,23 +37,23 @@ struct PedalTrainer: View {
 
     private var message: String {
         switch mode {
-        case .idle: return "Mantén pulsada la tecla grande: es tu pedal"
-        case .example: return "Mira cuándo sube y baja"
-        case .playing: return beat < 0 ? "Prepárate…" : "Suelta justo con cada acorde nuevo y vuelve a pisar"
+        case .idle: return L("Mantén pulsada la tecla grande: es tu pedal")
+        case .example: return L("Mira cuándo sube y baja")
+        case .playing: return beat < 0 ? L("Prepárate…") : L("Suelta justo con cada acorde nuevo y vuelve a pisar")
         case .done:
-            if marks.allSatisfy({ $0 == .good }) { return "¡Limpio como el cristal!" }
-            if marks.contains(.late) { return "Has soltado tarde: se han mezclado dos acordes" }
-            if marks.contains(.missing) { return "Te ha faltado volver a pisar después del cambio" }
-            return "Has soltado pronto: se ha quedado un hueco"
+            if marks.allSatisfy({ $0 == .good }) { return L("¡Limpio como el cristal!") }
+            if marks.contains(.late) { return L("Has soltado tarde: se han mezclado dos acordes") }
+            if marks.contains(.missing) { return L("Te ha faltado volver a pisar después del cambio") }
+            return L("Has soltado pronto: se ha quedado un hueco")
         }
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             HStack {
-                Text("Pon el pedal").heavy(.title).foregroundStyle(Theme.ink).accessibilityAddTraits(.isHeader)
+                Text(L("Pon el pedal")).heavy(.title).foregroundStyle(Theme.ink).accessibilityAddTraits(.isHeader)
                 Spacer()
-                Button { run(example: true) } label: { Label("Verlo", systemImage: "eye.fill") }
+                Button { run(example: true) } label: { Label(L("Verlo"), systemImage: "eye.fill") }
                     .strong(.headline)
                     .foregroundStyle(Theme.purple)
                     .frame(minHeight: 44)
@@ -108,10 +108,10 @@ struct PedalTrainer: View {
 
     private var padTitle: String {
         switch mode {
-        case .idle: return "Empezar"
-        case .example: return "Mira…"
-        case .playing: return "Pedal"
-        case .done: return "Otra vez"
+        case .idle: return L("Empezar")
+        case .example: return L("Mira…")
+        case .playing: return L("Pedal")
+        case .done: return L("Otra vez")
         }
     }
 

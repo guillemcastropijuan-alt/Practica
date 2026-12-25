@@ -40,13 +40,13 @@ struct SessionRow: View {
             let t = store.title(for: seg)
             if !names.contains(t) { names.append(t) }
         }
-        return names.isEmpty ? "Práctica" : names.joined(separator: ", ")
+        return names.isEmpty ? L("Práctica") : names.joined(separator: ", ")
     }
 
     private var subtitle: String {
         var parts: [String] = []
         if showDay { parts.append(Fmt.shortDay(session.start)) }
-        parts.append(session.isManual ? "Añadida a mano" : "\(Fmt.time(session.start))–\(Fmt.time(session.end))")
+        parts.append(session.isManual ? L("Añadida a mano") : "\(Fmt.time(session.start))–\(Fmt.time(session.end))")
         if let r = session.routineName { parts.append(r) }
         return parts.joined(separator: " · ")
     }
@@ -64,7 +64,7 @@ struct SessionDetailView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(Fmt.duration(session.totalSeconds))
                             .font(.largeTitle.weight(.bold))
-                        Text("\(Fmt.dayTitle(session.start)) · \(session.isManual ? "añadida a mano" : "\(Fmt.time(session.start))–\(Fmt.time(session.end))")")
+                        Text("\(Fmt.dayTitle(session.start)) · \(session.isManual ? L("añadida a mano") : "\(Fmt.time(session.start))–\(Fmt.time(session.end))")")
                             .foregroundStyle(.secondary)
                         if let r = session.routineName {
                             Label(r, systemImage: "list.bullet.rectangle")
@@ -75,7 +75,7 @@ struct SessionDetailView: View {
                     .padding(.vertical, 4)
                 }
 
-                Section("Tiempo") {
+                Section(L("Tiempo")) {
                     ForEach(session.segments) { seg in
                         if let pieceID = seg.pieceID, store.piece(pieceID) != nil {
                             NavigationLink {
@@ -90,7 +90,7 @@ struct SessionDetailView: View {
                 }
 
                 if !session.focus.isEmpty {
-                    Section("Qué has trabajado") {
+                    Section(L("Qué has trabajado")) {
                         FlowLayout(spacing: 8) {
                             ForEach(session.focus, id: \.self) { TagChip(text: $0, selected: true) }
                         }
@@ -99,32 +99,32 @@ struct SessionDetailView: View {
                 }
 
                 if session.rating > 0 {
-                    Section("Cómo ha ido") { StarRating(rating: session.rating, size: 18) }
+                    Section(L("Cómo ha ido")) { StarRating(rating: session.rating, size: 18) }
                 }
 
                 if !session.notes.isEmpty {
-                    Section("Notas") { Text(session.notes) }
+                    Section(L("Notas")) { Text(session.notes) }
                 }
 
                 let recs = store.recordings(forSession: session.id)
                 if !recs.isEmpty {
-                    Section("Grabaciones") {
+                    Section(L("Grabaciones")) {
                         ForEach(recs) { RecordingRow(recording: $0) }
                     }
                 }
             }
-            .navigationTitle("Sesión")
+            .navigationTitle(L("Sesión"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Editar") { editing = session }
+                    Button(L("Editar")) { editing = session }
                 }
             }
             .sheet(item: $editing) { s in
                 SessionEditorView(mode: .edit, session: s)
             }
         } else {
-            ContentUnavailableView("Sesión borrada", systemImage: "trash")
+            ContentUnavailableView(L("Sesión borrada"), systemImage: "trash")
         }
     }
 
@@ -169,7 +169,7 @@ struct HistoryView: View {
                             Button(role: .destructive) {
                                 toDelete = session
                             } label: {
-                                Label("Borrar", systemImage: "trash")
+                                Label(L("Borrar"), systemImage: "trash")
                             }
                         }
                     }
@@ -184,26 +184,26 @@ struct HistoryView: View {
         }
         .overlay {
             if store.data.sessions.isEmpty {
-                ContentUnavailableView("Aún no hay sesiones", systemImage: "clock",
-                                       description: Text("Empieza a practicar desde Hoy o añade una sesión con el botón +."))
+                ContentUnavailableView(L("Aún no hay sesiones"), systemImage: "clock",
+                                       description: Text(L("Empieza a practicar desde Hoy o añade una sesión con el botón +.")))
             }
         }
-        .navigationTitle("Historial")
+        .navigationTitle(L("Historial"))
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
                     showManual = true
                 } label: {
-                    Label("Añadir sesión", systemImage: "plus")
+                    Label(L("Añadir sesión"), systemImage: "plus")
                 }
             }
         }
         .sheet(isPresented: $showManual) {
             SessionEditorView(mode: .manual)
         }
-        .confirmationDialog("¿Borrar esta sesión?", isPresented: deleteBinding, titleVisibility: .visible,
+        .confirmationDialog(L("¿Borrar esta sesión?"), isPresented: deleteBinding, titleVisibility: .visible,
                             presenting: toDelete) { s in
-            Button("Borrar sesión", role: .destructive) { store.deleteSession(s.id) }
+            Button(L("Borrar sesión"), role: .destructive) { store.deleteSession(s.id) }
         }
     }
 
@@ -223,7 +223,7 @@ struct DaySessionsSheet: View {
             let sessions = store.data.sessions.filter { Calendar.practice.isDate($0.start, inSameDayAs: day) }
             List {
                 if sessions.isEmpty {
-                    Text("Este día no practicaste.").foregroundStyle(.secondary)
+                    Text(L("Este día no practicaste.")).foregroundStyle(.secondary)
                 } else {
                     Section {
                         ForEach(sessions) { s in
@@ -234,7 +234,7 @@ struct DaySessionsSheet: View {
                             }
                         }
                     } footer: {
-                        Text("Total: \(Fmt.duration(sessions.reduce(0) { $0 + $1.totalSeconds }))")
+                        Text(L("Total: {0}", Fmt.duration(sessions.reduce(0) { $0 + $1.totalSeconds })))
                     }
                 }
             }
@@ -242,7 +242,7 @@ struct DaySessionsSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Listo") { dismiss() }
+                    Button(L("Listo")) { dismiss() }
                 }
             }
         }

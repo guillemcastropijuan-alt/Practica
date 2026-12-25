@@ -54,7 +54,7 @@ jobs:
           xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
           shoot () {
             xcrun simctl terminate "$DEVICE" com.guillem.practica 2>/dev/null || true
-            xcrun simctl launch "$DEVICE" com.guillem.practica -capturas "$1" -AppleLanguages "(es)" -AppleLocale es_ES
+            xcrun simctl launch "$DEVICE" com.guillem.practica -capturas "$1" -AppleLanguages "(${3:-es})" -AppleLocale "${4:-es_ES}"
             sleep 25
             xcrun simctl io "$DEVICE" screenshot "capturas/$2.png"
           }

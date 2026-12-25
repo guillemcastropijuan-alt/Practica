@@ -20,29 +20,29 @@ struct MeView: View {
                 VStack(alignment: .leading, spacing: 24) {
                     numbers
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("Para tocar por tu cuenta").heavy(.title3).accessibilityAddTraits(.isHeader)
+                        Text(L("Para tocar por tu cuenta")).heavy(.title3).accessibilityAddTraits(.isHeader)
                         VStack(spacing: 0) {
-                            row("Repaso de hoy", "target") { reviewing = true }
+                            row(L("Repaso de hoy"), "target") { reviewing = true }
                             divider
-                            row("Metrónomo", "metronome.fill") { tool = .metronome }
+                            row(L("Metrónomo"), "metronome.fill") { tool = .metronome }
                             divider
-                            row("Conectar mi teclado", "pianokeys") { tool = .keyboard }
+                            row(L("Conectar mi teclado"), "pianokeys") { tool = .keyboard }
                             divider
-                            row("Grabarme", "mic.fill") { tool = .record }
+                            row(L("Grabarme"), "mic.fill") { tool = .record }
                             divider
-                            row(store.activeSession == nil ? "Contar el tiempo que practico" : "Volver a la sesión en marcha", "timer") {
+                            row(store.activeSession == nil ? L("Contar el tiempo que practico") : L("Volver a la sesión en marcha"), "timer") {
                                 if store.activeSession == nil { store.startSession() }
                                 ui.showLiveSession = true
                             }
                             divider
-                            row("¿Qué nota es?", "music.note") { tool = .note }
+                            row(L("¿Qué nota es?"), "music.note") { tool = .note }
                             divider
-                            row("Ejercicios sueltos", "dumbbell.fill") { tool = .extra }
+                            row(L("Ejercicios sueltos"), "dumbbell.fill") { tool = .extra }
                         }
                         .padding(.horizontal, 18)
                         .keyShape(.white, radius: 22)
                     }
-                    Button("Ver todo mi progreso") { tool = .progress }
+                    Button(L("Ver todo mi progreso")) { tool = .progress }
                         .buttonStyle(KeyButtonStyle(tone: .white, font: .headline))
                 }
                 .padding(20)
@@ -55,11 +55,11 @@ struct MeView: View {
         .sheet(item: $tool) { tool in
             Group {
                 switch tool {
-                case .metronome: closable("Metrónomo") { MetronomeControls() }
-                case .keyboard: closable("Conectar mi teclado") { KeyboardConnectView() }
-                case .record: closable("Grabarme") { RecordingsView() }
-                case .note: closable("¿Qué nota es?") { NoteFinderView() }
-                case .extra: closable("Ejercicios sueltos") { ExtraList() }
+                case .metronome: closable(L("Metrónomo")) { MetronomeControls() }
+                case .keyboard: closable(L("Conectar mi teclado")) { KeyboardConnectView() }
+                case .record: closable(L("Grabarme")) { RecordingsView() }
+                case .note: closable(L("¿Qué nota es?")) { NoteFinderView() }
+                case .extra: closable(L("Ejercicios sueltos")) { ExtraList() }
                 case .progress: StatsView()
                 }
             }
@@ -74,7 +74,7 @@ struct MeView: View {
                 .themedBackground()
                 .navigationTitle(title)
                 .navigationBarTitleDisplayMode(.inline)
-                .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cerrar") { tool = nil } } }
+                .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Cerrar")) { tool = nil } } }
         }
     }
 
@@ -86,11 +86,11 @@ struct MeView: View {
         return EbonyHeader {
             VStack(alignment: .leading, spacing: 16) {
                 HStack {
-                    Text(streak == 0 ? "Hoy empieza tu racha" : streak == 1 ? "1 día seguido" : "\(streak) días seguidos")
+                    Text(streak == 0 ? L("Hoy empieza tu racha") : streak == 1 ? L("1 día seguido") : L("{0} días seguidos", streak))
                         .heavy(.title)
                         .accessibilityAddTraits(.isHeader)
                     Spacer()
-                    RoundIconButton(symbol: "slider.horizontal.3", label: "Ajustes", filled: true, onDark: true) { showSettings = true }
+                    RoundIconButton(symbol: "slider.horizontal.3", label: L("Ajustes"), filled: true, onDark: true) { showSettings = true }
                 }
                 HStack(spacing: 5) {
                     ForEach(week, id: \.self) { day in
@@ -108,7 +108,7 @@ struct MeView: View {
                         .keyShape(done ? .yellow : .ivory, radius: 10, edge: 4, flatTop: true)
                         .overlay(alignment: .top) { if today { Circle().fill(Theme.felt).frame(width: 8, height: 8).padding(.top, 9) } }
                         .accessibilityElement()
-                        .accessibilityLabel("\(day.formatted(.dateTime.weekday(.wide).locale(Locale(identifier: "es_ES")))): \(done ? "hecho" : "sin tocar")")
+                        .accessibilityLabel("\(day.formatted(.dateTime.weekday(.wide).locale(Language.locale))): \(done ? L("hecho") : L("sin tocar"))")
                     }
                 }
             }
@@ -123,7 +123,10 @@ struct MeView: View {
 
     private func letter(_ day: Date) -> String {
         let index = Calendar.practice.component(.weekday, from: day)
-        return ["D", "L", "M", "X", "J", "V", "S"][max(0, min(6, index - 1))]
+        var calendar = Calendar.practice
+        calendar.locale = Language.locale
+        let letters = calendar.veryShortStandaloneWeekdaySymbols
+        return letters[max(0, min(letters.count - 1, index - 1))]
     }
 
     // MARK: Números
@@ -134,9 +137,9 @@ struct MeView: View {
         let lessons = store.settings.foundationsDone.count
         let songs = store.settings.fragmentProgress.filter { $0.hasSuffix("|tocada") }.count
         return HStack(alignment: .top, spacing: 10) {
-            number(minutes, minutes == 1 ? "minuto esta semana" : "minutos esta semana")
-            number(lessons, lessons == 1 ? "lección hecha" : "lecciones hechas")
-            number(songs, songs == 1 ? "canción que tocas" : "canciones que tocas")
+            number(minutes, minutes == 1 ? L("minuto esta semana") : L("minutos esta semana"))
+            number(lessons, lessons == 1 ? L("lección hecha") : L("lecciones hechas"))
+            number(songs, songs == 1 ? L("canción que tocas") : L("canciones que tocas"))
         }
     }
 
@@ -176,12 +179,12 @@ private struct ExtraList: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 14) {
-                NavigationLink { WarmupView() } label: { card("Calentar los dedos", "4 ejercicios, 3 minutos", "flame.fill") }
+                NavigationLink { WarmupView() } label: { card(L("Calentar los dedos"), L("4 ejercicios, 3 minutos"), "flame.fill") }
                 NavigationLink { FoundationLessonView(lesson: store.dailyChallenge) } label: {
-                    card("Leer 5 melodías nuevas", store.challengeDoneToday ? "Hecho hoy" : "Cada día son distintas", "eye.fill")
+                    card(L("Leer 5 melodías nuevas"), store.challengeDoneToday ? L("Hecho hoy") : L("Cada día son distintas"), "eye.fill")
                 }
-                NavigationLink { TrainersView() } label: { card("Contrarreloj", "Notas y oído, un minuto", "timer") }
-                NavigationLink { GlossaryView() } label: { card("Diccionario", "Qué significa cada palabra", "character.book.closed.fill") }
+                NavigationLink { TrainersView() } label: { card(L("Contrarreloj"), L("Notas y oído, un minuto"), "timer") }
+                NavigationLink { GlossaryView() } label: { card(L("Diccionario"), L("Qué significa cada palabra"), "character.book.closed.fill") }
             }
             .buttonStyle(.plain)
             .padding(20)

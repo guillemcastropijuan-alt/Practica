@@ -70,7 +70,7 @@ struct HandStage: View {
         .frame(height: height)
         .background(PianoInk.body)
         .environment(\.colorScheme, .light)
-        .accessibilityLabel("Teclado con las manos")
+        .accessibilityLabel(L("Teclado con las manos"))
     }
 
     /// La izquierda primero: si se cruzan, la derecha queda encima
@@ -155,7 +155,7 @@ struct HandStage: View {
         for midi in l.keys where midi % 12 == 0 {
             // Debajo, el número de octava: el do central es el 4
             let middle = midi == 60
-            let label = Text("do\n").font(.system(size: 8, weight: .bold, design: .rounded))
+            let label = Text(NoteNames.name(0) + "\n").font(.system(size: 8, weight: .bold, design: .rounded))
                 + Text("\(midi / 12 - 1)").font(.system(size: 11, weight: .black, design: .rounded))
             context.draw(label.foregroundColor(middle ? PianoInk.felt : Color(white: 0.4)),
                          at: CGPoint(x: l.rect(midi).midX - l.white * 0.12, y: l.rain + 16))

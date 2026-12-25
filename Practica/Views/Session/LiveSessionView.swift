@@ -28,22 +28,22 @@ struct LiveSessionView: View {
                 if let session = store.activeSession {
                     content(session)
                 } else {
-                    ContentUnavailableView("No hay ninguna sesión en curso", systemImage: "music.note")
+                    ContentUnavailableView(L("No hay ninguna sesión en curso"), systemImage: "music.note")
                 }
             }
             .background(Color(.systemGroupedBackground))
-            .navigationTitle(store.activeSession?.routineName ?? "Practicando")
+            .navigationTitle(store.activeSession?.routineName ?? L("Practicando"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
                         ui.showLiveSession = false
                     } label: {
-                        Label("Minimizar", systemImage: "chevron.down")
+                        Label(L("Minimizar"), systemImage: "chevron.down")
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Terminar") { finish() }
+                    Button(L("Terminar")) { finish() }
                         .bold()
                         .disabled(store.activeSession == nil)
                 }
@@ -54,11 +54,11 @@ struct LiveSessionView: View {
             .sheet(isPresented: $showMetronome) {
                 NavigationStack {
                     MetronomeControls()
-                        .navigationTitle("Metrónomo")
+                        .navigationTitle(L("Metrónomo"))
                         .navigationBarTitleDisplayMode(.inline)
                         .toolbar {
                             ToolbarItem(placement: .confirmationAction) {
-                                Button("Listo") { showMetronome = false }
+                                Button(L("Listo")) { showMetronome = false }
                             }
                         }
                 }
@@ -70,10 +70,10 @@ struct LiveSessionView: View {
             .sheet(item: $paywall) { feature in
                 PaywallView(highlight: feature)
             }
-            .alert("Micrófono desactivado", isPresented: $micDenied) {
+            .alert(L("Micrófono desactivado"), isPresented: $micDenied) {
                 Button("OK", role: .cancel) {}
             } message: {
-                Text("Para grabar, activa el micrófono en Ajustes › Privacidad y seguridad › Micrófono › Práctica.")
+                Text(L("Para grabar, activa el micrófono en Ajustes › Privacidad y seguridad › Micrófono › Práctica."))
             }
         }
         .onReceive(ticker) { now in checkBlockEnd(now) }
@@ -117,7 +117,7 @@ struct LiveSessionView: View {
                 let recs = store.recordings(forSession: session.id)
                 if !recs.isEmpty {
                     VStack(alignment: .leading, spacing: 10) {
-                        Text("Grabaciones de esta sesión").font(.headline)
+                        Text(L("Grabaciones de esta sesión")).font(.headline)
                         ForEach(recs) { rec in
                             RecordingRow(recording: rec)
                             if rec.id != recs.last?.id { Divider() }
@@ -134,24 +134,24 @@ struct LiveSessionView: View {
         let piece = store.piece(session.currentPieceID)
         let scores = piece?.scores ?? []
         return HStack(spacing: 0) {
-            ControlButton(title: session.isPaused ? "Seguir" : "Pausa",
+            ControlButton(title: session.isPaused ? L("Seguir") : L("Pausa"),
                           systemImage: session.isPaused ? "play.fill" : "pause.fill",
                           tint: .accentColor, filled: true) {
                 if session.isPaused { store.resumeSession() } else { store.pauseSession() }
             }
-            ControlButton(title: recorder.isRecording ? Fmt.clock(recorder.elapsed) : "Grabar",
+            ControlButton(title: recorder.isRecording ? Fmt.clock(recorder.elapsed) : L("Grabar"),
                           systemImage: recorder.isRecording ? "stop.fill" : "record.circle",
                           tint: .red, filled: recorder.isRecording) {
                 toggleRecording(session)
             }
-            ControlButton(title: metronome.isPlaying ? "\(metronome.settings.bpm) BPM" : "Metrónomo",
+            ControlButton(title: metronome.isPlaying ? "\(metronome.settings.bpm) BPM" : L("Metrónomo"),
                           systemImage: "metronome.fill",
                           tint: .orange, filled: metronome.isPlaying) {
                 showMetronome = true
             }
             if !scores.isEmpty {
                 if scores.count == 1 {
-                    ControlButton(title: "Partitura", systemImage: "doc.richtext", tint: .teal, filled: false) {
+                    ControlButton(title: L("Partitura"), systemImage: "doc.richtext", tint: .teal, filled: false) {
                         openScore(scores[0])
                     }
                 } else {
@@ -160,7 +160,7 @@ struct LiveSessionView: View {
                             Button(att.displayName.isEmpty ? att.fileName : att.displayName) { openScore(att) }
                         }
                     } label: {
-                        ControlButtonLabel(title: "Partituras", systemImage: "doc.richtext", tint: .teal, filled: false)
+                        ControlButtonLabel(title: L("Partituras"), systemImage: "doc.richtext", tint: .teal, filled: false)
                     }
                     .frame(maxWidth: .infinity)
                 }
@@ -272,7 +272,7 @@ struct LiveTimerHeader: View {
                     .font(.system(size: 68, weight: .thin, design: .rounded))
                     .monospacedDigit()
                     .contentTransition(.numericText())
-                Text(session.isPaused ? "En pausa" : "Practicando")
+                Text(session.isPaused ? L("En pausa") : L("Practicando"))
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(session.isPaused ? Color.orange : Color.secondary)
             }
@@ -295,7 +295,7 @@ struct RoutineBlockCard: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Color.accentColor)
                 Spacer()
-                Text("Bloque \(min(index + 1, routine.blocks.count)) de \(routine.blocks.count)")
+                Text(L("Bloque {0} de {1}", min(index + 1, routine.blocks.count), routine.blocks.count))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -320,18 +320,18 @@ struct RoutineBlockCard: View {
                 }
                 if index + 1 < routine.blocks.count {
                     let next = routine.blocks[index + 1]
-                    Text("Siguiente: \(next.title) · \(next.minutes) min")
+                    Text(L("Siguiente: {0} · {1} min", next.title, next.minutes))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
                 Button(action: onNext) {
-                    Label(index + 1 < routine.blocks.count ? "Siguiente bloque" : "Terminar rutina",
+                    Label(index + 1 < routine.blocks.count ? L("Siguiente bloque") : L("Terminar rutina"),
                           systemImage: "forward.end.fill")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
             } else {
-                Label("Rutina completada. Lo que sigas tocando cuenta como práctica libre.",
+                Label(L("Rutina completada. Lo que sigas tocando cuenta como práctica libre."),
                       systemImage: "checkmark.circle.fill")
                     .foregroundStyle(.green)
                     .font(.subheadline)
@@ -347,8 +347,8 @@ struct PieceSwitcher: View {
 
     var body: some View {
         Menu {
-            Picker("Pieza", selection: selection) {
-                Text("Práctica libre").tag(UUID?.none)
+            Picker(L("Pieza"), selection: selection) {
+                Text(L("Práctica libre")).tag(UUID?.none)
                 ForEach(store.visiblePieces) { piece in
                     Text(piece.title).tag(Optional(piece.id))
                 }
@@ -356,16 +356,16 @@ struct PieceSwitcher: View {
         } label: {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(session.currentLabel.isEmpty ? "Pieza" : session.currentLabel)
+                    Text(session.currentLabel.isEmpty ? L("Pieza") : session.currentLabel)
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    Text(store.piece(session.currentPieceID)?.title ?? "Práctica libre")
+                    Text(store.piece(session.currentPieceID)?.title ?? L("Práctica libre"))
                         .font(.headline)
                         .foregroundStyle(.primary)
                         .lineLimit(1)
                 }
                 Spacer()
-                Text("Cambiar")
+                Text(L("Cambiar"))
                     .font(.subheadline)
                 Image(systemName: "chevron.up.chevron.down")
                     .font(.caption)
@@ -424,7 +424,7 @@ struct RecordingIndicator: View {
     var body: some View {
         HStack(spacing: 12) {
             Circle().fill(Color.red).frame(width: 10, height: 10)
-            Text("Grabando").font(.subheadline.weight(.semibold))
+            Text(L("Grabando")).font(.subheadline.weight(.semibold))
             GeometryReader { geo in
                 Capsule().fill(Color.red.opacity(0.15))
                     .overlay(alignment: .leading) {
@@ -450,7 +450,7 @@ struct SegmentsSoFar: View {
             let rows = makeRows(at: context.date)
             if !rows.isEmpty {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("En esta sesión").font(.headline)
+                    Text(L("En esta sesión")).font(.headline)
                     ForEach(rows) { seg in
                         HStack {
                             Text(store.title(for: seg)).lineLimit(1)
@@ -502,13 +502,13 @@ struct LastNoteCard: View {
         if last != nil || !(piece?.notes.isEmpty ?? true) {
             VStack(alignment: .leading, spacing: 8) {
                 if let last {
-                    Label("La última vez (\(Fmt.dayTitle(last.date).lowercased()))", systemImage: "text.bubble")
+                    Label(L("La última vez ({0})", Fmt.dayTitle(last.date).inSentence), systemImage: "text.bubble")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(Color.accentColor)
                     Text(last.text).font(.subheadline)
                 }
                 if let notes = piece?.notes, !notes.isEmpty {
-                    Label("Notas de la pieza", systemImage: "note.text")
+                    Label(L("Notas de la pieza"), systemImage: "note.text")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
                     Text(notes).font(.subheadline).foregroundStyle(.secondary)
@@ -528,8 +528,8 @@ struct BreakBanner: View {
                 .font(.title2)
                 .foregroundStyle(.green)
             VStack(alignment: .leading, spacing: 2) {
-                Text("Toca descansar").font(.headline)
-                Text("Pausa unos minutos: suelta las manos, estira la espalda y bebe agua.")
+                Text(L("Toca descansar")).font(.headline)
+                Text(L("Pausa unos minutos: suelta las manos, estira la espalda y bebe agua."))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }

@@ -4,7 +4,7 @@ import Foundation
 struct WrittenNote: Hashable {
     let step: Int
 
-    static let names = ["Do", "Re", "Mi", "Fa", "Sol", "La", "Si"]
+    static let names = [L("Do"), L("Re"), L("Mi"), L("Fa"), L("Sol"), L("La"), L("Si")]
     private static let semitones = [0, 2, 4, 5, 7, 9, 11]
 
     var nameIndex: Int { ((step % 7) + 7) % 7 }
@@ -24,7 +24,7 @@ struct WrittenNote: Hashable {
 enum Clef: String, Hashable {
     case treble, bass
 
-    var name: String { self == .treble ? "clave de sol" : "clave de fa" }
+    var name: String { self == .treble ? L("clave de sol") : L("clave de fa") }
 }
 
 /// Figuras: duración en tiempos de negra
@@ -33,10 +33,10 @@ enum NoteFigure: CaseIterable, Hashable {
 
     var name: String {
         switch self {
-        case .whole: return "Redonda"
-        case .half: return "Blanca"
-        case .quarter: return "Negra"
-        case .eighth: return "Corchea"
+        case .whole: return L("Redonda")
+        case .half: return L("Blanca")
+        case .quarter: return L("Negra")
+        case .eighth: return L("Corchea")
         }
     }
 
@@ -51,10 +51,10 @@ enum NoteFigure: CaseIterable, Hashable {
 
     var beatsText: String {
         switch self {
-        case .whole: return "4 tiempos"
-        case .half: return "2 tiempos"
-        case .quarter: return "1 tiempo"
-        case .eighth: return "Medio tiempo"
+        case .whole: return L("4 tiempos")
+        case .half: return L("2 tiempos")
+        case .quarter: return L("1 tiempo")
+        case .eighth: return L("Medio tiempo")
         }
     }
 
@@ -241,220 +241,220 @@ enum Foundations {
     static let all: [FoundationLesson] = [
         // MARK: Do, re, mi
         FoundationLesson(
-            id: "p-teclado-dremi", title: "Do, re y mi en el teclado", subtitle: "Tus tres primeras notas",
+            id: "p-teclado-dremi", title: L("Do, re y mi en el teclado"), subtitle: L("Tus tres primeras notas"),
             symbol: "pianokeys",
             pages: [
-                IntroPage(title: "Siete notas que se repiten",
-                          text: "La música usa siete notas: do, re, mi, fa, sol, la y si. Después del si vuelve a empezar otro do. En el piano se repiten de izquierda (grave) a derecha (agudo).",
+                IntroPage(title: L("Siete notas que se repiten"),
+                          text: L("La música usa siete notas: do, re, mi, fa, sol, la y si. Después del si vuelve a empezar otro do. En el piano se repiten de izquierda (grave) a derecha (agudo)."),
                           visual: .keyboard(low: 60, highlight: [], labels: true)),
-                IntroPage(title: "Encuentra el do",
-                          text: "Mira las teclas negras: van en grupos de 2 y de 3. El do es la tecla blanca justo a la izquierda del grupo de 2. Todos los do del piano están en ese mismo sitio.",
+                IntroPage(title: L("Encuentra el do"),
+                          text: L("Mira las teclas negras: van en grupos de 2 y de 3. El do es la tecla blanca justo a la izquierda del grupo de 2. Todos los do del piano están en ese mismo sitio."),
                           visual: .keyboard(low: 60, highlight: [60, 72], labels: false)),
-                IntroPage(title: "Do, re, mi",
-                          text: "Desde el do, la siguiente blanca es re y la siguiente, mi. Las tres quedan debajo del grupo de 2 negras. Tócalas y escucha cómo suben.",
+                IntroPage(title: L("Do, re, mi"),
+                          text: L("Desde el do, la siguiente blanca es re y la siguiente, mi. Las tres quedan debajo del grupo de 2 negras. Tócalas y escucha cómo suben."),
                           visual: .keyboard(low: 60, highlight: [60, 62, 64], labels: true)),
             ],
             exercise: .findKey([0, 1, 2]), questions: 8),
         FoundationLesson(
-            id: "p-pentagrama-dremi", title: "Do, re y mi en la partitura", subtitle: "Leer tus primeras notas",
+            id: "p-pentagrama-dremi", title: L("Do, re y mi en la partitura"), subtitle: L("Leer tus primeras notas"),
             symbol: "music.note",
             pages: [
-                IntroPage(title: "El pentagrama",
-                          text: "La música se escribe en cinco líneas: el pentagrama. Las notas van en las líneas o en los espacios. Cuanto más arriba, más aguda suena.",
+                IntroPage(title: L("El pentagrama"),
+                          text: L("La música se escribe en cinco líneas: el pentagrama. Las notas van en las líneas o en los espacios. Cuanto más arriba, más aguda suena."),
                           visual: .staff(.treble, [], labels: false)),
-                IntroPage(title: "La clave de sol",
-                          text: "Este símbolo es la clave de sol. Se usa para la mano derecha. Ya la irás conociendo; por ahora, fíjate en las notas de abajo.",
+                IntroPage(title: L("La clave de sol"),
+                          text: L("Este símbolo es la clave de sol. Se usa para la mano derecha. Ya la irás conociendo; por ahora, fíjate en las notas de abajo."),
                           visual: .staff(.treble, [], labels: false)),
-                IntroPage(title: "Do, re, mi escritos",
-                          text: "El do va en una rayita por debajo del pentagrama. El re, justo debajo de la primera línea. El mi, en la primera línea. Toca el pentagrama para oírlas.",
+                IntroPage(title: L("Do, re, mi escritos"),
+                          text: L("El do va en una rayita por debajo del pentagrama. El re, justo debajo de la primera línea. El mi, en la primera línea. Toca el pentagrama para oírlas."),
                           visual: .staff(.treble, notes([0, 1, 2]), labels: true)),
             ],
             exercise: .readNote(.treble, [0, 1, 2]), questions: 8),
         FoundationLesson(
-            id: "p-melodias-dremi", title: "Tus primeras melodías", subtitle: "Partituras con do, re y mi",
+            id: "p-melodias-dremi", title: L("Tus primeras melodías"), subtitle: L("Partituras con do, re y mi"),
             symbol: "music.quarternote.3",
             pages: [
-                IntroPage(title: "Leer y tocar",
-                          text: "Ahora vas a leer partituras de verdad, solo con do, re y mi. La nota marcada en violeta es la que toca: búscala en el teclado y la app pasa a la siguiente. Si quieres, pulsa Escuchar antes.",
+                IntroPage(title: L("Leer y tocar"),
+                          text: L("Ahora vas a leer partituras de verdad, solo con do, re y mi. La nota marcada en violeta es la que toca: búscala en el teclado y la app pasa a la siguiente. Si quieres, pulsa Escuchar antes."),
                           visual: .staff(.treble, notes([2, 1, 0, 1, 2, 2, 2]), labels: false)),
             ],
             exercise: .melody(.treble, [0, 1, 2], [
-                Tune(title: "Sube y baja", steps: [0, 1, 2, 1, 0]),
-                Tune(title: "Mary tenía un corderito", steps: [2, 1, 0, 1, 2, 2, 2]),
-                Tune(title: "Escalera", steps: [0, 0, 1, 1, 2, 2]),
-                Tune(title: "De vuelta a casa", steps: [2, 2, 1, 1, 0]),
+                Tune(title: L("Sube y baja"), steps: [0, 1, 2, 1, 0]),
+                Tune(title: L("Mary tenía un corderito"), steps: [2, 1, 0, 1, 2, 2, 2]),
+                Tune(title: L("Escalera"), steps: [0, 0, 1, 1, 2, 2]),
+                Tune(title: L("De vuelta a casa"), steps: [2, 2, 1, 1, 0]),
             ]),
             questions: 6),
 
         // MARK: Fa y sol
         FoundationLesson(
-            id: "p-fa-sol", title: "Fa y sol", subtitle: "Cinco notas: do, re, mi, fa, sol",
+            id: "p-fa-sol", title: L("Fa y sol"), subtitle: L("Cinco notas: do, re, mi, fa, sol"),
             symbol: "hand.raised.fingers.spread",
             pages: [
-                IntroPage(title: "En el teclado",
-                          text: "Después del mi viene el fa, la primera blanca del grupo de 3 negras, y luego el sol. Con do, re, mi, fa y sol tienes una nota para cada dedo de la mano derecha.",
+                IntroPage(title: L("En el teclado"),
+                          text: L("Después del mi viene el fa, la primera blanca del grupo de 3 negras, y luego el sol. Con do, re, mi, fa y sol tienes una nota para cada dedo de la mano derecha."),
                           visual: .keyboard(low: 60, highlight: [60, 62, 64, 65, 67], labels: true)),
-                IntroPage(title: "En la partitura",
-                          text: "El fa va en el primer espacio y el sol en la segunda línea, justo donde se enrosca la clave de sol. Por eso se llama así.",
+                IntroPage(title: L("En la partitura"),
+                          text: L("El fa va en el primer espacio y el sol en la segunda línea, justo donde se enrosca la clave de sol. Por eso se llama así."),
                           visual: .staff(.treble, notes([0, 1, 2, 3, 4]), labels: true)),
             ],
             exercise: .noteToKey(.treble, [0, 1, 2, 3, 4]), questions: 10),
         FoundationLesson(
-            id: "p-melodias-5", title: "Melodías con cinco notas", subtitle: "Incluye la Oda a la alegría",
+            id: "p-melodias-5", title: L("Melodías con cinco notas"), subtitle: L("Incluye la Oda a la alegría"),
             symbol: "music.quarternote.3",
             pages: [
-                IntroPage(title: "Un dedo para cada nota",
-                          text: "Pon el pulgar en el do y deja cada dedo encima de su tecla: do, re, mi, fa, sol. Así no tienes que mover la mano. La primera melodía es el comienzo de la Oda a la alegría de Beethoven.",
+                IntroPage(title: L("Un dedo para cada nota"),
+                          text: L("Pon el pulgar en el do y deja cada dedo encima de su tecla: do, re, mi, fa, sol. Así no tienes que mover la mano. La primera melodía es el comienzo de la Oda a la alegría de Beethoven."),
                           visual: .staff(.treble, notes([2, 2, 3, 4, 4, 3, 2, 1]), labels: true)),
             ],
             exercise: .melody(.treble, [0, 1, 2, 3, 4], [
-                Tune(title: "Oda a la alegría (1)", steps: [2, 2, 3, 4, 4, 3, 2, 1]),
-                Tune(title: "Oda a la alegría (2)", steps: [0, 0, 1, 2, 2, 1, 1]),
-                Tune(title: "Bajando", steps: [4, 3, 2, 1, 0]),
-                Tune(title: "Saltitos", steps: [0, 2, 4, 2, 0]),
+                Tune(title: L("Oda a la alegría (1)"), steps: [2, 2, 3, 4, 4, 3, 2, 1]),
+                Tune(title: L("Oda a la alegría (2)"), steps: [0, 0, 1, 2, 2, 1, 1]),
+                Tune(title: L("Bajando"), steps: [4, 3, 2, 1, 0]),
+                Tune(title: L("Saltitos"), steps: [0, 2, 4, 2, 0]),
             ]),
             questions: 6),
 
         // MARK: La, si, do
         FoundationLesson(
-            id: "p-la-si-do", title: "La, si y el do agudo", subtitle: "Una octava entera",
+            id: "p-la-si-do", title: L("La, si y el do agudo"), subtitle: L("Una octava entera"),
             symbol: "music.note.list",
             pages: [
-                IntroPage(title: "Completa la escala",
-                          text: "Después del sol vienen el la, el si y otra vez do, más agudo. De do a do hay ocho notas: eso es una octava.",
+                IntroPage(title: L("Completa la escala"),
+                          text: L("Después del sol vienen el la, el si y otra vez do, más agudo. De do a do hay ocho notas: eso es una octava."),
                           visual: .keyboard(low: 60, highlight: [69, 71, 72], labels: true)),
-                IntroPage(title: "En la partitura",
-                          text: "El la va en el segundo espacio, el si en la tercera línea (la del medio) y el do agudo en el tercer espacio.",
+                IntroPage(title: L("En la partitura"),
+                          text: L("El la va en el segundo espacio, el si en la tercera línea (la del medio) y el do agudo en el tercer espacio."),
                           visual: .staff(.treble, notes([0, 1, 2, 3, 4, 5, 6, 7]), labels: true)),
             ],
             exercise: .readNote(.treble, [0, 1, 2, 3, 4, 5, 6, 7]), questions: 10),
         FoundationLesson(
-            id: "p-melodias-8", title: "Melodías con toda la octava", subtitle: "Incluye Frère Jacques",
+            id: "p-melodias-8", title: L("Melodías con toda la octava"), subtitle: L("Incluye Frère Jacques"),
             symbol: "music.quarternote.3",
             pages: [
-                IntroPage(title: "Más notas, más música",
-                          text: "Ya puedes leer de do a do. La primera melodía es Frère Jacques, una canción popular francesa. Ve despacio: primero di el nombre de la nota y luego tócala.",
+                IntroPage(title: L("Más notas, más música"),
+                          text: L("Ya puedes leer de do a do. La primera melodía es Frère Jacques, una canción popular francesa. Ve despacio: primero di el nombre de la nota y luego tócala."),
                           visual: .staff(.treble, notes([0, 1, 2, 0, 0, 1, 2, 0]), labels: true)),
             ],
             exercise: .melody(.treble, [0, 1, 2, 3, 4, 5, 6, 7], [
-                Tune(title: "Frère Jacques (1)", steps: [0, 1, 2, 0, 0, 1, 2, 0]),
-                Tune(title: "Frère Jacques (2)", steps: [2, 3, 4, 2, 3, 4]),
-                Tune(title: "Paseo", steps: [4, 5, 4, 3, 2, 0]),
-                Tune(title: "La escala hacia abajo", steps: [7, 6, 5, 4, 3, 2, 1, 0]),
+                Tune(title: L("Frère Jacques (1)"), steps: [0, 1, 2, 0, 0, 1, 2, 0]),
+                Tune(title: L("Frère Jacques (2)"), steps: [2, 3, 4, 2, 3, 4]),
+                Tune(title: L("Paseo"), steps: [4, 5, 4, 3, 2, 0]),
+                Tune(title: L("La escala hacia abajo"), steps: [7, 6, 5, 4, 3, 2, 1, 0]),
             ]),
             questions: 6),
 
         // MARK: Ritmo
         FoundationLesson(
-            id: "p-figuras-1", title: "Negra, blanca y redonda", subtitle: "Cuánto dura cada nota",
+            id: "p-figuras-1", title: L("Negra, blanca y redonda"), subtitle: L("Cuánto dura cada nota"),
             symbol: "metronome",
             pages: [
-                IntroPage(title: "El pulso",
-                          text: "La música tiene un pulso constante, como el tictac de un reloj. Cada golpe es un tiempo. El metrónomo te marca ese pulso.",
+                IntroPage(title: L("El pulso"),
+                          text: L("La música tiene un pulso constante, como el tictac de un reloj. Cada golpe es un tiempo. El metrónomo te marca ese pulso."),
                           visual: .none),
-                IntroPage(title: "Tres figuras",
-                          text: "La forma de la nota dice cuánto dura. La negra dura 1 tiempo; la blanca (hueca, con plica) dura 2; la redonda (hueca, sin plica) dura 4.",
+                IntroPage(title: L("Tres figuras"),
+                          text: L("La forma de la nota dice cuánto dura. La negra dura 1 tiempo; la blanca (hueca, con plica) dura 2; la redonda (hueca, sin plica) dura 4."),
                           visual: .figures),
             ],
             exercise: .figureBeats([.quarter, .half, .whole], rests: false), questions: 6),
         FoundationLesson(
-            id: "p-ritmo-1", title: "Tus primeros ritmos", subtitle: "Con negras, blancas y redondas",
+            id: "p-ritmo-1", title: L("Tus primeros ritmos"), subtitle: L("Con negras, blancas y redondas"),
             symbol: "hand.tap",
             pages: [
-                IntroPage(title: "Escuchar y repetir",
-                          text: "Escucharás un ritmo con el metrónomo. Después, tras cuatro clics de entrada, lo repites tocando el botón grande. Cuenta en voz alta: 1, 2, 3, 4.",
+                IntroPage(title: L("Escuchar y repetir"),
+                          text: L("Escucharás un ritmo con el metrónomo. Después, tras cuatro clics de entrada, lo repites tocando el botón grande. Cuenta en voz alta: 1, 2, 3, 4."),
                           visual: .figures),
             ],
             exercise: .tapRhythm([[1, 1, 1, 1], [2, 2], [2, 1, 1], [1, 1, 2], [4], [1, 2, 1]]), questions: 5),
         FoundationLesson(
-            id: "p-corcheas", title: "Corcheas y silencios", subtitle: "Medio tiempo y pausas",
+            id: "p-corcheas", title: L("Corcheas y silencios"), subtitle: L("Medio tiempo y pausas"),
             symbol: "music.note",
             pages: [
-                IntroPage(title: "La corchea",
-                          text: "La corchea es una negra con una banderita: dura medio tiempo. Dos corcheas caben en una negra: «ti-ti».",
+                IntroPage(title: L("La corchea"),
+                          text: L("La corchea es una negra con una banderita: dura medio tiempo. Dos corcheas caben en una negra: «ti-ti»."),
                           visual: .figures),
-                IntroPage(title: "Los silencios",
-                          text: "Los silencios son momentos en los que no tocas, pero el pulso sigue. Cada figura tiene su silencio, que dura lo mismo.",
+                IntroPage(title: L("Los silencios"),
+                          text: L("Los silencios son momentos en los que no tocas, pero el pulso sigue. Cada figura tiene su silencio, que dura lo mismo."),
                           visual: .rests),
             ],
             exercise: .figureBeats(NoteFigure.allCases, rests: true), questions: 8),
         FoundationLesson(
-            id: "p-ritmo-2", title: "Ritmos con corcheas", subtitle: "Ti-ti, ta",
+            id: "p-ritmo-2", title: L("Ritmos con corcheas"), subtitle: L("Ti-ti, ta"),
             symbol: "hand.tap",
             pages: [
-                IntroPage(title: "Más rápido",
-                          text: "Ahora aparecen corcheas: dos golpes en un mismo tiempo. Di «ti-ti» en las corcheas y «ta» en las negras mientras tocas.",
+                IntroPage(title: L("Más rápido"),
+                          text: L("Ahora aparecen corcheas: dos golpes en un mismo tiempo. Di «ti-ti» en las corcheas y «ta» en las negras mientras tocas."),
                           visual: .figures),
             ],
             exercise: .tapRhythm([[1, 0.5, 0.5, 1, 1], [0.5, 0.5, 1, 2], [1, 1, 0.5, 0.5, 1], [0.5, 0.5, 0.5, 0.5, 2]]),
             questions: 5),
         FoundationLesson(
-            id: "p-compas", title: "El compás", subtitle: "Contar 1, 2, 3, 4",
+            id: "p-compas", title: L("El compás"), subtitle: L("Contar 1, 2, 3, 4"),
             symbol: "number",
             pages: [
-                IntroPage(title: "Tiempos agrupados",
-                          text: "Los tiempos se agrupan en compases, separados por una barra. El número de arriba del principio dice cuántos tiempos tiene cada compás.",
+                IntroPage(title: L("Tiempos agrupados"),
+                          text: L("Los tiempos se agrupan en compases, separados por una barra. El número de arriba del principio dice cuántos tiempos tiene cada compás."),
                           visual: .timeSignatures),
                 IntroPage(title: "4/4 y 3/4",
-                          text: "En 4/4 cuentas 1-2-3-4. En 3/4 cuentas 1-2-3, como en los valses y los minuetos. El 1 siempre suena un poco más fuerte.",
+                          text: L("En 4/4 cuentas 1-2-3-4. En 3/4 cuentas 1-2-3, como en los valses y los minuetos. El 1 siempre suena un poco más fuerte."),
                           visual: .timeSignatures),
             ],
             exercise: .barBeats, questions: 8),
 
         // MARK: Clave de fa
         FoundationLesson(
-            id: "p-fa-dosila", title: "Clave de fa: do, si y la", subtitle: "Las notas de la mano izquierda",
+            id: "p-fa-dosila", title: L("Clave de fa: do, si y la"), subtitle: L("Las notas de la mano izquierda"),
             symbol: "music.note",
             pages: [
-                IntroPage(title: "La clave de fa",
-                          text: "La mano izquierda toca notas graves y se lee en clave de fa. Sus dos puntos rodean la cuarta línea: esa nota es fa.",
+                IntroPage(title: L("La clave de fa"),
+                          text: L("La mano izquierda toca notas graves y se lee en clave de fa. Sus dos puntos rodean la cuarta línea: esa nota es fa."),
                           visual: .staff(.bass, notes([-4]), labels: true)),
-                IntroPage(title: "Del do central hacia abajo",
-                          text: "Aquí el do central va en una rayita por encima del pentagrama. Debajo están el si (encima de la quinta línea) y el la (en la quinta línea).",
+                IntroPage(title: L("Del do central hacia abajo"),
+                          text: L("Aquí el do central va en una rayita por encima del pentagrama. Debajo están el si (encima de la quinta línea) y el la (en la quinta línea)."),
                           visual: .staff(.bass, notes([0, -1, -2]), labels: true)),
-                IntroPage(title: "En el teclado",
-                          text: "Son las mismas teclas que ya conoces, pero bajando desde el do central hacia la izquierda.",
+                IntroPage(title: L("En el teclado"),
+                          text: L("Son las mismas teclas que ya conoces, pero bajando desde el do central hacia la izquierda."),
                           visual: .keyboard(low: 48, highlight: [60, 59, 57], labels: true)),
             ],
             exercise: .readNote(.bass, [0, -1, -2]), questions: 8),
         FoundationLesson(
-            id: "p-fa-solfa", title: "Clave de fa: sol y fa", subtitle: "Cinco notas para la izquierda",
+            id: "p-fa-solfa", title: L("Clave de fa: sol y fa"), subtitle: L("Cinco notas para la izquierda"),
             symbol: "music.note.list",
             pages: [
-                IntroPage(title: "Dos notas más",
-                          text: "Bajando: do, si, la, sol (cuarto espacio) y fa (cuarta línea, la de los dos puntos). Con la mano izquierda, el pulgar va en el do y el meñique en el fa.",
+                IntroPage(title: L("Dos notas más"),
+                          text: L("Bajando: do, si, la, sol (cuarto espacio) y fa (cuarta línea, la de los dos puntos). Con la mano izquierda, el pulgar va en el do y el meñique en el fa."),
                           visual: .staff(.bass, notes([0, -1, -2, -3, -4]), labels: true)),
             ],
             exercise: .noteToKey(.bass, [0, -1, -2, -3, -4]), questions: 10),
         FoundationLesson(
-            id: "p-melodias-fa", title: "Melodías para la izquierda", subtitle: "Leer en clave de fa",
+            id: "p-melodias-fa", title: L("Melodías para la izquierda"), subtitle: L("Leer en clave de fa"),
             symbol: "music.quarternote.3",
             pages: [
-                IntroPage(title: "Ahora la izquierda",
-                          text: "Las mismas melodías de antes, pero en clave de fa y más graves. Usa la mano izquierda.",
+                IntroPage(title: L("Ahora la izquierda"),
+                          text: L("Las mismas melodías de antes, pero en clave de fa y más graves. Usa la mano izquierda."),
                           visual: .staff(.bass, notes([0, -1, -2, -1, 0]), labels: false)),
             ],
             exercise: .melody(.bass, [0, -1, -2, -3, -4], [
-                Tune(title: "Baja y sube", steps: [0, -1, -2, -1, 0]),
-                Tune(title: "Subiendo desde el fa", steps: [-4, -3, -2, -1, 0]),
-                Tune(title: "Paso lento", steps: [-2, -2, -3, -4]),
+                Tune(title: L("Baja y sube"), steps: [0, -1, -2, -1, 0]),
+                Tune(title: L("Subiendo desde el fa"), steps: [-4, -3, -2, -1, 0]),
+                Tune(title: L("Paso lento"), steps: [-2, -2, -3, -4]),
             ]),
             questions: 5),
         FoundationLesson(
-            id: "p-fa-octava", title: "Clave de fa: la octava", subtitle: "De do a do en la izquierda",
+            id: "p-fa-octava", title: L("Clave de fa: la octava"), subtitle: L("De do a do en la izquierda"),
             symbol: "music.note.list",
             pages: [
-                IntroPage(title: "Hasta el do grave",
-                          text: "Siguiendo hacia abajo desde el fa: mi (tercer espacio), re (tercera línea) y do (segundo espacio). Toca el pentagrama para oírlas.",
+                IntroPage(title: L("Hasta el do grave"),
+                          text: L("Siguiendo hacia abajo desde el fa: mi (tercer espacio), re (tercera línea) y do (segundo espacio). Toca el pentagrama para oírlas."),
                           visual: .staff(.bass, notes([0, -1, -2, -3, -4, -5, -6, -7]), labels: true)),
             ],
             exercise: .readNote(.bass, [0, -1, -2, -3, -4, -5, -6, -7]), questions: 10),
         FoundationLesson(
-            id: "p-agudas", title: "Notas agudas", subtitle: "Por encima del do agudo",
+            id: "p-agudas", title: L("Notas agudas"), subtitle: L("Por encima del do agudo"),
             symbol: "arrow.up",
             pages: [
-                IntroPage(title: "Seguimos subiendo",
-                          text: "Por encima del do agudo (tercer espacio) vienen re (cuarta línea), mi (cuarto espacio), fa (quinta línea) y sol (encima del pentagrama).",
+                IntroPage(title: L("Seguimos subiendo"),
+                          text: L("Por encima del do agudo (tercer espacio) vienen re (cuarta línea), mi (cuarto espacio), fa (quinta línea) y sol (encima del pentagrama)."),
                           visual: .staff(.treble, notes([7, 8, 9, 10, 11]), labels: true)),
             ],
             exercise: .readNote(.treble, [5, 6, 7, 8, 9, 10, 11]), questions: 10),

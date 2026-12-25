@@ -14,64 +14,64 @@ struct MoreView: View {
                     NavigationLink {
                         HistoryView()
                     } label: {
-                        Label("Historial de sesiones", systemImage: "clock.arrow.circlepath")
+                        Label(L("Historial de sesiones"), systemImage: "clock.arrow.circlepath")
                     }
                     NavigationLink {
                         RecordingsView()
                     } label: {
-                        Label("Grabaciones", systemImage: "waveform")
+                        Label(L("Grabaciones"), systemImage: "waveform")
                     }
                     NavigationLink {
                         RoutinesView()
                     } label: {
-                        Label("Rutinas", systemImage: "list.bullet.rectangle")
+                        Label(L("Rutinas"), systemImage: "list.bullet.rectangle")
                     }
                 }
 
                 Section {
                     Stepper(value: goalBinding, in: 5...480, step: 5) {
-                        LabeledContent("Objetivo diario", value: "\(store.settings.dailyGoalMinutes) min")
+                        LabeledContent(L("Objetivo diario"), value: L("{0} min", store.settings.dailyGoalMinutes))
                     }
-                    Toggle("Recordatorio", isOn: reminderBinding)
+                    Toggle(L("Recordatorio"), isOn: reminderBinding)
                     if store.settings.reminderEnabled {
-                        DatePicker("Hora", selection: reminderTimeBinding, displayedComponents: .hourAndMinute)
+                        DatePicker(L("Hora"), selection: reminderTimeBinding, displayedComponents: .hourAndMinute)
                     }
-                    Picker("Avisar para descansar", selection: store.settingBinding(\.breakReminderMinutes)) {
-                        Text("No").tag(0)
-                        Text("Cada 30 min").tag(30)
-                        Text("Cada 45 min").tag(45)
-                        Text("Cada 60 min").tag(60)
+                    Picker(L("Avisar para descansar"), selection: store.settingBinding(\.breakReminderMinutes)) {
+                        Text(L("No")).tag(0)
+                        Text(L("Cada 30 min")).tag(30)
+                        Text(L("Cada 45 min")).tag(45)
+                        Text(L("Cada 60 min")).tag(60)
                     }
                 } header: {
-                    Text("Objetivo")
+                    Text(L("Objetivo"))
                 } footer: {
-                    Text("El recordatorio solo te avisa si ese día aún no has practicado. El aviso de descanso salta durante la sesión tras ese tiempo seguido sin pausa.")
+                    Text(L("El recordatorio solo te avisa si ese día aún no has practicado. El aviso de descanso salta durante la sesión tras ese tiempo seguido sin pausa."))
                 }
 
-                Section("Personalizar") {
-                    LabeledContent("Tu nombre") {
-                        TextField("Opcional", text: store.settingBinding(\.userName))
+                Section(L("Personalizar")) {
+                    LabeledContent(L("Tu nombre")) {
+                        TextField(L("Opcional"), text: store.settingBinding(\.userName))
                             .multilineTextAlignment(.trailing)
                     }
-                    Picker("Empezar el camino por", selection: Binding(get: { store.startPart }, set: { store.jump(toPart: $0) })) {
+                    Picker(L("Empezar el camino por"), selection: Binding(get: { store.startPart }, set: { store.jump(toPart: $0) })) {
                         ForEach(Journey.parts) { Text("\($0.number). \($0.title)").tag($0.number) }
                     }
-                    LabeledContent("Instrumento") {
-                        TextField("Instrumento", text: store.settingBinding(\.instrument))
+                    LabeledContent(L("Instrumento")) {
+                        TextField(L("Instrumento"), text: store.settingBinding(\.instrument))
                             .multilineTextAlignment(.trailing)
                     }
                     NavigationLink {
                         FocusTagsEditor()
                     } label: {
-                        LabeledContent("Qué trabajas", value: "\(store.settings.focusTags.count) etiquetas")
+                        LabeledContent(L("Qué trabajas"), value: L("{0} etiquetas", store.settings.focusTags.count))
                     }
                 }
 
-                Section("Tus datos") {
+                Section(L("Tus datos")) {
                     NavigationLink {
                         BackupView()
                     } label: {
-                        Label("Copias de seguridad", systemImage: "externaldrive.badge.checkmark")
+                        Label(L("Copias de seguridad"), systemImage: "externaldrive.badge.checkmark")
                     }
                 }
 
@@ -80,33 +80,33 @@ struct MoreView: View {
                         showPaywall = true
                     } label: {
                         HStack {
-                            Label("Práctica Pro", systemImage: "crown.fill")
+                            Label(L("Práctica Pro"), systemImage: "crown.fill")
                             Spacer()
-                            Text(pro.isPro ? "Activado" : "Ver")
+                            Text(pro.isPro ? L("Activado") : L("Ver"))
                                 .foregroundStyle(.secondary)
                         }
                     }
                 }
 
                 Section {
-                    LabeledContent("Versión", value: appVersion)
-                    NavigationLink("Créditos de las partituras") { LibraryCreditsView() }
+                    LabeledContent(L("Versión"), value: appVersion)
+                    NavigationLink(L("Créditos de las partituras")) { LibraryCreditsView() }
                 } footer: {
-                    Text("Todo funciona sin conexión. Tus datos solo están en tu iPhone.")
+                    Text(L("Todo funciona sin conexión. Tus datos solo están en tu iPhone."))
                 }
             }
             .themedBackground()
-            .navigationTitle("Ajustes")
+            .navigationTitle(L("Ajustes"))
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Listo") { dismiss() }
+                    Button(L("Listo")) { dismiss() }
                 }
             }
             .sheet(isPresented: $showPaywall) { PaywallView() }
-            .alert("Notificaciones desactivadas", isPresented: $notificationsDenied) {
+            .alert(L("Notificaciones desactivadas"), isPresented: $notificationsDenied) {
                 Button("OK", role: .cancel) {}
             } message: {
-                Text("Actívalas en Ajustes › Notificaciones › Práctica para recibir el recordatorio.")
+                Text(L("Actívalas en Ajustes › Notificaciones › Práctica para recibir el recordatorio."))
             }
         }
     }
@@ -169,23 +169,23 @@ struct FocusTagsEditor: View {
                     .onDelete { offsets in store.updateSettings { $0.focusTags.remove(atOffsets: offsets) } }
                     .onMove { from, to in store.updateSettings { $0.focusTags.move(fromOffsets: from, toOffset: to) } }
             } footer: {
-                Text("Son las etiquetas que marcas al terminar una sesión.")
+                Text(L("Son las etiquetas que marcas al terminar una sesión."))
             }
             Section {
                 HStack {
-                    TextField("Nueva etiqueta", text: $newTag)
+                    TextField(L("Nueva etiqueta"), text: $newTag)
                         .onSubmit(add)
-                    Button("Añadir", action: add)
+                    Button(L("Añadir"), action: add)
                         .disabled(newTag.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
             }
             Section {
-                Button("Volver a las de por defecto") {
+                Button(L("Volver a las de por defecto")) {
                     store.updateSettings { $0.focusTags = AppSettings.defaultFocusTags }
                 }
             }
         }
-        .navigationTitle("Qué trabajas")
+        .navigationTitle(L("Qué trabajas"))
         .toolbar { EditButton() }
     }
 

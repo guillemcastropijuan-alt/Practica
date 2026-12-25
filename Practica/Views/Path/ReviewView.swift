@@ -24,7 +24,7 @@ struct ReviewView: View {
                 } else {
                     VStack(spacing: 12) {
                         ProgressView().tint(.white)
-                        Text("Preparando el trozo…").strong(.headline).foregroundStyle(Theme.onEbony)
+                        Text(L("Preparando el trozo…")).strong(.headline).foregroundStyle(Theme.onEbony)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
@@ -51,16 +51,16 @@ struct ReviewView: View {
     private var start: some View {
         VStack(spacing: 0) {
             HStack {
-                RoundIconButton(symbol: "xmark", label: "Salir", onDark: true) { dismiss() }
+                RoundIconButton(symbol: "xmark", label: L("Salir"), onDark: true) { dismiss() }
                 Spacer()
             }
             .padding(.horizontal, 12)
             .padding(.top, 6)
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    Text(items.isEmpty ? "Hoy no hay nada que repasar" : "El repaso de hoy").heavy(.largeTitle).accessibilityAddTraits(.isHeader)
-                    Text(items.isEmpty ? "Cuando falles en un trozo de una canción, lo guardo y te lo pongo aquí al día siguiente."
-                         : "Son \(minutes). Te pongo lo que se te resiste, y cada vez que te salga tardo más en volver a sacarlo.")
+                    Text(items.isEmpty ? L("Hoy no hay nada que repasar") : L("El repaso de hoy")).heavy(.largeTitle).accessibilityAddTraits(.isHeader)
+                    Text(items.isEmpty ? L("Cuando falles en un trozo de una canción, lo guardo y te lo pongo aquí al día siguiente.")
+                         : L("Son {0}. Te pongo lo que se te resiste, y cada vez que te salga tardo más en volver a sacarlo.", minutes))
                         .strong(.title3)
                         .foregroundStyle(Theme.onEbony)
                         .fixedSize(horizontal: false, vertical: true)
@@ -73,7 +73,7 @@ struct ReviewView: View {
                                 .background(item.chunk == nil ? KeyTone.green.face : KeyTone.purple.face, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(songs[item.song]?.title ?? "").heavy(.headline).foregroundStyle(Theme.ink)
-                                Text(item.chunk.map { "Trozo \($0 + 1): se te resistió" } ?? "Para que no se te olvide")
+                                Text(item.chunk.map { L("Trozo {0}: se te resistió", $0 + 1) } ?? L("Para que no se te olvide"))
                                     .strong(.subheadline).foregroundStyle(Theme.grey)
                             }
                             Spacer(minLength: 0)
@@ -85,7 +85,7 @@ struct ReviewView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(24)
             }
-            Button(items.isEmpty ? "Vale" : "Empezar") {
+            Button(items.isEmpty ? L("Vale") : L("Empezar")) {
                 if items.isEmpty { dismiss() } else { go(0) }
             }
             .buttonStyle(KeyButtonStyle(tone: .red))
@@ -96,7 +96,7 @@ struct ReviewView: View {
 
     private var minutes: String {
         let n = max(2, Int((Double(items.count) * 1.3).rounded()))
-        return "unos \(n) minutos"
+        return L("unos {0} minutos", n)
     }
 
     private var end: some View {
@@ -104,14 +104,14 @@ struct ReviewView: View {
         return VStack(spacing: 20) {
             Spacer()
             BigStars(stars: hits == good.count ? 3 : hits > 0 ? 2 : 1)
-            Text("¡Repaso hecho!").heavy(.largeTitle)
-            Text(hits == good.count ? "Todo bien. Tardaré unos días en volver a sacártelo."
-                 : "\(hits) de \(good.count) \(hits == 1 ? "ha salido" : "han salido"). Lo demás, mañana otra vez.")
+            Text(L("¡Repaso hecho!")).heavy(.largeTitle)
+            Text(hits == good.count ? L("Todo bien. Tardaré unos días en volver a sacártelo.")
+                 : L("{0} de {1} {2}. Lo demás, mañana otra vez.", hits, good.count, hits == 1 ? L("ha salido") : L("han salido")))
                 .strong(.title3)
                 .foregroundStyle(Theme.onEbony)
                 .multilineTextAlignment(.center)
             Spacer()
-            Button("Listo") { dismiss() }.buttonStyle(KeyButtonStyle(tone: .red))
+            Button(L("Listo")) { dismiss() }.buttonStyle(KeyButtonStyle(tone: .red))
         }
         .frame(maxWidth: .infinity)
         .padding(24)
@@ -123,7 +123,7 @@ struct ReviewView: View {
         ready = nil
         index = next
         guard next < items.count, let song = songs[items[next].song] else {
-            store.logPractice("Repaso", since: began)
+            store.logPractice(L("Repaso"), since: began)
             store.markReviewDone()
             return
         }
@@ -150,7 +150,7 @@ struct ReviewView: View {
     }
 
     private func close() {
-        store.logPractice("Repaso", since: began)
+        store.logPractice(L("Repaso"), since: began)
         dismiss()
     }
 }

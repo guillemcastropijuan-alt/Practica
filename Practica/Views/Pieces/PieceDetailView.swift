@@ -26,7 +26,7 @@ struct PieceDetailView: View {
         if let piece = store.piece(pieceID) {
             content(piece)
         } else {
-            ContentUnavailableView("Pieza borrada", systemImage: "music.note")
+            ContentUnavailableView(L("Pieza borrada"), systemImage: "music.note")
         }
     }
 
@@ -40,7 +40,7 @@ struct PieceDetailView: View {
                     }
                 }
                 .padding(.vertical, 4)
-                Picker("Estado", selection: statusBinding(piece)) {
+                Picker(L("Estado"), selection: statusBinding(piece)) {
                     ForEach(PieceStatus.allCases) { s in Text(s.title).tag(s) }
                 }
                 .pickerStyle(.segmented)
@@ -51,7 +51,7 @@ struct PieceDetailView: View {
                 Button {
                     practice(piece)
                 } label: {
-                    Label("Tocar esta pieza", systemImage: "play.fill")
+                    Label(L("Tocar esta pieza"), systemImage: "play.fill")
                 }
                 .buttonStyle(PillButtonStyle())
                 .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
@@ -60,7 +60,7 @@ struct PieceDetailView: View {
                     Button {
                         scoreToShow = score
                     } label: {
-                        Label("Ver la partitura", systemImage: "doc.richtext")
+                        Label(L("Ver la partitura"), systemImage: "doc.richtext")
                     }
                     .buttonStyle(PillButtonStyle(color: Theme.levelColor(.elementary)))
                     .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
@@ -72,11 +72,11 @@ struct PieceDetailView: View {
                 Button {
                     showSong = true
                 } label: {
-                    Label(OwnScore.exists(piece.id) ? "Mira, aprende y toca" : "Leer las notas y ver las manos", systemImage: "hand.raised.fingers.spread.fill")
+                    Label(OwnScore.exists(piece.id) ? L("Mira, aprende y toca") : L("Leer las notas y ver las manos"), systemImage: "hand.raised.fingers.spread.fill")
                 }
                 .disabled(piece.scores.isEmpty && !OwnScore.exists(piece.id))
                 if OwnScore.exists(piece.id), !piece.scores.isEmpty {
-                    Button("Volver a leer la partitura") {
+                    Button(L("Volver a leer la partitura")) {
                         OwnScore.delete(piece.id)
                         showSong = true
                     }
@@ -89,8 +89,8 @@ struct PieceDetailView: View {
             recordingsSection(piece)
             sessionsSection(piece)
 
-            Section("Notas") {
-                TextField("Digitación, dudas, objetivos…", text: notesBinding(piece), axis: .vertical)
+            Section(L("Notas")) {
+                TextField(L("Digitación, dudas, objetivos…"), text: notesBinding(piece), axis: .vertical)
                     .lineLimit(3...12)
             }
         }
@@ -103,22 +103,22 @@ struct PieceDetailView: View {
                     Button {
                         showEdit = true
                     } label: {
-                        Label("Editar", systemImage: "pencil")
+                        Label(L("Editar"), systemImage: "pencil")
                     }
                     Button {
                         var p = piece
                         p.archived.toggle()
                         store.updatePiece(p)
                     } label: {
-                        Label(piece.archived ? "Recuperar del archivo" : "Archivar", systemImage: "archivebox")
+                        Label(piece.archived ? L("Recuperar del archivo") : L("Archivar"), systemImage: "archivebox")
                     }
                     Button(role: .destructive) {
                         confirmDelete = true
                     } label: {
-                        Label("Borrar pieza", systemImage: "trash")
+                        Label(L("Borrar pieza"), systemImage: "trash")
                     }
                 } label: {
-                    Label("Más", systemImage: "ellipsis.circle")
+                    Label(L("Más"), systemImage: "ellipsis.circle")
                 }
             }
         }
@@ -130,9 +130,9 @@ struct PieceDetailView: View {
             NavigationStack {
                 MetronomeControls()
                     .themedBackground()
-                    .navigationTitle("Metrónomo")
+                    .navigationTitle(L("Metrónomo"))
                     .navigationBarTitleDisplayMode(.inline)
-                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cerrar") { showMetronome = false } } }
+                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Cerrar")) { showMetronome = false } } }
             }
             .fontDesign(.rounded)
         }
@@ -147,15 +147,15 @@ struct PieceDetailView: View {
             guard let item else { return }
             Task { await importPhoto(item, to: piece.id) }
         }
-        .confirmationDialog("¿Borrar \(piece.title)?", isPresented: $confirmDelete, titleVisibility: .visible) {
-            Button("Borrar pieza", role: .destructive) {
+        .confirmationDialog(L("¿Borrar {0}?", piece.title), isPresented: $confirmDelete, titleVisibility: .visible) {
+            Button(L("Borrar pieza"), role: .destructive) {
                 dismiss()
                 store.deletePiece(piece.id)
             }
         } message: {
-            Text("Se borran la pieza y sus partituras. Tus sesiones y grabaciones se conservan.")
+            Text(L("Se borran la pieza y sus partituras. Tus sesiones y grabaciones se conservan."))
         }
-        .alert("No se ha podido añadir", isPresented: errorBinding) {
+        .alert(L("No se ha podido añadir"), isPresented: errorBinding) {
             Button("OK", role: .cancel) {}
         } message: {
             Text(errorText ?? "")
@@ -169,12 +169,12 @@ struct PieceDetailView: View {
         let weekSessions = Stats.sessions(store.data.sessions, in: Stats.interval(of: .week, containing: Date()))
         let week = store.seconds(for: piece.id, in: weekSessions)
         let count = store.sessions(for: piece.id).count
-        return Section("Resumen") {
-            LabeledContent("Tiempo total", value: Fmt.duration(total))
-            LabeledContent("Esta semana", value: Fmt.duration(week))
-            LabeledContent("Sesiones", value: "\(count)")
-            LabeledContent("Última vez", value: store.lastPracticed(piece.id).map { Fmt.dayTitle($0) } ?? "Nunca")
-            LabeledContent("\(piece.status.title) desde", value: Fmt.dayTitle(piece.statusChangedAt))
+        return Section(L("Resumen")) {
+            LabeledContent(L("Tiempo total"), value: Fmt.duration(total))
+            LabeledContent(L("Esta semana"), value: Fmt.duration(week))
+            LabeledContent(L("Sesiones"), value: "\(count)")
+            LabeledContent(L("Última vez"), value: store.lastPracticed(piece.id).map { Fmt.dayTitle($0) } ?? L("Nunca"))
+            LabeledContent(L("{0} desde", piece.status.title), value: Fmt.dayTitle(piece.statusChangedAt))
         }
     }
 
@@ -182,15 +182,15 @@ struct PieceDetailView: View {
         Section {
             if let bpm = piece.targetBPM {
                 Stepper(value: tempoBinding(piece), in: MetronomeSettings.bpmRange) {
-                    LabeledContent("Tempo objetivo", value: "\(bpm) BPM")
+                    LabeledContent(L("Tempo objetivo"), value: "\(bpm) BPM")
                 }
                 Button {
                     metronome.setBPM(bpm)
                     showMetronome = true
                 } label: {
-                    Label("Abrir el metrónomo a \(bpm)", systemImage: "metronome")
+                    Label(L("Abrir el metrónomo a {0}", bpm), systemImage: "metronome")
                 }
-                Button("Quitar tempo objetivo", role: .destructive) {
+                Button(L("Quitar tempo objetivo"), role: .destructive) {
                     var p = piece
                     p.targetBPM = nil
                     store.updatePiece(p)
@@ -201,11 +201,11 @@ struct PieceDetailView: View {
                     p.targetBPM = metronome.settings.bpm
                     store.updatePiece(p)
                 } label: {
-                    Label("Añadir tempo objetivo", systemImage: "speedometer")
+                    Label(L("Añadir tempo objetivo"), systemImage: "speedometer")
                 }
             }
         } header: {
-            Text("Tempo")
+            Text(L("Tempo"))
         }
     }
 
@@ -222,7 +222,7 @@ struct PieceDetailView: View {
                     Button(role: .destructive) {
                         store.removeScore(att, from: piece.id)
                     } label: {
-                        Label("Quitar", systemImage: "trash")
+                        Label(L("Quitar"), systemImage: "trash")
                     }
                 }
             }
@@ -230,25 +230,25 @@ struct PieceDetailView: View {
                 Button {
                     showImporter = true
                 } label: {
-                    Label("Añadir PDF o imagen desde Archivos", systemImage: "folder")
+                    Label(L("Añadir PDF o imagen desde Archivos"), systemImage: "folder")
                 }
                 PhotosPicker(selection: $photoItem, matching: .images) {
-                    Label("Añadir foto de la partitura", systemImage: "photo.on.rectangle")
+                    Label(L("Añadir foto de la partitura"), systemImage: "photo.on.rectangle")
                 }
             } else {
                 Button {
                     paywall = .scores
                 } label: {
-                    Label("Añadir partituras (Pro)", systemImage: "lock.fill")
+                    Label(L("Añadir partituras (Pro)"), systemImage: "lock.fill")
                 }
             }
         } header: {
-            Text("Partituras")
+            Text(L("Partituras"))
         }
     }
 
     private func recordingsSection(_ piece: Piece) -> some View {
-        Section("Grabaciones") {
+        Section(L("Grabaciones")) {
             ForEach(store.recordings(for: piece.id)) { RecordingRow(recording: $0) }
             Button {
                 if !pro.canUse(.unlimitedRecordings) && store.data.recordings.count >= FreeLimits.recordings {
@@ -257,7 +257,7 @@ struct PieceDetailView: View {
                     showRecorder = true
                 }
             } label: {
-                Label("Grabar ahora", systemImage: "record.circle")
+                Label(L("Grabar ahora"), systemImage: "record.circle")
             }
         }
     }
@@ -266,7 +266,7 @@ struct PieceDetailView: View {
     private func sessionsSection(_ piece: Piece) -> some View {
         let sessions = store.sessions(for: piece.id)
         if !sessions.isEmpty {
-            Section("Sesiones") {
+            Section(L("Sesiones")) {
                 ForEach(sessions.prefix(15)) { s in
                     NavigationLink {
                         SessionDetailView(sessionID: s.id)
@@ -354,7 +354,7 @@ struct PieceDetailView: View {
             guard let data = try await item.loadTransferable(type: Data.self) else { return }
             let jpeg = UIImage(data: data)?.jpegData(compressionQuality: 0.85) ?? data
             let count = (store.piece(pieceID)?.scores.count ?? 0) + 1
-            try store.addScore(to: pieceID, imageData: jpeg, displayName: "Foto \(count)")
+            try store.addScore(to: pieceID, imageData: jpeg, displayName: L("Foto {0}", count))
         } catch {
             errorText = error.localizedDescription
         }
@@ -376,7 +376,7 @@ struct ScoreViewer: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Cerrar") { dismiss() }
+                        Button(L("Cerrar")) { dismiss() }
                     }
                 }
         }

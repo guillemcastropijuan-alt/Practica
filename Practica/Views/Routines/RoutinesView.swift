@@ -23,7 +23,7 @@ struct RoutinesView: View {
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                                     .lineLimit(2)
-                                Text("\(routine.blocks.count) bloques · \(routine.totalMinutes) min")
+                                Text(L("{0} bloques · {1} min", routine.blocks.count, routine.totalMinutes))
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
@@ -45,21 +45,21 @@ struct RoutinesView: View {
                         Button(role: .destructive) {
                             toDelete = routine
                         } label: {
-                            Label("Borrar", systemImage: "trash")
+                            Label(L("Borrar"), systemImage: "trash")
                         }
                     }
                 }
             } footer: {
-                Text("Una rutina divide la práctica en bloques con su tiempo (calentamiento, escalas, repertorio…). Al acabar cada bloque suena un aviso.")
+                Text(L("Una rutina divide la práctica en bloques con su tiempo (calentamiento, escalas, repertorio…). Al acabar cada bloque suena un aviso."))
             }
         }
         .overlay {
             if store.data.routines.isEmpty {
-                ContentUnavailableView("Sin rutinas", systemImage: "list.bullet.rectangle",
-                                       description: Text("Crea una rutina con el botón +."))
+                ContentUnavailableView(L("Sin rutinas"), systemImage: "list.bullet.rectangle",
+                                       description: Text(L("Crea una rutina con el botón +.")))
             }
         }
-        .navigationTitle("Rutinas")
+        .navigationTitle(L("Rutinas"))
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
@@ -69,18 +69,18 @@ struct RoutinesView: View {
                         creating = true
                     }
                 } label: {
-                    Label("Nueva rutina", systemImage: "plus")
+                    Label(L("Nueva rutina"), systemImage: "plus")
                 }
             }
         }
         .sheet(item: $editing) { RoutineEditorView(routine: $0, isNew: false) }
         .sheet(isPresented: $creating) {
-            RoutineEditorView(routine: Routine(name: "", blocks: [RoutineBlock(title: "Calentamiento", minutes: 5)]), isNew: true)
+            RoutineEditorView(routine: Routine(name: "", blocks: [RoutineBlock(title: L("Calentamiento"), minutes: 5)]), isNew: true)
         }
         .sheet(item: $paywall) { PaywallView(highlight: $0) }
-        .confirmationDialog("¿Borrar esta rutina?", isPresented: deleteBinding, titleVisibility: .visible,
+        .confirmationDialog(L("¿Borrar esta rutina?"), isPresented: deleteBinding, titleVisibility: .visible,
                             presenting: toDelete) { r in
-            Button("Borrar \(r.name)", role: .destructive) { store.deleteRoutine(r.id) }
+            Button(L("Borrar {0}", r.name), role: .destructive) { store.deleteRoutine(r.id) }
         }
     }
 
@@ -104,7 +104,7 @@ struct RoutineEditorView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("Nombre de la rutina", text: $routine.name)
+                    TextField(L("Nombre de la rutina"), text: $routine.name)
                 }
                 Section {
                     ForEach($routine.blocks) { $block in
@@ -115,26 +115,26 @@ struct RoutineEditorView: View {
                     Button {
                         routine.blocks.append(RoutineBlock(title: "", minutes: 10))
                     } label: {
-                        Label("Añadir bloque", systemImage: "plus.circle")
+                        Label(L("Añadir bloque"), systemImage: "plus.circle")
                     }
                 } header: {
                     HStack {
-                        Text("Bloques")
+                        Text(L("Bloques"))
                         Spacer()
                         EditButton().font(.caption)
                     }
                 } footer: {
-                    Text("Total: \(routine.totalMinutes) min. Pulsa Editar para cambiar el orden.")
+                    Text(L("Total: {0} min. Pulsa Editar para cambiar el orden.", routine.totalMinutes))
                 }
             }
-            .navigationTitle(isNew ? "Nueva rutina" : "Editar rutina")
+            .navigationTitle(isNew ? L("Nueva rutina") : L("Editar rutina"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancelar") { dismiss() }
+                    Button(L("Cancelar")) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Guardar") { save() }
+                    Button(L("Guardar")) { save() }
                         .bold()
                         .disabled(routine.name.trimmingCharacters(in: .whitespaces).isEmpty || routine.blocks.isEmpty)
                 }
@@ -146,7 +146,7 @@ struct RoutineEditorView: View {
         var r = routine
         r.name = r.name.trimmingCharacters(in: .whitespacesAndNewlines)
         for i in r.blocks.indices where r.blocks[i].title.trimmingCharacters(in: .whitespaces).isEmpty {
-            r.blocks[i].title = store.piece(r.blocks[i].pieceID)?.title ?? "Bloque \(i + 1)"
+            r.blocks[i].title = store.piece(r.blocks[i].pieceID)?.title ?? L("Bloque {0}", i + 1)
         }
         if isNew { store.addRoutine(r) } else { store.updateRoutine(r) }
         dismiss()
@@ -159,13 +159,13 @@ struct RoutineBlockRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            TextField("Nombre del bloque (p. ej. Escalas)", text: $block.title)
+            TextField(L("Nombre del bloque (p. ej. Escalas)"), text: $block.title)
                 .font(.headline)
             Stepper(value: $block.minutes, in: 1...180) {
-                LabeledContent("Duración", value: "\(block.minutes) min")
+                LabeledContent(L("Duración"), value: L("{0} min", block.minutes))
             }
-            Picker("Pieza", selection: $block.pieceID) {
-                Text("Ninguna").tag(UUID?.none)
+            Picker(L("Pieza"), selection: $block.pieceID) {
+                Text(L("Ninguna")).tag(UUID?.none)
                 ForEach(store.visiblePieces) { Text($0.title).tag(Optional($0.id)) }
             }
         }

@@ -4,7 +4,7 @@ extension Calendar {
     /// Calendario de la app: semanas de lunes a domingo
     static let practice: Calendar = {
         var c = Calendar(identifier: .gregorian)
-        c.locale = Locale(identifier: "es_ES")
+        c.locale = Language.locale
         c.firstWeekday = 2
         c.minimumDaysInFirstWeek = 4
         return c
@@ -39,9 +39,9 @@ enum StatsPeriod: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .week: return "Semana"
-        case .month: return "Mes"
-        case .year: return "Año"
+        case .week: return L("Semana")
+        case .month: return L("Mes")
+        case .year: return L("Año")
         }
     }
     var component: Calendar.Component {
@@ -165,7 +165,7 @@ enum Stats {
     /// Valoración media y tiempo por franja del día (solo sesiones valoradas)
     static func byTimeOfDay(_ sessions: [PracticeSession]) -> [DayPart] {
         let parts: [(String, String, ClosedRange<Int>)] = [
-            ("Mañana", "sunrise.fill", 6...11), ("Tarde", "sun.max.fill", 12...19), ("Noche", "moon.stars.fill", 20...29),
+            (L("Mañana"), "sunrise.fill", 6...11), (L("Tarde"), "sun.max.fill", 12...19), (L("Noche"), "moon.stars.fill", 20...29),
         ]
         return parts.compactMap { part -> DayPart? in
             let (name, symbol, hours) = part
@@ -197,7 +197,7 @@ enum Stats {
 // MARK: - Formato de textos
 
 enum Fmt {
-    static let locale = Locale(identifier: "es_ES")
+    static let locale = Language.locale
     private static var formatters: [String: DateFormatter] = [:]
 
     static func date(_ date: Date, _ format: String) -> String {
@@ -216,14 +216,14 @@ enum Fmt {
         let minutes = seconds / 60
         let h = minutes / 60
         let m = minutes % 60
-        if h == 0 { return "\(minutes) min" }
-        return m == 0 ? "\(h) h" : "\(h) h \(m) min"
+        if h == 0 { return L("{0} min", minutes) }
+        return m == 0 ? "\(h) h" : L("{0} h {1} min", h, m)
     }
 
     /// Minutos para gráficas: "45", "1,5 h"
     static func shortMinutes(_ seconds: Int) -> String {
         let minutes = seconds / 60
-        if minutes < 60 { return "\(minutes) min" }
+        if minutes < 60 { return L("{0} min", minutes) }
         let hours = Double(seconds) / 3600
         return String(format: "%.1f h", hours).replacingOccurrences(of: ".", with: ",")
     }
@@ -242,16 +242,16 @@ enum Fmt {
     /// "Hoy", "Ayer", "jueves, 11 de diciembre"
     static func dayTitle(_ d: Date) -> String {
         let cal = Calendar.practice
-        if cal.isDateInToday(d) { return "Hoy" }
-        if cal.isDateInYesterday(d) { return "Ayer" }
+        if cal.isDateInToday(d) { return L("Hoy") }
+        if cal.isDateInYesterday(d) { return L("Ayer") }
         let sameYear = cal.isDate(d, equalTo: Date(), toGranularity: .year)
         return date(d, sameYear ? "EEEEdMMMM" : "EEEEdMMMMyyyy")
     }
 
     static func shortDay(_ d: Date) -> String {
         let cal = Calendar.practice
-        if cal.isDateInToday(d) { return "Hoy" }
-        if cal.isDateInYesterday(d) { return "Ayer" }
+        if cal.isDateInToday(d) { return L("Hoy") }
+        if cal.isDateInYesterday(d) { return L("Ayer") }
         return date(d, "dMMM")
     }
 
@@ -261,16 +261,16 @@ enum Fmt {
 
     static func tempoName(_ bpm: Int) -> String {
         switch bpm {
-        case ..<40: return "Grave"
-        case 40..<60: return "Largo"
-        case 60..<66: return "Larghetto"
-        case 66..<76: return "Adagio"
-        case 76..<108: return "Andante"
-        case 108..<120: return "Moderato"
-        case 120..<156: return "Allegro"
-        case 156..<176: return "Vivace"
-        case 176..<200: return "Presto"
-        default: return "Prestissimo"
+        case ..<40: return L("Grave")
+        case 40..<60: return L("Largo")
+        case 60..<66: return L("Larghetto")
+        case 66..<76: return L("Adagio")
+        case 76..<108: return L("Andante")
+        case 108..<120: return L("Moderato")
+        case 120..<156: return L("Allegro")
+        case 156..<176: return L("Vivace")
+        case 176..<200: return L("Presto")
+        default: return L("Prestissimo")
         }
     }
 }

@@ -22,8 +22,8 @@ enum BackupError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .noDataFile: return "No se ha encontrado datos.json en la carpeta elegida."
-        case .unreadable(let detail): return "No se ha podido leer la copia: \(detail)"
+        case .noDataFile: return L("No se ha encontrado datos.json en la carpeta elegida.")
+        case .unreadable(let detail): return L("No se ha podido leer la copia: {0}", detail)
         }
     }
 }
@@ -33,7 +33,7 @@ enum BackupManager {
 
     private static func stamp(_ date: Date, withTime: Bool) -> String {
         let f = DateFormatter()
-        f.locale = Locale(identifier: "es_ES")
+        f.locale = Language.locale
         f.dateFormat = withTime ? "yyyy-MM-dd HH.mm.ss" : "yyyy-MM-dd"
         return f.string(from: date)
     }
@@ -115,12 +115,12 @@ enum BackupManager {
             "\"" + s.replacingOccurrences(of: "\"", with: "\"\"").replacingOccurrences(of: "\n", with: " ") + "\""
         }
         let day = DateFormatter()
-        day.locale = Locale(identifier: "es_ES")
+        day.locale = Language.locale
         day.dateFormat = "yyyy-MM-dd"
         let hour = DateFormatter()
-        hour.locale = Locale(identifier: "es_ES")
+        hour.locale = Language.locale
         hour.dateFormat = "HH:mm"
-        var lines = ["Fecha;Inicio;Minutos;Pieza o bloque;Minutos en la pieza;Qué has trabajado;Valoración;Rutina;Notas"]
+        var lines = [L("Fecha;Inicio;Minutos;Pieza o bloque;Minutos en la pieza;Qué has trabajado;Valoración;Rutina;Notas")]
         for s in data.sessions.sorted(by: { $0.start < $1.start }) {
             let segments = s.segments.isEmpty ? [Segment()] : s.segments
             for seg in segments {

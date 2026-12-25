@@ -48,8 +48,8 @@ enum ReminderScheduler {
             if offset == 0 && practicedToday { continue }
 
             let content = UNMutableNotificationContent()
-            content.title = "Hora de practicar"
-            content.body = "Aún no has practicado hoy. Tu objetivo: \(goalMinutes) min."
+            content.title = L("Hora de practicar")
+            content.body = L("Aún no has practicado hoy. Tu objetivo: {0} min.", goalMinutes)
             content.sound = .default
             let comps = cal.dateComponents([.year, .month, .day, .hour, .minute], from: fire)
             let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
@@ -62,8 +62,8 @@ enum ReminderScheduler {
         cancelBlockEnd()
         guard seconds > 1, await isAuthorized() else { return }
         let content = UNMutableNotificationContent()
-        content.title = "Fin de \(title)"
-        content.body = nextTitle.map { "Siguiente: \($0)" } ?? "Has terminado la rutina."
+        content.title = L("Fin de {0}", title)
+        content.body = nextTitle.map { L("Siguiente: {0}", $0) } ?? L("Has terminado la rutina.")
         content.sound = .default
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false)
         try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: blockID, content: content, trigger: trigger))

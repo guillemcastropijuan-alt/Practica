@@ -14,8 +14,8 @@ struct PaywallView: View {
                         .foregroundStyle(Color.accentColor.gradient)
                         .padding(.top, 20)
                     VStack(spacing: 6) {
-                        Text("Práctica Pro").font(.largeTitle.weight(.bold))
-                        Text("Un solo pago. Sin suscripciones.")
+                        Text(L("Práctica Pro")).font(.largeTitle.weight(.bold))
+                        Text(L("Un solo pago. Sin suscripciones."))
                             .foregroundStyle(.secondary)
                     }
 
@@ -39,7 +39,7 @@ struct PaywallView: View {
                     }
 
                     if pro.isPro {
-                        Label(pro.isSideloadBuild ? "Versión de prueba: todo desbloqueado" : "Ya tienes Práctica Pro. ¡Gracias!",
+                        Label(pro.isSideloadBuild ? L("Versión de prueba: todo desbloqueado") : L("Ya tienes Práctica Pro. ¡Gracias!"),
                               systemImage: "checkmark.seal.fill")
                             .font(.headline)
                             .foregroundStyle(.green)
@@ -51,7 +51,7 @@ struct PaywallView: View {
                                 if pro.isWorking {
                                     ProgressView()
                                 } else {
-                                    Text(pro.priceText.isEmpty ? "Desbloquear Práctica Pro" : "Desbloquear por \(pro.priceText)")
+                                    Text(pro.priceText.isEmpty ? L("Desbloquear Práctica Pro") : L("Desbloquear por {0}", pro.priceText))
                                 }
                             }
                             .font(.headline)
@@ -61,19 +61,19 @@ struct PaywallView: View {
                         .buttonStyle(.borderedProminent)
                         .disabled(pro.isWorking)
 
-                        Button("Restaurar compras") {
+                        Button(L("Restaurar compras")) {
                             Task { await pro.restore() }
                         }
                         .disabled(pro.isWorking)
                     }
 
                     if pro.isSideloadBuild {
-                        Text("Has instalado la app con Sideloadly, así que todo está desbloqueado. La compra funcionará cuando la app esté en el App Store.")
+                        Text(L("Has instalado la app con Sideloadly, así que todo está desbloqueado. La compra funcionará cuando la app esté en el App Store."))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
                     }
-                    Text("Lo básico es gratis para siempre: sesiones, piezas, metrónomo, objetivo, racha y estadísticas de la semana. Tus datos nunca se bloquean.")
+                    Text(L("Lo básico es gratis para siempre: sesiones, piezas, metrónomo, objetivo, racha y estadísticas de la semana. Tus datos nunca se bloquean."))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -83,10 +83,10 @@ struct PaywallView: View {
             .background(Color(.systemGroupedBackground))
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Cerrar") { dismiss() }
+                    Button(L("Cerrar")) { dismiss() }
                 }
             }
-            .alert("Práctica Pro", isPresented: messageBinding) {
+            .alert(L("Práctica Pro"), isPresented: messageBinding) {
                 Button("OK", role: .cancel) {}
             } message: {
                 Text(pro.message ?? "")

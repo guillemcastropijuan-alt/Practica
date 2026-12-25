@@ -25,11 +25,11 @@ struct SessionEditorView: View {
                 headerSection
                 timeSection
                 focusSection
-                Section("Cómo ha ido") {
+                Section(L("Cómo ha ido")) {
                     RatingPicker(rating: $session.rating)
                 }
-                Section("Notas") {
-                    TextField("Qué ha ido bien, qué repasar la próxima vez…", text: $session.notes, axis: .vertical)
+                Section(L("Notas")) {
+                    TextField(L("Qué ha ido bien, qué repasar la próxima vez…"), text: $session.notes, axis: .vertical)
                         .lineLimit(3...12)
                 }
                 actionsSection
@@ -39,25 +39,25 @@ struct SessionEditorView: View {
             .toolbar {
                 if mode != .finish {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button("Cancelar") { dismiss() }
+                        Button(L("Cancelar")) { dismiss() }
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Guardar") { save() }
+                    Button(L("Guardar")) { save() }
                         .bold()
                         .disabled(session.totalSeconds == 0)
                 }
             }
-            .confirmationDialog("¿Descartar esta sesión?", isPresented: $confirmDiscard, titleVisibility: .visible) {
-                Button("Descartar sesión", role: .destructive) {
+            .confirmationDialog(L("¿Descartar esta sesión?"), isPresented: $confirmDiscard, titleVisibility: .visible) {
+                Button(L("Descartar sesión"), role: .destructive) {
                     store.discardActive()
                     dismiss()
                 }
             } message: {
-                Text("No se guardará el tiempo. Las grabaciones que hayas hecho se conservan.")
+                Text(L("No se guardará el tiempo. Las grabaciones que hayas hecho se conservan."))
             }
-            .confirmationDialog("¿Borrar esta sesión?", isPresented: $confirmDelete, titleVisibility: .visible) {
-                Button("Borrar sesión", role: .destructive) {
+            .confirmationDialog(L("¿Borrar esta sesión?"), isPresented: $confirmDelete, titleVisibility: .visible) {
+                Button(L("Borrar sesión"), role: .destructive) {
                     store.deleteSession(session.id)
                     dismiss()
                 }
@@ -68,9 +68,9 @@ struct SessionEditorView: View {
 
     private var title: String {
         switch mode {
-        case .finish: return "Sesión terminada"
-        case .manual: return "Añadir sesión"
-        case .edit: return "Editar sesión"
+        case .finish: return L("Sesión terminada")
+        case .manual: return L("Añadir sesión")
+        case .edit: return L("Editar sesión")
         }
     }
 
@@ -91,7 +91,7 @@ struct SessionEditorView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 6)
             } else {
-                DatePicker("Empezó", selection: $session.start, in: ...Date())
+                DatePicker(L("Empezó"), selection: $session.start, in: ...Date())
             }
         }
     }
@@ -105,17 +105,17 @@ struct SessionEditorView: View {
             Button {
                 session.segments.append(Segment(seconds: 600))
             } label: {
-                Label("Añadir pieza", systemImage: "plus.circle")
+                Label(L("Añadir pieza"), systemImage: "plus.circle")
             }
         } header: {
-            Text("Tiempo")
+            Text(L("Tiempo"))
         } footer: {
-            Text("Total: \(Fmt.duration(session.totalSeconds)). Desliza a la izquierda para quitar un tramo.")
+            Text(L("Total: {0}. Desliza a la izquierda para quitar un tramo.", Fmt.duration(session.totalSeconds)))
         }
     }
 
     private var focusSection: some View {
-        Section("Qué has trabajado") {
+        Section(L("Qué has trabajado")) {
             let tags = allTags
             FlowLayout(spacing: 8) {
                 ForEach(tags, id: \.self) { tag in
@@ -136,12 +136,12 @@ struct SessionEditorView: View {
         switch mode {
         case .finish:
             Section {
-                Button("Seguir practicando") { dismiss() }
-                Button("Descartar sesión", role: .destructive) { confirmDiscard = true }
+                Button(L("Seguir practicando")) { dismiss() }
+                Button(L("Descartar sesión"), role: .destructive) { confirmDiscard = true }
             }
         case .edit:
             Section {
-                Button("Borrar sesión", role: .destructive) { confirmDelete = true }
+                Button(L("Borrar sesión"), role: .destructive) { confirmDelete = true }
             }
         case .manual:
             EmptyView()
@@ -194,18 +194,18 @@ struct SegmentEditorRow: View {
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
             }
-            Picker("Pieza", selection: pieceBinding) {
-                Text("Práctica libre").tag(UUID?.none)
+            Picker(L("Pieza"), selection: pieceBinding) {
+                Text(L("Práctica libre")).tag(UUID?.none)
                 ForEach(pieceOptions) { piece in
                     Text(piece.title).tag(Optional(piece.id))
                 }
                 if let id = segment.pieceID, store.piece(id) == nil {
-                    Text(segment.pieceTitle.isEmpty ? "Pieza borrada" : segment.pieceTitle).tag(Optional(id))
+                    Text(segment.pieceTitle.isEmpty ? L("Pieza borrada") : segment.pieceTitle).tag(Optional(id))
                 }
             }
             Stepper(value: minutesBinding, in: 0...600) {
                 HStack {
-                    Text("Tiempo")
+                    Text(L("Tiempo"))
                     Spacer()
                     Text(Fmt.duration(segment.seconds))
                         .monospacedDigit()

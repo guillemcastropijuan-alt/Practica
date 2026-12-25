@@ -164,10 +164,10 @@ struct HandTrack {
             let a = old.notes[0], b = new.notes[0]
             let distance = hand.direction * (b.midi - a.midi)
             if b.finger == 1 && a.finger > 1 && distance > 0 {
-                return make(.thumbUnder, "El pulgar pasa por debajo del \(a.finger) hasta el \(name(b))")
+                return make(.thumbUnder, L("El pulgar pasa por debajo del {0} hasta el {1}", a.finger, name(b)))
             }
             if a.finger == 1 && b.finger > 1 && distance < 0 {
-                return make(.crossOver, "El \(b.finger) pasa por encima del pulgar hasta el \(name(b))")
+                return make(.crossOver, L("El {0} pasa por encima del pulgar hasta el {1}", b.finger, name(b)))
             }
         }
         if let old {
@@ -175,7 +175,7 @@ struct HandTrack {
             let shift = new.x[2] - old.x[2]
             if abs(shift) >= 2, let guide = new.notes.max(by: { $0.finger < $1.finger }) {
                 let keys = Int(abs(shift).rounded())
-                return make(.shift, "Mueve la mano \(keys) teclas a la \(shift > 0 ? "derecha" : "izquierda"): el \(guide.finger) va al \(name(guide))")
+                return make(.shift, L("Mueve la mano {0} teclas a la {1}: el {2} va al {3}", keys, shift > 0 ? L("derecha") : L("izquierda"), guide.finger, name(guide)))
             }
         }
         // Mano muy abierta (séptima o más), solo la primera vez que se abre
@@ -185,7 +185,7 @@ struct HandTrack {
         }
         let open = width(new)
         if open >= 6, (old.map(width) ?? 0) < 6 {
-            return make(.stretch, open >= 7 ? "Abre la mano: de pulgar a meñique hay una octava o más" : "Abre la mano: séptima entre los dedos de fuera")
+            return make(.stretch, open >= 7 ? L("Abre la mano: de pulgar a meñique hay una octava o más") : L("Abre la mano: séptima entre los dedos de fuera"))
         }
         return nil
     }
@@ -266,11 +266,11 @@ struct HandTrack {
     /// «1 en sol, 2 en la…»: cómo se coloca la mano al empezar
     var startText: String {
         guard let first = steps.first else { return "" }
-        let whites = ["do", "re", "mi", "fa", "sol", "la", "si"]
+        let whites = WrittenNote.names.map(\.inSentence)
         return (1...5).map { finger in
-            if let midi = first.anchored[finger] { return "\(finger) en \(NoteNames.name(midi))" }
+            if let midi = first.anchored[finger] { return L("{0} en {1}", finger, NoteNames.name(midi)) }
             let white = Int(first.x[finger - 1].rounded(.down))
-            return "\(finger) en \(whites[((white % 7) + 7) % 7])"
+            return L("{0} en {1}", finger, whites[((white % 7) + 7) % 7])
         }.joined(separator: " · ")
     }
 
@@ -284,7 +284,6 @@ struct HandTrack {
 /// Nombres de nota para los textos de las animaciones
 enum NoteNames {
     static func name(_ midi: Int) -> String {
-        let names = ["do", "do♯", "re", "mi♭", "mi", "fa", "fa♯", "sol", "la♭", "la", "si♭", "si"]
-        return names[((midi % 12) + 12) % 12]
+        MusicKey.noteNames[((midi % 12) + 12) % 12].inSentence
     }
 }

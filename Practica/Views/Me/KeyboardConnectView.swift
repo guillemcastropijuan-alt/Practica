@@ -30,8 +30,8 @@ struct KeyboardConnectView: View {
                 if keyboard.isConnected {
                     Toggle(isOn: $keyboard.soundsHere) {
                         VStack(alignment: .leading, spacing: 3) {
-                            Text("Que suene en el iPhone").heavy(.headline)
-                            Text("Actívalo solo si tu teclado no suena por sí mismo.")
+                            Text(L("Que suene en el iPhone")).heavy(.headline)
+                            Text(L("Actívalo solo si tu teclado no suena por sí mismo."))
                                 .strong(.subheadline).foregroundStyle(Theme.grey)
                         }
                     }
@@ -39,11 +39,11 @@ struct KeyboardConnectView: View {
                     .padding(18)
                     .keyShape(.white, radius: 20)
                 }
-                step("cable.connector", "Con cable",
-                     "Une el USB de tu piano con el iPhone. Si tu iPhone tiene conector Lightning, necesitas el adaptador de Lightning a USB para cámaras.")
-                step("dot.radiowaves.left.and.right", "Con Bluetooth",
-                     "Enciende el Bluetooth de tu piano y búscalo aquí. No sale en los ajustes normales de Bluetooth del iPhone.")
-                Button { searching = true } label: { Label("Buscar por Bluetooth", systemImage: "magnifyingglass") }
+                step("cable.connector", L("Con cable"),
+                     L("Une el USB de tu piano con el iPhone. Si tu iPhone tiene conector Lightning, necesitas el adaptador de Lightning a USB para cámaras."))
+                step("dot.radiowaves.left.and.right", L("Con Bluetooth"),
+                     L("Enciende el Bluetooth de tu piano y búscalo aquí. No sale en los ajustes normales de Bluetooth del iPhone."))
+                Button { searching = true } label: { Label(L("Buscar por Bluetooth"), systemImage: "magnifyingglass") }
                     .buttonStyle(KeyButtonStyle(tone: .red))
             }
             .padding(20)
@@ -60,13 +60,13 @@ struct KeyboardConnectView: View {
             Image(systemName: keyboard.isConnected ? "pianokeys.inverse" : "pianokeys")
                 .font(.system(size: 44, weight: .black))
                 .foregroundStyle(keyboard.isConnected ? Theme.leaf : Theme.lock)
-            Text(keyboard.isConnected ? keyboard.devices.joined(separator: ", ") : "Ningún teclado conectado")
+            Text(keyboard.isConnected ? keyboard.devices.joined(separator: ", ") : L("Ningún teclado conectado"))
                 .heavy(.title3).multilineTextAlignment(.center)
             Group {
                 if let note = keyboard.lastNote, keyboard.isConnected {
-                    Text("Última nota: \(NoteNames.name(note))").foregroundStyle(Theme.greenText)
+                    Text(L("Última nota: {0}", NoteNames.name(note))).foregroundStyle(Theme.greenText)
                 } else {
-                    Text(keyboard.isConnected ? "Toca una tecla para probarlo" : "Con un teclado conectado, la app sabe exactamente qué tocas, también en los acordes.")
+                    Text(keyboard.isConnected ? L("Toca una tecla para probarlo") : L("Con un teclado conectado, la app sabe exactamente qué tocas, también en los acordes."))
                         .foregroundStyle(Theme.grey)
                 }
             }

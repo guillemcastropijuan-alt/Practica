@@ -41,7 +41,7 @@ struct RecordingRow: View {
 
     private var displayTitle: String {
         if !recording.title.isEmpty { return recording.title }
-        return store.piece(recording.pieceID)?.title ?? "Grabación"
+        return store.piece(recording.pieceID)?.title ?? L("Grabación")
     }
 
     private var positionBinding: Binding<Double> {
@@ -64,7 +64,7 @@ struct RecordingsView: View {
         List {
             if !pro.isPro {
                 Section {
-                    Text("Versión gratis: \(store.data.recordings.count) de \(FreeLimits.recordings) grabaciones.")
+                    Text(L("Versión gratis: {0} de {1} grabaciones.", store.data.recordings.count, FreeLimits.recordings))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -75,12 +75,12 @@ struct RecordingsView: View {
                         Button(role: .destructive) {
                             toDelete = rec
                         } label: {
-                            Label("Borrar", systemImage: "trash")
+                            Label(L("Borrar"), systemImage: "trash")
                         }
                         Button {
                             editing = rec
                         } label: {
-                            Label("Editar", systemImage: "pencil")
+                            Label(L("Editar"), systemImage: "pencil")
                         }
                         .tint(.blue)
                     }
@@ -90,7 +90,7 @@ struct RecordingsView: View {
                             r.favorite.toggle()
                             store.updateRecording(r)
                         } label: {
-                            Label(rec.favorite ? "Quitar" : "Favorita", systemImage: rec.favorite ? "star.slash" : "star")
+                            Label(rec.favorite ? L("Quitar") : L("Favorita"), systemImage: rec.favorite ? "star.slash" : "star")
                         }
                         .tint(.yellow)
                     }
@@ -98,36 +98,36 @@ struct RecordingsView: View {
                         Button {
                             editing = rec
                         } label: {
-                            Label("Editar", systemImage: "pencil")
+                            Label(L("Editar"), systemImage: "pencil")
                         }
                         ShareLink(item: rec.url) {
-                            Label("Compartir", systemImage: "square.and.arrow.up")
+                            Label(L("Compartir"), systemImage: "square.and.arrow.up")
                         }
                         Button(role: .destructive) {
                             toDelete = rec
                         } label: {
-                            Label("Borrar", systemImage: "trash")
+                            Label(L("Borrar"), systemImage: "trash")
                         }
                     }
             }
         }
         .overlay {
             if filtered.isEmpty {
-                ContentUnavailableView("Sin grabaciones", systemImage: "waveform",
-                                       description: Text("Graba durante una sesión o con el botón +. Se guardan en Archivos › Práctica › Grabaciones."))
+                ContentUnavailableView(L("Sin grabaciones"), systemImage: "waveform",
+                                       description: Text(L("Graba durante una sesión o con el botón +. Se guardan en Archivos › Práctica › Grabaciones.")))
             }
         }
-        .navigationTitle("Grabaciones")
+        .navigationTitle(L("Grabaciones"))
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
-                    Toggle("Solo favoritas", isOn: $onlyFavorites)
-                    Picker("Pieza", selection: $filterPiece) {
-                        Text("Todas las piezas").tag(UUID?.none)
+                    Toggle(L("Solo favoritas"), isOn: $onlyFavorites)
+                    Picker(L("Pieza"), selection: $filterPiece) {
+                        Text(L("Todas las piezas")).tag(UUID?.none)
                         ForEach(store.visiblePieces) { Text($0.title).tag(Optional($0.id)) }
                     }
                 } label: {
-                    Label("Filtrar", systemImage: "line.3.horizontal.decrease.circle")
+                    Label(L("Filtrar"), systemImage: "line.3.horizontal.decrease.circle")
                 }
             }
             ToolbarItem(placement: .topBarTrailing) {
@@ -138,21 +138,21 @@ struct RecordingsView: View {
                         showRecorder = true
                     }
                 } label: {
-                    Label("Grabar", systemImage: "plus")
+                    Label(L("Grabar"), systemImage: "plus")
                 }
             }
         }
         .sheet(item: $editing) { RecordingEditSheet(recording: $0) }
         .sheet(isPresented: $showRecorder) { RecorderSheet(pieceID: filterPiece) }
         .sheet(item: $paywall) { PaywallView(highlight: $0) }
-        .confirmationDialog("¿Borrar esta grabación?", isPresented: deleteBinding, titleVisibility: .visible,
+        .confirmationDialog(L("¿Borrar esta grabación?"), isPresented: deleteBinding, titleVisibility: .visible,
                             presenting: toDelete) { rec in
-            Button("Borrar grabación", role: .destructive) {
+            Button(L("Borrar grabación"), role: .destructive) {
                 if player.currentID == rec.id { player.stop() }
                 store.deleteRecording(rec.id)
             }
         } message: { _ in
-            Text("Se borra el archivo de audio. No se puede deshacer.")
+            Text(L("Se borra el archivo de audio. No se puede deshacer."))
         }
     }
 
@@ -176,31 +176,31 @@ struct RecordingEditSheet: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("Título", text: $recording.title)
-                    Picker("Pieza", selection: $recording.pieceID) {
-                        Text("Ninguna").tag(UUID?.none)
+                    TextField(L("Título"), text: $recording.title)
+                    Picker(L("Pieza"), selection: $recording.pieceID) {
+                        Text(L("Ninguna")).tag(UUID?.none)
                         ForEach(store.visiblePieces) { Text($0.title).tag(Optional($0.id)) }
                     }
-                    Toggle("Favorita", isOn: $recording.favorite)
+                    Toggle(L("Favorita"), isOn: $recording.favorite)
                 }
-                Section("Notas") {
-                    TextField("Qué se oye bien, qué corregir…", text: $recording.notes, axis: .vertical)
+                Section(L("Notas")) {
+                    TextField(L("Qué se oye bien, qué corregir…"), text: $recording.notes, axis: .vertical)
                         .lineLimit(3...10)
                 }
                 Section {
-                    LabeledContent("Duración", value: Fmt.clock(recording.duration))
-                    LabeledContent("Fecha", value: "\(Fmt.dayTitle(recording.createdAt)), \(Fmt.time(recording.createdAt))")
-                    LabeledContent("Archivo", value: recording.fileName)
+                    LabeledContent(L("Duración"), value: Fmt.clock(recording.duration))
+                    LabeledContent(L("Fecha"), value: "\(Fmt.dayTitle(recording.createdAt)), \(Fmt.time(recording.createdAt))")
+                    LabeledContent(L("Archivo"), value: recording.fileName)
                 }
             }
-            .navigationTitle("Grabación")
+            .navigationTitle(L("Grabación"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancelar") { dismiss() }
+                    Button(L("Cancelar")) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Guardar") {
+                    Button(L("Guardar")) {
                         store.updateRecording(recording)
                         dismiss()
                     }
@@ -224,7 +224,7 @@ struct RecorderSheet: View {
         NavigationStack {
             VStack(spacing: 28) {
                 Spacer()
-                Text(store.piece(pieceID)?.title ?? "Grabación")
+                Text(store.piece(pieceID)?.title ?? L("Grabación"))
                     .font(.title2.weight(.semibold))
                 Text(Fmt.clock(recorder.elapsed))
                     .font(.system(size: 56, weight: .thin, design: .rounded))
@@ -263,20 +263,20 @@ struct RecorderSheet: View {
             }
             .frame(maxWidth: .infinity)
             .background(Color(.systemGroupedBackground))
-            .navigationTitle("Grabar")
+            .navigationTitle(L("Grabar"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Listo") {
+                    Button(L("Listo")) {
                         if recorder.isRecording { recorder.stop() }
                         dismiss()
                     }
                 }
             }
-            .alert("Micrófono desactivado", isPresented: $micDenied) {
+            .alert(L("Micrófono desactivado"), isPresented: $micDenied) {
                 Button("OK", role: .cancel) {}
             } message: {
-                Text("Para grabar, activa el micrófono en Ajustes › Privacidad y seguridad › Micrófono › Práctica.")
+                Text(L("Para grabar, activa el micrófono en Ajustes › Privacidad y seguridad › Micrófono › Práctica."))
             }
         }
         .interactiveDismissDisabled(recorder.isRecording)

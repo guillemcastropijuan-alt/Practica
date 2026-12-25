@@ -27,15 +27,15 @@ enum JourneyStep: Identifiable {
     var kind: String? {
         switch self {
         case .lesson: return nil
-        case .song: return "Canción"
+        case .song: return L("Canción")
         case .piece(let p): return p.shortComposer
-        case .challenge: return "Repaso de todo"
+        case .challenge: return L("Repaso de todo")
         }
     }
 
     var detail: String {
         switch self {
-        case .lesson(let l): return "\(l.subtitle). \(l.questions > 6 ? 5 : 3) minutos"
+        case .lesson(let l): return L("{0}. {1} minutos", l.subtitle, l.questions > 6 ? 5 : 3)
         case .song(let s): return s.origin.components(separatedBy: " (").first ?? s.origin
         case .piece(let p): return p.shortComposer
         case .challenge(let l): return l.subtitle
@@ -62,36 +62,36 @@ struct JourneyPart: Identifiable {
 enum Journey {
     /// Cada nombre es una lección, una canción (cancion-…) o una obra de la biblioteca
     private static let plan: [(title: String, ids: [String])] = [
-        ("Tus primeras notas", [
+        (L("Tus primeras notas"), [
             "p-teclado-dremi", "c-dedos", "p-pentagrama-dremi", "p-melodias-dremi", "p-fa-sol", "c-cinco",
             "p-melodias-5", "cancion-oda", "p-la-si-do", "p-melodias-8", "cancion-estrellita",
         ]),
-        ("Lee y toca con ritmo", [
+        (L("Lee y toca con ritmo"), [
             "p-figuras-1", "p-ritmo-1", "cancion-frere", "p-corcheas", "p-ritmo-2", "p-compas", "t-tempo",
             "t-dinamicas", "c-puntillo", "cancion-cumple", "t-articulacion", "c-ligadura",
         ]),
-        ("La mano izquierda", [
+        (L("La mano izquierda"), [
             "p-fa-dosila", "c-izquierda", "p-fa-solfa", "p-melodias-fa", "pop-saints-1", "p-fa-octava",
             "c-gran-pentagrama", "c-manos-juntas", "pop-amazing-1", "c-relajar", "p-agudas", "schumann-melodia",
         ]),
-        ("Tus primeros acordes", [
+        (L("Tus primeros acordes"), [
             "t-tono", "t-alteraciones", "t-escala", "c-pulgar", "t-intervalos", "t-acorde", "c-acordes-do",
             "schumann-cancion-tarareada", "pop-clair-1", "t-mayor-menor", "c-menores", "c-inversiones", "c-cifrado", "c-pop",
             "c-acompanar", "pop-scarborough-1", "czerny-821-1", "t-arpegio", "c-arpegio-mano", "t-pedal", "d-pie", "d-pisar-soltar", "bach-minueto-sol",
         ]),
-        ("Toca música de verdad", [
+        (L("Toca música de verdad"), [
             "c-estudiar", "c-compases", "c-repeticiones", "schumann-pequena-pieza", "c-articulaciones", "c-lineas",
             "c-sol-mayor", "schumann-marcha", "c-fa-mayor", "c-armadura", "mozart-minueto-k2", "c-dacapo", "pop-susanna-1",
             "c-anacrusa", "c-tresillo", "burgmuller-candor", "c-negras", "czerny-821-2", "c-blues", "bach-minueto-la-menor", "bach-minueto-sol-menor",
         ]),
-        ("Inventa y afina el oído", [
+        (L("Inventa y afina el oído"), [
             "c-oido-intervalos", "c-oido-ritmo", "c-menor", "burgmuller-arabesca", "comp-motivo", "comp-pregunta", "burgmuller-progreso",
             "c-oido-melodia", "schumann-campesino", "c-menor-armonica", "c-cadencias", "chaikovski-francesa", "comp-melodia-acordes",
             "burgmuller-pastoral", "c-septima", "comp-progresiones", "c-oido-acordes", "pop-rising-2", "bach-musette", "comp-forma",
             "comp-ritmo", "c-re-mayor", "schumann-jinete", "comp-acompanar", "strauss-danubio", "comp-emocion", "comp-final",
             "burgmuller-inocencia", "c-quintas", "c-expresion", "burgmuller-balada", "clementi-sonatina-1",
         ]),
-        ("Toca como un pianista", [
+        (L("Toca como un pianista"), [
             "a-vista-metodo", "a-minueto", "d-sin", "beethoven-minueto-woo82", "a-pedal-ligado", "d-cambio", "schumann-coral", "d-partitura", "d-armonia", "satie-gymnopedie-1",
             "a-mordente", "a-invencion", "bach-invencion-1", "a-la-mi", "pop-rising-3", "a-sib-mib", "chopin-preludio-7",
             "a-funciones", "d-bajo", "brahms-vals-15", "a-septimas", "bach-preludio-do", "a-trino", "a-variaciones", "beethoven-para-elisa",
@@ -99,17 +99,17 @@ enum Journey {
             "kuhlau-sonatina-1", "beethoven-sonata-49-2", "a-menor-melodica", "chopin-preludio-4",
             "satie-gnossienne-1", "bach-invencion-8", "grieg-hoja-album", "mozart-k545",
         ]),
-        ("Acordes con color", [
+        (L("Acordes con color"), [
             "a-dos-cinco-uno", "x-voces", "x-sus", "chopin-preludio-20", "a-dominante-secundaria", "x-novenas", "satie-gymnopedie-3",
             "x-prestados", "schumann-ensueno", "x-disminuido", "a-modular", "x-cadencia-rota", "d-ritmico", "a-medio-pedal", "grieg-muerte-ase",
             "x-romanos", "x-napolitana", "beethoven-claro-de-luna", "x-sexta-aumentada", "x-tritono", "chopin-preludio-9",
             "beethoven-patetica-2",
         ]),
-        ("Modos, voces y ritmos raros", [
+        (L("Modos, voces y ritmos raros"), [
             "x-modos", "x-dorico", "x-lidio", "x-notas-paso", "x-frigio", "satie-gnossienne-3", "x-contrapunto", "x-canon", "x-fuga",
             "x-irregulares", "x-hemiola", "schubert-momento-3", "x-swing", "x-tonos-enteros", "x-octatonica", "chopin-preludio-15",
         ]),
-        ("El gran repertorio", [
+        (L("El gran repertorio"), [
             "a-dos-tres", "debussy-arabesca-1", "x-rubato", "d-nocturno", "chopin-nocturno-72", "chopin-nocturno-9-2", "mozart-marcha-turca",
             "chopin-vals-64-1", "chopin-vals-69-2", "joplin-entertainer", "debussy-claro-de-luna", "liszt-consolacion-3", "a-tres-cuatro", "chopin-fantasia-impromptu", "schubert-impromptu-90-3", "rachmaninov-preludio-23-5", "chopin-balada-1",
         ]),
@@ -140,13 +140,13 @@ enum Journey {
         switch number {
         case 1:
             exercise = .melody(.treble, Array(0...7), [])
-            text = "Cinco melodías nuevas con todas las notas que ya sabes."
+            text = L("Cinco melodías nuevas con todas las notas que ya sabes.")
         case 2:
             exercise = .tapRhythm([[1, 1, 2], [0.5, 0.5, 1, 1, 1], [1.5, 0.5, 2], [1, 0.5, 0.5, 2], [1.5, 0.5, 0.5, 0.5, 1]])
-            text = "Cinco ritmos, del más fácil al más difícil."
+            text = L("Cinco ritmos, del más fácil al más difícil.")
         case 3:
             exercise = .melody(.bass, Array(-7 ... -1), [])
-            text = "Cinco melodías nuevas para la izquierda."
+            text = L("Cinco melodías nuevas para la izquierda.")
         default:
             var all: [QuizQuestion] = []
             for step in steps {
@@ -155,9 +155,9 @@ enum Journey {
             let picked = Array(all.prefix(10))
             exercise = .quiz(picked)
             count = max(1, picked.count)
-            text = "Una pregunta de cada tema de esta parte."
+            text = L("Una pregunta de cada tema de esta parte.")
         }
-        return FoundationLesson(id: "parte-\(number)", title: "Reto de la parte", subtitle: text, symbol: "star.fill",
+        return FoundationLesson(id: "parte-\(number)", title: L("Reto de la parte"), subtitle: text, symbol: "star.fill",
                                 pages: [], exercise: exercise, questions: count)
     }
 }
@@ -166,7 +166,7 @@ extension LibraryPiece {
     /// «Para Elisa» en vez de «Para Elisa, WoO 59»
     var shortTitle: String {
         let cut = title.components(separatedBy: ", BWV").first ?? title
-        if let r = cut.range(of: ", op.") ?? cut.range(of: ", WoO") ?? cut.range(of: ", K.") { return String(cut[..<r.lowerBound]) }
+        if let r = cut.range(of: ", op.", options: .caseInsensitive) ?? cut.range(of: ", WoO") ?? cut.range(of: ", K.") { return String(cut[..<r.lowerBound]) }
         return cut
     }
 
@@ -174,7 +174,7 @@ extension LibraryPiece {
     var shortComposer: String {
         if family != nil { return composer.components(separatedBy: ",").first ?? composer }
         let whole = ["Popular", "Cuaderno", "Anónimo", "Espiritual"]
-        if composer.contains(" / ") || whole.contains(where: composer.hasPrefix) { return composer }
+        if composerES.contains(" / ") || whole.contains(where: composerES.hasPrefix) { return composer }
         let name = composer.components(separatedBy: " (").first ?? composer
         return name.components(separatedBy: " ").last ?? name
     }

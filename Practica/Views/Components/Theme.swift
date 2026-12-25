@@ -242,8 +242,8 @@ struct KeyProgress: View {
         .frame(height: height)
         .animation(.easeOut(duration: 0.3), value: value)
         .accessibilityElement()
-        .accessibilityLabel("Avance")
-        .accessibilityValue("\(Int(max(0, min(1, value)) * 100)) por ciento")
+        .accessibilityLabel(L("Avance"))
+        .accessibilityValue(L("{0} por ciento", Int(max(0, min(1, value)) * 100)))
     }
 }
 
@@ -292,7 +292,7 @@ struct StarRow: View {
             }
         }
         .accessibilityElement()
-        .accessibilityLabel("\(stars) de 3 estrellas")
+        .accessibilityLabel(L("{0} de 3 estrellas", stars))
     }
 }
 

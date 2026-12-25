@@ -9,13 +9,13 @@ struct OnboardingView: View {
             keys
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
-                    Text("¿Cuánto piano sabes?").heavy(.largeTitle).accessibilityAddTraits(.isHeader)
+                    Text(L("¿Cuánto piano sabes?")).heavy(.largeTitle).accessibilityAddTraits(.isHeader)
                     VStack(spacing: 14) {
-                        option("Nada", "Desde cero", level: 1, part: 1)
-                        option("Un poco", "Leo algunas notas", level: 2, part: 3)
-                        option("Bastante", "Ya toco piezas", level: 3, part: 6)
+                        option(L("Nada"), L("Desde cero"), level: 1, part: 1)
+                        option(L("Un poco"), L("Leo algunas notas"), level: 2, part: 3)
+                        option(L("Bastante"), L("Ya toco piezas"), level: 3, part: 6)
                     }
-                    Text("Con esto elijo por dónde empiezas. Lo puedes cambiar cuando quieras.")
+                    Text(L("Con esto elijo por dónde empiezas. Lo puedes cambiar cuando quieras."))
                         .strong(.callout)
                         .foregroundStyle(Theme.grey)
                 }

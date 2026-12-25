@@ -8,19 +8,19 @@ enum Trainer: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .notes: return "Notas en 60 segundos"
-        case .keys: return "Encuentra la tecla"
-        case .ear: return "Intervalos de oído"
-        case .chords: return "¿Mayor o menor?"
+        case .notes: return L("Notas en 60 segundos")
+        case .keys: return L("Encuentra la tecla")
+        case .ear: return L("Intervalos de oído")
+        case .chords: return L("¿Mayor o menor?")
         }
     }
 
     var subtitle: String {
         switch self {
-        case .notes: return "Lee todas las notas que puedas en un minuto"
-        case .keys: return "Te digo una nota y la buscas en el teclado"
-        case .ear: return "Escucha dos notas y adivina la distancia"
-        case .chords: return "Escucha el acorde: ¿alegre o triste?"
+        case .notes: return L("Lee todas las notas que puedas en un minuto")
+        case .keys: return L("Te digo una nota y la buscas en el teclado")
+        case .ear: return L("Escucha dos notas y adivina la distancia")
+        case .chords: return L("Escucha el acorde: ¿alegre o triste?")
         }
     }
 
@@ -35,7 +35,7 @@ enum Trainer: String, CaseIterable, Identifiable {
 
     /// Por tiempo (60 s) o por racha (hasta el primer fallo)
     var timed: Bool { self == .notes || self == .keys }
-    var unit: String { timed ? "aciertos" : "seguidos" }
+    var unit: String { timed ? L("aciertos") : L("seguidos") }
 }
 
 /// Lista de entrenadores con su récord
@@ -63,7 +63,7 @@ struct TrainersView: View {
                             if store.trainerBest(trainer.rawValue) > 0 {
                                 VStack(spacing: 0) {
                                     Text("\(store.trainerBest(trainer.rawValue))").font(.headline).foregroundStyle(Theme.purple)
-                                    Text("récord").font(.caption2).foregroundStyle(.secondary)
+                                    Text(L("récord")).font(.caption2).foregroundStyle(.secondary)
                                 }
                             }
                         }
@@ -71,10 +71,10 @@ struct TrainersView: View {
                     }
                 }
             } footer: {
-                Text("Cinco minutos al día de entrenador hacen que leer y oír sea automático. No hace falta piano.")
+                Text(L("Cinco minutos al día de entrenador hacen que leer y oír sea automático. No hace falta piano."))
             }
         }
-        .navigationTitle("Entrenadores")
+        .navigationTitle(L("Entrenadores"))
     }
 }
 
@@ -131,17 +131,17 @@ struct TrainerView: View {
                 .padding(.top, 20)
             Text(trainer.subtitle).font(.title3.weight(.semibold)).multilineTextAlignment(.center)
             if trainer == .notes {
-                Picker("Clave", selection: $clef) {
-                    Text("Clave de sol").tag(Clef.treble)
-                    Text("Clave de fa").tag(Clef.bass)
+                Picker(L("Clave"), selection: $clef) {
+                    Text(L("Clave de sol")).tag(Clef.treble)
+                    Text(L("Clave de fa")).tag(Clef.bass)
                 }
                 .pickerStyle(.segmented)
             }
             if store.trainerBest(trainer.rawValue) > 0 {
-                Label("Tu récord: \(store.trainerBest(trainer.rawValue)) \(trainer.unit)", systemImage: "trophy.fill")
+                Label(L("Tu récord: {0} {1}", store.trainerBest(trainer.rawValue), trainer.unit), systemImage: "trophy.fill")
                     .foregroundStyle(Theme.amberText)
             }
-            Button("Empezar") { start() }
+            Button(L("Empezar")) { start() }
                 .buttonStyle(PillButtonStyle())
         }
     }
@@ -179,7 +179,7 @@ struct TrainerView: View {
                     }
                 case .ear, .chords:
                     Button { replay() } label: {
-                        Label("Escuchar otra vez", systemImage: "speaker.wave.2.fill")
+                        Label(L("Escuchar otra vez"), systemImage: "speaker.wave.2.fill")
                             .font(.headline)
                             .padding(.horizontal, 22)
                             .padding(.vertical, 14)
@@ -208,10 +208,10 @@ struct TrainerView: View {
                 .foregroundStyle(record ? Color.yellow : Theme.purple)
                 .padding(.top, 20)
             Text("\(result) \(trainer.unit)").font(.largeTitle.weight(.bold)).foregroundStyle(Theme.purpleDark)
-            Text(record ? "¡Nuevo récord!" : "Tu récord es \(store.trainerBest(trainer.rawValue)).")
+            Text(record ? L("¡Nuevo récord!") : L("Tu récord es {0}.", store.trainerBest(trainer.rawValue)))
                 .font(.title3)
                 .foregroundStyle(.secondary)
-            Button("Otra vez") { start() }
+            Button(L("Otra vez")) { start() }
                 .buttonStyle(PillButtonStyle())
         }
     }
@@ -261,7 +261,7 @@ struct TrainerView: View {
             step = Int.random(in: 55...67)
             replay()
         case .chords:
-            options = ["Mayor", "Menor"]
+            options = [L("Mayor"), L("Menor")]
             answer = Int.random(in: 0...1)
             step = Int.random(in: 53...64)
             replay()

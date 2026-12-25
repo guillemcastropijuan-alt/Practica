@@ -29,7 +29,7 @@ struct PathView: View {
                                 PartPath(part: p, current: current, width: geo.size.width) { tap($0, current) }
                             }
                             if current == nil {
-                                Text("Has llegado al final del camino. Enhorabuena, pianista.")
+                                Text(L("Has llegado al final del camino. Enhorabuena, pianista."))
                                     .heavy(.title2)
                                     .multilineTextAlignment(.center)
                                     .padding(30)
@@ -53,14 +53,14 @@ struct PathView: View {
         .background {
             Color.clear.fullScreenCover(isPresented: $reviewing) { ReviewView().fontDesign(.rounded).tint(Theme.red) }
         }
-        .confirmationDialog(locked.map { "«\($0.title)» viene más adelante" } ?? "", isPresented: lockedBinding,
+        .confirmationDialog(locked.map { L("«{0}» viene más adelante", $0.title) } ?? "", isPresented: lockedBinding,
                             titleVisibility: .visible, presenting: locked) { step in
             if let part = store.part(of: step.id) {
-                Button("Ya me lo sé: ir a la parte \(part.number)") { store.jump(toPart: part.number) }
+                Button(L("Ya me lo sé: ir a la parte {0}", part.number)) { store.jump(toPart: part.number) }
             }
-            Button("Seguir en orden", role: .cancel) {}
+            Button(L("Seguir en orden"), role: .cancel) {}
         } message: { _ in
-            Text("El camino va en orden para que nada te pille de sorpresa. Si ya tocas, puedes saltar.")
+            Text(L("El camino va en orden para que nada te pille de sorpresa. Si ya tocas, puedes saltar."))
         }
         .sheet(item: $paywall) { PaywallView(highlight: $0) }
     }
@@ -112,27 +112,27 @@ struct PathView: View {
         return EbonyHeader {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Label(streak == 0 ? "Empieza hoy" : streak == 1 ? "1 día seguido" : "\(streak) días seguidos", systemImage: "flame.fill")
+                    Label(streak == 0 ? L("Empieza hoy") : streak == 1 ? L("1 día seguido") : L("{0} días seguidos", streak), systemImage: "flame.fill")
                         .labelStyle(GoldIcon())
                     Spacer()
                     Label("\(store.totalStars)", systemImage: "star.fill")
                         .labelStyle(GoldIcon())
-                        .accessibilityLabel("\(store.totalStars) estrellas")
+                        .accessibilityLabel(L("{0} estrellas", store.totalStars))
                 }
                 .strong(.callout)
                 Text(part.title).heavy(.title).accessibilityAddTraits(.isHeader)
                 HStack(spacing: 10) {
                     KeyProgress(value: Double(done) / Double(max(1, part.steps.count)), color: Theme.gold, track: Theme.ebonyKey, height: 10)
-                    Text("Parte \(part.number) de \(Journey.parts.count)").strong(.footnote).foregroundStyle(Theme.onEbony)
+                    Text(L("Parte {0} de {1}", part.number, Journey.parts.count)).strong(.footnote).foregroundStyle(Theme.onEbony)
                 }
                 if !store.reviewDoneToday, !review.isEmpty {
                     Button { reviewing = true } label: {
-                        Label("Repaso de hoy: \(review.count) \(review.count == 1 ? "trozo" : "trozos")", systemImage: "target")
+                        Label(L("Repaso de hoy: {0} {1}", review.count, review.count == 1 ? L("trozo") : L("trozos")), systemImage: "target")
                     }
                     .buttonStyle(KeyButtonStyle(tone: .yellow, height: 44, radius: 14, font: .callout))
                 }
                 if store.activeSession != nil {
-                    Button("Volver a la sesión en marcha") { ui.showLiveSession = true }
+                    Button(L("Volver a la sesión en marcha")) { ui.showLiveSession = true }
                         .buttonStyle(KeyButtonStyle(tone: .yellow, height: 44, radius: 14, font: .callout))
                 }
             }
@@ -156,7 +156,7 @@ private struct PartHeader: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text("Parte \(part.number)").strong(.subheadline).foregroundStyle(Theme.gold)
+            Text(L("Parte {0}", part.number)).strong(.subheadline).foregroundStyle(Theme.gold)
             Text(part.title).heavy(.title2).foregroundStyle(.white)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -271,7 +271,7 @@ private struct PartPath: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("\(step.title)\(step.kind.map { ", \($0)" } ?? "")")
-        .accessibilityValue(done ? "Hecho" : isOpen ? "Abierto" : "Bloqueado")
+        .accessibilityValue(done ? L("Hecho") : isOpen ? L("Abierto") : L("Bloqueado"))
     }
 }
 
@@ -316,12 +316,12 @@ private struct CurrentStepCard: View {
                 Spacer(minLength: 0)
             }
             HStack(spacing: 12) {
-                Button("Empezar", action: onStart).buttonStyle(KeyButtonStyle(tone: .red))
+                Button(L("Empezar"), action: onStart).buttonStyle(KeyButtonStyle(tone: .red))
                 if step.isMusic {
-                    Button("Luego") { store.postpone(step.id) }
+                    Button(L("Luego")) { store.postpone(step.id) }
                         .buttonStyle(KeyButtonStyle(tone: .white, font: .headline))
                         .frame(width: 92)
-                        .accessibilityHint("La deja abierta y pasa a lo siguiente")
+                        .accessibilityHint(L("La deja abierta y pasa a lo siguiente"))
                 }
             }
         }

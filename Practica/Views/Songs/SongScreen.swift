@@ -73,10 +73,10 @@ struct SongScreen: View {
             } else {
                 Spacer()
                 if failed {
-                    Text("No se ha podido preparar esta canción.").strong(.headline).foregroundStyle(Theme.onEbony)
+                    Text(L("No se ha podido preparar esta canción.")).strong(.headline).foregroundStyle(Theme.onEbony)
                 } else {
                     ProgressView().tint(.white)
-                    Text("Preparando las manos…").strong(.headline).foregroundStyle(Theme.onEbony).padding(.top, 10)
+                    Text(L("Preparando las manos…")).strong(.headline).foregroundStyle(Theme.onEbony).padding(.top, 10)
                 }
                 Spacer()
             }
@@ -126,7 +126,7 @@ struct SongScreen: View {
         }
         .sheet(item: $sheet) { extra in
             switch extra {
-            case .tutor: TutorView(context: "Está tocando «\(song.title)» de \(song.author).")
+            case .tutor: TutorView(context: L("Está tocando «{0}» de {1}.", song.title, song.author))
             case .about: SongInfoView(song: song).fontDesign(.rounded)
             case .score: BundledScoreViewer(url: song.pdfURL, title: song.title)
             case .review:
@@ -148,7 +148,7 @@ struct SongScreen: View {
 
     private var header: some View {
         HStack(spacing: 4) {
-            RoundIconButton(symbol: "chevron.left", label: "Volver", onDark: true) {
+            RoundIconButton(symbol: "chevron.left", label: L("Volver"), onDark: true) {
                 store.logPractice(song.title, since: began)
                 dismiss()
             }
@@ -167,28 +167,28 @@ struct SongScreen: View {
 
     private var menu: some View {
             Menu {
-                if song.own == nil { Button { sheet = .about } label: { Label("Trucos y datos", systemImage: "lightbulb") } }
-                if song.hasSheet { Button { sheet = .score } label: { Label("Partitura completa", systemImage: "doc.richtext") } }
-                if song.own != nil { Button { sheet = .review } label: { Label("Corregir notas y tempo", systemImage: "pencil") } }
-                if data?.score != nil { Button { sheet = .fingers } label: { Label("Cambiar los dedos", systemImage: "hand.raised.fingers.spread") } }
+                if song.own == nil { Button { sheet = .about } label: { Label(L("Trucos y datos"), systemImage: "lightbulb") } }
+                if song.hasSheet { Button { sheet = .score } label: { Label(L("Partitura completa"), systemImage: "doc.richtext") } }
+                if song.own != nil { Button { sheet = .review } label: { Label(L("Corregir notas y tempo"), systemImage: "pencil") } }
+                if data?.score != nil { Button { sheet = .fingers } label: { Label(L("Cambiar los dedos"), systemImage: "hand.raised.fingers.spread") } }
                 Button { Turn.to(landscape: !wide) } label: {
-                    Label(wide ? "Poner en vertical" : "Poner en horizontal", systemImage: "rotate.right")
+                    Label(wide ? L("Poner en vertical") : L("Poner en horizontal"), systemImage: "rotate.right")
                 }
                 if data?.clip.pedal.isEmpty == false {
-                    Toggle(isOn: $withPedal) { Label(song.own == nil ? "Con pedal" : "Con pedal (sugerido)", systemImage: "shoe.fill") }
+                    Toggle(isOn: $withPedal) { Label(song.own == nil ? L("Con pedal") : L("Con pedal (sugerido)"), systemImage: "shoe.fill") }
                 }
-                Button { sheet = .recorder } label: { Label("Grabarme", systemImage: "mic") }
-                Button { sheet = .tutor } label: { Label("Preguntar al profe", systemImage: "questionmark.bubble") }
+                Button { sheet = .recorder } label: { Label(L("Grabarme"), systemImage: "mic") }
+                Button { sheet = .tutor } label: { Label(L("Preguntar al profe"), systemImage: "questionmark.bubble") }
             } label: {
                 RoundIcon(symbol: "ellipsis", filled: true, onDark: true)
             }
-            .accessibilityLabel("Más cosas de esta canción")
+            .accessibilityLabel(L("Más cosas de esta canción"))
     }
 
     private var modeKeys: some View {
         HStack(spacing: 8) {
             ForEach(SongMode.allCases) { m in
-                Button(m.rawValue) { choose(m) }
+                Button(L(m.rawValue)) { choose(m) }
                     .buttonStyle(KeyButtonStyle(tone: mode == m ? .yellow : .ivory, height: wide ? 38 : 48, radius: 14, font: .headline, flatTop: true))
                     .accessibilityAddTraits(mode == m ? .isSelected : [])
             }
@@ -202,7 +202,7 @@ struct SongScreen: View {
         GeometryReader { geo in
             VStack(spacing: 8) {
                 HStack(spacing: 8) {
-                    RoundIconButton(symbol: "chevron.left", label: "Volver", onDark: true) {
+                    RoundIconButton(symbol: "chevron.left", label: L("Volver"), onDark: true) {
                         store.logPractice(song.title, since: began)
                         dismiss()
                     }
@@ -285,7 +285,7 @@ struct SongScreen: View {
         VStack(spacing: wide ? 6 : 10) {
             if mode == .play, !player.waitMode, !player.withBand {
                 HStack(spacing: 8) {
-                    ForEach(Array(["Te espero", "Banda", "Orquesta"].enumerated()), id: \.offset) { i, name in
+                    ForEach(Array([L("Te espero"), L("Banda"), L("Orquesta")].enumerated()), id: \.offset) { i, name in
                         Button {
                             company = i
                             bandDone = false
@@ -308,19 +308,19 @@ struct SongScreen: View {
                     }
                     .buttonStyle(KeyButtonStyle(tone: listening ? .green : .dark, height: tall, font: .headline))
                     .frame(width: side)
-                    .accessibilityLabel(listening ? "Dejar de escuchar mi piano" : "Tocar en mi piano")
+                    .accessibilityLabel(listening ? L("Dejar de escuchar mi piano") : L("Tocar en mi piano"))
                 } else {
                     Button { changeSpeed(player) } label: { Text(speedName(player)).lineLimit(1) }
                         .buttonStyle(KeyButtonStyle(tone: .dark, height: tall, font: wide ? .footnote : .callout))
                         .frame(width: side)
-                        .accessibilityLabel("Velocidad: \(speedName(player))")
+                        .accessibilityLabel(L("Velocidad: {0}", speedName(player)))
                 }
                 Button { press(player, data) } label: { Text(action(player)).lineLimit(1) }
                     .buttonStyle(KeyButtonStyle(tone: .red, height: tall, font: wide ? .callout : .title3))
                 Button { changeHands(player) } label: { Text(handsName).lineLimit(1) }
                     .buttonStyle(KeyButtonStyle(tone: .dark, height: tall, font: wide ? .footnote : .callout))
                     .frame(width: side)
-                    .accessibilityLabel("Manos: \(handsName)")
+                    .accessibilityLabel(L("Manos: {0}", handsName))
                     .disabled(player.clip.hands.count < 2)
             }
         }
@@ -333,43 +333,43 @@ struct SongScreen: View {
 
     private func phrase(_ player: HandGuidePlayer, _ data: PlayableData) -> String {
         switch mode {
-        case .watch: return "Mira y escucha cómo se toca"
+        case .watch: return L("Mira y escucha cómo se toca")
         case .learn:
             let done = data.chunks.indices.filter { store.isFragmentDone(song.id, $0) }.count
-            return done == data.chunks.count ? "Ya te la sabes entera. Repasa cuando quieras"
-                : "Trozo \(nextChunk(data) + 1) de \(data.chunks.count). Te espero en cada nota"
+            return done == data.chunks.count ? L("Ya te la sabes entera. Repasa cuando quieras")
+                : L("Trozo {0} de {1}. Te espero en cada nota", nextChunk(data) + 1, data.chunks.count)
         case .play:
             if player.withBand {
                 if player.countLeft > 0 { return "\(player.countLeft)…" }
-                return hands == .both ? "¡Dale! La banda no espera" : "¡Dale! La otra mano la toco yo"
+                return hands == .both ? L("¡Dale! La banda no espera") : L("¡Dale! La otra mano la toco yo")
             }
             if !player.waitMode, company > 0 {
-                if bandDone { return "¡Bien! ¿Otra vez, un poco más rápido?" }
-                return company == 1 ? "Tócala en tu piano con bajo, batería y cuerdas" : "Tócala en tu piano con bajo y cuerdas"
+                if bandDone { return L("¡Bien! ¿Otra vez, un poco más rápido?") }
+                return company == 1 ? L("Tócala en tu piano con bajo, batería y cuerdas") : L("Tócala en tu piano con bajo y cuerdas")
             }
-            guard player.waitMode else { return "Tócala entera y te digo qué tal" }
+            guard player.waitMode else { return L("Tócala entera y te digo qué tal") }
             let names = player.targets.sorted { $0.midi < $1.midi }.map { NoteNames.name($0.midi) }
-            return "Nota \(min(player.waitIndex + 1, player.groupBeats.count)) de \(player.groupBeats.count): \(names.joined(separator: ", "))"
+            return L("Nota {0} de {1}: {2}", min(player.waitIndex + 1, player.groupBeats.count), player.groupBeats.count, names.joined(separator: ", "))
         }
     }
 
     private func action(_ player: HandGuidePlayer) -> String {
         switch mode {
-        case .watch: return player.playing ? "Parar" : "Escuchar"
-        case .learn: return "Empezar"
-        case .play: return player.waitMode || player.withBand ? "Parar" : "Tocar"
+        case .watch: return player.playing ? L("Parar") : L("Escuchar")
+        case .learn: return L("Empezar")
+        case .play: return player.waitMode || player.withBand ? L("Parar") : L("Tocar")
         }
     }
 
     private func speedName(_ player: HandGuidePlayer) -> String {
-        player.speed < 0.6 ? "Lento" : player.speed < 0.9 ? "Medio" : "Normal"
+        player.speed < 0.6 ? L("Lento") : player.speed < 0.9 ? L("Medio") : L("Normal")
     }
 
     private var handsName: String {
         switch hands {
-        case .both: return "2 manos"
-        case .right: return "Derecha"
-        case .left: return "Izquierda"
+        case .both: return L("2 manos")
+        case .right: return L("Derecha")
+        case .left: return L("Izquierda")
         }
     }
 
@@ -562,7 +562,7 @@ struct SongInfoView: View {
                     Text(about).font(.body)
                     if !tips.isEmpty {
                         VStack(alignment: .leading, spacing: 12) {
-                            Text("Trucos").heavy(.title3)
+                            Text(L("Trucos")).heavy(.title3)
                             ForEach(tips, id: \.self) { tip in
                                 Label { Text(tip) } icon: { Image(systemName: "lightbulb.fill").foregroundStyle(Theme.goldEdge) }
                             }
@@ -570,11 +570,11 @@ struct SongInfoView: View {
                         .softCard()
                     }
                     if let item = song.item, let guide = PieceGuides.guide(for: item.id) {
-                        NavigationLink("Clase guiada, compás a compás") { PieceGuideView(item: item, guide: guide) }
+                        NavigationLink(L("Clase guiada, compás a compás")) { PieceGuideView(item: item, guide: guide) }
                             .buttonStyle(KeyButtonStyle(tone: .purple, font: .headline))
                     }
                     if let item = song.item {
-                        Text("Tempo para empezar: \(item.startBPM). Tempo final: \(item.targetBPM). Partitura: \(item.license).")
+                        Text(L("Tempo para empezar: {0}. Tempo final: {1}. Partitura: {2}.", item.startBPM, item.targetBPM, item.license))
                             .font(.footnote)
                             .foregroundStyle(Theme.grey)
                     }
@@ -584,9 +584,9 @@ struct SongInfoView: View {
                 .padding(20)
             }
             .themedBackground()
-            .navigationTitle("Trucos y datos")
+            .navigationTitle(L("Trucos y datos"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Cerrar") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Cerrar")) { dismiss() } } }
         }
     }
 }

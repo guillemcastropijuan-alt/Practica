@@ -66,7 +66,7 @@ struct DemoScreens: View {
 
     @ViewBuilder
     private func song(_ id: String, _ mode: SongMode) -> some View {
-        if let song = Journey.steps.first(where: { $0.id == id }).flatMap(Playable.init) ?? LibraryCatalog.piece(id).map({ Playable($0) }) { SongScreen(song: song, mode: mode) }
+        if let song = Journey.steps.first(where: { $0.id == id }).flatMap({ Playable($0) }) ?? LibraryCatalog.piece(id).map({ Playable($0) }) { SongScreen(song: song, mode: mode) }
     }
 
     private var composition: Composition {

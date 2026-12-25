@@ -173,15 +173,15 @@ struct LearnView: View {
                     choose(s)
                 } label: {
                     HStack(spacing: 5) {
-                        if isDone(s) { Image(systemName: "checkmark") }
+                        if isDone(s), !wide { Image(systemName: "checkmark") }
                         Text(name(s)).lineLimit(1)
                     }
                 }
-                .buttonStyle(KeyButtonStyle(tone: step == s ? .yellow : isDone(s) ? .green : .dark, height: 46, radius: 14, font: .callout))
+                .buttonStyle(KeyButtonStyle(tone: step == s ? .yellow : isDone(s) ? .green : .dark, height: wide ? 40 : 46, radius: 14, font: wide ? .footnote : .callout))
                 .accessibilityAddTraits(step == s ? .isSelected : [])
             }
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, wide ? 4 : 16)
     }
 
     // MARK: En medio
@@ -263,14 +263,14 @@ struct LearnView: View {
     // MARK: Abajo
 
     private func helpers(_ player: HandGuidePlayer) -> some View {
-        HStack(spacing: 10) {
+        HStack(spacing: wide ? 6 : 10) {
             Button {
                 if player.playing { wait(player) } else { hear(player) }
             } label: {
                 Label(player.playing ? "Parar" : "Oír", systemImage: player.playing ? "stop.fill" : "speaker.wave.2.fill")
             }
             Button { showHands.toggle() } label: {
-                Label(showHands ? "Teclas" : "Manos", systemImage: showHands ? "pianokeys" : "hand.raised.fill")
+                Label(showHands ? "Teclas" : "Manos", systemImage: showHands ? "pianokeys" : "hand.raised.fill").lineLimit(1)
             }
             .opacity(step == .both ? 0.4 : 1)
             .disabled(step == .both)
@@ -279,7 +279,8 @@ struct LearnView: View {
             }
             .accessibilityLabel(listening ? "Dejar de escuchar mi piano" : "Tocar en mi piano")
         }
-        .buttonStyle(KeyButtonStyle(tone: .dark, height: wide ? 38 : 44, radius: 14, edge: 4, font: .callout))
+        .lineLimit(1)
+        .buttonStyle(KeyButtonStyle(tone: .dark, height: wide ? 38 : 44, radius: 14, edge: 4, font: wide ? .footnote : .callout))
         .padding(.horizontal, wide ? 0 : 16)
         .padding(.bottom, wide ? 2 : 14)
     }

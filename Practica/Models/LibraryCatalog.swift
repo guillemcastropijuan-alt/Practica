@@ -146,8 +146,10 @@ enum LibraryCatalog {
             .sorted { ($1.count, $0.name) < ($0.count, $1.name) }
     }
 
-    static func pieces(by author: String) -> [LibraryPiece] {
-        all.filter { $0.artist == author && $0.isVisible }
+    private static let byArtist = Dictionary(grouping: all, by: \.artist)
+
+    static func pieces(by author: String, level: LibraryLevel) -> [LibraryPiece] {
+        (byArtist[author] ?? []).filter { $0.level == level && $0.isVisible }
             .sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
     }
 

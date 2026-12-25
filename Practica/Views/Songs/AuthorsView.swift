@@ -99,23 +99,35 @@ struct AuthorsView: View {
 struct AuthorSongsView: View {
     let author: LibraryCatalog.Author
     let tap: (Playable) -> Void
-    @State private var pieces: [LibraryPiece] = []
+
+    private struct Group: Identifiable {
+        let title: String
+        let songs: [Playable]
+        var id: String { title }
+    }
+
+    private var groups: [Group] {
+        LibraryLevel.allCases.compactMap { level in
+            let songs = LibraryCatalog.pieces(by: author.name, level: level).map(Playable.init)
+            return songs.isEmpty ? nil : Group(title: songs[0].levelName, songs: songs)
+        }
+    }
 
     var body: some View {
         ScrollView {
             LazyVStack(spacing: 12) {
-                ForEach(LibraryLevel.allCases) { level in
-                    let list = pieces.filter { $0.level == level }.map(Playable.init)
-                    if !list.isEmpty {
-                        Text(list[0].levelName)
+                ForEach(groups) { group in
+                    Section {
+                        ForEach(group.songs) { song in
+                            Button { tap(song) } label: { SongRow(song: song, full: true) }.buttonStyle(.plain)
+                        }
+                    } header: {
+                        Text(group.title)
                             .heavy(.title3)
                             .foregroundStyle(Theme.ink)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(.top, 8)
                             .accessibilityAddTraits(.isHeader)
-                        ForEach(list) { song in
-                            Button { tap(song) } label: { SongRow(song: song, full: true) }.buttonStyle(.plain)
-                        }
                     }
                 }
             }
@@ -125,6 +137,5 @@ struct AuthorSongsView: View {
         .navigationTitle(author.title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
-        .onAppear { if pieces.isEmpty { pieces = LibraryCatalog.pieces(by: author.name) } }
     }
 }

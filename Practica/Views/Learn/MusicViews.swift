@@ -48,6 +48,14 @@ final class NotePlayer {
         }
     }
 
+    /// Un dedo de verdad: la nota dura lo que se aguante la tecla
+    func press(_ midi: Int, velocity: UInt8) { play(midi, velocity: velocity, duration: 30) }
+
+    func lift(_ midi: Int) {
+        let note = UInt8(max(0, min(127, midi)))
+        if let strike = strikes[note] { release(note, strike) }
+    }
+
     /// El dedo suelta la tecla: si el pedal está pisado, la nota sigue
     private func release(_ note: UInt8, _ strike: Int) {
         guard strikes[note] == strike else { return }

@@ -290,7 +290,7 @@ final class HandGuidePlayer {
         }
         found.insert(pc)
         // El micrófono solo distingue una nota a la vez: en un acorde basta con oír una de las suyas
-        guard found == wanted || !fromScreen else { return }
+        guard found == wanted || !(fromScreen || PitchDetector.shared.isExact) else { return }
         // Grupo completo: se ve la mano tocando, suena, y viaja a la posición siguiente
         let groups = groupBeats
         let here = groups[waitIndex]
@@ -649,7 +649,7 @@ struct HandGuideView: View {
                 }
                 .font(.caption.weight(.semibold))
                 Button { listening ? stopListening() : startListening() } label: {
-                    Label(listening ? "Te escucho (toca en tu piano)" : "Escuchar mi piano", systemImage: listening ? "waveform" : "mic.fill")
+                    Label(listening ? "Te escucho (toca en tu piano)" : "Escuchar mi piano", systemImage: PianoEar.symbol(listening))
                         .font(.caption.weight(.semibold))
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)

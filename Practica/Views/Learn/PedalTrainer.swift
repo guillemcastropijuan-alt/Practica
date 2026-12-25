@@ -85,7 +85,16 @@ struct PedalTrainer: View {
                 .fixedSize(horizontal: false, vertical: true)
             pad
         }
-        .onDisappear { stop() }
+        .onAppear {
+            // Con un teclado conectado vale el pedal de verdad
+            MIDIKeyboard.shared.onPedal = { down in
+                if mode == .playing { foot(down) } else if down, !busy { run(example: false) }
+            }
+        }
+        .onDisappear {
+            MIDIKeyboard.shared.onPedal = nil
+            stop()
+        }
     }
 
     private func symbol(_ mark: Mark) -> String {

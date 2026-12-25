@@ -247,7 +247,7 @@ struct ComposeStudioView: View {
                     Button { c.melody.append(MelodyNote(midi: nil, beats: duration)) } label: { Label("Añadir un silencio", systemImage: "pause.fill") }
                         .buttonStyle(KeyButtonStyle(tone: .white, font: .headline))
                     Button { listening ? stopListening() : startListening() } label: {
-                        Label(listening ? "Te escucho: cierra y toca" : "Escribir tocando en mi piano", systemImage: listening ? "waveform" : "mic.fill")
+                        Label(listening ? "Te escucho: cierra y toca" : "Escribir tocando en mi piano", systemImage: PianoEar.symbol(listening))
                     }
                     .buttonStyle(KeyButtonStyle(tone: listening ? .green : .white, font: .headline))
                     chordsCard

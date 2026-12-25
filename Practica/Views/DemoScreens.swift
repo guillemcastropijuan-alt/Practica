@@ -4,7 +4,7 @@ import SwiftUI
 /// Solo para las capturas del simulador: abre una pantalla concreta
 struct DemoScreens: View {
     private static let names = ["bienvenida", "leccion", "nota", "ritmo", "test", "fin", "mira", "aprende", "aprende-juntas",
-                                "toca", "resultado", "componer", "profe", "adorno", "guia", "galeria", "camino-abajo", "leida", "leida-mira", "voces", "tritono", "pedal", "mira-pedal", "aprende-pedal", "nueva", "nueva-album", "autores", "autor", "revisar", "napolitana", "lacrimosa", "horizontal", "aprende-horizontal", "toca-horizontal", "banda", "dedos", "repaso", "repaso-trozo"]
+                                "toca", "resultado", "componer", "profe", "adorno", "guia", "galeria", "camino-abajo", "leida", "leida-mira", "voces", "tritono", "pedal", "mira-pedal", "aprende-pedal", "nueva", "nueva-album", "autores", "autor", "midi", "teclado", "revisar", "napolitana", "lacrimosa", "horizontal", "aprende-horizontal", "toca-horizontal", "banda", "dedos", "repaso", "repaso-trozo"]
     static var name: String? {
         guard let wanted = DemoData.requestedScreen, names.contains(wanted) else { return nil }
         return wanted
@@ -31,6 +31,9 @@ struct DemoScreens: View {
         case "nueva-album": song("chaikovski-dulce-sueno", .watch)
         case "autores": NavigationStack { AuthorsView { _ in } }
         case "autor": NavigationStack { AuthorSongsView(author: .init(name: "Piotr Ilich Chaikovski", count: 40)) { _ in } }
+        case "midi": DemoMIDI()
+        case "teclado": NavigationStack { KeyboardConnectView().themedBackground().navigationTitle("Conectar mi teclado").navigationBarTitleDisplayMode(.inline) }
+            .task { MIDIKeyboard.shared.start(); MIDIKeyboard.shared.plugFake(); try? await Task.sleep(for: .seconds(1)); MIDIKeyboard.shared.sendFake([0x90, 67, 90]) }
         case "banda": song("pop-rising-2", .watch)
         case "dedos": DemoFingers()
         case "repaso": ReviewView()
@@ -270,3 +273,75 @@ private struct DemoPathEnd: View {
     }
 }
 #endif
+
+/// Un teclado de mentira toca una canción entera a través de CoreMIDI
+private struct DemoMIDI: View {
+    @State private var text = "Probando…"
+
+    var body: some View {
+        ScrollView { Text(text).font(.footnote.monospaced()).padding() }.task {
+            var lines: [String] = []
+            func check(_ name: String, _ ok: Bool) { lines.append((ok ? "BIEN  " : "MAL   ") + name); text = lines.joined(separator: "\n") }
+            func wait(_ s: Double = 0.15) async { try? await Task.sleep(for: .seconds(s)) }
+
+            var parser = MIDIParser()
+            check("nota partida en dos envíos", parser.feed([0x90, 60]).isEmpty && parser.feed([90]) == [.on(note: 60, velocity: 90)])
+            check("tipo sin repetir y reloj por medio", parser.feed([64, 0xF8, 80, 67, 0]) == [.on(note: 64, velocity: 80), .off(note: 67)])
+            check("pedal", parser.feed([0xB0, 64, 127, 64, 0]) == [.pedal(true), .pedal(false)])
+            check("ignora lo del sistema", parser.feed([0xF0, 1, 2, 3, 0xF7, 0xC0, 5, 0x80, 60, 0]) == [.off(note: 60)])
+
+            let keys = MIDIKeyboard.shared
+            keys.start()
+            check("sin teclado al empezar", !keys.isConnected)
+            keys.plugFake()
+            await wait(1)
+            check("detecta el teclado: \(keys.devices.joined(separator: ", "))", keys.isConnected)
+
+            guard let data = PlayableData.load("pop-lacrimosa-3", song: nil, bpm: 90) else { return check("cargar canción", false) }
+            let player = HandGuidePlayer(clip: data.clip)
+            player.setWaitMode(true)
+            await PitchDetector.shared.start { player.input($0, fromScreen: false) }
+            check("escucha el teclado sin micrófono", PitchDetector.shared.isListening && PitchDetector.shared.isExact)
+
+            var chords = 0, early = 0, steps = 0
+            let total = player.groupBeats.count
+            while !player.waitFinished, steps < total + 5 {
+                let index = player.waitIndex
+                let notes = Array(Set(player.targets.map(\.midi))).sorted()
+                let classes = Set(notes.map { $0 % 12 }).count
+                for (i, note) in notes.enumerated() {
+                    keys.sendFake([0x90, UInt8(note), 80])
+                    if i == 0, classes > 1 {
+                        chords += 1
+                        await wait(0.03)
+                        if player.waitIndex != index { early += 1 }
+                    }
+                }
+                for note in notes { keys.sendFake([0x80, UInt8(note), 0]) }
+                for _ in 0..<60 where player.waitIndex == index && !player.waitFinished { await wait(0.02) }
+                steps += 1
+            }
+            check("canción entera: \(steps) de \(total) pasos", player.waitFinished && steps == total)
+            check("fallos: \(player.mistakes)", player.mistakes == 0)
+            check("acordes que pasan con una sola nota: \(early) de \(chords)", early == 0 && chords > 0)
+            check("teclas sueltas al acabar", keys.pressed.isEmpty)
+
+            player.setWaitMode(true)
+            let wrong = (0..<12).first { pc in !player.targets.contains { $0.midi % 12 == pc } } ?? 1
+            keys.sendFake([0x90, UInt8(60 + wrong), 80])
+            await wait()
+            check("cuenta la tecla equivocada", player.mistakes == 1)
+
+            var feet: [Bool] = []
+            keys.onPedal = { feet.append($0) }
+            keys.sendFake([0xB0, 64, 127])
+            keys.sendFake([0xB0, 64, 0])
+            await wait()
+            check("pedal de verdad", feet == [true, false])
+            keys.onPedal = nil
+            keys.unplugFake()
+            await wait(0.6)
+            check("se entera de que lo desenchufan", !keys.isConnected)
+        }
+    }
+}

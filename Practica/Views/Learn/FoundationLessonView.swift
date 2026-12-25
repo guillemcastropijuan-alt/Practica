@@ -441,9 +441,10 @@ struct ExerciseView: View {
         }
         .onAppear {
             makeQuestion()
-            if usesKeyboard && prefersPiano { startListening() }
+            if usesKeyboard && (prefersPiano || MIDIKeyboard.shared.isConnected) { startListening() }
         }
         .onDisappear { detector.stop() }
+        .onKeyboardPlugged { if usesKeyboard && !listen { startListening() } }
         .alert("Micrófono desactivado", isPresented: Binding(get: { detector.permissionDenied },
                                                              set: { detector.permissionDenied = $0 })) {
             Button("OK", role: .cancel) {}
@@ -457,7 +458,7 @@ struct ExerciseView: View {
         Button { toggleListening() } label: {
             Label(listen ? (detector.heardMidi.map { "Oigo un \(Self.noteName($0).lowercased())" } ?? "Te escucho: toca en tu piano")
                          : "Tocar en mi piano",
-                  systemImage: listen ? "waveform" : "mic.fill")
+                  systemImage: PianoEar.symbol(listen))
         }
         .buttonStyle(KeyButtonStyle(tone: listen ? .green : .white, height: 44, radius: 14, edge: 4, font: .callout, fill: false))
     }
@@ -495,7 +496,7 @@ struct ExerciseView: View {
                 answerKey(midi)
             }
             listen = detector.isListening
-            prefersPiano = detector.isListening
+            if !detector.isExact { prefersPiano = detector.isListening }
         }
     }
 

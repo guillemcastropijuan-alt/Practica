@@ -9,7 +9,7 @@ struct MeView: View {
     @State private var reviewing = false
 
     private enum Tool: String, Identifiable {
-        case metronome, record, note, extra, progress
+        case metronome, record, note, extra, progress, keyboard
         var id: String { rawValue }
     }
 
@@ -25,6 +25,8 @@ struct MeView: View {
                             row("Repaso de hoy", "target") { reviewing = true }
                             divider
                             row("Metrónomo", "metronome.fill") { tool = .metronome }
+                            divider
+                            row("Conectar mi teclado", "pianokeys") { tool = .keyboard }
                             divider
                             row("Grabarme", "mic.fill") { tool = .record }
                             divider
@@ -54,6 +56,7 @@ struct MeView: View {
             Group {
                 switch tool {
                 case .metronome: closable("Metrónomo") { MetronomeControls() }
+                case .keyboard: closable("Conectar mi teclado") { KeyboardConnectView() }
                 case .record: closable("Grabarme") { RecordingsView() }
                 case .note: closable("¿Qué nota es?") { NoteFinderView() }
                 case .extra: closable("Ejercicios sueltos") { ExtraList() }

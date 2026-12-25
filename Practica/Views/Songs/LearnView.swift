@@ -74,6 +74,7 @@ struct LearnView: View {
             Turn.allow(turnID)
             if player == nil { open(chunk) }
         }
+        .onKeyboardPlugged { if !listening { startListening() } }
         .onDisappear {
             Turn.end(turnID)
             player?.pause()
@@ -275,7 +276,7 @@ struct LearnView: View {
             .opacity(step == .both ? 0.4 : 1)
             .disabled(step == .both)
             Button { listening ? turnOffPiano() : startListening() } label: {
-                Label(listening ? "Te oigo" : "Piano", systemImage: listening ? "waveform" : "mic.fill")
+                Label(listening ? "Te oigo" : "Piano", systemImage: PianoEar.symbol(listening))
             }
             .accessibilityLabel(listening ? "Dejar de escuchar mi piano" : "Tocar en mi piano")
         }
@@ -383,7 +384,7 @@ struct LearnView: View {
         } else {
             choose(order.first { !isDone($0) } ?? order[0])
         }
-        if prefersPiano { startListening() }
+        if prefersPiano || MIDIKeyboard.shared.isConnected { startListening() }
         UIApplication.shared.isIdleTimerDisabled = true
     }
 
@@ -423,7 +424,7 @@ struct LearnView: View {
         Task {
             await PitchDetector.shared.start { midi in player?.input(midi, fromScreen: false) }
             listening = PitchDetector.shared.isListening
-            prefersPiano = listening
+            if !PitchDetector.shared.isExact { prefersPiano = listening }
         }
     }
 

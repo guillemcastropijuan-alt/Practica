@@ -26,6 +26,7 @@ targets:
         LSSupportsOpeningDocumentsInPlace: true
         NSCameraUsageDescription: "Práctica usa la cámara para escanear tus partituras de papel."
         NSMicrophoneUsageDescription: "Práctica usa el micrófono para grabar tus sesiones y que puedas escucharte."
+        NSBluetoothAlwaysUsageDescription: "Práctica usa el Bluetooth para conectarse a tu piano o teclado."
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]

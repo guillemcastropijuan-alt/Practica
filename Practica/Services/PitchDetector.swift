@@ -1,13 +1,16 @@
 import AVFoundation
 import Observation
 
-/// Escucha el micrófono y detecta qué nota suena (una nota cada vez).
+/// Escucha tu piano. Si hay un teclado conectado usa sus teclas, que son exactas; si no, el micrófono,
+/// que detecta qué nota suena (una nota cada vez).
 /// Usa el algoritmo YIN, que funciona bien con piano. Como en los ejercicios vale cualquier
 /// octava, los errores típicos de octava no importan.
 @MainActor
 @Observable
 final class PitchDetector {
     private(set) var isListening = false
+    /// Las notas llegan de un teclado conectado: se oyen todas, también las de un acorde
+    private(set) var isExact = false
     /// Última nota oída (MIDI) para enseñarla en pantalla
     private(set) var heardMidi: Int? = nil
     private(set) var level: Float = 0
@@ -25,6 +28,7 @@ final class PitchDetector {
 
     func start(onNote: @escaping (Int) -> Void) async {
         self.onNote = onNote
+        if MIDIKeyboard.shared.isConnected { return useKeyboard() }
         guard !isListening else { return }
         let granted = await RecorderService.requestPermission()
         guard granted else {
@@ -52,11 +56,37 @@ final class PitchDetector {
         }
     }
 
-    func stop() {
-        guard isListening else { return }
+    private func useKeyboard() {
+        if isListening && !isExact { stopMicrophone() }
+        isExact = true
+        isListening = true
+        MIDIKeyboard.shared.onNote = { [weak self] midi in
+            self?.heardMidi = midi
+            self?.onNote?(midi)
+        }
+    }
+
+    /// Han enchufado o desenchufado un teclado mientras se escuchaba
+    func keyboardChanged() {
+        guard isListening, MIDIKeyboard.shared.isConnected != isExact else { return }
+        if MIDIKeyboard.shared.isConnected { return useKeyboard() }
+        // Sin permiso de micrófono no se pregunta aquí: se queda esperando a que vuelva el teclado
+        guard AVAudioApplication.shared.recordPermission == .granted else { return }
+        let note = onNote
+        stop()
+        if let note { Task { await start(onNote: note) } }
+    }
+
+    private func stopMicrophone() {
         engine.inputNode.removeTap(onBus: 0)
         engine.stop()
+    }
+
+    func stop() {
+        guard isListening else { return }
+        if isExact { MIDIKeyboard.shared.onNote = nil } else { stopMicrophone() }
         isListening = false
+        isExact = false
         heardMidi = nil
         onNote = nil
     }

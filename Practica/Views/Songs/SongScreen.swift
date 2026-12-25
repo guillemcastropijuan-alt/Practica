@@ -86,6 +86,7 @@ struct SongScreen: View {
         .toolbar(.hidden, for: .navigationBar, .tabBar)
         .task { await load() }
         .onAppear { Turn.allow(turnID) }
+        .onKeyboardPlugged { if !listening { startListening() } }
         .onDisappear {
             Turn.end(turnID)
             player?.pause()
@@ -303,7 +304,7 @@ struct SongScreen: View {
             HStack(spacing: wide ? 7 : 10) {
                 if player.waitMode {
                     Button { listening ? turnOffPiano() : startListening() } label: {
-                        Image(systemName: listening ? "waveform" : "mic.fill")
+                        Image(systemName: PianoEar.symbol(listening))
                     }
                     .buttonStyle(KeyButtonStyle(tone: listening ? .green : .dark, height: tall, font: .headline))
                     .frame(width: side)
@@ -452,7 +453,7 @@ struct SongScreen: View {
         }
         player.setWaitMode(true)
         UIApplication.shared.isIdleTimerDisabled = true
-        if prefersPiano { startListening() }
+        if prefersPiano || MIDIKeyboard.shared.isConnected { startListening() }
     }
 
     private func finish(_ new: SongResult) {
@@ -493,7 +494,7 @@ struct SongScreen: View {
         Task {
             await PitchDetector.shared.start { midi in player.input(midi, fromScreen: false) }
             listening = PitchDetector.shared.isListening
-            prefersPiano = listening
+            if !PitchDetector.shared.isExact { prefersPiano = listening }
         }
     }
 

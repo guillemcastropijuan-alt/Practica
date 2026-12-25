@@ -222,7 +222,7 @@ struct SongScreen: View {
                             PedalStrip(spans: player.clip.pedal, beat: player.beat, down: player.clip.pedalDown(at: player.beat), ahead: 10, height: 26)
                         }
                     }
-                    bottom(player, data).frame(width: 270)
+                    bottom(player, data).frame(width: 290)
                 }
                 .padding(.horizontal, 58)
                 HandStage(clip: player.clip, beat: player.beat, filter: player.filter, height: geo.size.height * (data.score == nil ? 0.62 : 0.51),
@@ -281,49 +281,52 @@ struct SongScreen: View {
     }
 
     private func bottom(_ player: HandGuidePlayer, _ data: PlayableData) -> some View {
-        VStack(spacing: 10) {
+        VStack(spacing: wide ? 6 : 10) {
             if mode == .play, !player.waitMode, !player.withBand {
                 HStack(spacing: 8) {
                     ForEach(Array(["Te espero", "Banda", "Orquesta"].enumerated()), id: \.offset) { i, name in
-                        Button(name) {
+                        Button {
                             company = i
                             bandDone = false
-                        }
-                        .buttonStyle(KeyButtonStyle(tone: company == i ? .yellow : .dark, height: wide ? 34 : 40, radius: 12, edge: 4, font: .callout))
+                        } label: { Text(name).lineLimit(1) }
+                        .buttonStyle(KeyButtonStyle(tone: company == i ? .yellow : .dark, height: wide ? 34 : 40, radius: 12, edge: 4, font: wide ? .footnote : .callout))
                         .accessibilityAddTraits(company == i ? .isSelected : [])
                     }
                 }
             }
             Text(phrase(player, data))
-                .strong(.headline)
+                .strong(wide ? .subheadline : .headline)
                 .multilineTextAlignment(.center)
-                .lineLimit(2)
-                .minimumScaleFactor(0.8)
+                .lineLimit(wide ? 1 : 2)
+                .minimumScaleFactor(0.7)
                 .frame(maxWidth: .infinity)
-            HStack(spacing: 10) {
+            HStack(spacing: wide ? 7 : 10) {
                 if player.waitMode {
                     Button { listening ? turnOffPiano() : startListening() } label: {
                         Image(systemName: listening ? "waveform" : "mic.fill")
                     }
-                    .buttonStyle(KeyButtonStyle(tone: listening ? .green : .dark, font: .headline))
-                    .frame(width: 94)
+                    .buttonStyle(KeyButtonStyle(tone: listening ? .green : .dark, height: tall, font: .headline))
+                    .frame(width: side)
                     .accessibilityLabel(listening ? "Dejar de escuchar mi piano" : "Tocar en mi piano")
                 } else {
                     Button { changeSpeed(player) } label: { Text(speedName(player)).lineLimit(1) }
-                        .buttonStyle(KeyButtonStyle(tone: .dark, font: .callout))
-                        .frame(width: 94)
+                        .buttonStyle(KeyButtonStyle(tone: .dark, height: tall, font: wide ? .footnote : .callout))
+                        .frame(width: side)
                         .accessibilityLabel("Velocidad: \(speedName(player))")
                 }
-                Button(action(player)) { press(player, data) }
-                    .buttonStyle(KeyButtonStyle(tone: .red))
+                Button { press(player, data) } label: { Text(action(player)).lineLimit(1) }
+                    .buttonStyle(KeyButtonStyle(tone: .red, height: tall, font: wide ? .callout : .title3))
                 Button { changeHands(player) } label: { Text(handsName).lineLimit(1) }
-                    .buttonStyle(KeyButtonStyle(tone: .dark, font: .callout))
-                    .frame(width: 94)
+                    .buttonStyle(KeyButtonStyle(tone: .dark, height: tall, font: wide ? .footnote : .callout))
+                    .frame(width: side)
                     .accessibilityLabel("Manos: \(handsName)")
                     .disabled(player.clip.hands.count < 2)
             }
         }
     }
+
+    private var tall: CGFloat { wide ? 42 : 56 }
+    private var side: CGFloat { wide ? 82 : 94 }
 
     // MARK: Textos
 

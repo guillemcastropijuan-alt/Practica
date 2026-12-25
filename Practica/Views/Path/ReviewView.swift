@@ -73,7 +73,7 @@ struct ReviewView: View {
                                 .background(item.chunk == nil ? KeyTone.green.face : KeyTone.purple.face, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(songs[item.song]?.title ?? "").heavy(.headline).foregroundStyle(Theme.ink)
-                                Text(item.chunk.map { "Trozo \($0 + 1): se te resistió" } ?? "Hace tiempo que no la tocas")
+                                Text(item.chunk.map { "Trozo \($0 + 1): se te resistió" } ?? "Para que no se te olvide")
                                     .strong(.subheadline).foregroundStyle(Theme.grey)
                             }
                             Spacer(minLength: 0)

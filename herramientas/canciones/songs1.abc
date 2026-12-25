@@ -1,0 +1,42 @@
+X:jingle
+T:Jingle Bells|James Lord Pierpont (1857)|navidad|110|jingle bells
+M:4/4
+L:1/4
+K:G
+"G"B B B2|B B B2|B d G3/2 A/2|B4|"C"c c c3/2 c/2|"G"c B B B/2B/2|"A7"B A A B|"D7"A2 d2|"G"B B B2|B B B2|B d G3/2 A/2|B4|"C"c c c3/2 c/2|"G"c B B B/2B/2|"D7"d d c A|"G"G4|
+X:nochedepaz
+T:Noche de paz|Franz Xaver Gruber (1818)|navidad|80|silent night
+M:3/4
+L:1/8
+K:C
+"C"G3 A G2|E6|G3 A G2|E6|"G7"d4 d2|B6|"C"c4 c2|G6|"F"A4 A2|c3 B A2|"C"G3 A G2|E6|"F"A4 A2|c3 B A2|"C"G3 A G2|E6|"G7"d4 d2|f3 d B2|"C"c6|e6|c2 G2 E2|"G7"G3 F D2|"C"C6|C6|
+X:adeste
+T:Adeste fideles|John F. Wade (1751)|navidad|100|come all ye faithful;adeste fid
+M:4/4
+L:1/4
+K:G
+G|"G"G2 D G|"D"A2 D2|"G"B A B c|"G"B2 "D"A G|"G"G2 "D"F E|"D"F "G"G "D"A B|"D"F2 "A7"E3/2 D/2|"D"D3 z|"G"d2 c B|"C"c2 "G"B2|"D"A B G A|"D"F3/2 E/2 D G|"G"G F G A|"G"G2 D B|B A B c|B2 A B|"C"c B A G|"D"F2 "G"G "C"c|"G"B2 "D7"A3/2 G/2|"G"G3|
+X:joy
+T:Joy to the World|Lowell Mason sobre Händel (1839)|navidad|100|joy to the world
+M:2/4
+L:1/8
+K:C
+"C"c4|B3 A|G4-|F2 E2|"G"D4|"C"C4-|C2 G2|"F"A4-|A2 A2|"G"B4-|B2 B2|"C"c4-|c2 c2|cB AG|G3 F/2|
+X:deck
+T:Deck the Halls|Popular de Gales|navidad|130|deck the hall
+M:4/4
+L:1/4
+K:F
+"F"c3/2 B/2 A G|F G A F|"C7"G/2A/2B/2G/2 A3/2 G/2|"F"F "C"E "F"F2|"F"c3/2 B/2 A G|F G A F|"C7"G/2A/2B/2G/2 A3/2 G/2|"F"F "C"E "F"F2|"C"G3/2 A/2 B G|"F"A3/2 B/2 c G|"F"A/2=B/2 c d/2e/2 f|"C"e "G7"d "C"c2|"F"c3/2 B/2 A G|F G A F|"Bb"d/2d/2d/2d/2 "F"c3/2 B/2|"F"A "C7"G "F"F2|
+X:wewish
+T:We Wish You a Merry Christmas|Popular de Inglaterra|navidad|140|wish you a merry c
+M:3/4
+L:1/8
+K:G
+D2|"G"G2 GAGF|"C"E2 E2 E2|"A7"A2 ABAG|"D"F2 D2 D2|"B7"B2 BcBA|"Em"G2 E2 DD|"C"E2 "D7"A2 F2|"G"G4 D2|"G"G2 G2 G2|"D"F4 F2|"Em"G2 F2 E2|"D"D4 A2|"B7"B2 A2 G2|"D7"d2 D2 DD|"C"E2 "D7"A2 F2|"G"G4|
+X:tannenbaum
+T:Oh, árbol de Navidad (O Tannenbaum)|Popular de Alemania|navidad|100|tannenbaum
+M:3/4
+L:1/8
+K:F
+C2|"F"F3 F F2|G2 A3 A|A2 G2 A2|"C7"B2 E2 G2|"F"F4 c2|"F"c2 A2 d2|"C7"c4 B2|B2 B2 G2|"F"... 

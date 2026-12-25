@@ -104,14 +104,17 @@ def arrange(T,lev):
     return R,L,P
 # ---- grabado
 NM='c d e f g a b'.split()
-def spell(p,f):
-    """nombre de LilyPond según la armadura"""
-    pc=p%12;best=None
+def spell(p,f,ch=None):
+    """nombre de LilyPond según el acorde y la armadura"""
+    pc=p%12;best=None;want=None
+    if ch and (pc-ch[0])%12 in ch[1]:
+        r=min((x for x in range(-6,12) if x*7%12==ch[0]),key=lambda x:abs(x-f-1.5))
+        want=r+{0:0,4:4,3:-3,7:1,10:-2,6:-6}[(pc-ch[0])%12]
     for n,l in enumerate('CDEFGAB'):
         for al in(-1,0,1):
             if (mabc.LET[l]+al)%12==pc:
                 q='FCGDAEB'.index(l)-1+7*al       # posición en el círculo de quintas (do=0)
-                d=abs(q-(f+2.4));best=min(best,(d,n,al)) if best else (d,n,al)
+                d=abs(q-(f+2.4)) if want is None else abs(q-want);best=min(best,(d,n,al)) if best else (d,n,al)
     _,n,al=best;o=(p-al)//12-4
     return NM[n]+{1:'is',-1:'es',0:''}[al]+("'"*o if o>0 else ','*-o)
 DU=[(F(6),'1.'),(F(4),'1'),(F(3),'2.'),(F(2),'2'),(F(3,2),'4.'),(F(1),'4'),(F(3,4),'8.'),(F(1,2),'8'),(F(3,8),'16.'),(F(1,4),'16'),(F(1,8),'32')]
@@ -137,7 +140,7 @@ def voice(T,ev,fing=None,pedal=None):
                 t=min(nx,b);continue
             z=min(e[1],b)-t;first=e[0]==t
             for j,(v,n) in enumerate(split(z)):
-                ps=[spell(p,T.fif) for p in e[2]]
+                cc=[c for c in T.seg if c[0]<=t<c[1]];ps=[spell(p,T.fif,(cc[0][2],cc[0][3]) if cc else None) for p in e[2]]
                 fg=fing.get(e[3]) if fing and first and j==0 else None
                 body='<'+' '.join(x+(f'-{fg[u]}' if fg else '') for u,x in enumerate(ps))+'>'+n
                 mark=''

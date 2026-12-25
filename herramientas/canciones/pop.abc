@@ -1,0 +1,416 @@
+%% id|título|origen|grupo|bpm|quintas destino|texto
+#jingle|Jingle Bells|James Lord Pierpont, 1857|navidad|108|0|El estribillo y la estrofa del trineo más famoso del mundo.
+M:4/4
+L:1/4
+K:F
+"F"C A G F|C3 C/C/|C A G F|"Bb"D4|"Gm"D B A G|"C7"E4|"C7"c c B G|"F"A4|"F"C A G F|C3 C|C A G F|"Bb"D3 D|"Gm"D B A G|"C7"c c c c|"C7"d c B G|"F"F2 "C7"c2|"F"A A A2|A A A2|A c F3/ G/|A4|"Bb"B B B3/ B/|"F"B A A A/A/|"G7"A G G A|"C7"G2 c2|"F"A A A2|A A A2|A c F3/ G/|A4|"Bb"B B B3/ B/|"F"B A A A/A/|"C7"c c B G|"F"F4|
+#nochedepaz|Noche de paz|Franz Xaver Gruber, 1818|navidad|48|0|Cuenta la leyenda que nació porque el órgano de la iglesia se había estropeado. Se balancea como una cuna.
+M:6/8
+L:1/8
+K:C
+"C"G>A G E3|G>A G E3|"G7"d2 d B3|"C"c2 c G3|"F"A2 A c>B A|"C"G>A G E3|"F"A2 A c>B A|"C"G>A G E3|"G7"d2 d f>d B|"C"c3 e3|"C"c>G E "G7"G>F D|"C"C6|
+#adeste|Adeste fideles|John F. Wade, hacia 1743|navidad|100|1|Un himno solemne: cada negra pesa y anda.
+M:4/4
+L:1/4
+K:G
+G|"G"G2 D G|"D"A2 D2|"G"B A B c|"G"B2 "D"A G|"Em"G2 F E|"D"F G A B|"A7"F2 E3/ D/|"D"D3 z|"G"d2 c B|"C"c2 "G"B2|"D"A B G A|"D"F3/ E/ D G|"G"G F G A|G2 D B|"G"B A B c|B2 A B|"D7"c B A G|"D"F2 "G"G "C"c|"G"B2 "D7"A3/ G/|"G"G3|
+#joy|Joy to the World (Al mundo paz)|Lowell Mason, 1839|navidad|92|0|Empieza bajando una escala entera, de do a do. Ocho notas y ya está medio tocada.
+M:2/4
+L:1/4
+K:A
+"A"a g3/4 f/4|e3/ d/|"A"c "E7"B|"A"A3/ e/|"D"f3/ f/|"E7"g3/ g/|"A"a3/ a/|"A"a/g/ f/e/|e3/4 d/4 c/ a/|a/g/ f/e/|e3/4 d/4 c/ c/|c/ c/ c/ c/4d/4|e3/ d/4c/4|"E7"B/ B/ B/ B/4c/4|d3/ c/4B/4|"A"A/ a f/|"A"e3/4 d/4 c/ d/|"A"c "E7"B|"A"A2|
+#deck|Deck the Halls|Popular de Gales|navidad|132|-1|Alegre y saltarina, con el fa-la-la entre frase y frase.
+M:4/4
+L:1/4
+K:F
+"F"c3/ B/ A G|F G A F|"C7"G/A/B/G/ A3/ G/|"F"F "C"E "F"F2|"F"c3/ B/ A G|F G A F|"C7"G/A/B/G/ A3/ G/|"F"F "C"E "F"F2|"C7"G3/ A/ B G|"F"A3/ B/ c G|"F"A/=B/ c d/e/ f|"C"e "G7"d "C"c2|"F"c3/ B/ A G|F G A F|"Bb"d/d/d/d/ "F"c3/ B/|A "C7"G "F"F2|
+#wewish|We Wish You a Merry Christmas|Popular de Inglaterra|navidad|144|1|Los músicos callejeros la cantaban pidiendo pudin.
+M:3/4
+L:1/4
+K:G
+D|"G"G G/A/G/F/|"C"E E E|"A7"A A/B/A/G/|"D7"F D D|"B7"B B/c/B/A/|"Em"G E D/D/|"C"E A "D7"F|"G"G2 D|"G"G G G|"D"F2 F|"A7"G F E|"D"D2 A|"G"B A G|"D"d D D/D/|"C"E A "D7"F|"G"G2|
+#tannenbaum|O Tannenbaum (Oh, abeto)|Popular de Alemania, s. XVI|navidad|92|-1|La canción del árbol de Navidad, tranquila y muy cantable.
+M:3/4
+L:1/4
+K:F
+C|"F"F3/4 F/4 F G|A3/4 A/4 A3/ A/|"C7"G/A/ B E|G "F"F c|"F"c/A/ d3/ c/|"C7"c/B/ B3/ B/|"C7"B/G/ c3/ B/|"F"B/A/ A C|"F"F3/4 F/4 F G|A3/4 A/4 A3/ A/|"C7"G/A/ B E|G "F"F|
+#noel|The First Noel|Popular de Cornualles|navidad|100|0|Toda la canción sube y baja por la escala. Ideal para practicar el paso del pulgar.
+M:3/4
+L:1/4
+K:D
+F/E/|"D"D3/ E/ F/G/|"A"A2 B/c/|"D"d c "G"B|"D"A2 B/c/|"D"d c "G"B|"D"A B "A7"c|"D"d A "A7"G|"D"F2 F/E/|"D"D3/ E/ F/G/|"A"A2 B/c/|"D"d c "G"B|"D"A2 B/c/|"D"d c "G"B|"D"A B "A7"c|"D"d A "A7"G|"D"F2 F/E/|"D"D3/ E/ F/G/|"A"A2 d/c/|"G"B2 B|"D"A3|"D"d c "G"B|"D"A B "A7"c|"D"d A "A7"G|"D"F2|
+#hark|Hark! The Herald Angels Sing|Felix Mendelssohn, 1840|navidad|104|-1|Mendelssohn la escribió para celebrar la imprenta, y acabó siendo un villancico.
+M:4/4
+L:1/4
+K:G
+"G"D G G3/ F/|G B "D"B A|"G"d d d3/ c/|"D"B A "G"B2|"G"D G G3/ F/|G B "D"B A|"D"d A A3/ G/|"A7"F E "D"D2|"D"d d "G"d G|"D7"c B "G"B "D"A|"D"d d "G"d G|"D7"c B "G"B "D"A|"C"e e e d|"Am"c B c2|"D7"A B/c/ "G"d3/ G/|"C"G "D7"A "G"B2|"C"e3/ e/ e d|"Am"c B c2|"D7"A B/c/ "G"d3/ G/|"G"G "D7"A "G"G2|
+#godrest|God Rest Ye Merry, Gentlemen|Popular de Londres|navidad|116|0|Un villancico en modo menor: suena antiguo y misterioso.
+M:4/4
+L:1/4
+K:Em
+E|"Em"E B B A|G F E D|"C"E F G A|"B7"B3 E|"Em"E B B A|G F E D|"C"E F G A|"B7"B3 B|"Am"c A B c|"G"d e B A|"Em"G E F G|"D"A2 G A|"G"B2 c B|"B7"B A G F|"Em"E2 G/F/ E|"D"A2 G A|"G"B c d e|"B7"B A G F|"Em"E3|
+#angels|Els àngels de la glòria (Gloria in excelsis)|Popular de Francia|navidad|104|-1|El «glo-o-o-ria» es una cadena de cuatro notas que baja escalón a escalón.
+M:4/4
+L:1/4
+K:D
+"D"F F F A|A3/ G/ F2|"D"F "A"E "D"F A|"A7"F3/ E/ "D"D2|"D"F F F A|A3/ G/ F2|"D"F "A"E "D"F A|"A7"F3/ E/ "D"D2|"D"A2 "Bm"B/A/G/F/|"Em"G2 "A7"A/G/F/E/|"D"F2 "G"G/F/E/D/|"A"E3/ A,/ A,2|"D"D "A"E "D"F "G"G|"D"F2 "A"E2|"D"A2 "Bm"B/A/G/F/|"Em"G2 "A7"A/G/F/E/|"D"F2 "G"G/F/E/D/|"A"E3/ A,/ A,2|"D"D "A"E "D"F "G"G|"D"F2 "A7"E2|"D"D4|
+#holynight|Oh, santa noche (Cantique de Noël)|Adolphe Adam, 1847|navidad|60|0|Arpegios como olas y una melodía que crece hasta la nota más alta del final.
+M:6/8
+L:1/8
+K:D
+"D"F3 F2 F|A3 A2 A|"G"B2 B G2 B|"D"d6|"D"A2 A F2 E|"D"D3 F2 G|"A7"A3 G2 E|"D"D6|"D"F3 F2 F|A3 A2 A|"G"B2 B G2 B|"D"d6|"F#m"A2 A ^G2 F|c3 A2 B|"C#7"c3 d2 c|"F#m"F6|"A7"z3 z2 A|"A7"A3 B3|E3 A3|"D"B2 A d2 F|B3 A3|"A7"A3 B3|E3 A3|"D"B2 A d2 F|A6|"Bm"d6|d3 c2 B|"F#m"c6|c3 c3|"Em"e6|e2 B B2 B|"Bm"d6|d3 z2 d|"D"f6|"A7"e3- e2 A|"D"d6|"G"d3 c2 B|"D"A6|"A7"A3 B2 A|"D"A6|A3 d3|"A7"e6|e3 A3|"D"f6|"Em"f3 e3|"D"d6|"A7"c3 d2 e|"D"d6|
+#campana|Campana sobre campana|Popular de Andalucía|navidad|100|0|El villancico más cantado de España. En «Belén, campanas de Belén» la mano salta arriba.
+M:2/4
+L:1/8
+K:G
+"G"G2 GG|G2 FG|"D7"A3 F|"D7"D4|"D7"A2 AB|c2 BA|"D7"B3 A|"G"G4|"G"G2 GG|G2 FG|"D7"A3 F|D4|"D7"A2 AB|c2 BA|"D7"B3 A|"G"G2 z B|"G"d3 d|"C"ed ce|"G"d3 d|"C"ed ef|"G"gd Be|"D7"dc BA|"G"G4|
+#peces|Los peces en el río|Popular de España|navidad|104|-1|«Pero mira cómo beben…»: notas repetidas que tienen que ir muy ligeras.
+M:2/4
+L:1/8
+K:Em
+E/F/|"Em"GG GG|G2 GG|"Am"AG AG|"B7"F2 z F/G/|"Am"AG AG|"B7"F2 FE|"B7"^DE FG|"Em"E4|"Em"G2 GG|G2 GG|"Am"AG AG|"B7"F2 z F/G/|"Am"AG AG|"B7"F2 FE|"B7"^DE FG|"Em"E4|"Em"G2 GG|G2 FE|"B7"FE FE|"B7"^D4|"Am"A2 AA|A2 GF|"B7"GF GF|"Em"E4|"Em"G2 GG|G2 FE|"B7"FE FE|"B7"^D4|"Am"A2 AA|A2 GF|"B7"GF GF|"Em"E4|
+#noimare|El noi de la mare|Popular de Cataluña|navidad|92|0|Una nana catalana preciosa. Suave como si alguien durmiera al lado.
+M:3/4
+L:1/8
+K:C
+"C"E3 F G2|"G"G3 A B2|"F"c3 B A2|"D7"A4 "G"G2|"C"E3 F G2|"G"G3 A B2|"Am"c3 B "D7"A2|"G"G6|"C"E3 F G2|"C"G3 F E2|"G7"D3 C D2|"C"E4 C2|"C"E3 F G2|G3 F E2|"G7"D3 E D2|"C"C6|"F"c3 B A2|"C"G3 A G2|"Dm"F3 E F2|"C"G4 E2|"F"c3 B A2|"C"G3 A G2|"G7"F3 E D2|"C"C6|
+#desembre|El vint-i-cinc de desembre (Fum, fum, fum)|Popular de Cataluña|navidad|112|-1|Rítmica y misteriosa. El «fum, fum, fum» va seco y con gracia.
+M:2/4
+L:1/8
+K:Gm
+"Gm"G>^F GB|"D"AG ^FD|"Gm"G2 "D"^F2|"Gm"G2 z2|"Gm"G>^F GB|"D"AG ^FD|"Gm"G2 "D"^F2|"Gm"G2 z F/F/|"Bb"BB "F"AA|"Bb"BB "F"AA|"Bb"BB "F"AA|"Bb"B2 z A/B/|"Cm"c>B AG|"D"^FD GF|"Gm"GB AG|"D"^FD "Gm"G2|"D"^F2 "Gm"G2|"Gm"G4|
+#ocells|El cant dels ocells|Popular de Cataluña|navidad|66|0|La melodía que Pau Casals tocaba siempre al acabar sus conciertos.
+M:2/4
+L:1/8
+K:Em
+B,|"Em"EF GA|B4|B3 e|"B7"^dB ^cd|"Em"B3 ^c|"B7"^d^c ee|"B7"^d>^c B2|B4|"E"B4|"E"^GA Bc|"Am"A4|A3 A|"D7"dc BA|"G"B3 A/G/|"Am"FG AG|"B7"B4|"Em"E4|E3|
+#chiquirritin|Ay, del chiquirritín|Popular de España|navidad|138|0|Un villancico en 3/4 con mucho aire de baile.
+M:3/4
+L:1/4
+K:G
+"G"G2 G|G G G|G A/G/ F/G/|"D7"A G G|"G"G F G|"D7"A2 F|D2 z|c2 A|F F E|D d/d/ d/d/|d2 D/E/|F2 F/G/|A B3/ F/|A3|"G"G3|"G"B2 B|c B c|d2 B|G2 z|"G"d B G|"D7"A2 F|D2 z|c2 A|F F E|D2 c|d c3/ F/|A3|"G"G3|
+#manger|Away in a Manger|William J. Kirkpatrick, 1895|navidad|88|-1|Una canción de cuna para el portal. Dedos blandos.
+M:3/4
+L:1/4
+K:F
+C|"F"F F G/A/|F F A/B/|c c "Bb"d|"F"B2 G/A/|"C7"B B c|"F"A A F/A/|"Gm"G D F|"C7"E2 C|"F"F F G/A/|F F A/B/|c c "Bb"d|"F"B2 G/A/|"C7"B B c|"F"A A F/A/|"Gm"G D "C7"E|"F"F2|
+#carol|Carol of the Bells (Shchedryk)|Mykola Leontóvich, 1916|navidad|150|0|Cuatro notas que se repiten como una campana hipnótica.
+M:3/4
+L:1/8
+K:Am
+"Am"c2 Bc A2|c2 Bc A2|c2 Bc A2|c2 Bc A2|"F"c2 Bc A2|c2 Bc A2|"Dm"c2 Bc A2|c2 Bc A2|"Am"c2 Bc A2|c2 Bc A2|"F"e2 de c2|e2 de c2|"Am"e2 de c2|e2 de c2|"Dm"a2 a2 ga|"Dm"f2 f2 ef|"Am"e2 e2 de|"Am"c2 c2 Bc|"E7"E^F ^GA Bc|"E7"d2 c2 B2|"Am"c2 Bc A2|c2 Bc A2|c2 Bc A2|"Am"A6|
+#auld|Auld Lang Syne (el vals de las velas)|Popular de Escocia, letra de Robert Burns|nochevieja|88|-1|La canción con la que medio mundo despide el año.
+M:4/4
+L:1/8
+K:F
+C2|"F"F3 F F2 A2|"C7"G3 F G2 A2|"F"F3 F "F7"A2 c2|"Bb"d6 d2|"F"c3 A A2 F2|"C7"G3 F G2 A2|"Dm"F3 D "C7"D2 C2|"F"F6 d2|"F"c3 A A2 F2|"C7"G3 F G2 d2|"F"c3 A "F7"A2 c2|"Bb"d6 d2|"F"c3 A A2 F2|"C7"G3 F G2 A2|"Dm"F3 D "C7"D2 C2|"F"F6|
+#reyes|Ya vienen los Reyes Magos|Popular de España|reyes|132|1|Para la noche del 5 de enero, con el «olé, olé, Holanda y olé».
+M:3/4
+L:1/4
+K:D
+"D"A2 F|"A7"G2 E|"D"F D2|D3|"D"A2 B|"A7"c2 B|"D"d A2|A3|"D"A2 F|"A7"G2 E|"D"F D A|"G"B B B|"D"A A A|"G"B B B|"D"A2 A|"G"B B B|"D"A A A|"A7"G F G|"D"A2 A|"G"B B B|"D"A A A|"G"B B B|"D"A2 A|"G"B B B|"D"A A A|"A7"G F E|"D"D3|D2 z|
+#kings|We Three Kings (Los tres Reyes)|John H. Hopkins, 1857|reyes|72|0|Balanceo de camello en menor y un estribillo luminoso en mayor.
+M:3/8
+L:1/8
+K:Em
+"Em"B2 A|G2 E|"B7"F G F|"Em"E3|B2 A|G2 E|"B7"F G F|"Em"E3|"G"G2 G|"D"A2 A|"G"B2 B|"D7"d c B|"Am"A B A|"B7"G2 F|"Em"E3|"D7"F3|"G"G2 G|G2 D|"C"G2 E|"G"G3|"G"G2 G|G2 D|"C"G2 E|"G"G3|"Em"G2 G|"D"A2 B|"C"c2 B|"D"A2 B|"G"G2 G|G2 D|"C"G2 E|"G"G3|
+#venecia|El carnaval de Venecia|Popular de Nápoles|carnaval|72|0|Máscaras, góndolas y una melodía que Paganini llenó de fuegos artificiales.
+M:6/8
+L:1/8
+K:G
+d|"G"e2 d c2 B|"D7"d2 c A2 B|"D7"c B c e2 d|"G"B3- B2 d|"G"e2 d c2 B|"D7"d2 c A2 B|"D7"c B c e2 d|"G"G3- G2 d|"G"d c B B A G|"D7"F2 A e2 d|"D7"^c2 d =c2 A|"G"B3- B2 d|"G"d c B B A G|"D7"F2 A e2 d|"D7"f e d c B A|"G"G3- G2|
+#cucaracha|La cucaracha|Popular de México|carnaval|116|0|Contratiempos: la melodía entra siempre después del golpe.
+M:4/4
+L:1/8
+K:D
+z A,A,A, D2 F2|"D"A,A,A,D- D F3|z D2 D C C B, B,|"A7"A,4 z A,A,A,|C2 E2 z A,A,A,|"A7"C2 E4 z2|"A7"z A2 B A G F E|"D"D4 z4|"D"z A,2 A, D D F F|A3 F- F2 z2|"D"z A2 B A G F A|"A7"G3 E- E2 z2|"A7"z A,2 A, C C E E|G3 E- E2 z2|"A7"z A2 B A G F E|"D"D4 z4|
+#plaisir|Plaisir d’amour|Jean-Paul-Égide Martini, 1784|valentin|76|0|Una de las canciones de amor más bonitas de la historia. Sin prisa ninguna.
+M:3/4
+L:1/8
+K:G
+"G"z4 z D|"G"G6|"D"A6|"G"B6|B4 z B|"C"c6|"G"B3 G B2|"D"A6|"D7"A4 z D|"C"E6|"D"F6|"G"G2 A2 B2|"C"E2 A3 c|"G"B6|"D7"A6|"G"G6|G4 z2|
+#auralee|Aura Lee|George R. Poulton, 1861|valentin|88|0|La balada en la que se basó una canción de amor famosísima de los años cincuenta.
+M:4/4
+L:1/4
+K:C
+"C"G c B c|"D7"d A d2|"G7"c B A B|"C"c4|"C"G c B c|"D7"d A d2|"G7"c B A B|"C"c4|"C"e e e2|"E7"e e e2|"Am"e d c d|"C"e4|"C"e e "F"f e|"D7"d A "D7"d c|"G7"B e "G7"d3/ c/|"C"c4|
+#danny|Danny Boy (Londonderry Air)|Popular de Irlanda|patricio|66|0|El corazón de Irlanda en una melodía. Crece hasta el agudo y se deshace.
+M:4/4
+L:1/8
+K:C
+B,CD|"C"E3 D E A G E|"F"D C A,2 z C E F|"C"G3 A "Am"G E C E|"D7"D4 "G7"z B, C D|"C"E3 D "C7"E A G E|"F"D C A,2 "G7"z B, C D|"C"E3 F "G7"E D C D|"C"C4 z G A B|"C"c3 B "F"B A G A|"C"G E C2 z G A B|"C"c3 B "F"B A G E|"D7"D4 "G7"z G G G|"C"e3 d "F"d c A c|"C"G E C2 "G7"z B, C D|"C"E A G E "G7"D C A, B,|"C"C4 z|
+#washer|Irish Washerwoman|Popular de Irlanda|patricio|96|1|Una giga para bailar: dos impulsos por compás y dedos ligeros.
+M:6/8
+L:1/8
+K:G
+"G"B G G D G G|B G B d c B|"Am"c A A E A A|c A c e d c|"G"B G G D G G|B G B d c B|"Am"c B c "D7"A d c|"G"B G G G3|"G"g d g g d g|g d g b a g|"D7"f d f f d f|f d f a g f|"C"e g g "G"d g g|"Am"c g g "G"B g g|"Am"c B c "D7"A d c|"G"B G G G3|
+#molly|Molly Malone|Popular de Dublín|patricio|108|0|Dublín tiene una estatua de Molly con su carro de berberechos.
+M:3/4
+L:1/4
+K:G
+D|"G"G G G|G B G|"Em"G2 "Am"A|"D7"A2 D|A A A|A c A|"D7"A2 B|"G"B2 d|"G"d B G|G B G|"Em"d B G|"D7"F2 F|"G"G B A|"Am"G3/ E/ E|"D7"D G F|"G"G2|
+#cabeza|Oh, rostro ensangrentado (coral de la Pasión)|Hans Leo Hassler, 1601; lo usó J. S. Bach|santa|63|0|Bach la puso cinco veces en la Pasión según san Mateo. Cada acorde es un paso.
+M:4/4
+L:1/4
+K:Am
+E|"Am"A G "F"F E|"G"D2 "C"E B|"Am"c c "E"B2|"Am"A3 E|"Am"A G "F"F E|"G"D2 "C"E B|"Am"c c "E"B2|"Am"A3 c|"G"B G "F"A B|"C"c2 c G|"F"A G "Dm"A F|"C"E3 c|"G"B d "Am"c B|"Dm"A2 "E"B E|"F"F E "G"D G|"C"E3|
+#easter|Himno de Pascua|Lyra Davidica, 1708|santa|108|0|Brillante y con adornos: suena a mañana de fiesta.
+M:4/4
+L:1/4
+K:C
+"C"C E G C|"F"F A A G|"C"E/F/G/C/ "F"F "C"E/F/|"G"E D "C"C2|"F"F G A G|"F"F E "G"E D|"C"E/F/G/C/ "F"F "C"E/F/|"G"E D "C"C2|"G"B c d G|"C"c d e2|"G"B/c/d/G/ "C"c B/c/|"D7"B A "G"G2|"G"G/A/ B/G/ "C"c E|"F"F A A G|"C"c/B/c/G/ "F"A/B/ c/d/|"G"c B "C"c2|
+#brahms|Canción de cuna|Johannes Brahms, 1868|madre|44|-1|La nana más famosa. Brahms la escribió para una amiga que acababa de ser madre.
+M:6/8
+L:1/8
+K:G
+B2 B|"G"d3 B2 B|d3 B2 d|"G"g3 f2 e|"Em"e2 d "D7"A2 B|"D7"c3 A2 B|c3 A2 c|"D7"f e d f3|"G"g3 G2 G|"C"g3 e2 c|"G"d3 B2 G|"D7"c3 d2 e|"G"d3 G2 G|"C"g3 e2 c|"G"d3 B2 G|"D7"c>d c B2 A|"G"G3|
+#gruta|En la gruta del rey de la montaña (fácil)|Edvard Grieg, 1875|halloween|96|0|De puntillas al principio y corriendo al final. ¡Que no te oigan los trols!
+M:4/4
+L:1/8
+K:Am
+"Am"A,B, CD EC E2|"B7"^DB, D2 "Dm"=DB, D2|"Am"A,B, CD EC EA|"C"GE CE "G"G4|"Am"A,B, CD EC E2|"B7"^DB, D2 "Dm"=DB, D2|"Am"A,B, CD EC EA|"C"GE CE "G"G4|"E7"E^F ^GA B^G B2|"F"cA c2 "E7"B^G B2|"E7"E^F ^GA B^G B2|"F"cA c2 "E7"B4|"E7"E^F ^GA B^G B2|"F"cA c2 "E7"B^G B2|"E7"E^F ^GA B^G B2|"F"cA c2 "E7"B4|"Am"A,B, CD EC E2|"B7"^DB, D2 "Dm"=DB, D2|"Am"A,B, CD EC EA|"C"GE CE "G"G4|"Am"A,B, CD EC EA|"E7"EC E2 "Am"A,4|
+#marioneta|Marcha fúnebre de una marioneta|Charles Gounod, 1872|halloween|92|0|Un títere muerto y un cortejo que intenta aguantarse la risa. La usaba Hitchcock en su programa.
+M:6/8
+L:1/8
+K:Am
+E|"Am"A2 c c B A|"E7"B2 c d2 E|"Am"A2 c c B A|"E7"B2 c d3|"Am"A2 c "G"e2 d|"C"c2 e g2 f|"E7"e2 d c2 B|"Am"c2 A "E7"B2 E|"Am"A2 c c B A|"E7"B2 c d2 E|"Am"A2 c c B A|"E7"B2 c d3|"Am"c2 e "G7"g2 f|"C"e d c "Bb"_B d f|"Am"A ^G A "E7"=B2 c|"E7"B3 "Am"A2|
+#maoz|Ma’oz Tzur|Popular judía de Alemania|hanuka|96|-1|La canción que se canta al encender las velas de Janucá.
+M:4/4
+L:1/4
+K:F
+"F"F C F "Bb"B|"F"A "C"G "F"F2|"F"c "Bb"d "C7"G B|"F"A "C"G "F"F2|"F"F C F "Bb"B|"F"A "C"G "F"F2|"F"c "Bb"d "C7"G B|"F"A "C"G "F"F2|"F"c c "Bb"d "C"e|"F"f2 c2|"F"f "C"e "Bb"d "F"c|"G7"c/=B/A/B/ "C"G2|"F"A3/ B/ c2|"C"G3/ A/ "C7"B2|"F"A "C"G "F"F "Bb"B|"F"A2 "C7"G3/ F/|"F"F4|
+#molihua|Mo Li Hua (Flor de jazmín)|Popular de China|chino|80|0|Solo usa cinco notas: la escala pentatónica. Puccini la metió en «Turandot».
+M:4/4
+L:1/8
+K:C
+"C"E2 EG AccA|"C"G2 GA G4|"C"E2 EG AccA|"C"G2 GA G4|"C"G2 G2 G2 EG|"F"A2 A2 "C"G4|"C"E2 DE G2 ED|"C"C2 CD C4|"C"ED CE D3 E|"G"G2 Ac "C"G4|"Dm"D2 EG "G"DE CA,|"C"G,4 A,2 C2|"Dm"D3 E "Am"CD CA,|"C"G,8|
+#greensleeves|Greensleeves|Popular de Inglaterra, s. XVI|normal|60|0|Una balada antigua en compás de balanceo, con ese sabor medieval.
+M:6/8
+L:1/8
+K:Am
+A|"Am"c2 d e>f e|"G"d2 B G>A B|"Am"c2 A A>^G A|"E7"B2 ^G E2 A|"Am"c2 d e>f e|"G"d2 B G>A B|"Am"c>B A "E7"^G>^F G|"Am"A3 A3|"C"g3 g>f e|"G"d2 B G>A B|"Am"c2 A A>^G A|"E7"B2 ^G E3|"C"g3 g>f e|"G"d2 B G>A B|"Am"c>B A "E7"^G>^F G|"Am"A3 A2|
+#scarborough|Scarborough Fair|Popular de Inglaterra|normal|108|0|Modo dórico: parece menor, pero con una nota más luminosa. Perejil, salvia, romero y tomillo.
+M:3/4
+L:1/4
+K:Edor
+"Em"E2 E|B2 B|"D"F3/ G/ F|"Em"E3|E B d|"G"e2 d|"A"B c A|"Em"B3|B2 e|"Em"e2 e|"G"d2 B|B A G|"D"F D2|D3|"Em"E2 B|"D"A2 G|F E D|"Em"E3|E3|
+#amazing|Amazing Grace|Popular de Estados Unidos, 1835|normal|84|1|Solo cinco notas y muchísimo sentimiento.
+M:3/4
+L:1/4
+K:G
+D|"G"G2 B/G/|B2 A|"C"G2 E|"G"D2 D|"G"G2 B/G/|"Em"B2 A|"D7"d3|d2 B|"G"d3/ B/ d/B/|"G"G2 D|"C"E3/ G/ G/E/|"G"D2 D|"G"G2 B/G/|"D7"B2 A|"G"G3|G2|
+#saints|When the Saints Go Marching In|Popular de Nueva Orleans|normal|132|0|El himno del jazz de Nueva Orleans. Pide un poco de baile.
+M:4/4
+L:1/4
+K:C
+z C E F|"C"G4|z C E F|"C"G4|z C E F|"C"G2 E2|"C"C2 E2|"G7"D4|D2 E D|"C"C3 C|"C7"E2 G G|"F"F4|F2 E F|"C"G2 E2|"G7"C2 D2|"C"C4|
+#susanna|Oh! Susanna|Stephen Foster, 1848|normal|116|0|La canción del banjo en la rodilla. Alegre y muy saltarina.
+M:2/4
+L:1/8
+K:C
+c/d/|"C"eg g>a|ge c>d|"C"ee dc|"G7"d2 z c/d/|"C"eg g>a|ge c>d|"C"ee "G7"dd|"C"c4|"F"f2 f2|a a2 a|"C"gg ec|"G7"d2 z c/d/|"C"eg g>a|ge c>d|"C"ee "G7"dd|"C"c3|
+#clementine|Oh My Darling, Clementine|Percy Montrose, 1884|normal|116|-1|Una canción de buscadores de oro con ritmo de vals.
+M:3/4
+L:1/4
+K:F
+F3/4 F/4|"F"F C A3/4 A/4|A F F/A/|c3/ c/ B/A/|"C7"G2 G/A/|"C7"B B A/G/|"F"A F F/A/|"C7"G C E/G/|"F"F2 F3/4F/4|"F"F C A3/4 A/4|A F F/A/|c3/ c/ B/A/|"C7"G2 G/A/|"C7"B B A/G/|"F"A F F/A/|"C7"G C E/G/|"F"F2|
+#swanee|Swanee River (Old Folks at Home)|Stephen Foster, 1851|normal|84|0|El salto de octava del principio es toda una aventura para la mano.
+M:4/4
+L:1/8
+K:C
+"C"e4 d c e d|"C"c2 c'2 "F"a c'3|"C"g4 e2 c2|"G7"d6 z2|"C"e4 d c e d|"C"c2 c'2 "F"a c'3|"C"g2 e>c "G7"d2 d>d|"C"c6 z2|"G7"b3 c' d'2 g2|"C"g>a g2 c'4|"F"c'2 a2 f2 a2|"C"g6 z2|"C"e4 d c e d|"C"c2 c'2 "F"a c'3|"C"g2 e>c "G7"d2 d>d|"C"c6 z2|
+#lomond|Loch Lomond|Popular de Escocia|normal|84|1|Dos amigos, dos caminos y un lago escocés.
+M:4/4
+L:1/4
+K:G
+D|"G"G2 G3/ A/|"G"B2 B3/ A/|"C"G2 G3/ E/|"G"D2 "D7"D2|"G"G2 "C"G3/ G/|"G"G2 B3/ d/|"C"e4|"G"d2 d2|"C"e2 e3/ d/|"G"B2 B d|"Am"c/B/ A G2|"C"E2 "D7"D E|"Em"G2 B d|"C"e2 "G"d B|"Am"A2 "D7"A2|"G"G3|
+#rising|The House of the Rising Sun|Popular de Estados Unidos|normal|76|0|En 6/8 y con arpegios: el tema perfecto para aprender acordes rotos.
+M:6/8
+L:1/8
+K:Am
+z3 z2 A|"Am"A3 "C"B c2|"D"e2 d "F"A3|"Am"a3 "C"a g2|"E7"e6|"E7"z3 z2 a|"Am"a3 "C"a g2|"D"e2 d "F"A2 A|"Am"A3 "E7"A ^G2|"Am"A6|
+#yankee|Yankee Doodle|Popular de Estados Unidos|normal|126|0|Una broma de soldados que acabó siendo himno.
+M:2/4
+L:1/8
+K:C
+"C"cc de|ce "G7"d2|"C"cc de|c2 "G7"B2|"C"cc de|"F"fe dc|"G7"BG AB|"C"c2 c2|"F"A>B AG|AB c2|"C"G>A GF|E2 G2|"F"A>B AG|AB cA|"C"Gc "G7"Bd|"C"c2 c2|
+#ciao|Bella ciao|Popular de Italia|normal|120|0|La canción de los partisanos italianos, con un «ciao, ciao, ciao» imposible de olvidar.
+M:4/4
+L:1/8
+K:Am
+z E A B|"Am"c A3 z E A B|c A3 z E A B|c2 B A c2 B A|e2 e2 e e d e|"Dm"f f3 z f e d|"Am"f e3 z e d c|"E7"B2 e2 c2 B2|"Am"A4 z2 d e|"Dm"f f3 z f e d|"Am"f e3 z e d c|"E7"B2 e2 c2 B2|"Am"A4|
+#funiculi|Funiculì, funiculà|Luigi Denza, 1880|normal|112|1|Se compuso para inaugurar el funicular del Vesubio. ¡Fiesta pura!
+M:6/8
+L:1/8
+K:G
+d3|"G"g6|g2 g f2 f|"G"d2 d "C"e2 e|"G"B3 B3|"G"B2 B "D7"A2 G|"G"G6|z2 B "D7"A2 G|"G"G6|z3 B3|"Bm"B6|B2 B "F#7"^c2 c|"Bm"B2 B "F#7"^c2 c|"Bm"B3 B3|B2 F "F#7"F2 F|"Bm"F6|z2 F "F#7"F2 F|"Bm"F6|z3 d3|"D"d6|d2 d "A7"e2 e|"D"d2 d "A7"e2 e|"D"d3 d3|d2 A "A7"A2 A|"D"A6|z2 A "A7"A2 A|"D7"A6|z3 z3|"D7"f3 e3|f3 e3|"G"g2 f e2 g|"D7"f6|"D7"f3 e3|f3 e3|"G"g2 f e2 g|"G"d2 B B2 G|"G"d3 d3|"C"e2 g f2 e|"G"d2 B "D7"A2 B|"G"G6|
+#lucia|Santa Lucia|Teodoro Cottrau, 1849|normal|112|0|Una barcarola napolitana: el mar de noche y una barca.
+M:3/4
+L:1/8
+K:A
+"A"e2 e3 a|"E7"a g g4|"D"d2 d3 f|"A"f e e4|"F#7"c2 f2 e2|"Bm"e ^d =d4|"E7"d2 c2 B2|"A"f2 e4|"A"e2 e3 a|"E7"a g g4|"D"d2 d3 f|"A"f e e4|"F#7"c2 f2 e2|"Bm"e ^d =d4|"E7"d2 c2 B2|"A"f2 e4|"A"c'2 b2 a2|"E7"g f b4|"E7"b2 a2 f2|"A"^d e a4|"A"c' a a e e c|"Bm"d b b4|"E7"b2 f3 g|"A"b2 a4|
+#korobe|Korobeiniki|Popular de Rusia, 1861|normal|138|0|La has oído mil veces en un videojuego de bloques que caen.
+M:4/4
+L:1/8
+K:Am
+"E7"e2 Bc d2 cB|"Am"A2 Ac e2 dc|"E7"B3 c d2 e2|"Am"c2 A2 A4|"Dm"z d2 f a2 gf|"C"e3 c e2 dc|"E7"B2 Bc d2 e2|"Am"c2 A2 A4|"E7"e2 Bc d2 cB|"Am"A2 Ac e2 dc|"E7"B3 c d2 e2|"Am"c2 A2 A4|"Dm"z d2 f a2 gf|"C"e3 c e2 dc|"E7"B2 Bc d2 e2|"Am"c2 A2 A4|
+#kalinka|Kalinka|Iván Lariónov, 1860|normal|120|0|Empieza despacio y acelera hasta que no puedas más.
+M:2/4
+L:1/8
+K:Am
+e2|"E7"d2 Bc|d2 Bc|"E7"d2 cB|"Am"A2 e2|"E7"d>c Bc|d2 Bc|"E7"d2 cB|"Am"A2 e2|"E7"d2 Bc|d2 Bc|"E7"d2 cB|"Am"A2 e2|"E7"d>c Bc|d2 Bc|"E7"d2 cB|"Am"A4|
+#sakura|Sakura (Flor de cerezo)|Popular de Japón|normal|72|0|Usa una escala japonesa: con cinco notas ya estás en Kioto.
+M:4/4
+L:1/4
+K:Am
+"Am"A A B2|A A B2|"Am"A B "F"c B|"Am"A B/A/ "F"F2|"Am"E C E "Dm"F|"E"E E/C/ B,2|"Am"A B "F"c B|"Am"A B/A/ "F"F2|"Am"E C E "Dm"F|"E"E E/C/ B,2|"Am"A A B2|A A B2|"Dm"E F B/A/ F|"Am"E4|
+#marsellesa|La Marsellesa|Claude Joseph Rouget de Lisle, 1792|normal|108|0|El himno de Francia. Puntillos firmes y la cabeza bien alta.
+M:4/4
+L:1/8
+K:G
+D/ D>D|"G"G2 G2 "D7"A2 A2|"G"d3 B G>G B>G|"Am"E2 c4 "D7"A>F|"G"G4 z2 G>A|"G"B2 B2 B2 "D7"c>B|"G"B2 "D"A2 z2 A>B|"D7"c2 c2 c2 d>c|"G"B4 z2 d>d|"G"d2 B>G d2 B>G|D4 z D/ D3/ F|"D7"A4 c2 A>F|"G"A2 G2 =F4|"C"E2 G>G G2 F>G|"D"A6|
+#sailor|Drunken Sailor|Popular de marineros|normal|126|0|Una canción de trabajo de los barcos, en modo dórico.
+M:2/4
+L:1/8
+K:Ador
+"Am"EE/E/ EE/E/|EA, CE|"G"DD/D/ DD/D/|DG, B,D|"Am"EE/E/ EE/E/|EF GA|"G"GE DB,|"Am"A,2 A,2|"Am"E2 E>E|EA, CE|"G"D2 D>D|DG, B,D|"Am"E2 E>E|EF GA|"G"GE DB,|"Am"A,2 A,2|
+#range|Home on the Range|Daniel E. Kelley, 1873|normal|112|1|El Oeste americano al atardecer, en compás de vals.
+M:3/4
+L:1/4
+K:G
+D|"G"D G A|B2 G/F/|"C"E c c|c2 B/c/|"G"d3/ G/ G|G F G|"D7"A3|A2 D/D/|"G"D G A|B2 G/F/|"C"E c c|c2 c/c/|"G"B3/ A/ G|"D7"F G A|"G"G3|G3|"G"d3|"D7"c B3/ A/|"G"B3|B2 D/D/|"G"G3/ G/ G|G F G|"D7"A3|A2 D/D/|"G"D G A|B2 G/F/|"C"E c c|c2 c/c/|"G"B3/ A/ G|"D7"F G A|"G"G3|G2|
+#skye|Skye Boat Song|Popular de Escocia, 1884|normal|96|1|Una barca de noche hacia la isla de Skye. Se balancea sola.
+M:3/4
+L:1/4
+K:G
+"G"D3/ E/ D|G3|"Am"A3/ B/ A|"D7"d3|"G"B3/ A/ B|"C"E2 E|"G"D3|"D7"D3|"G"D3/ E/ D|G3|"Am"A3/ B/ A|"D7"d3|"G"B3/ A/ B|"C"E2 "D7"F|"G"G3|G3|"Em"B3/ G/ B|B3|"Am"A3/ E/ A|A3|"Em"G3/ E/ G|G3/ A/ G|"C"E3|"D7"E3|
+#clair|Au clair de la lune|Popular de Francia|normal|100|0|Una de las primeras canciones que toca cualquier niño francés.
+M:2/4
+L:1/8
+K:C
+"C"cc cd|e2 "G7"d2|"C"ce "G7"dd|"C"c4|"C"cc cd|e2 "G7"d2|"C"ce "G7"dd|"C"c4|"G"dd dd|"D7"A2 A2|"G"dc BA|"G7"G4|"C"cc cd|e2 "G7"d2|"C"ce "G7"dd|"C"c4|
+#avignon|Sur le pont d’Avignon|Popular de Francia|normal|116|-1|Un corro en un puente que hoy se corta a la mitad del río.
+M:2/4
+L:1/8
+K:F
+"F"FF F2|"C7"GG G2|"F"AB cF|"C7"EF GC|"F"FF F2|"C7"GG G2|"F"AB "C7"GE|"F"F4|"F"FF FG|F4|FF FG|F4|"F"FF F2|"C7"GG G2|"F"AB cF|"C7"EF GC|"F"FF F2|"C7"GG G2|"F"AB "C7"GE|"F"F4|
+#camptown|Camptown Races|Stephen Foster, 1850|normal|116|0|Una carrera de caballos con el «doo-dah» en eco.
+M:4/4
+L:1/4
+K:D
+"D"A A F A|B A F2|"D"F "A7"E z2|"D"F "A7"E z2|"D"A A F A|B A F2|"A7"E2 F E|"D"D4|"D"D3/ D/ F A|d4|"G"B3/ B/ d B|"D"A4|"D"A A F/F/ A/A/|B A F2|"A7"E F/G/ F E|"D"D4|
+#battle|El himno de batalla (Glory, Hallelujah)|William Steffe, 1856|normal|100|0|Puntillos sin parar: largo-corto, largo-corto.
+M:4/4
+L:1/4
+K:D
+A/ A/|"D"A3/ A/ A3/ G/|F3/ A/ d3/ e/|f3/ f/ f3/ e/|d2 d3/ c/|"G"B3/ B/ B3/ c/|d3/ c/ d3/ B/|"D"A3/ B/ A3/ F/|A2 A3/ A/|A3/ A/ A3/ G/|F3/ A/ d3/ e/|f3/ f/ f3/ e/|d2 d2|"G"e2 "E7"e2|"D"d2 "A7"c2|"D"d4|d2 z2|"D"A3 G|F3/ A/ d3/ e/|f4|d2 z2|"G"B3 c|d3/ c/ d3/ B/|"D"A4|F4|"D"A3 G|F3/ A/ d3/ e/|"F#7"f4|"Bm"d2 d2|"G"e2 "E7"e2|"D"d2 "A7"c2|"D"d4|d3|
+#redriver|Red River Valley|Popular de Norteamérica|normal|96|-1|Una despedida tranquila, de las que se cantan alrededor del fuego.
+M:4/4
+L:1/4
+K:F
+C F|"F"A A A G/A/|"C7"G F3|"F"C F A F|"C7"c B/ A/ G2|G2 c B|"F"A A A G|"F7"F G A c|"Bb"B4|"Bb"D D C E|"C7"E F G A|"F"G F3|F2|
+#homesweet|Home, Sweet Home|Henry Bishop, 1823|normal|76|0|Hogar, dulce hogar. Escribe cada frase como si suspiraras.
+M:2/4
+L:1/8
+K:C
+C2|"C"E>F F>G|G2 E2|"F"F>E "G7"FD|"C"E3 C|"C"E>F F>G|G2 E2|"F"F>E "G7"DF|"C"E2 z G|"F"c>B A>G|"C"G2 E>G|"G7"F>E FD|"C"E3 G|"F"c>B A>G|"C"G2 E>G|"G7"F>E D>E|"C"C2|
+#swinglow|Swing Low, Sweet Chariot|Espiritual afroamericano|normal|80|1|Una llamada y una respuesta. Déjala mecerse.
+M:4/4
+L:1/4
+K:G
+"G"B G z B|"C"G3/ G/ "G"E/ D3/|"G"G/G/G/G/ B/B/ d|"D7"d4|"G"e/d/ B z d|"C"G3/ G/ "G"E/ D3/|"G"G/G/G/G/ "D7"B/B/ A|"G"G3 B|"G"d G/D/ G G/G/|"C"G/G/ G "G"E/ D3/|"G"G/G/G/G/ B/B/ d|"D7"d3 d|"G"e/d/ B B G|"C"G/G/G/G/ "G"E/ D3/|"G"G/G/G/G/ "D7"B/B/ A|"G"G4|
+#row|Row, Row, Row Your Boat|Popular de Estados Unidos, 1852|normal|84|0|Se puede cantar en canon: cuando termines la primera frase, entra otro.
+M:6/8
+L:1/8
+K:C
+"C"C3 C3|C2 D E3|E2 D E2 F|G6|"C"c c c G G G|E E E C C C|"G7"G2 F E2 D|"C"C6|
+#ratones|Three Blind Mice|Popular de Inglaterra, 1609|normal|76|0|Tres notas que bajan. Una de las melodías impresas más antiguas que seguimos cantando.
+M:6/8
+L:1/8
+K:C
+"C"E3 "G7"D3|"C"C6|E3 "G7"D3|"C"C6|"C"G3 "G7"F2 F|"C"E6|G3 "G7"F2 F|"C"E3 z2 G|"C"c2 c B A B|c2 G G2 G|c c c B A B|c2 G G2 G|"C"c c c B A B|c G G G2 F|"C"E3 "G7"D3|"C"C6|
+#mambru|Porque es un chico excelente (Mambrú)|Popular de Francia, s. XVIII|normal|92|0|Para celebrar lo que quieras. Es la misma música que «Mambrú se fue a la guerra».
+M:6/8
+L:1/8
+K:C
+C|"C"E2 E E D E|F3 E2 E|"G7"D2 D D C D|"C"E3 C2 D|"C"E2 E E D E|"F"F3 A2 A|"G7"G2 G F2 D|"C"C3 z2 G|"C"G2 E A2 A|G3 G2 G|G2 E A2 A|G3 F3|"C"E2 E E D E|F3 E2 E|"G7"D2 D D C D|"C"E3 C2 D|"C"E2 E E D E|"F"F3 A2 A|"G7"G2 G F2 D|"C"C3 z2|
+#popgoes|Pop Goes the Weasel|Popular de Inglaterra|normal|108|0|La de la caja sorpresa. ¡Pop!
+M:6/8
+L:1/8
+K:C
+G,|"C"C2 C "G7"D2 D|"C"E G E C2 G,|"C"C2 C "G7"D2 D|"C"E3 C2 G,|"C"C2 C "G7"D2 D|"C"E G E C3|"F"A3 "G7"D2 F|"C"E3 C3|"C"c3 "F"A2 c|"G7"B d B G3|"C"c3 "F"A2 c|"G7"B3 G3|"F"A2 G A2 B|"C"c3 "G7"B3|"F"A3 "G7"D2 F|"C"E3 C2|
+#cancan|Can-can|Jacques Offenbach, 1858|normal|132|0|El galop de «Orfeo en los infiernos». Dedos rápidos y sonrisa.
+M:2/4
+L:1/8
+K:G
+"G"G4|"D7"Ac BA|"G"d2 d2|de Bc|"D7"A2 A2|Ac BA|"G"Gg fe|"D7"dc BA|"G"G4|"D7"Ac BA|"G"d2 d2|de Bc|"D7"A2 A2|Ac BA|"G"Gd "D7"AB|"G"G4|
+#ladonna|La donna è mobile|Giuseppe Verdi, 1851|normal|72|-1|El aria de «Rigoletto». Verdi la escondió hasta el estreno para que nadie la silbara antes.
+M:3/8
+L:1/16
+K:F
+"F"A2 A2 A2|c>B G4|"C7"G2 G2 G2|"F"B>A F4|"F"A2 G2 F2|"C7"F>E E4|"C7"G2 F2 D2|"F"D>C C4|"F"A2 A2 A2|c>B G4|"C7"G2 G2 G2|"F"B>A F4|"F"A2 G2 F2|"C7"F>E E4|"C7"G2 F2 D2|"F"D>C C4|"C7"G>A G2 G2|c2 G4|"F"A>B A2 A2|"Dm"d2 A4|"F"c>d c2 c2|"Bb"d4 c2|"C7"B>c A2 G2|"F"F6|
+#ashgrove|The Ash Grove|Popular de Gales|normal|120|0|La arboleda galesa. Melodía de manual para trabajar el legato.
+M:3/4
+L:1/4
+K:C
+G|"C"c e g/f/|e c c|"F"d f e/d/|"G"B G G|"C"c e/d/ c/B/|"F"A F A|"C"G c "G7"B|"C"c2 G|"C"c e g/f/|e c c|"F"d f e/d/|"G"B G G|"C"c e/d/ c/B/|"F"A F A|"C"G c "G7"B|"C"c2|
+#allnight|All Through the Night (Ar Hyd y Nos)|Popular de Gales|normal|76|0|Una nana galesa. Sin prisa y con la mano muy blanda.
+M:4/4
+L:1/4
+K:C
+"C"c3/ B/ "F"A c|"G"d c "G7"B G|"F"A2 "G7"B3/ B/|"C"c4|"C"c3/ B/ "F"A c|"G"d c "G7"B G|"F"A2 "G7"B3/ B/|"C"c4|"F"f e f g|a g f e|f e "Dm"d c|"G"e3/ d/ "G7"c B|"C"c3/ B/ "F"A c|"G"d c "G7"B G|"F"A2 "G7"B3/ B/|"C"c4|
+#suogan|Suo Gân|Popular de Gales|normal|72|0|Otra nana galesa, que sale en una película de Spielberg.
+M:4/4
+L:1/8
+K:C
+"C"C3 D E G3|"Dm"D3 C E D3|"C"C3 D E G3|"G7"D2 E2 "C"C4|"C"C3 D E G3|"Dm"D3 C E D3|"C"C3 D E G3|"G7"D2 E2 "C"C4|"C"E3 F G E3|"F"A3 F "C"G E3|"C"E3 F G E3|"F"c3 A "G"G4|"C"C3 D E G3|"Dm"D3 C E D3|"C"C3 D E G3|"G7"D2 E2 "C"C4|
+#minstrel|The Minstrel Boy|Popular de Irlanda|normal|96|1|Un músico que se va a la guerra con su arpa a la espalda.
+M:4/4
+L:1/4
+K:G
+D|"G"G3 "D7"A|c B A G|"G"B2 d2|"Em"g2 "D"f g|"C"e2 "G"d2|"G"B c d B|"D7"A4|"G"G2 z D|"G"G3 "D7"A|c B A G|"G"B2 d2|"Em"g2 "D"f g|"C"e2 "G"d2|"G"B c d B|"D7"A4|"G"G3|
+#scotland|Scotland the Brave|Popular de Escocia|normal|112|0|El himno de las gaitas. Con paso de desfile.
+M:4/4
+L:1/4
+K:C
+"C"C2 C3/ D/|E C E G|c2 c3/ B/|c G E C|"F"F2 A3/ F/|"C"E G E C|"G7"D2 G3/ A/|G F E D|"C"C2 C3/ D/|E C E G|c2 c3/ B/|c G E C|"F"F2 A3/ F/|"C"E G E C|"G7"D2 C3/ B,/|"C"C4|
+#mary|Mary Had a Little Lamb|Popular de Estados Unidos, 1830|normal|108|0|Tres notas y una corderita. Fue lo primero que grabó Edison.
+M:4/4
+L:1/4
+K:C
+"C"E D C D|E E E2|"G7"D D D2|"C"E G G2|"C"E D C D|E E E E|"G7"D D E D|"C"C4|
+#rover|The Wild Rover|Popular de Irlanda|normal|132|1|El estribillo lleva cuatro golpes en la mesa. ¡Ponlos con la izquierda!
+M:3/4
+L:1/4
+K:G
+G|"G"G3/ A/ G|E D B|B A B|"C"c3|c2 B/c/|"G"d B d|"D7"c A F|D B A|"G"G3|z2 G|"G"G3/ A/ G|E D B|B A B|"C"c3|c2 B/c/|"G"d B d|"D7"c A F|D B A|"G"G3|G2 z|"D7"A3|A3|F D2|D2 E/F/|"G"G B B|B A B|"C"c3|c2 B/c/|"G"d3|d B G|"C"F E2|E3|"D7"D B2|B2 A|"G"G3|G2|
+#whiskey|Whiskey in the Jar|Popular de Irlanda|normal|120|0|Un bandolero, una traición y una melodía pegadiza.
+M:4/4
+L:1/4
+K:C
+G|"C"G2 G A|G G E G|"Am"A2 A B|A E2 E|"F"A2 A B|c c B A|"C"G G c B|"Am"A E2 z|"C"G G G A|G E2 E|"Am"A3/ A/ A B|A E2 E|"F"A2 A B|c c B A|"C"G G c B|"Am"A E E F|"G7"D D/D/ D D|D4|"C"E E3/ E/ D|E F G2|"F"A A3/ A/ G|A B c A|"C"G E "G7"D D|"C"C4|
+#jubilate|Himno de la alegría (con acordes)|Ludwig van Beethoven, 1824|normal|120|0|El himno de Europa en tres niveles: desde una nota por mano hasta acordes y pedal.
+M:4/4
+L:1/4
+K:C
+"C"E E F G|"G"G F E D|"C"C C D E|E3/ D/ "G"D2|"C"E E F G|"G"G F E D|"C"C C D E|"G7"D3/ C/ "C"C2|"G"D D "C"E C|"G"D E/F/ "C"E C|"G"D E/F/ "E7"E D|"Am"C "D7"D "G"G,2|"C"E E F G|"G"G F E D|"C"C C D E|"G7"D3/ C/ "C"C2|
+#balanguera|La Balanguera|Amadeu Vives, 1926|normal|60|1|Hoy es el himno de Mallorca. Habla de una hilandera que teje el tiempo.
+M:6/8
+L:1/8
+K:G
+"G"d2 d B c d|"C"e2 e "G"d2 B|"G"G6|z3 d c B|"D7"A2 B c2 B|A3 d c B|A2 B c2 B|"G"d6|d3 d e f|"G"g2 g "C"e2 e|"G"d2 d B c d|"C"e2 e "D7"d2 B|"G"G6|
+#gegant|El gegant del pi|Popular de Cataluña|normal|112|0|El gigante más famoso de Barcelona, que baila por el Pi cada fiesta mayor.
+M:2/4
+L:1/8
+K:G
+Bc|"G"d2 B2|G2 cB|"D7"AA GA|"G"BG Bc|d2 B2|G2 cB|"D7"AG AB|"G"G2 Bc|"G"dd BB|G2 cB|"D7"AA GA|"G"BG Bc|"G"dd BB|G2 cB|"D7"AG AB|"G"G2|
+#tambors|Els tres tambors|Popular de Cataluña|normal|100|0|Tres tambores vuelven de la guerra, y el más joven lleva un ramo de flores.
+M:2/4
+L:1/8
+K:Bb
+z F|"Bb"B>c d>c|B2 z c|"Bb"d>c d>e|"F"f2 c d|"Cm"c>d e>d|"F"c2 z F|"Bb"B>c d>c|"Eb"e>d B2|"Eb"B2 BG|"F"F2 z F|"Bb"B>c d>c|"F"e>d "Bb"B2|B2|
+#virolai|Virolai (Rosa d’abril)|Josep Rodoreda, 1880|normal|72|0|El himno de la Virgen de Montserrat. Primera parte, muy cantada.
+M:2/4
+L:1/8
+K:E
+"E"G2 FG|"A"A3 G|"B7"FG AB|"E"G>F E2|"E"G2 FG|"E"B3 G|"B7"F4|"E"G2 FG|"A"A3 G|"B7"FG AB|"A"c>B AG|"B7"F2 G2|"E"B3 A|"E"GE FG|"B7"A3 F|"E"E4|

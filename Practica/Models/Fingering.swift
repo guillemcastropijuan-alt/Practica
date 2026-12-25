@@ -18,20 +18,22 @@ enum Fingering {
     }
 
     /// minPrac, minComf, minRel, maxRel, maxComf, maxPrac (semitonos)
+    // Los números están ajustados con 7.000 dedos puestos por editores en unas 45 obras de la biblioteca
+    // (herramientas/dedos): coincide con ellos bastante más que la tabla original.
     private static let spans: [[Double]] = [
-        [-5, -3, 1, 5, 8, 10],      // 1-2
-        [-4, -2, 3, 7, 10, 12],     // 1-3
-        [-3, -1, 5, 9, 12, 14],     // 1-4
-        [-1, 1, 7, 11, 13, 15],     // 1-5
-        [1, 1, 1, 2, 3, 5],         // 2-3
-        [1, 1, 3, 4, 5, 7],         // 2-4
-        [2, 2, 5, 6, 8, 10],        // 2-5
-        [1, 1, 1, 2, 2, 4],         // 3-4
-        [1, 1, 3, 4, 5, 7],         // 3-5
-        [1, 1, 1, 2, 3, 5],         // 4-5
+        [-5.33, -3.16, 0.98, 5.47, 8, 10],    // 1-2
+        [-4.01, -1.92, 2.15, 7.72, 9.95, 12.97],    // 1-3
+        [-3.09, -0.87, 3.74, 10.76, 11.51, 14.07],    // 1-4
+        [-0.98, 1.24, 7.15, 10.26, 12.97, 14.89],    // 1-5
+        [0.98, 1.02, 1.07, 2.36, 4.44, 5.09],    // 2-3
+        [0.71, 0.97, 2.67, 5.82, 5.87, 8.61],    // 2-4
+        [2, 2, 4.39, 5.35, 8.51, 10.01],    // 2-5
+        [0.99, 1, 1.03, 2, 2.03, 4.09],    // 3-4
+        [0.88, 2.24, 3.07, 5.18, 6.1, 9.24],    // 3-5
+        [1, 1.01, 1.12, 1.91, 3.1, 5],    // 4-5
     ]
-    private static let home: [Double] = [0, 2, 4, 5.5, 7.5]
-    private static let crossing: [Double] = [0, 0, 10, 5, 5, 14]
+    private static let home: [Double] = [0.14, 2.43, 4, 5.57, 7.71]
+    private static let crossing: [Double] = [0, 0, 3.23, 3.6, 4.91, 9.27]
 
     private static func pairIndex(_ a: Int, _ b: Int) -> Int {
         switch a {
@@ -49,34 +51,36 @@ enum Fingering {
             s = -s
         }
         let t = spans[pairIndex(a, b)]
-        let weight: Double = a == 1 ? 1 : 2
+        let weight: Double = a == 1 ? 0.91 : 2
         var cost = 0.0
         if s < t[2] { cost += (t[2] - s) * weight }
         if s > t[3] { cost += (s - t[3]) * weight }
-        if s < t[1] { cost += (t[1] - s) * 2 }
-        if s > t[4] { cost += (s - t[4]) * 2 }
-        if s < t[0] || s > t[5] { cost += 10 }
-        return chord ? cost : min(cost, 24)
+        if s < t[1] { cost += (t[1] - s) * 0.6 }
+        if s > t[4] { cost += (s - t[4]) * 0.6 }
+        if s < t[0] || s > t[5] { cost += 10.06 }
+        return chord ? cost : min(cost, 9.81)
     }
 
     /// Pasar de una nota a la siguiente (alturas ya orientadas: el pulgar siempre es el lado grave)
     private static func moveCost(_ f1: Int, _ p1: Double, _ f2: Int, _ p2: Double, black1: Bool, black2: Bool) -> Double {
         let s = p2 - p1
-        if s == 0 { return f1 == f2 ? 0 : 4 }
-        if f1 == f2 { return 9 + min(abs(s), 12) * 0.5 }
+        if s == 0 { return f1 == f2 ? 0 : 3.86 }
+        if f1 == f2 { return 9.42 + min(abs(s), 12) * 0.6 }
         var cost: Double
         let under = f2 == 1 && s > 0
         let over = f1 == 1 && s < 0
         if under || over {
             let other = under ? f1 : f2
-            cost = abs(s) * 0.5 + crossing[other]
-            if abs(s) > 5 { cost += 10 }
-            if (under && black2) || (over && black1) { cost += 5 }
+            cost = abs(s) * 0.29 + crossing[other]
+            if abs(s) > 5 { cost += 9.24 }
+            if (under && black2) || (over && black1) { cost += 8.18 }
         } else {
             cost = spanCost(f1, f2, s, chord: false)
+            // El 3 en negra y el 4 en blanca al lado: incómodo
+            if (f1 == 3 && f2 == 4 && black1 && !black2) || (f1 == 4 && f2 == 3 && black2 && !black1) { cost += 0.01 }
         }
         let shift = abs((p2 - home[f2 - 1]) - (p1 - home[f1 - 1]))
-        return cost + 0.9 * max(0, shift - 1)
+        return cost + 0.58 * max(0, shift - 0.95)
     }
 
     /// Combinaciones crecientes de dedos para tocar n notas a la vez
@@ -143,26 +147,33 @@ enum Fingering {
                 let previous = groups[g - 1]
                 let previousStates = combinations[previous.members.count]
                 let end = previous.members.map { notes[$0].end }.max() ?? group.time
-                let relax = group.time - end >= 0.45 ? 0.35 : 1.0
+                let relax = group.time - end >= 0.45 ? 0.06 : 1.0
                 var best = Double.infinity
                 for (q, old) in previousStates.enumerated() where costs[q] < best {
                     var sum = 0.0
-                    var count = 0
+                    var count = 0.0
                     for (a, i) in previous.members.enumerated() {
                         for (b, j) in group.members.enumerated() {
                             if !group.new.contains(j) {
                                 if i == j && old[a] != state[b] { sum += 60 }   // nota mantenida: mismo dedo
                                 continue
                             }
-                            if group.members.count > 1 && previous.members.count > 1 && old[a] == state[b] {
-                                sum += min(abs(pos(i) - pos(j)), 12) * 0.5
-                            } else {
-                                sum += moveCost(old[a], pos(i), state[b], pos(j), black1: black(i), black2: black(j))
+                            // En los acordes manda que las voces de fuera vayan unidas
+                            var weight = 1.0
+                            if group.members.count > 1 || previous.members.count > 1 {
+                                let top = a == previous.members.count - 1 && b == group.members.count - 1
+                                weight = top ? 1.29 : a == 0 && b == 0 ? 0.82 : 0.77
                             }
-                            count += 1
+                            if group.members.count > 1 && previous.members.count > 1 && old[a] == state[b] {
+                                sum += weight * min(abs(pos(i) - pos(j)), 12) * 3.3
+                            } else {
+                                sum += weight * moveCost(old[a], pos(i), state[b], pos(j), black1: black(i), black2: black(j))
+                            }
+                            count += weight
                         }
                     }
-                    let total = costs[q] + sum / Double(max(1, count)) * relax * (count <= 1 ? 1 : 1.3)
+                    let single = group.members.count * previous.members.count <= 1
+                    let total = costs[q] + (count > 0 ? sum / count : sum) * relax * (single ? 1 : 1.19)
                     if total < best {
                         best = total
                         from[s] = q
@@ -199,10 +210,10 @@ enum Fingering {
         let last = members.count - 1
         for (a, i) in members.enumerated() {
             let finger = state[a]
-            if black(i) && finger == 1 { cost += 1.5 }
-            if black(i) && finger == 5 { cost += 1 }
-            if finger == 4 { cost += 0.6 }
-            if finger == 5 { cost += 0.3 }
+            if black(i) && finger == 1 { cost += 6.09 }
+            if black(i) && finger == 5 { cost += 0.79 }
+            if finger == 4 { cost += 0.61 }
+            if finger == 5 { cost += 0.35 }
             if let wanted = locked[i], wanted != finger { cost += 40 }
             guard a < last else { continue }
             for b in (a + 1)...last {

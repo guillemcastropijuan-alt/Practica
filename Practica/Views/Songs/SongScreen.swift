@@ -148,7 +148,7 @@ struct SongScreen: View {
                 if song.hasSheet { Button { sheet = .score } label: { Label("Partitura completa", systemImage: "doc.richtext") } }
                 if song.own != nil { Button { sheet = .review } label: { Label("Corregir notas y tempo", systemImage: "pencil") } }
                 if data?.clip.pedal.isEmpty == false {
-                    Toggle(isOn: $withPedal) { Label("Con pedal", systemImage: "shoe.fill") }
+                    Toggle(isOn: $withPedal) { Label(song.own == nil ? "Con pedal" : "Con pedal (sugerido)", systemImage: "shoe.fill") }
                 }
                 Button { sheet = .recorder } label: { Label("Grabarme", systemImage: "mic") }
                 Button { sheet = .tutor } label: { Label("Preguntar al profe", systemImage: "questionmark.bubble") }

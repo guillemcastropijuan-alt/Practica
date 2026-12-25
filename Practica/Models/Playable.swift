@@ -93,6 +93,8 @@ struct PlayableData {
         var clip = HandClip(title: "Mi partitura", bpm: r.bpm, notes: notes, tips: [])
         let score = ScoreFollow(reading: r, id: own.id + "-\(r.revision)", pdf: own.pdf)
         if score != nil { clip.score = ClipScore(id: own.id, start: 0) }
+        // La partitura no dice nada del pedal que sepamos leer: se propone uno por acorde
+        clip.pedal = PedalGuess.spans(notes, bars: r.bars.map { ($0.beat, $0.length) }, beat: r.unit == 8 && r.beats % 3 == 0 ? 1.5 : 1)
         let end = clip.length
         let starts = r.bars.map(\.beat).filter { $0 < end - 0.01 }
         let chunks = stride(from: 0, to: max(1, starts.count), by: 4).map { i in

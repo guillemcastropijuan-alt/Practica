@@ -59,7 +59,7 @@ enum Theory {
             exercise: .quiz([
                 QuizQuestion(text: L("¿Cuántas notas distintas tiene la escala de do mayor?"), options: ["5", "7", "8"], correct: 1),
                 QuizQuestion(text: L("En do mayor, ¿dónde están los semitonos?"), options: [L("Mi-fa y si-do"), L("Do-re y sol-la"), L("Fa-sol y la-si")], correct: 0),
-                QuizQuestion(text: L("El patrón de la escala mayor es…"), options: ["T T S T T T S", "T S T T S T T", "S T T T S T T"], correct: 0),
+                QuizQuestion(text: L("El patrón de la escala mayor es…"), options: [L("T T S T T T S"), L("T S T T S T T"), L("S T T T S T T")], correct: 0),
                 QuizQuestion(text: L("Escucha: ¿sube o baja?"), options: [L("Sube"), L("Baja")], correct: 1,
                              sound: SoundClip(notes: [72, 71, 69, 67, 65, 64, 62, 60], length: 0.35, gap: 0.3)),
             ]), questions: 4),

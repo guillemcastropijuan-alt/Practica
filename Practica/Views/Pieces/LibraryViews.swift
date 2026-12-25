@@ -46,8 +46,8 @@ struct LibraryCreditsView: View {
                 }
             }
             Section {
-                Link(L("Licencia CC BY-SA 4.0"), destination: URL(string: "https://creativecommons.org/licenses/by-sa/4.0/deed.es")!)
-                Link(L("Licencia CC BY 4.0"), destination: URL(string: "https://creativecommons.org/licenses/by/4.0/deed.es")!)
+                Link(L("Licencia CC BY-SA 4.0"), destination: URL(string: "https://creativecommons.org/licenses/by-sa/4.0/deed.\(Language.code == "pt" ? "pt-br" : Language.code)")!)
+                Link(L("Licencia CC BY 4.0"), destination: URL(string: "https://creativecommons.org/licenses/by/4.0/deed.\(Language.code == "pt" ? "pt-br" : Language.code)")!)
                 Link(L("Mutopia Project"), destination: URL(string: "https://www.mutopiaproject.org")!)
                 Link(L("Colección PDMX"), destination: URL(string: "https://zenodo.org/records/15571083")!)
                 Link(L("Verovio y fuente Leipzig"), destination: URL(string: "https://www.verovio.org")!)

@@ -1,0 +1,3 @@
+"NSCameraUsageDescription" = "Práctica nutzt die Kamera, um deine Noten auf Papier zu scannen.";
+"NSMicrophoneUsageDescription" = "Práctica nutzt das Mikrofon, um deine Übungen aufzunehmen und zu hören, was du spielst.";
+"NSBluetoothAlwaysUsageDescription" = "Práctica nutzt Bluetooth, um sich mit deinem Klavier oder Keyboard zu verbinden.";

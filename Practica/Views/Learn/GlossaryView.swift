@@ -6,8 +6,8 @@ struct GlossaryView: View {
 
     private var results: [Glossary.Term] {
         let q = search.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Language.locale)
-        guard !q.isEmpty else { return Glossary.terms }
-        return Glossary.terms.filter {
+        guard !q.isEmpty else { return Glossary.sorted }
+        return Glossary.sorted.filter {
             ($0.word + " " + $0.meaning).folding(options: [.diacriticInsensitive, .caseInsensitive],
                                                   locale: Language.locale).contains(q)
         }

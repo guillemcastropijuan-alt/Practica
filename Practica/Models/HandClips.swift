@@ -36,7 +36,7 @@ enum HandClips {
         right: "do4+mi4+sol4:2:1+3+5 do4+fa4+la4:2:1+3+5 si3+re4+sol4:2:1+2+5 do4+mi4+sol4:2:1+3+5",
         tips: [ClipTip(beat: 0, text: L("Do mayor con 1-3-5. Baja los tres dedos a la vez, como un solo golpe.")),
                ClipTip(beat: 2, text: L("Para fa, el pulgar se queda en el do: solo se mueven el 3 y el 5.")),
-               ClipTip(beat: 4, text: L("Para sol, el pulgar baja al si y el 5 sube al sol. La mano casi no viaja.")),
+               ClipTip(beat: 4, text: L("Para sol, el pulgar baja al si y el 5 vuelve al sol. La mano casi no viaja.")),
                ClipTip(beat: 6, text: L("Y vuelta a do. Así se encadenan acordes en las canciones."))])
 
     static let alberti = HandClip(L("Bajo Alberti · mano izquierda"), bpm: 90,

@@ -8,6 +8,9 @@ enum Glossary {
         var id: String { word }
     }
 
+    /// En orden alfabético en cualquier idioma
+    static let sorted = terms.sorted { $0.word.compare($1.word, options: [.caseInsensitive, .diacriticInsensitive], locale: Language.locale) == .orderedAscending }
+
     static let terms: [Term] = [
         Term(word: L("Accelerando"), meaning: L("Ir acelerando poco a poco. Abreviado «accel.».")),
         Term(word: L("Acento"), meaning: L("Signo «>» encima o debajo de una nota: esa nota va más fuerte que las de alrededor.")),

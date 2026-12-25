@@ -20,7 +20,7 @@ enum ProFeature: String, CaseIterable, Identifiable {
 
     var detail: String {
         switch self {
-        case .library: return L("Más de 40 obras clásicas en cuatro niveles, cada una con su clase paso a paso.")
+        case .library: return L("Más de 900 obras clásicas en cuatro niveles, cada una con su clase paso a paso.")
         case .scores: return L("Adjunta PDF o fotos y léelas mientras practicas.")
         case .unlimitedRoutines: return L("Crea todas las rutinas por bloques que quieras.")
         case .unlimitedRecordings: return L("Graba todas tus sesiones y escucha cómo mejoras.")

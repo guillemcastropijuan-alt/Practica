@@ -125,9 +125,13 @@ struct PlayableData {
         let first = r.bars.first?.length ?? full
         let end = clip.length
         let starts = r.bars.map(\.beat).filter { $0 < end - 0.01 }
-        let chunks = stride(from: 0, to: max(1, starts.count), by: 4).map { i in
-            Chunk(start: i < starts.count ? starts[i] : 0, end: i + 4 < starts.count ? starts[i + 4] : end,
-                  label: L("Compases {0}-{1}", i + 1, min(max(1, starts.count), i + 4)))
+        let count = max(1, starts.count)
+        var chunks: [Chunk] = []
+        for i in stride(from: 0, to: count, by: 4) {
+            let from: Double = i < starts.count ? starts[i] : 0
+            let to: Double = i + 4 < starts.count ? starts[i + 4] : end
+            let last: Int = min(count, i + 4)
+            chunks.append(Chunk(start: from, end: to, label: L("Compases {0}-{1}", i + 1, last)))
         }
         var tracks: [Hand: HandTrack] = [:]
         for hand in clip.hands { tracks[hand] = HandTrack(clip: clip, hand: hand) }
@@ -156,10 +160,12 @@ struct PlayableData {
         }
         // Trozos de cuatro compases, igual que se guardan los ya aprendidos
         let bars = max(1, Int(((clip.length - pickup) / bar - 0.01).rounded(.up)))
-        let chunks = stride(from: 0, to: bars, by: 4).map { first in
-            Chunk(start: first == 0 ? 0 : pickup + Double(first) * bar,
-                  end: pickup + Double(min(bars, first + 4)) * bar,
-                  label: L("Compases {0}-{1}", first + 1, min(bars, first + 4)))
+        var chunks: [Chunk] = []
+        for first in stride(from: 0, to: bars, by: 4) {
+            let last: Int = min(bars, first + 4)
+            let from: Double = first == 0 ? 0 : pickup + Double(first) * bar
+            let to: Double = pickup + Double(last) * bar
+            chunks.append(Chunk(start: from, end: to, label: L("Compases {0}-{1}", first + 1, last)))
         }
         var tracks: [Hand: HandTrack] = [:]
         for hand in clip.hands { tracks[hand] = HandTrack(clip: clip, hand: hand) }

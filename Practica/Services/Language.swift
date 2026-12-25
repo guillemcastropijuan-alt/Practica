@@ -1,7 +1,7 @@
 import Foundation
 
 /// El idioma de la app. Los textos se escriben en castellano en el código y cada idioma trae
-/// una tabla «castellano → traducción» en Idiomas/xx.json; lo que falte se ve en castellano.
+/// una tabla «castellano → traducción» en Idiomas/textos-xx.json; lo que falte se ve en castellano.
 enum Language {
     static let code: String = {
         #if DEBUG
@@ -23,7 +23,7 @@ enum Language {
     static let locale: Locale = {
         let device = Locale.current
         if device.language.languageCode?.identifier == code { return device }
-        return Locale(identifier: ["es": "es_ES", "en": "en_US", "fr": "fr_FR", "de": "de_DE", "it": "it_IT", "pt": "pt_PT"][code] ?? code)
+        return Locale(identifier: ["es": "es_ES", "en": "en_US", "fr": "fr_FR", "de": "de_DE", "it": "it_IT", "pt": "pt_BR"][code] ?? code)
     }()
 
     /// Do-re-mi en latín; C-D-E en inglés y alemán (donde el si es H)

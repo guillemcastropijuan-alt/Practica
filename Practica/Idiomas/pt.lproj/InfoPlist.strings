@@ -1,0 +1,3 @@
+"NSCameraUsageDescription" = "O Práctica usa a câmera para digitalizar suas partituras de papel.";
+"NSMicrophoneUsageDescription" = "O Práctica usa o microfone para gravar suas sessões e ouvir o que você toca.";
+"NSBluetoothAlwaysUsageDescription" = "O Práctica usa o Bluetooth para se conectar ao seu piano ou teclado.";

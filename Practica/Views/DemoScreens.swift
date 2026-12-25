@@ -272,7 +272,6 @@ private struct DemoPathEnd: View {
         PathView().onAppear { store.updateSettings { $0.startPart = 3 } }
     }
 }
-#endif
 
 /// Un teclado de mentira toca una canción entera a través de CoreMIDI
 private struct DemoMIDI: View {
@@ -345,3 +344,4 @@ private struct DemoMIDI: View {
         }
     }
 }
+#endif

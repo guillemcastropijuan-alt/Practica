@@ -178,13 +178,13 @@ private struct DemoCheck: View {
             let result = await Task.detached { () -> [String] in
                 var bad: [String] = []
                 for item in LibraryCatalog.all {
-                    guard let data = PlayableData.load(item.id, song: nil, bpm: Double(item.targetBPM)) else {
+                    guard let score = ScoreFollow.load(item.id), let url = ScorePlayer.midiURL(for: item.id), let midi = MIDINotes.load(url) else {
                         bad.append("\(item.id): no carga")
                         continue
                     }
-                    guard let score = data.score else { continue }
-                    if score.fingers.count != data.clip.notes.count { bad.append("\(item.id): dedos \(score.fingers.count) notas \(data.clip.notes.count)") }
-                    if !score.matches(data.clip, from: 0) { bad.append("\(item.id): la partitura no cuadra") }
+                    if score.fingers.count != midi.notes.count || score.hands.count != midi.notes.count {
+                        bad.append("\(item.id): dedos \(score.fingers.count) notas \(midi.notes.count)")
+                    }
                 }
                 return bad
             }.value

@@ -59,12 +59,13 @@ jobs:
             xcrun simctl io "$DEVICE" screenshot "capturas/$2.png"
           }
           xcrun simctl ui "$DEVICE" appearance light
-          for s in canciones mira-pedal pedal aprende-pedal leida leida-mira; do shoot "$s" "$s"; done
+          for s in canciones pedal aprende-pedal; do shoot "$s" "$s"; done
+          for s in mira-pedal leida leida-mira; do shoot "$s" "$s"; sleep 60; xcrun simctl io "$DEVICE" screenshot "capturas/$s.png"; done
           shoot revisar revisar
           sleep 60; xcrun simctl io "$DEVICE" screenshot capturas/revisar.png
           ls -la capturas
           cp ~/Library/Logs/DiagnosticReports/Practica*.ips capturas/ 2>/dev/null || true
-          xcrun simctl spawn "$DEVICE" log show --last 8m --predicate 'eventMessage CONTAINS "PRACTICA"' --style compact 2>/dev/null | tail -80 > capturas/tiempos.txt || true
+          xcrun simctl spawn "$DEVICE" log show --last 12m --predicate 'eventMessage CONTAINS "PRACTICA"' --style compact 2>/dev/null | tail -80 > capturas/tiempos.txt || true
 
       - name: Registro de la app (por si se cierra)
         if: always()

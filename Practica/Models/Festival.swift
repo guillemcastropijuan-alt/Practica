@@ -110,12 +110,12 @@ enum Festival: String, CaseIterable, Identifiable {
         }
     }
 
-    /// Las de ahora: primero la que antes llega
+    /// Las de ahora: primero la que antes empieza
     static func current(_ now: Date = Date()) -> [Festival] {
         let year = gregorian.component(.year, from: now)
-        func ends(_ f: Festival) -> Date {
-            (year - 1...year + 1).compactMap { f.dates($0)?.last }.filter { shift($0, 1) > now }.min() ?? .distantFuture
+        func starts(_ f: Festival) -> Date {
+            (year - 1...year + 1).compactMap { f.dates($0) }.filter { shift($0.last, 1) > now }.map(\.first).min() ?? .distantFuture
         }
-        return allCases.filter { $0.isOn(now) }.sorted { ends($0) < ends($1) }
+        return allCases.filter { $0.isOn(now) }.sorted { starts($0) < starts($1) }
     }
 }

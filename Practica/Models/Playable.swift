@@ -77,6 +77,7 @@ struct PlayableData {
         let cut = clip.slice(from: chunk.start, to: chunk.end, title: chunk.label)
         var slow = HandClip(title: cut.title, bpm: bpm, notes: cut.notes, tips: [])
         slow.score = cut.score
+        slow.pedal = cut.pedal
         return slow
     }
 

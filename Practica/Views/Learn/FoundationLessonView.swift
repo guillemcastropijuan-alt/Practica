@@ -350,6 +350,7 @@ private struct Question: Equatable {
     var options: [String] = []
     var correctOption: Int? = nil
     var rhythm: [Double] = []
+    var drill: PedalDrill? = nil
     var melody: [WrittenNote] = []
     var tuneTitle = ""
     var quiz: QuizQuestion? = nil
@@ -391,6 +392,16 @@ struct ExerciseView: View {
             if isTap {
                 RhythmTapper(pattern: question.rhythm) { ok in
                     // Puedes repetirlo: cuenta en cuanto te salga bien
+                    guard answered != true else { return }
+                    if ok { score += 1 }
+                    answered = ok
+                }
+                .id(number)
+                .padding(.horizontal, 24)
+                .padding(.top, 20)
+                .padding(.bottom, 14)
+            } else if let drill = question.drill {
+                PedalTrainer(drill: drill) { ok in
                     guard answered != true else { return }
                     if ok { score += 1 }
                     answered = ok
@@ -518,6 +529,7 @@ struct ExerciseView: View {
         case .buildChord: return "Toca el acorde \(question.tuneTitle)"
         case .quiz: return question.quiz?.text ?? ""
         case .tapRhythm: return "Toca este ritmo"
+        case .pedal: return "Pon el pedal"
         }
     }
 
@@ -541,7 +553,7 @@ struct ExerciseView: View {
     @ViewBuilder
     private var prompt: some View {
         switch kind {
-        case .findKey, .tapRhythm:
+        case .findKey, .tapRhythm, .pedal:
             EmptyView()
         case .readNote, .noteToKey:
             if let note = question.note {
@@ -647,6 +659,7 @@ struct ExerciseView: View {
         case .melody: return "Terminada con \(mistakes) fallos. ¡Repítela cuando quieras!"
         case .figureBeats, .barBeats, .quiz: return "Era: \(question.options[question.correctOption ?? 0].lowercased())"
         case .tapRhythm: return "Casi: escúchalo otra vez y cuenta en voz alta"
+        case .pedal: return "Casi: míralo otra vez y prueba más tranquilo"
         case .buildChord: return "Esa nota no es del acorde. Mira las teclas en verde"
         }
     }
@@ -832,6 +845,8 @@ struct ExerciseView: View {
         case .tapRhythm(let patterns):
             // Del más fácil al más difícil
             q.rhythm = patterns[min(number, patterns.count - 1)]
+        case .pedal(let drills):
+            q.drill = drills[min(number, drills.count - 1)]
         }
         question = q
     }

@@ -11,6 +11,11 @@ final class NotePlayer {
     private let engine = AVAudioEngine()
     private let sampler = AVAudioUnitSampler()
     private var ready = false
+    /// Notas que siguen sonando solo por el pedal, y la última pulsación de cada tecla
+    private var held: Set<UInt8> = []
+    private var strikes: [UInt8: Int] = [:]
+    private var sounding: Set<UInt8> = []
+    private(set) var pedalIsDown = false
 
     private init() {
         engine.attach(sampler)
@@ -32,10 +37,38 @@ final class NotePlayer {
         prepare()
         if PitchDetector.shared.isListening { PitchDetector.shared.pause(for: duration + 0.4) }
         let note = UInt8(max(0, min(127, midi)))
+        let strike = (strikes[note] ?? 0) + 1
+        strikes[note] = strike
+        if sounding.contains(note) { sampler.stopNote(note, onChannel: 0) }
+        held.remove(note)
+        sounding.insert(note)
         sampler.startNote(note, withVelocity: velocity, onChannel: 0)
         DispatchQueue.main.asyncAfter(deadline: .now() + duration) { [weak self] in
-            MainActor.assumeIsolated { self?.sampler.stopNote(note, onChannel: 0) }
+            MainActor.assumeIsolated { self?.release(note, strike) }
         }
+    }
+
+    /// El dedo suelta la tecla: si el pedal está pisado, la nota sigue
+    private func release(_ note: UInt8, _ strike: Int) {
+        guard strikes[note] == strike else { return }
+        if pedalIsDown {
+            held.insert(note)
+        } else {
+            sampler.stopNote(note, onChannel: 0)
+            sounding.remove(note)
+        }
+    }
+
+    /// Pedal de resonancia: al soltarlo se apaga todo lo que no tenga un dedo encima
+    func pedal(_ down: Bool) {
+        guard down != pedalIsDown else { return }
+        pedalIsDown = down
+        guard !down else { return }
+        for note in held {
+            sampler.stopNote(note, onChannel: 0)
+            sounding.remove(note)
+        }
+        held = []
     }
 
     /// Toca un trocito de teoría: notas a la vez o seguidas

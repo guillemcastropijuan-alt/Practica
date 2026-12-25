@@ -6,7 +6,7 @@ struct Song: Identifiable {
     let title: String
     let origin: String
     let level: Int          // 1 = muy fácil, 2 = fácil, 3 = algo más larga
-    let christmas: Bool
+    var festival: Festival? = nil
     let about: String
     let tips: [String]
     let clip: HandClip
@@ -20,7 +20,7 @@ enum Songs {
 
     static let all: [Song] = [
         Song(id: "estrellita", title: "Estrellita, ¿dónde estás?", origin: "Canción popular francesa (s. XVIII)",
-             level: 1, christmas: false,
+             level: 1,
              about: "La misma melodía que usó Mozart para sus variaciones «Ah, vous dirai-je, maman». Ideal para la primera canción con las dos manos.",
              tips: ["Las notas repetidas, con el mismo dedo y sin levantar la mano.",
                     "La izquierda solo cambia entre do, fa y sol: mira el teclado una vez y luego no la mires.",
@@ -35,7 +35,7 @@ enum Songs {
                        ClipTip(beat: 16, text: "Sol con el meñique y bajas escalón a escalón.")])),
 
         Song(id: "oda", title: "Himno de la alegría", origin: "Beethoven, Novena sinfonía (1824)",
-             level: 1, christmas: false,
+             level: 1,
              about: "El tema de la Novena de Beethoven, hoy himno de Europa. Casi todo se toca sin mover la mano.",
              tips: ["Fíjate en el ritmo del final de cada frase: negra con puntillo, corchea y blanca.",
                     "En el compás 12 el pulgar salta al sol grave: prepáralo antes.",
@@ -48,7 +48,7 @@ enum Songs {
                        ClipTip(beat: 44, text: "El pulgar salta al sol grave y vuelve.")])),
 
         Song(id: "frere", title: "Martinillo (Frère Jacques)", origin: "Canción popular francesa",
-             level: 1, christmas: false,
+             level: 1,
              about: "Una canción para cantar en canon. Cada frase se repite dos veces: perfecta para memorizar.",
              tips: ["Cada frase va dos veces: apréndela de dos en dos compases.",
                     "En la tercera frase la mano sube un escalón: el pulgar en el do y el 2 en el mi.",
@@ -60,7 +60,7 @@ enum Songs {
                        ClipTip(beat: 24, text: "Final: el pulgar baja al sol y el 4 se queda en el do.")])),
 
         Song(id: "cumple", title: "Cumpleaños feliz", origin: "Hermanas Hill (1893), dominio público",
-             level: 2, christmas: false,
+             level: 2,
              about: "La canción más cantada del mundo. Empieza antes del primer tiempo (anacrusa) y va en 3/4.",
              tips: ["Las dos primeras notas son la anacrusa: entran antes del primer «1».",
                     "En «querido/a…» hay un salto de octava: el meñique va directo al sol agudo.",
@@ -73,7 +73,7 @@ enum Songs {
                        ClipTip(beat: 19, text: "Nueva posición: pulgar en el do agudo para terminar.")])),
 
         Song(id: "jingle", title: "Jingle Bells", origin: "James Lord Pierpont (1857)",
-             level: 2, christmas: true,
+             level: 2, festival: .christmas,
              about: "El estribillo del villancico más famoso. Toda la derecha está en la posición de do: no hay que mover la mano.",
              tips: ["Las notas repetidas (mi-mi-mi), ligeras y con el mismo dedo.",
                     "Ritmo con puntillo en «do-re»: largo-corto.",
@@ -86,7 +86,7 @@ enum Songs {
                        ClipTip(beat: 8, text: "Do-re con puntillo: largo-corto, como un caballo al trote.")])),
 
         Song(id: "nochedepaz", title: "Noche de paz", origin: "Franz Gruber (1818)",
-             level: 3, christmas: true,
+             level: 3, festival: .christmas,
              about: "El villancico «Stille Nacht», compuesto en Austria en 1818. Va en compás de balanceo (6/8): muy tranquilo y cantado.",
              tips: ["Piensa cada frase en dos compases: «No-che de paz» / «no-che de amor».",
                     "En «sol-mi» el 3 cruza por encima del pulgar: suave, sin golpe.",

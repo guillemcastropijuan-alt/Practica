@@ -71,47 +71,47 @@ enum Journey {
             "t-dinamicas", "c-puntillo", "cancion-cumple", "t-articulacion", "c-ligadura",
         ]),
         ("La mano izquierda", [
-            "p-fa-dosila", "c-izquierda", "p-fa-solfa", "p-melodias-fa", "cancion-jingle", "p-fa-octava",
-            "c-gran-pentagrama", "c-manos-juntas", "cancion-nochedepaz", "c-relajar", "p-agudas", "schumann-melodia",
+            "p-fa-dosila", "c-izquierda", "p-fa-solfa", "p-melodias-fa", "pop-saints-1", "p-fa-octava",
+            "c-gran-pentagrama", "c-manos-juntas", "pop-amazing-1", "c-relajar", "p-agudas", "schumann-melodia",
         ]),
         ("Tus primeros acordes", [
             "t-tono", "t-alteraciones", "t-escala", "c-pulgar", "t-intervalos", "t-acorde", "c-acordes-do",
-            "schumann-cancion-tarareada", "t-mayor-menor", "c-menores", "c-inversiones", "c-cifrado", "c-pop",
-            "c-acompanar", "czerny-821-1", "t-arpegio", "c-arpegio-mano", "t-pedal", "bach-minueto-sol",
+            "schumann-cancion-tarareada", "pop-clair-1", "t-mayor-menor", "c-menores", "c-inversiones", "c-cifrado", "c-pop",
+            "c-acompanar", "pop-scarborough-1", "czerny-821-1", "t-arpegio", "c-arpegio-mano", "t-pedal", "d-pie", "d-pisar-soltar", "bach-minueto-sol",
         ]),
         ("Toca música de verdad", [
             "c-estudiar", "c-compases", "c-repeticiones", "schumann-pequena-pieza", "c-articulaciones", "c-lineas",
-            "c-sol-mayor", "schumann-marcha", "c-fa-mayor", "c-armadura", "mozart-minueto-k2", "c-dacapo",
-            "c-anacrusa", "c-tresillo", "burgmuller-candor", "c-negras", "c-blues", "bach-minueto-sol-menor",
+            "c-sol-mayor", "schumann-marcha", "c-fa-mayor", "c-armadura", "mozart-minueto-k2", "c-dacapo", "pop-susanna-1",
+            "c-anacrusa", "c-tresillo", "burgmuller-candor", "c-negras", "czerny-821-2", "c-blues", "bach-minueto-la-menor", "bach-minueto-sol-menor",
         ]),
         ("Inventa y afina el oído", [
-            "c-oido-intervalos", "c-oido-ritmo", "c-menor", "burgmuller-arabesca", "comp-motivo", "comp-pregunta",
-            "c-oido-melodia", "schumann-campesino", "c-menor-armonica", "c-cadencias", "comp-melodia-acordes",
-            "burgmuller-pastoral", "c-septima", "comp-progresiones", "c-oido-acordes", "bach-musette", "comp-forma",
-            "comp-ritmo", "c-re-mayor", "schumann-jinete", "comp-acompanar", "comp-emocion", "comp-final",
+            "c-oido-intervalos", "c-oido-ritmo", "c-menor", "burgmuller-arabesca", "comp-motivo", "comp-pregunta", "burgmuller-progreso",
+            "c-oido-melodia", "schumann-campesino", "c-menor-armonica", "c-cadencias", "chaikovski-francesa", "comp-melodia-acordes",
+            "burgmuller-pastoral", "c-septima", "comp-progresiones", "c-oido-acordes", "pop-rising-2", "bach-musette", "comp-forma",
+            "comp-ritmo", "c-re-mayor", "schumann-jinete", "comp-acompanar", "strauss-danubio", "comp-emocion", "comp-final",
             "burgmuller-inocencia", "c-quintas", "c-expresion", "burgmuller-balada", "clementi-sonatina-1",
         ]),
         ("Toca como un pianista", [
-            "a-vista-metodo", "a-minueto", "beethoven-minueto-woo82", "a-pedal-ligado", "satie-gymnopedie-1",
-            "a-mordente", "a-invencion", "bach-invencion-1", "a-la-mi", "a-sib-mib", "chopin-preludio-7",
-            "a-funciones", "a-septimas", "bach-preludio-do", "a-trino", "a-variaciones", "beethoven-para-elisa",
-            "a-que-tono", "a-vista-intervalos", "schumann-paises-lejanos", "a-grupeto", "a-sonata",
+            "a-vista-metodo", "a-minueto", "d-sin", "beethoven-minueto-woo82", "a-pedal-ligado", "d-cambio", "schumann-coral", "d-partitura", "d-armonia", "satie-gymnopedie-1",
+            "a-mordente", "a-invencion", "bach-invencion-1", "a-la-mi", "pop-rising-3", "a-sib-mib", "chopin-preludio-7",
+            "a-funciones", "d-bajo", "brahms-vals-15", "a-septimas", "bach-preludio-do", "a-trino", "a-variaciones", "beethoven-para-elisa",
+            "a-que-tono", "a-vista-intervalos", "chopin-preludio-6", "schumann-paises-lejanos", "a-grupeto", "a-sonata",
             "kuhlau-sonatina-1", "beethoven-sonata-49-2", "a-menor-melodica", "chopin-preludio-4",
             "satie-gnossienne-1", "bach-invencion-8", "grieg-hoja-album", "mozart-k545",
         ]),
         ("Acordes con color", [
-            "a-dos-cinco-uno", "x-voces", "x-sus", "chopin-preludio-20", "a-dominante-secundaria", "x-novenas",
-            "x-prestados", "schumann-ensueno", "x-disminuido", "a-modular", "x-cadencia-rota", "a-medio-pedal",
-            "x-romanos", "x-napolitana", "beethoven-claro-de-luna", "x-sexta-aumentada", "x-tritono",
+            "a-dos-cinco-uno", "x-voces", "x-sus", "chopin-preludio-20", "a-dominante-secundaria", "x-novenas", "satie-gymnopedie-3",
+            "x-prestados", "schumann-ensueno", "x-disminuido", "a-modular", "x-cadencia-rota", "d-ritmico", "a-medio-pedal", "grieg-muerte-ase",
+            "x-romanos", "x-napolitana", "beethoven-claro-de-luna", "x-sexta-aumentada", "x-tritono", "chopin-preludio-9",
             "beethoven-patetica-2",
         ]),
         ("Modos, voces y ritmos raros", [
-            "x-modos", "x-dorico", "x-lidio", "x-notas-paso", "x-frigio", "x-contrapunto", "x-canon", "x-fuga",
-            "x-irregulares", "x-hemiola", "x-swing", "x-tonos-enteros", "x-octatonica", "chopin-preludio-15",
+            "x-modos", "x-dorico", "x-lidio", "x-notas-paso", "x-frigio", "satie-gnossienne-3", "x-contrapunto", "x-canon", "x-fuga",
+            "x-irregulares", "x-hemiola", "schubert-momento-3", "x-swing", "x-tonos-enteros", "x-octatonica", "chopin-preludio-15",
         ]),
         ("El gran repertorio", [
-            "a-dos-tres", "debussy-arabesca-1", "x-rubato", "chopin-nocturno-9-2", "mozart-marcha-turca",
-            "chopin-vals-64-1", "debussy-claro-de-luna", "a-tres-cuatro", "chopin-fantasia-impromptu",
+            "a-dos-tres", "debussy-arabesca-1", "x-rubato", "d-nocturno", "chopin-nocturno-72", "chopin-nocturno-9-2", "mozart-marcha-turca",
+            "chopin-vals-64-1", "chopin-vals-69-2", "joplin-entertainer", "debussy-claro-de-luna", "liszt-consolacion-3", "a-tres-cuatro", "chopin-fantasia-impromptu", "schubert-impromptu-90-3", "rachmaninov-preludio-23-5", "chopin-balada-1",
         ]),
     ]
 
@@ -172,6 +172,7 @@ extension LibraryPiece {
 
     /// Solo el apellido
     var shortComposer: String {
+        if family != nil { return composer.components(separatedBy: ",").first ?? composer }
         let name = composer.components(separatedBy: " (").first ?? composer
         return name.components(separatedBy: " ").last ?? name
     }

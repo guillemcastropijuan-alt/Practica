@@ -109,12 +109,12 @@ def align(cols,onsets):
                 r[c]=(len(key)-sc)*2.2+.35*max(0,len(cols[c]['notes'])-sc) if sc>0 else 4.5
             cc[key]=r
         return cc[key]
-    prev=row(onsets[0][1])+25.;prev[0]-=25;back=np.zeros((len(onsets),n),np.int32);idx=np.arange(n)
+    prev=row(onsets[0][1])+400.;prev[:3]-=[400,398,396];back=np.zeros((len(onsets),n),np.int32);idx=np.arange(n)
     for o in range(1,len(onsets)):
         best=prev+1.3;b=idx.copy()
         for k,pen in((1,0),(2,.7),(3,1.3),(4,2.),(5,2.6),(6,3.2)):
             t=np.full(n,1e9);t[k:]=prev[:-k]+pen;m=t<best;best[m]=t[m];b[m]=idx[m]-k
-        j=int(prev.argmin());p=prev[j]+np.where(jump,7,30)+np.where(idx>j+60,22,np.where(idx>j,3,0));m=p<best;best[m]=p[m];b[m]=j
+        j=int(prev.argmin());p=prev[j]+np.where(jump,7,30)+np.where(idx>j+60,80,np.where(idx>j,3,0));m=p<best;best[m]=p[m];b[m]=j
         back[o]=b;prev=best+row(onsets[o][1])
     c=int(prev.argmin());tot=float(prev[c]);path=[c]
     for o in range(len(onsets)-1,0,-1): c=int(back[o][c]);path.append(c)

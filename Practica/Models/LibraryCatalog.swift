@@ -50,6 +50,17 @@ struct LibraryPiece: Identifiable, Hashable {
     let tips: [String]
     let license: String
     let mutopiaID: String
+    /// Quien pasó la partitura a limpio
+    var editor: String? = nil
+    /// Arreglo nuestro de una canción popular: las versiones fácil, media y difícil comparten familia
+    var family: String? = nil
+    /// Canción de una fiesta: solo se ve cuando toca
+    var festival: Festival? = nil
+
+    var isVisible: Bool { festival?.isOn() ?? true }
+
+    static func == (a: LibraryPiece, b: LibraryPiece) -> Bool { a.id == b.id }
+    func hash(into hasher: inout Hasher) { hasher.combine(id) }
 
     var pdfURL: URL? { Bundle.main.url(forResource: id, withExtension: "pdf") }
     var hasAudio: Bool { ScorePlayer.midiURL(for: id) != nil }
@@ -88,7 +99,32 @@ private let bysa = "CC BY-SA"
 /// Obras de Mutopia Project (mutopiaproject.org), con licencias libres que permiten el uso comercial.
 /// Las partituras están en Practica/Biblioteca (las baja .github/workflows/partituras.yml).
 enum LibraryCatalog {
-    static let all: [LibraryPiece] = [
+    /// Las obras con clase, más las del archivo catalogo.json (obras nuevas y canciones populares)
+    static let all: [LibraryPiece] = featured + extra
+
+    private struct Entry: Decodable {
+        let id: String, title: String, composer: String
+        let level: Int, start: Int, target: Int, minutes: Int
+        let about: String
+        let focus: [String], tips: [String]
+        let license: String
+        let source: String?, editor: String?, family: String?, festival: String?
+    }
+
+    private static let extra: [LibraryPiece] = {
+        guard let url = Bundle.main.url(forResource: "catalogo", withExtension: "json"), let data = try? Data(contentsOf: url),
+              let list = try? JSONDecoder().decode([Entry].self, from: data) else { return [] }
+        return list.compactMap { e in
+            guard let level = LibraryLevel(rawValue: e.level) else { return nil }
+            return LibraryPiece(id: e.id, title: e.title, composer: e.composer, level: level, startBPM: e.start, targetBPM: e.target,
+                                minutesPerDay: e.minutes, about: e.about, focus: e.focus, tips: e.tips, license: e.license,
+                                mutopiaID: e.source ?? "", editor: e.editor, family: e.family, festival: e.festival.flatMap(Festival.init))
+        }
+    }()
+
+    private static let byID = Dictionary(all.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+
+    private static let featured: [LibraryPiece] = [
         // MARK: Iniciación
         LibraryPiece(id: "schumann-melodia", title: "Melodía, op. 68 n.º 1", composer: "Robert Schumann", level: .beginner,
                      startBPM: 60, targetBPM: 92, minutesPerDay: 10,
@@ -374,10 +410,10 @@ enum LibraryCatalog {
 
     static func piece(_ id: String?) -> LibraryPiece? {
         guard let id else { return nil }
-        return all.first { $0.id == id }
+        return byID[id]
     }
 
     static func pieces(in level: LibraryLevel) -> [LibraryPiece] {
-        all.filter { $0.level == level && $0.pdfURL != nil }
+        all.filter { $0.level == level && $0.isVisible && $0.pdfURL != nil }
     }
 }

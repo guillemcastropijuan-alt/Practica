@@ -32,6 +32,10 @@ final class HandGuidePlayer {
     var loop = false
     /// La app toca la mano que no estás practicando
     var accompany = true
+    /// Que suene el pedal de resonancia, si la pieza lo lleva
+    var usesPedal = true {
+        didSet { if !usesPedal { NotePlayer.shared.pedal(false) } }
+    }
 
     // Modo espera: la animación se para en cada nota hasta que la tocas
     private(set) var waitMode = false
@@ -98,7 +102,13 @@ final class HandGuidePlayer {
         }
     }
 
+    /// El pie: pisa y suelta donde toca. Con el micrófono puesto no, que se oiría la app a sí misma
+    private func movePedal() {
+        NotePlayer.shared.pedal(usesPedal && !PitchDetector.shared.isListening && clip.pedalDown(at: beat))
+    }
+
     func pause() {
+        if !clip.pedal.isEmpty { NotePlayer.shared.pedal(false) }
         playing = false
         stopAt = nil
         demoFactor = 1
@@ -254,9 +264,20 @@ final class HandGuidePlayer {
         // El micrófono solo distingue una nota a la vez: en un acorde basta con oír una de las suyas
         guard found == wanted || !fromScreen else { return }
         // Grupo completo: se ve la mano tocando, suena, y viaja a la posición siguiente
-        if fromScreen { group.forEach(sound) }
         let groups = groupBeats
         let here = groups[waitIndex]
+        if fromScreen {
+            // Como el pie de verdad: suelta con el acorde nuevo y vuelve a pisar enseguida
+            if usesPedal, !clip.pedal.isEmpty, clip.pedalDown(at: here - 0.02) != clip.pedalDown(at: here + 0.01) || !clip.pedalDown(at: here + 0.01) {
+                NotePlayer.shared.pedal(false)
+            }
+            group.forEach(sound)
+            if usesPedal, clip.pedalDown(at: here + 0.21) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                    MainActor.assumeIsolated { if self.waitMode { NotePlayer.shared.pedal(true) } }
+                }
+            }
+        }
         let next = waitIndex + 1
         accompanyBetween(here, next < groups.count ? groups[next] : clip.length)
         timer?.invalidate()
@@ -265,6 +286,7 @@ final class HandGuidePlayer {
         found = []
         guard next < groups.count else {
             waitFinished = true
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { MainActor.assumeIsolated { NotePlayer.shared.pedal(false) } }
             onWaitFinished?(mistakes, groups.count)
             return
         }
@@ -282,6 +304,7 @@ final class HandGuidePlayer {
         let dt = now.timeIntervalSince(lastTick)
         lastTick = now
         beat += dt * bpm / 60
+        if !clip.pedal.isEmpty { movePedal() }
         while nextIndex < clip.notes.count && clip.notes[nextIndex].beat <= beat {
             let note = clip.notes[nextIndex]
             if audible(note) { sound(note) }

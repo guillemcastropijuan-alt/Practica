@@ -50,7 +50,7 @@ enum Courses {
             LessonSection(id: "improvisar", title: "Improvisar", symbol: "sparkles",
                           footer: "Tocar sin partitura: teclas negras y tu primer blues.", lessons: improvise),
             composeSection,
-        ] + AdvancedLessons.sections + ExpertLessons.sections
+        ] + AdvancedLessons.sections + PedalLessons.sections + ExpertLessons.sections
     }
 
     static func section(of lessonID: String) -> LessonSection? {

@@ -30,6 +30,12 @@ struct ClipBars: Hashable {
     let pickup: Double      // negras de anacrusa al empezar
 }
 
+/// Un rato con el pedal de resonancia pisado (en negras)
+struct PedalSpan: Hashable {
+    let down: Double
+    let up: Double
+}
+
 /// Animación de manos sobre el teclado (posición, digitación y movimiento)
 struct HandClip: Hashable {
     let title: String
@@ -39,6 +45,8 @@ struct HandClip: Hashable {
     var bars: ClipBars? = nil
     /// Partitura que acompaña a la animación, si la hay
     var score: ClipScore? = nil
+    /// Cuándo se pisa y se suelta el pedal derecho, en orden
+    var pedal: [PedalSpan] = []
 
     /// Construye la animación a partir de una o dos líneas de texto.
     /// Formato de cada nota: `nombre:duración:dedo`, por ejemplo `mi5:1:3`.
@@ -60,7 +68,15 @@ struct HandClip: Hashable {
         copy = HandClip(title: title ?? self.title, bpm: bpm, notes: notes.filter { $0.beat < beats },
                         tips: tips.filter { $0.beat < beats })
         copy.score = score
+        copy.pedal = pedal.filter { $0.down < beats }.map { PedalSpan(down: $0.down, up: min($0.up, beats)) }
         return copy
+    }
+
+    /// ¿Está pisado el pedal? Al cambiar de acorde se suelta con la nota nueva y se vuelve a pisar un poco después
+    func pedalDown(at beat: Double) -> Bool {
+        guard let i = pedal.lastIndex(where: { $0.down <= beat }), beat < pedal[i].up else { return false }
+        guard i > 0, pedal[i].down - pedal[i - 1].up < 0.06 else { return true }
+        return beat >= pedal[i].down + min(0.2, (pedal[i].up - pedal[i].down) * 0.3)
     }
 
     /// Un trozo, contado desde cero
@@ -70,6 +86,9 @@ struct HandClip: Hashable {
         }
         var copy = HandClip(title: title, bpm: bpm, notes: inside, tips: [])
         copy.score = score.map { ClipScore(id: $0.id, start: $0.start + start) }
+        copy.pedal = pedal.filter { $0.up > start + 0.05 && $0.down < end - 0.05 }.map {
+            PedalSpan(down: max(0, $0.down - start), up: min($0.up, end) - start)
+        }
         return copy
     }
 

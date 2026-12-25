@@ -9,6 +9,7 @@ struct LearnView: View {
 
     @Environment(Store.self) private var store
     @AppStorage("escucharPiano") private var prefersPiano = false
+    @AppStorage("conPedal") private var withPedal = true
     @State private var chunk: Int
     @State private var step: HandFilter = .right
     @State private var player: HandGuidePlayer?
@@ -40,6 +41,12 @@ struct LearnView: View {
                 if let passed { finished(passed) } else { now(player) }
                 Spacer(minLength: 8)
                 if passed == nil {
+                    // Primero los dedos; el pie, cuando ya van las dos manos
+                    if step == .both, withPedal, !player.clip.pedal.isEmpty {
+                        PedalStrip(spans: player.clip.pedal, beat: player.beat, down: player.clip.pedalDown(at: player.beat))
+                            .padding(.horizontal, 16)
+                            .padding(.bottom, 10)
+                    }
                     helpers(player)
                     keyboard(player)
                 }

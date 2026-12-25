@@ -168,6 +168,20 @@ struct IntroPage: Hashable {
     let visual: IntroVisual
 }
 
+/// Unos acordes para practicar el pie: la app los toca y tú pones el pedal
+struct PedalDrill: Hashable {
+    struct Chord: Hashable {
+        let name: String
+        let midis: [Int]
+        var beats = 4.0
+        /// Las notas de una en una (la primera es el bajo)
+        var broken = false
+    }
+
+    var bpm = 66.0
+    let chords: [Chord]
+}
+
 /// Tipo de ejercicio al final de la lección (las notas, en pasos desde el do central)
 enum ExerciseKind: Hashable {
     /// Te dicen el nombre y tocas la tecla
@@ -186,6 +200,8 @@ enum ExerciseKind: Hashable {
     case buildChord([ChordTarget])
     /// Escuchas un ritmo y lo tocas tú
     case tapRhythm([[Double]])
+    /// Los acordes suenan solos y tú pisas y sueltas el pedal
+    case pedal([PedalDrill])
     /// Preguntas de teoría (en el orden en que están)
     case quiz([QuizQuestion])
 

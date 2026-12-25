@@ -1,0 +1,7055 @@
+[
+{
+"id": "bach-minueto-sol-116",
+"title": "Otro minueto en sol mayor, BWV Anh. 116",
+"composer": "J. S. Bach (atrib.)",
+"level": 1,
+"start": 66,
+"target": 112,
+"minutes": 10,
+"about": "Otro minueto del cuaderno de Anna Magdalena, más saltarín que el famoso.",
+"focus": [
+"Lectura",
+"Manos juntas"
+],
+"tips": [
+"Las corcheas, iguales y ligeras; las negras, un poco separadas.",
+"La izquierda canta por su cuenta: apréndela sola hasta poder tararearla."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/01/06-77",
+"editor": "Allen Garvin"
+},
+{
+"id": "bach-minueto-sib",
+"title": "Minueto en si bemol mayor, BWV Anh. 118",
+"composer": "J. S. Bach (atrib.)",
+"level": 1,
+"start": 60,
+"target": 104,
+"minutes": 10,
+"about": "Un minueto con dos bemoles, perfecto para estrenar esa armadura.",
+"focus": [
+"Lectura",
+"Ritmo"
+],
+"tips": [
+"Antes de tocar, busca los si y los mi: todos van en tecla negra.",
+"Marca un poco el primer tiempo de cada compás, como al bailar."
+],
+"license": "Dominio público",
+"source": "Mutopia-2007/07/30-1014",
+"editor": "Steven McDougall"
+},
+{
+"id": "bach-minueto-la-menor",
+"title": "Minueto en la menor, BWV Anh. 120",
+"composer": "J. S. Bach (atrib.)",
+"level": 1,
+"start": 60,
+"target": 100,
+"minutes": 10,
+"about": "Serio y elegante, con las dos manos imitándose.",
+"focus": [
+"Lectura",
+"Manos juntas"
+],
+"tips": [
+"Haz oír cuándo una mano repite lo que ha dicho la otra.",
+"En Bach se toca sin pedal: el legato lo hacen los dedos."
+],
+"license": "Dominio público",
+"source": "Mutopia-2009/01/06-1612",
+"editor": "Steven McDougall"
+},
+{
+"id": "bach-minueto-do-menor",
+"title": "Minueto en do menor, BWV Anh. 121",
+"composer": "J. S. Bach (atrib.)",
+"level": 1,
+"start": 56,
+"target": 96,
+"minutes": 10,
+"about": "Corto y expresivo, con notas que no esperas.",
+"focus": [
+"Lectura",
+"Interpretación"
+],
+"tips": [
+"Las alteraciones sueltas son lo bonito: apóyate un poco en ellas.",
+"Divide las frases de cuatro en cuatro compases y respira entre ellas."
+],
+"license": "Dominio público",
+"source": "Mutopia-2011/06/15-1613",
+"editor": "Steven McDougall"
+},
+{
+"id": "bach-polonesa-sol-menor",
+"title": "Polonesa en sol menor, BWV Anh. 119",
+"composer": "J. S. Bach (atrib.)",
+"level": 1,
+"start": 50,
+"target": 84,
+"minutes": 10,
+"about": "Una danza polaca orgullosa, con un ritmo muy marcado.",
+"focus": [
+"Ritmo",
+"Lectura"
+],
+"tips": [
+"El ritmo corto-corto-largo tiene que salir seco y claro.",
+"No corras: la polonesa se camina con la cabeza alta."
+],
+"license": "Dominio público",
+"source": "Mutopia-2007/07/30-1016",
+"editor": "Steven McDougall"
+},
+{
+"id": "bach-marcha-mib",
+"title": "Marcha en mi bemol mayor, BWV Anh. 127",
+"composer": "J. S. Bach (atrib.)",
+"level": 2,
+"start": 66,
+"target": 108,
+"minutes": 15,
+"about": "Una marcha alegre del cuaderno de Anna Magdalena.",
+"focus": [
+"Ritmo",
+"Mano izquierda"
+],
+"tips": [
+"Mantén el paso: dos golpes por compás y sin acelerar en las corcheas.",
+"Los saltos de la izquierda, mirando la tecla antes de moverte."
+],
+"license": "Dominio público",
+"source": "Mutopia-2009/01/06-1614",
+"editor": "Steven McDougall"
+},
+{
+"id": "bach-aria-131",
+"title": "Aria en fa mayor, BWV Anh. 131",
+"composer": "J. C. Bach",
+"level": 1,
+"start": 60,
+"target": 96,
+"minutes": 10,
+"about": "La escribió un hijo de Bach siendo muy pequeño. Sencilla y simpática.",
+"focus": [
+"Mano izquierda",
+"Lectura"
+],
+"tips": [
+"La izquierda salta: practica solo el movimiento, sin sonido.",
+"Toca las notas repetidas sin levantar la mano."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2006/05/17-767",
+"editor": "Anonymous"
+},
+{
+"id": "bach-preludio-939",
+"title": "Pequeño preludio en do mayor, BWV 939",
+"composer": "J. S. Bach",
+"level": 2,
+"start": 60,
+"target": 92,
+"minutes": 15,
+"about": "Dieciséis compases de acordes rotos que se pasean por varios tonos.",
+"focus": [
+"Técnica",
+"Lectura"
+],
+"tips": [
+"Toca primero cada compás como un solo acorde: verás lo fácil que es.",
+"El bajo sujeta todo: que se oiga siempre."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2008/11/06-1593",
+"editor": "Hajo Dezelski"
+},
+{
+"id": "bach-preludio-926",
+"title": "Pequeño preludio en re menor, BWV 926",
+"composer": "J. S. Bach",
+"level": 2,
+"start": 56,
+"target": 92,
+"minutes": 15,
+"about": "Una rueda de corcheas en re menor, con la digitación puesta por el editor.",
+"focus": [
+"Técnica",
+"Escalas"
+],
+"tips": [
+"Muñeca suelta que gira con el dibujo, sin levantar los dedos de más.",
+"Escucha el bajo que se repite: es el suelo de toda la pieza."
+],
+"license": "Dominio público",
+"source": "Mutopia-2009/02/22-69",
+"editor": "Allen Garvin"
+},
+{
+"id": "bach-preludio-933",
+"title": "Pequeño preludio en do mayor, BWV 933",
+"composer": "J. S. Bach",
+"level": 2,
+"start": 60,
+"target": 96,
+"minutes": 15,
+"about": "Una pieza brillante para aprender a repartir la melodía entre las manos.",
+"focus": [
+"Manos juntas",
+"Técnica"
+],
+"tips": [
+"Los mordentes, en el tiempo y sin apretar.",
+"Busca dónde pasa el tema de una mano a la otra."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2008/09/28-1537",
+"editor": "Hajo Dezelski"
+},
+{
+"id": "handel-impertinencia",
+"title": "Impertinencia",
+"composer": "G. F. Händel",
+"level": 1,
+"start": 66,
+"target": 108,
+"minutes": 10,
+"about": "Las dos manos se persiguen como dos niños que se hacen burla.",
+"focus": [
+"Manos juntas",
+"Ritmo"
+],
+"tips": [
+"La izquierda contesta: dale el mismo carácter que a la derecha.",
+"Las corcheas de dos en dos, y las negras cortas."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/02/21-154",
+"editor": "Bas Wassink"
+},
+{
+"id": "handel-minueto",
+"title": "Minueto (piezas de Aylesford)",
+"composer": "G. F. Händel",
+"level": 1,
+"start": 66,
+"target": 112,
+"minutes": 10,
+"about": "Un minueto claro y cantable, de las piezas que Händel escribió para sus alumnas.",
+"focus": [
+"Lectura",
+"Dinámicas"
+],
+"tips": [
+"Toca la melodía cantándola a la vez.",
+"La izquierda, más suave que la derecha."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/02/21-161",
+"editor": "Bas Wassink"
+},
+{
+"id": "handel-sonatina",
+"title": "Sonatina en si bemol mayor, HWV 585",
+"composer": "G. F. Händel",
+"level": 2,
+"start": 72,
+"target": 120,
+"minutes": 15,
+"about": "Una página llena de energía, casi toda en semicorcheas.",
+"focus": [
+"Técnica",
+"Escalas"
+],
+"tips": [
+"Estudia las semicorcheas en grupos de cuatro, parando en la primera del siguiente.",
+"Muñeca baja y dedos cerca de la tecla."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/03/22-98",
+"editor": "David Maddock"
+},
+{
+"id": "czerny-821-2",
+"title": "Ejercicio de ocho compases, op. 821 n.º 2",
+"composer": "Carl Czerny",
+"level": 1,
+"start": 60,
+"target": 120,
+"minutes": 10,
+"about": "Ocho compases para soltar los dedos. Se repite muchas veces y siempre un poco más rápido.",
+"focus": [
+"Técnica"
+],
+"tips": [
+"Primero lento y fuerte; luego rápido y suave.",
+"Si se cansa el antebrazo, para y sacude la mano."
+],
+"license": "Dominio público",
+"source": "Mutopia-2015/11/06-2061",
+"editor": "Manuel Castejon Limas"
+},
+{
+"id": "burgmuller-reunion",
+"title": "La pequeña reunión, op. 100 n.º 4",
+"composer": "Friedrich Burgmüller",
+"level": 2,
+"start": 66,
+"target": 112,
+"minutes": 15,
+"about": "Terceras que suben y bajan, como gente que entra y sale de una fiesta.",
+"focus": [
+"Técnica"
+],
+"tips": [
+"En las terceras, que las dos notas suenen exactamente juntas.",
+"Usa la digitación impresa: 1-3 y 2-4 evitan que te quedes sin dedos."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/01/12-219",
+"editor": "Bas Wassink"
+},
+{
+"id": "burgmuller-progreso",
+"title": "Progreso, op. 100 n.º 6",
+"composer": "Friedrich Burgmüller",
+"level": 2,
+"start": 66,
+"target": 112,
+"minutes": 15,
+"about": "Escalas con las dos manos a la vez y contratiempos divertidos.",
+"focus": [
+"Escalas",
+"Manos juntas"
+],
+"tips": [
+"Las dos manos, como una sola: mismo peso y misma velocidad.",
+"Practica las escalas con acentos cada cuatro notas."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/01/12-215",
+"editor": "Bas Wassink"
+},
+{
+"id": "burgmuller-arroyo",
+"title": "El arroyo limpio, op. 100 n.º 7",
+"composer": "Friedrich Burgmüller",
+"level": 2,
+"start": 60,
+"target": 100,
+"minutes": 15,
+"about": "El agua corre en tresillos por debajo de una melodía larga.",
+"focus": [
+"Interpretación",
+"Técnica"
+],
+"tips": [
+"La melodía son las notas con plica doble: que sobresalgan.",
+"El pulgar, ligero: solo es agua."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/01/12-216",
+"editor": "Bas Wassink"
+},
+{
+"id": "burgmuller-graciosa",
+"title": "La graciosa, op. 100 n.º 8",
+"composer": "Friedrich Burgmüller",
+"level": 2,
+"start": 60,
+"target": 100,
+"minutes": 15,
+"about": "Grupetos ligeros como una bailarina.",
+"focus": [
+"Técnica",
+"Dinámicas"
+],
+"tips": [
+"El grupeto cae con delicadeza, sin acento en la última nota.",
+"Levanta la muñeca al acabar cada giro."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/01/12-217",
+"editor": "Bas Wassink"
+},
+{
+"id": "burgmuller-caza",
+"title": "La caza, op. 100 n.º 9",
+"composer": "Friedrich Burgmüller",
+"level": 2,
+"start": 66,
+"target": 112,
+"minutes": 15,
+"about": "Trompas, caballos y una parte central más triste.",
+"focus": [
+"Técnica",
+"Dinámicas"
+],
+"tips": [
+"Las octavas repetidas, con rebote de muñeca y sin tensar el brazo.",
+"En la parte menor cambia el color: más suave y más ligado."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/01/12-220",
+"editor": "Bas Wassink"
+},
+{
+"id": "burgmuller-flor",
+"title": "Flor delicada, op. 100 n.º 10",
+"composer": "Friedrich Burgmüller",
+"level": 2,
+"start": 60,
+"target": 100,
+"minutes": 15,
+"about": "Pequeñas frases que se abren y se cierran como una flor.",
+"focus": [
+"Interpretación"
+],
+"tips": [
+"Cada ligadura: baja la muñeca al empezar y súbela al acabar.",
+"Que se oigan las dos voces de la segunda parte."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/01/12-221",
+"editor": "Bas Wassink"
+},
+{
+"id": "burgmuller-lavandera",
+"title": "La lavandera (pájaro), op. 100 n.º 11",
+"composer": "Friedrich Burgmüller",
+"level": 2,
+"start": 66,
+"target": 112,
+"minutes": 15,
+"about": "Un pajarito que da saltos: notas cortas que se reparten entre las manos.",
+"focus": [
+"Ritmo",
+"Manos juntas"
+],
+"tips": [
+"Suelta la primera nota rápido, como si quemara.",
+"Las manos se turnan: piensa en una sola línea."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/01/12-222",
+"editor": "Bas Wassink"
+},
+{
+"id": "burgmuller-adios",
+"title": "El adiós, op. 100 n.º 12",
+"composer": "Friedrich Burgmüller",
+"level": 2,
+"start": 60,
+"target": 104,
+"minutes": 15,
+"about": "Tresillos agitados y una despedida en medio.",
+"focus": [
+"Técnica",
+"Interpretación"
+],
+"tips": [
+"La mano gira hacia el lado del tresillo: no empujes con los dedos.",
+"Usa los dedos escritos, que preparan el salto siguiente."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/01/12-223",
+"editor": "Bas Wassink"
+},
+{
+"id": "burgmuller-consuelo",
+"title": "Consuelo, op. 100 n.º 13",
+"composer": "Friedrich Burgmüller",
+"level": 2,
+"start": 60,
+"target": 100,
+"minutes": 15,
+"about": "Una melodía escondida dentro de las corcheas.",
+"focus": [
+"Interpretación",
+"Técnica"
+],
+"tips": [
+"Aguanta las notas largas con el meñique mientras el resto se mueve.",
+"Toca solo la melodía larga y luego añade lo demás."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/01/12-224",
+"editor": "Bas Wassink"
+},
+{
+"id": "burgmuller-estiriana",
+"title": "La estiriana, op. 100 n.º 14",
+"composer": "Friedrich Burgmüller",
+"level": 2,
+"start": 66,
+"target": 126,
+"minutes": 15,
+"about": "Un vals de las montañas de Austria.",
+"focus": [
+"Ritmo",
+"Mano izquierda"
+],
+"tips": [
+"Izquierda de vals: el bajo pesa y los dos acordes casi no se oyen.",
+"Las apoyaturas, rápidas y con gracia."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/01/12-225",
+"editor": "Bas Wassink"
+},
+{
+"id": "burgmuller-lamento",
+"title": "Dulce lamento, op. 100 n.º 16",
+"composer": "Friedrich Burgmüller",
+"level": 2,
+"start": 60,
+"target": 100,
+"minutes": 15,
+"about": "Una canción triste en sol menor que pasa de mano en mano.",
+"focus": [
+"Interpretación",
+"Dinámicas"
+],
+"tips": [
+"La que lleva la melodía, un poco más fuerte.",
+"No arrastres: triste no quiere decir lento."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/01/12-228",
+"editor": "Bas Wassink"
+},
+{
+"id": "burgmuller-charlatana",
+"title": "La charlatana, op. 100 n.º 17",
+"composer": "Friedrich Burgmüller",
+"level": 2,
+"start": 60,
+"target": 108,
+"minutes": 15,
+"about": "Notas repetidas con cambio de dedo: habla sin parar.",
+"focus": [
+"Técnica"
+],
+"tips": [
+"Cambia de dedo en cada nota repetida, 3-2-1, tal como está escrito.",
+"La mano no se mueve: los dedos resbalan hacia ti."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/01/12-229",
+"editor": "Bas Wassink"
+},
+{
+"id": "burgmuller-inquietud",
+"title": "Inquietud, op. 100 n.º 18",
+"composer": "Friedrich Burgmüller",
+"level": 2,
+"start": 72,
+"target": 126,
+"minutes": 15,
+"about": "La derecha entra siempre después del golpe: da sensación de prisa.",
+"focus": [
+"Ritmo",
+"Técnica"
+],
+"tips": [
+"La izquierda marca el tiempo, corta y seca.",
+"Cuenta en voz alta hasta que el contratiempo salga solo."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/01/12-230",
+"editor": "Bas Wassink"
+},
+{
+"id": "schumann-coral",
+"title": "Un coral, op. 68 n.º 4",
+"composer": "Robert Schumann",
+"level": 1,
+"start": 52,
+"target": 76,
+"minutes": 10,
+"about": "Cuatro voces que cantan juntas, como en una iglesia.",
+"focus": [
+"Pedal",
+"Interpretación"
+],
+"tips": [
+"Une los acordes con los dedos y ayúdate de un cambio de pedal en cada uno.",
+"La voz de arriba, un poco más clara."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2007/02/11-782",
+"editor": "Philippe Hézaine"
+},
+{
+"id": "schumann-huerfano",
+"title": "Pobre huérfano, op. 68 n.º 6",
+"composer": "Robert Schumann",
+"level": 1,
+"start": 54,
+"target": 80,
+"minutes": 10,
+"about": "Una melodía triste, muy lenta y muy cantada.",
+"focus": [
+"Interpretación",
+"Pedal"
+],
+"tips": [
+"Cada frase baja: deja que también baje el volumen.",
+"Cambia el pedal con cada acorde, no antes."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2007/02/11-687",
+"editor": "Philippe Hézaine"
+},
+{
+"id": "schumann-cazador",
+"title": "Canción del cazador, op. 68 n.º 7",
+"composer": "Robert Schumann",
+"level": 2,
+"start": 72,
+"target": 126,
+"minutes": 15,
+"about": "Trompas de caza y galope.",
+"focus": [
+"Ritmo",
+"Técnica"
+],
+"tips": [
+"Las octavas de las dos manos, exactamente juntas.",
+"Ataca corto y con rebote."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2007/05/20-691",
+"editor": "Philippe Hézaine"
+},
+{
+"id": "schumann-popular",
+"title": "Canción popular, op. 68 n.º 9",
+"composer": "Robert Schumann",
+"level": 2,
+"start": 60,
+"target": 96,
+"minutes": 15,
+"about": "Empieza llorando y en medio se pone a bailar.",
+"focus": [
+"Interpretación",
+"Dinámicas"
+],
+"tips": [
+"Marca bien el cambio de carácter en la parte central.",
+"Al volver el principio, la melodía está en la izquierda."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2007/02/11-675",
+"editor": "Philippe Hézaine"
+},
+{
+"id": "schumann-siciliana",
+"title": "Siciliana, op. 68 n.º 11",
+"composer": "Robert Schumann",
+"level": 2,
+"start": 60,
+"target": 100,
+"minutes": 15,
+"about": "Balanceo italiano con un centro rápido y travieso.",
+"focus": [
+"Ritmo"
+],
+"tips": [
+"Ritmo de siciliana: largo-corto-medio, sin prisa.",
+"La parte rápida, con los dedos muy cerca de las teclas."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2007/02/11-783",
+"editor": "Philippe Hézaine"
+},
+{
+"id": "schumann-mayo",
+"title": "Mayo, querido mayo, op. 68 n.º 13",
+"composer": "Robert Schumann",
+"level": 3,
+"start": 52,
+"target": 84,
+"minutes": 20,
+"about": "La primavera en una página, llena de voces interiores.",
+"focus": [
+"Interpretación",
+"Pedal"
+],
+"tips": [
+"Busca la melodía en cada compás: a veces está en medio.",
+"Pedal corto, solo para unir."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2007/02/11-662",
+"editor": "Philippe Hézaine"
+},
+{
+"id": "schumann-primer-dolor",
+"title": "Primer dolor, op. 68 n.º 16",
+"composer": "Robert Schumann",
+"level": 3,
+"start": 56,
+"target": 88,
+"minutes": 20,
+"about": "Dicen que la escribió por un pajarito que se murió.",
+"focus": [
+"Interpretación",
+"Dinámicas"
+],
+"tips": [
+"Los suspiros de dos notas: la segunda siempre más suave.",
+"El golpe de forte del final sorprende: no lo anuncies."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2007/02/11-676",
+"editor": "Philippe Hézaine"
+},
+{
+"id": "schumann-segadores",
+"title": "Canción de los segadores, op. 68 n.º 18",
+"composer": "Robert Schumann",
+"level": 2,
+"start": 66,
+"target": 108,
+"minutes": 15,
+"about": "Vuelta del campo, con balanceo de 6/8.",
+"focus": [
+"Ritmo"
+],
+"tips": [
+"Dos pulsos por compás: un paso a cada lado.",
+"El bajo que se mantiene, bien sujeto."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2007/02/11-663",
+"editor": "Philippe Hézaine"
+},
+{
+"id": "schumann-curiosa",
+"title": "Historia curiosa, op. 15 n.º 2",
+"composer": "Robert Schumann",
+"level": 3,
+"start": 66,
+"target": 112,
+"minutes": 20,
+"about": "Alguien cuenta algo raro y todos se inclinan para oírlo.",
+"focus": [
+"Ritmo",
+"Interpretación"
+],
+"tips": [
+"El ritmo con puntillo, vivo; las frases ligadas, cantadas.",
+"No aplastes los acordes: hay cuatro voces."
+],
+"license": "CC BY 4.0",
+"source": "Mutopia-2013/01/05-355",
+"editor": "Ying-Chun Liu"
+},
+{
+"id": "schumann-gallina-ciega",
+"title": "A pillar, op. 15 n.º 3",
+"composer": "Robert Schumann",
+"level": 3,
+"start": 80,
+"target": 138,
+"minutes": 20,
+"about": "Niños corriendo: semicorcheas cortas en la derecha.",
+"focus": [
+"Técnica"
+],
+"tips": [
+"Dedos que arañan la tecla hacia dentro.",
+"Los acentos inesperados son los sustos del juego."
+],
+"license": "CC BY 4.0",
+"source": "Mutopia-2013/01/05-365",
+"editor": "Ying-Chun Liu"
+},
+{
+"id": "schumann-suplica",
+"title": "Niño que suplica, op. 15 n.º 4",
+"composer": "Robert Schumann",
+"level": 3,
+"start": 56,
+"target": 88,
+"minutes": 20,
+"about": "Una pregunta que se queda sin respuesta: acaba en el aire.",
+"focus": [
+"Interpretación",
+"Pedal"
+],
+"tips": [
+"El acompañamiento, un susurro.",
+"En el último acorde no cierres: escúchalo apagarse."
+],
+"license": "CC BY 4.0",
+"source": "Mutopia-2013/01/05-366",
+"editor": "Ying-Chun Liu"
+},
+{
+"id": "schumann-felicidad",
+"title": "Bastante felicidad, op. 15 n.º 5",
+"composer": "Robert Schumann",
+"level": 3,
+"start": 66,
+"target": 112,
+"minutes": 20,
+"about": "Las dos manos se quitan la melodía de la boca.",
+"focus": [
+"Manos juntas",
+"Pedal"
+],
+"tips": [
+"Que se oiga cuándo entra la izquierda con el tema.",
+"Pedal ligero, cambiando con la armonía."
+],
+"license": "Dominio público",
+"source": "Mutopia-2006/02/01-372",
+"editor": "Ying-Chun Liu"
+},
+{
+"id": "schumann-importante",
+"title": "Un suceso importante, op. 15 n.º 6",
+"composer": "Robert Schumann",
+"level": 3,
+"start": 72,
+"target": 120,
+"minutes": 20,
+"about": "Un niño desfila creyéndose un rey.",
+"focus": [
+"Dinámicas",
+"Técnica"
+],
+"tips": [
+"Los acordes, con peso del brazo y no de los dedos.",
+"La segunda vez, cambia el volumen de arriba abajo."
+],
+"license": "CC BY 4.0",
+"source": "Mutopia-2013/01/05-374",
+"editor": "Ying-Chun Liu"
+},
+{
+"id": "chaikovski-soldados",
+"title": "Marcha de los soldados de madera, op. 39 n.º 5",
+"composer": "P. I. Chaikovski",
+"level": 2,
+"start": 72,
+"target": 126,
+"minutes": 15,
+"about": "Soldaditos de juguete muy tiesos.",
+"focus": [
+"Ritmo",
+"Técnica"
+],
+"tips": [
+"Puntillo exacto y ni una pizca de pedal.",
+"Todo suave: son pequeños."
+],
+"license": "Dominio público",
+"source": "Mutopia-2015/01/17-1806",
+"editor": "Anonymous"
+},
+{
+"id": "chaikovski-oracion",
+"title": "Oración de la mañana, op. 39 n.º 1",
+"composer": "P. I. Chaikovski",
+"level": 2,
+"start": 52,
+"target": 76,
+"minutes": 15,
+"about": "Acordes tranquilos para empezar el día.",
+"focus": [
+"Pedal",
+"Interpretación"
+],
+"tips": [
+"Une los acordes con los dedos escritos y cambia el pedal en cada uno.",
+"En la nota larga del bajo, no pises de más: se ensucia."
+],
+"license": "Dominio público",
+"source": "Mutopia-2015/07/09-2032",
+"editor": "Rem Zolotykh"
+},
+{
+"id": "chaikovski-francesa",
+"title": "Vieja canción francesa, op. 39 n.º 16",
+"composer": "P. I. Chaikovski",
+"level": 2,
+"start": 56,
+"target": 84,
+"minutes": 15,
+"about": "Una melodía medieval que Chaikovski usó también en una ópera.",
+"focus": [
+"Interpretación"
+],
+"tips": [
+"Melodía muy ligada, izquierda muy discreta.",
+"En la parte central, la izquierda pica las notas."
+],
+"license": "Dominio público",
+"source": "Mutopia-2015/11/27-2080",
+"editor": "David McNamara"
+},
+{
+"id": "chaikovski-rusa",
+"title": "Canción rusa, op. 39 n.º 11",
+"composer": "P. I. Chaikovski",
+"level": 2,
+"start": 66,
+"target": 112,
+"minutes": 15,
+"about": "Una danza con acordes que cambian de mano a mano.",
+"focus": [
+"Ritmo",
+"Técnica"
+],
+"tips": [
+"Acordes firmes: prepara la forma de la mano antes de bajar.",
+"El acento va cambiando de sitio: cuéntalo."
+],
+"license": "Dominio público",
+"editor": "Yiyu Zhou"
+},
+{
+"id": "kuhlau-andante",
+"title": "Sonatina op. 20 n.º 1, Andante",
+"composer": "Friedrich Kuhlau",
+"level": 2,
+"start": 56,
+"target": 84,
+"minutes": 15,
+"about": "El movimiento lento de la sonatina de Kuhlau.",
+"focus": [
+"Interpretación",
+"Dinámicas"
+],
+"tips": [
+"Melodía cantada y acordes repetidos casi sin peso.",
+"Respira en cada silencio."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/02/21-233",
+"editor": "Bas Wassink"
+},
+{
+"id": "kuhlau-rondo",
+"title": "Sonatina op. 20 n.º 1, Rondó",
+"composer": "Friedrich Kuhlau",
+"level": 2,
+"start": 80,
+"target": 138,
+"minutes": 15,
+"about": "El final, rápido y con un tema que vuelve una y otra vez.",
+"focus": [
+"Escalas",
+"Técnica"
+],
+"tips": [
+"El estribillo, siempre al mismo tempo: es tu ancla.",
+"Las escalas, con la digitación de la escala de verdad."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/02/21-234",
+"editor": "Bas Wassink"
+},
+{
+"id": "mozart-k545-2",
+"title": "Sonata K. 545, II. Andante",
+"composer": "W. A. Mozart",
+"level": 3,
+"start": 52,
+"target": 76,
+"minutes": 20,
+"about": "Una de las melodías más puras que existen, sobre un bajo Alberti.",
+"focus": [
+"Interpretación",
+"Mano izquierda"
+],
+"tips": [
+"El bajo Alberti, desde la rotación de la muñeca y muy suave.",
+"Los adornos no pueden mover el pulso."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2007/07/22-1007",
+"editor": "Alejandro Sierra"
+},
+{
+"id": "mozart-k545-3",
+"title": "Sonata K. 545, III. Rondó",
+"composer": "W. A. Mozart",
+"level": 3,
+"start": 66,
+"target": 104,
+"minutes": 20,
+"about": "Corto, juguetón y lleno de terceras.",
+"focus": [
+"Técnica",
+"Ritmo"
+],
+"tips": [
+"Las dos notas del tema, cortas y con gracia.",
+"Sigue los dedos impresos en las terceras."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2007/08/22-1027",
+"editor": "Alejandro Sierra"
+},
+{
+"id": "mozart-k331-tema",
+"title": "Sonata K. 331, tema",
+"composer": "W. A. Mozart",
+"level": 3,
+"start": 40,
+"target": 66,
+"minutes": 20,
+"about": "El tema dulce de la sonata que acaba con la Marcha turca.",
+"focus": [
+"Ritmo",
+"Interpretación"
+],
+"tips": [
+"Ritmo de siciliana: que el puntillo balancee.",
+"Las dos manos se mueven igual: escucha que vayan juntas."
+],
+"license": "Dominio público",
+"source": "Mutopia-2005/10/29-614",
+"editor": "Stelios Samelis"
+},
+{
+"id": "mozart-fantasia-397",
+"title": "Fantasía en re menor, K. 397",
+"composer": "W. A. Mozart",
+"level": 3,
+"start": 50,
+"target": 80,
+"minutes": 20,
+"about": "Arpegios oscuros, un aria triste y un final feliz.",
+"focus": [
+"Pedal",
+"Interpretación"
+],
+"tips": [
+"El principio, libre pero medido por dentro. Pedal en cada arpegio.",
+"Las carreras rápidas, dentro de un solo gesto del brazo."
+],
+"license": "Dominio público",
+"source": "Mutopia-2015/07/09-2034",
+"editor": "Andrés Necochea"
+},
+{
+"id": "beethoven-49-1",
+"title": "Sonata op. 49 n.º 1, Andante",
+"composer": "Ludwig van Beethoven",
+"level": 3,
+"start": 56,
+"target": 88,
+"minutes": 20,
+"about": "La sonata «fácil» en sol menor, melancólica.",
+"focus": [
+"Interpretación",
+"Mano izquierda"
+],
+"tips": [
+"La izquierda acompaña con acordes rotos: que no tapen.",
+"Cuenta bien los silencios."
+],
+"license": "Dominio público",
+"source": "Mutopia-2017/07/06-912",
+"editor": "Stelios Samelis"
+},
+{
+"id": "beethoven-49-1-rondo",
+"title": "Sonata op. 49 n.º 1, Rondó",
+"composer": "Ludwig van Beethoven",
+"level": 3,
+"start": 66,
+"target": 108,
+"minutes": 20,
+"about": "Un rondó de caza, alegre después de tanta melancolía.",
+"focus": [
+"Ritmo",
+"Técnica"
+],
+"tips": [
+"Seis corcheas en dos impulsos.",
+"Prepara los cambios de posición con antelación."
+],
+"license": "Dominio público",
+"source": "Mutopia-2007/01/25-913",
+"editor": "Stelios Samelis"
+},
+{
+"id": "beethoven-49-2-menuetto",
+"title": "Sonata op. 49 n.º 2, Tempo di menuetto",
+"composer": "Ludwig van Beethoven",
+"level": 3,
+"start": 72,
+"target": 116,
+"minutes": 20,
+"about": "Le gustaba tanto este tema que lo reutilizó en su Septimino.",
+"focus": [
+"Ritmo",
+"Mano izquierda"
+],
+"tips": [
+"El puntillo, elegante, nunca seco.",
+"La izquierda en corcheas, pareja y sin acentos."
+],
+"license": "Dominio público",
+"source": "Mutopia-2006/06/05-777",
+"editor": "Stelios Samelis"
+},
+{
+"id": "beethoven-luna-2",
+"title": "Sonata «Claro de luna», II. Allegretto",
+"composer": "Ludwig van Beethoven",
+"level": 3,
+"start": 100,
+"target": 168,
+"minutes": 20,
+"about": "«Una flor entre dos abismos», decía Liszt.",
+"focus": [
+"Pedal",
+"Dinámicas"
+],
+"tips": [
+"Ligado y picado se alternan: exagera la diferencia.",
+"Pedal solo en lo ligado."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2007/02/11-276",
+"editor": "Stewart Holmes"
+},
+{
+"id": "beethoven-79-andante",
+"title": "Sonata op. 79, Andante",
+"composer": "Ludwig van Beethoven",
+"level": 3,
+"start": 52,
+"target": 80,
+"minutes": 20,
+"about": "Una barcarola veneciana con la melodía en terceras.",
+"focus": [
+"Interpretación",
+"Pedal"
+],
+"tips": [
+"En las terceras manda la voz de arriba.",
+"La izquierda es el agua: igual y sin parar."
+],
+"license": "Dominio público",
+"source": "Mutopia-2007/04/15-956",
+"editor": "Stelios Samelis"
+},
+{
+"id": "brahms-vals-15",
+"title": "Vals en la bemol mayor, op. 39 n.º 15",
+"composer": "Johannes Brahms",
+"level": 3,
+"start": 60,
+"target": 104,
+"minutes": 20,
+"about": "El vals más tierno de Brahms. Lo has oído seguro.",
+"focus": [
+"Pedal",
+"Interpretación"
+],
+"tips": [
+"La melodía va en el meñique: inclina la mano hacia él.",
+"Pedal en cada bajo; si el acorde cambia, cambia el pie."
+],
+"license": "Dominio público",
+"source": "Mutopia-2006/07/30-794",
+"editor": "Brian D. Rude"
+},
+{
+"id": "chopin-preludio-6",
+"title": "Preludio en si menor, op. 28 n.º 6",
+"composer": "Frédéric Chopin",
+"level": 3,
+"start": 44,
+"target": 66,
+"minutes": 20,
+"about": "La izquierda es un violonchelo que canta solo.",
+"focus": [
+"Mano izquierda",
+"Pedal"
+],
+"tips": [
+"Toda la expresión está en la izquierda; la derecha solo late.",
+"Pedal largo, pero cámbialo en cuanto cambie el acorde."
+],
+"license": "Dominio público",
+"source": "Mutopia-2015/01/17-469",
+"editor": "Magnus Lewis-Smith"
+},
+{
+"id": "chopin-preludio-9",
+"title": "Preludio en mi mayor, op. 28 n.º 9",
+"composer": "Frédéric Chopin",
+"level": 3,
+"start": 40,
+"target": 60,
+"minutes": 20,
+"about": "Una página solemne, como una procesión enorme.",
+"focus": [
+"Pedal",
+"Dinámicas"
+],
+"tips": [
+"Tres planos: melodía, tresillos y bajo. En ese orden de fuerza.",
+"Cambia el pedal en cada tiempo."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2017/01/27-2168",
+"editor": "Knute Snortum"
+},
+{
+"id": "chopin-preludio-2",
+"title": "Preludio en la menor, op. 28 n.º 2",
+"composer": "Frédéric Chopin",
+"level": 3,
+"start": 44,
+"target": 66,
+"minutes": 20,
+"about": "Extraño y desolado. Parece música de cien años después.",
+"focus": [
+"Mano izquierda",
+"Interpretación"
+],
+"tips": [
+"La izquierda, muy ligada: abre la mano y gira la muñeca.",
+"No lo embellezcas: es así de raro."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2013/03/23-494",
+"editor": "Donald Axel"
+},
+{
+"id": "chopin-vals-69-2",
+"title": "Vals en si menor, op. 69 n.º 2",
+"composer": "Frédéric Chopin",
+"level": 3,
+"start": 84,
+"target": 138,
+"minutes": 20,
+"about": "Un vals triste y elegante, de los primeros que se tocan de Chopin.",
+"focus": [
+"Pedal",
+"Mano izquierda"
+],
+"tips": [
+"Bajo con pedal y acordes levantando: es la respiración del vals.",
+"La melodía se estira arriba y se recupera al bajar."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/03/23-511",
+"editor": "Roland Goretzki"
+},
+{
+"id": "chopin-vals-18",
+"title": "Gran vals brillante, op. 18",
+"composer": "Frédéric Chopin",
+"level": 4,
+"start": 120,
+"target": 200,
+"minutes": 25,
+"about": "El vals que puso de moda a Chopin en los salones de París.",
+"focus": [
+"Pedal",
+"Técnica"
+],
+"tips": [
+"Notas repetidas 4-3-2-1, como marca el editor.",
+"Pedal en el primer tiempo y arriba en el tercero."
+],
+"license": "Dominio público",
+"editor": "Michael Tyznik"
+},
+{
+"id": "chopin-mazurca-7-2",
+"title": "Mazurca en la menor, op. 7 n.º 2",
+"composer": "Frédéric Chopin",
+"level": 3,
+"start": 90,
+"target": 144,
+"minutes": 20,
+"about": "Una danza polaca nostálgica, con el acento donde no lo esperas.",
+"focus": [
+"Ritmo",
+"Pedal"
+],
+"tips": [
+"El acento cae en el segundo o el tercer tiempo.",
+"Pedal corto: tiene que oírse el salto."
+],
+"license": "CC BY-SA 4.0",
+"editor": "Knute Snortum"
+},
+{
+"id": "chopin-nocturno-72",
+"title": "Nocturno en mi menor, op. 72 n.º 1",
+"composer": "Frédéric Chopin",
+"level": 4,
+"start": 60,
+"target": 100,
+"minutes": 25,
+"about": "El primer nocturno que escribió, con diecisiete años.",
+"focus": [
+"Pedal",
+"Mano izquierda"
+],
+"tips": [
+"La izquierda se abre una décima: gira la muñeca, no estires.",
+"Un pedal por acorde, pisado después del bajo."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2017/01/04-509",
+"editor": "Benjamin D. Esham"
+},
+{
+"id": "chopin-nocturno-9-1",
+"title": "Nocturno en si bemol menor, op. 9 n.º 1",
+"composer": "Frédéric Chopin",
+"level": 4,
+"start": 66,
+"target": 112,
+"minutes": 25,
+"about": "Melancólico, con cascadas de notas que no encajan en el compás.",
+"focus": [
+"Pedal",
+"Interpretación"
+],
+"tips": [
+"En 11 o 22 notas contra 12, no cuentes: repártelas a ojo y llega juntos.",
+"El pedal hace que los arpegios parezcan un solo acorde."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2005/08/08-582",
+"editor": "Benjamin D. Esham"
+},
+{
+"id": "chopin-nocturno-9-3",
+"title": "Nocturno en si mayor, op. 9 n.º 3",
+"composer": "Frédéric Chopin",
+"level": 4,
+"start": 80,
+"target": 132,
+"minutes": 25,
+"about": "El más caprichoso de los tres del op. 9, con una tormenta en medio.",
+"focus": [
+"Pedal",
+"Interpretación"
+],
+"tips": [
+"Sigue los dedos y el pedal del editor: están pensados juntos.",
+"La parte agitada, desde el brazo."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2014/05/26-1955",
+"editor": "Glen Larsen"
+},
+{
+"id": "chopin-nocturno-27-2",
+"title": "Nocturno en re bemol mayor, op. 27 n.º 2",
+"composer": "Frédéric Chopin",
+"level": 4,
+"start": 72,
+"target": 120,
+"minutes": 25,
+"about": "Quizá el más bello: un dúo de amor sobre arpegios que no paran.",
+"focus": [
+"Pedal",
+"Interpretación"
+],
+"tips": [
+"Las terceras y sextas, como dos cantantes.",
+"Medio pedal cuando la melodía se mueve por tonos."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2012/02/12-486",
+"editor": "Keith OHara"
+},
+{
+"id": "chopin-estudio-25-1",
+"title": "Estudio «Arpa eólica», op. 25 n.º 1",
+"composer": "Frédéric Chopin",
+"level": 4,
+"start": 60,
+"target": 104,
+"minutes": 25,
+"about": "Un arpa que mueve el viento con una melodía encima.",
+"focus": [
+"Técnica",
+"Pedal"
+],
+"tips": [
+"Solo se oyen las notas grandes: lo demás es aire.",
+"El codo dibuja un círculo en cada grupo."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/03/23-489",
+"editor": "Roland Goretzki"
+},
+{
+"id": "chopin-estudio-10-12",
+"title": "Estudio «Revolucionario», op. 10 n.º 12",
+"composer": "Frédéric Chopin",
+"level": 4,
+"start": 80,
+"target": 144,
+"minutes": 25,
+"about": "Furia en la mano izquierda.",
+"focus": [
+"Mano izquierda",
+"Técnica"
+],
+"tips": [
+"La izquierda, en grupos con acento; el brazo acompaña cada bajada.",
+"Suelta la tensión en cada nota larga de la derecha."
+],
+"license": "Dominio público",
+"source": "Mutopia-2018/05/15-743",
+"editor": "Roland Goretzki"
+},
+{
+"id": "chopin-balada-1",
+"title": "Balada n.º 1 en sol menor, op. 23",
+"composer": "Frédéric Chopin",
+"level": 4,
+"start": 80,
+"target": 138,
+"minutes": 25,
+"about": "Una historia entera sin palabras. Una meta para años.",
+"focus": [
+"Pedal",
+"Interpretación"
+],
+"tips": [
+"Empieza por el primer tema; la coda, al final y por separado.",
+"El pedal del editor está en todas las páginas: úsalo como guía."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2014/07/19-1959",
+"editor": "Javier Ruiz-Alma"
+},
+{
+"id": "debussy-arabesca-2",
+"title": "Arabesca n.º 2",
+"composer": "Claude Debussy",
+"level": 4,
+"start": 66,
+"target": 108,
+"minutes": 25,
+"about": "Más traviesa que la primera, como un pajarillo.",
+"focus": [
+"Técnica",
+"Pedal"
+],
+"tips": [
+"Los tresillos con mordente, en la punta de los dedos.",
+"Pedal muy corto: tiene que quedar limpio."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2014/12/14-1994",
+"editor": "Knute Snortum"
+},
+{
+"id": "satie-gymnopedie-2",
+"title": "Gymnopédie n.º 2",
+"composer": "Erik Satie",
+"level": 3,
+"start": 50,
+"target": 72,
+"minutes": 20,
+"about": "La hermana triste de la número uno.",
+"focus": [
+"Pedal",
+"Interpretación"
+],
+"tips": [
+"Bajo, pedal y acorde: tres gestos separados y tranquilos.",
+"No hagas crescendo donde no lo pide."
+],
+"license": "Dominio público",
+"source": "Mutopia-2012/12/23-38",
+"editor": "Evin Robertson"
+},
+{
+"id": "satie-gymnopedie-3",
+"title": "Gymnopédie n.º 3",
+"composer": "Erik Satie",
+"level": 3,
+"start": 50,
+"target": 72,
+"minutes": 20,
+"about": "La más grave de las tres.",
+"focus": [
+"Pedal",
+"Interpretación"
+],
+"tips": [
+"El pedal se cambia con el bajo, en el primer tiempo.",
+"La melodía, casi sin expresión: así emociona."
+],
+"license": "Dominio público",
+"source": "Mutopia-2012/12/23-39",
+"editor": "Evin Robertson"
+},
+{
+"id": "satie-gnossienne-3",
+"title": "Gnossienne n.º 3",
+"composer": "Erik Satie",
+"level": 3,
+"start": 50,
+"target": 72,
+"minutes": 20,
+"about": "Sin compás y con aire de Oriente.",
+"focus": [
+"Pedal",
+"Interpretación"
+],
+"tips": [
+"Sin barras: respira tú donde acabe la frase.",
+"Un pedal por cada bajo."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2016/08/17-2131",
+"editor": "Frédéric Duperray"
+},
+{
+"id": "rameau-tambourin",
+"title": "Tambourin",
+"composer": "Jean-Philippe Rameau",
+"level": 3,
+"start": 80,
+"target": 132,
+"minutes": 20,
+"about": "Una danza con un tambor que no para en la izquierda.",
+"focus": [
+"Ritmo",
+"Técnica"
+],
+"tips": [
+"La izquierda, como un tambor: siempre igual.",
+"Los adornos, cortos y en el tiempo."
+],
+"license": "Dominio público",
+"source": "Mutopia-2015/01/17-487",
+"editor": "Ludovic Sardain"
+},
+{
+"id": "rameau-quejas",
+"title": "Las tiernas quejas",
+"composer": "Jean-Philippe Rameau",
+"level": 3,
+"start": 60,
+"target": 92,
+"minutes": 20,
+"about": "Un suspiro largo y delicado del barroco francés.",
+"focus": [
+"Interpretación"
+],
+"tips": [
+"El legato es de los dedos: aguanta cada nota hasta la siguiente.",
+"Los adornos, lentos y blandos."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/03/22-414",
+"editor": "Ludovic Sardain"
+},
+{
+"id": "mendelssohn-gondola-19",
+"title": "Canción de góndola veneciana, op. 19 n.º 6",
+"composer": "Felix Mendelssohn",
+"level": 3,
+"start": 56,
+"target": 92,
+"minutes": 20,
+"about": "Una barca de noche en Venecia.",
+"focus": [
+"Pedal",
+"Interpretación"
+],
+"tips": [
+"Melodía en terceras y sextas, siempre ligada.",
+"Pedal en cada medio compás."
+],
+"license": "CC BY 4.0",
+"source": "Mutopia-2009/06/12-1679",
+"editor": "Ryan Prince"
+},
+{
+"id": "mendelssohn-gondola-30",
+"title": "Segunda góndola veneciana, op. 30 n.º 6",
+"composer": "Felix Mendelssohn",
+"level": 3,
+"start": 66,
+"target": 108,
+"minutes": 20,
+"about": "La segunda góndola, más oscura y con trinos.",
+"focus": [
+"Pedal",
+"Interpretación"
+],
+"tips": [
+"El trino, dentro del balanceo: no lo pares.",
+"Cambia el pedal con la izquierda."
+],
+"license": "Dominio público",
+"source": "Mutopia-2010/02/03-1741",
+"editor": "Ryan Prince"
+},
+{
+"id": "schubert-momento-3",
+"title": "Momento musical n.º 3 en fa menor",
+"composer": "Franz Schubert",
+"level": 3,
+"start": 66,
+"target": 100,
+"minutes": 20,
+"about": "Un paso de danza rusa, ligero y algo melancólico.",
+"focus": [
+"Ritmo",
+"Mano izquierda"
+],
+"tips": [
+"La izquierda, bajo corto y acorde más corto aún.",
+"Casi sin pedal: tiene que saltar."
+],
+"license": "Dominio público",
+"source": "Mutopia-2007/08/11-1023",
+"editor": "Claude Chaudron"
+},
+{
+"id": "schubert-impromptu-90-2",
+"title": "Impromptu en mi bemol mayor, op. 90 n.º 2",
+"composer": "Franz Schubert",
+"level": 4,
+"start": 100,
+"target": 180,
+"minutes": 25,
+"about": "Tresillos que ruedan sin parar por todo el teclado.",
+"focus": [
+"Técnica",
+"Escalas"
+],
+"tips": [
+"El pulgar pasa pegado a la tecla; la muñeca dibuja olas.",
+"Pedal muy leve, solo en los bajos."
+],
+"license": "Dominio público",
+"source": "Mutopia-2008/09/28-1551",
+"editor": "Ph. Raynaud"
+},
+{
+"id": "schubert-impromptu-90-3",
+"title": "Impromptu en sol bemol mayor, op. 90 n.º 3",
+"composer": "Franz Schubert",
+"level": 4,
+"start": 50,
+"target": 80,
+"minutes": 25,
+"about": "Una melodía infinita sobre un murmullo.",
+"focus": [
+"Pedal",
+"Interpretación"
+],
+"tips": [
+"El meñique canta; los demás dedos, a la mitad de fuerza.",
+"Cambia el pedal con cada armonía, sin cortar la melodía."
+],
+"license": "Dominio público",
+"source": "Mutopia-2015/11/26-1193",
+"editor": "Ph. Raynaud"
+},
+{
+"id": "field-nocturno-5",
+"title": "Nocturno n.º 5 en si bemol mayor",
+"composer": "John Field",
+"level": 3,
+"start": 56,
+"target": 88,
+"minutes": 20,
+"about": "Field inventó el nocturno, y Chopin lo aprendió de él.",
+"focus": [
+"Pedal",
+"Interpretación"
+],
+"tips": [
+"Izquierda abierta con pedal largo y melodía arriba.",
+"Sigue los pedales del editor."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2016/10/06-2137",
+"editor": "Alex Schreiber"
+},
+{
+"id": "grieg-muerte-ase",
+"title": "La muerte de Åse, op. 46 n.º 2",
+"composer": "Edvard Grieg",
+"level": 3,
+"start": 40,
+"target": 56,
+"minutes": 20,
+"about": "Acordes que crecen y se apagan. Muy sencilla y muy emocionante.",
+"focus": [
+"Pedal",
+"Dinámicas"
+],
+"tips": [
+"Todo está en el volumen: crece ocho compases enteros.",
+"Un pedal por acorde, pisado después de tocarlo."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/03/22-246",
+"editor": "Deborah Lowrey"
+},
+{
+"id": "grieg-gnomos",
+"title": "Marcha de los gnomos, op. 54 n.º 3",
+"composer": "Edvard Grieg",
+"level": 4,
+"start": 90,
+"target": 160,
+"minutes": 25,
+"about": "Duendes corriendo por la montaña, con un claro de luna en medio.",
+"focus": [
+"Técnica",
+"Pedal"
+],
+"tips": [
+"El dibujo de cinco dedos, sin levantar la mano.",
+"La parte central, con pedal largo y sonido redondo."
+],
+"license": "Dominio público",
+"source": "Mutopia-2015/06/14-2014",
+"editor": "Anonymous"
+},
+{
+"id": "liszt-consolacion-3",
+"title": "Consolación n.º 3 en re bemol mayor",
+"composer": "Franz Liszt",
+"level": 4,
+"start": 56,
+"target": 88,
+"minutes": 25,
+"about": "Un nocturno de Liszt: calma absoluta.",
+"focus": [
+"Pedal",
+"Interpretación"
+],
+"tips": [
+"El bajo se queda en el pedal mientras cambia lo de encima: prueba el medio pedal.",
+"Dos contra tres todo el rato: cada mano por su lado."
+],
+"license": "CC BY 4.0",
+"source": "Mutopia-2019/06/23-1647",
+"editor": "Ryan Prince"
+},
+{
+"id": "scriabin-estudio-2-1",
+"title": "Estudio en do sostenido menor, op. 2 n.º 1",
+"composer": "Alexandr Scriabin",
+"level": 4,
+"start": 48,
+"target": 72,
+"minutes": 25,
+"about": "Lo escribió con catorce años y ya duele.",
+"focus": [
+"Pedal",
+"Interpretación"
+],
+"tips": [
+"La melodía flota encima de acordes llenos: peso en el meñique.",
+"Cambia el pedal en cada acorde de la izquierda."
+],
+"license": "Dominio público",
+"source": "Mutopia-2007/09/11-1029",
+"editor": "Guy D. Lederfein"
+},
+{
+"id": "rachmaninov-preludio-23-5",
+"title": "Preludio en sol menor, op. 23 n.º 5",
+"composer": "Serguéi Rajmáninov",
+"level": 4,
+"start": 66,
+"target": 108,
+"minutes": 25,
+"about": "Una marcha cosaca con un corazón romántico.",
+"focus": [
+"Ritmo",
+"Pedal"
+],
+"tips": [
+"El ritmo, desde la muñeca y sin apretar.",
+"En el centro, saca la voz de en medio: es lo más bonito."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2015/09/28-2001",
+"editor": "Joram Berger"
+},
+{
+"id": "joplin-entertainer",
+"title": "The Entertainer",
+"composer": "Scott Joplin",
+"level": 4,
+"start": 56,
+"target": 84,
+"minutes": 25,
+"about": "El ragtime más famoso del mundo.",
+"focus": [
+"Ritmo",
+"Mano izquierda"
+],
+"tips": [
+"Izquierda de stride: bajo y acorde, sin mirar.",
+"Joplin lo escribió en la partitura: no se toca rápido."
+],
+"license": "Dominio público",
+"source": "Mutopia-2016/11/25-263",
+"editor": "Chris Sawer"
+},
+{
+"id": "joplin-maple",
+"title": "Maple Leaf Rag",
+"composer": "Scott Joplin",
+"level": 4,
+"start": 60,
+"target": 92,
+"minutes": 25,
+"about": "El rag que lo cambió todo en 1899.",
+"focus": [
+"Ritmo",
+"Técnica"
+],
+"tips": [
+"Las síncopas de la derecha, contra una izquierda de reloj.",
+"Octavas sueltas, sin agarrotar la muñeca."
+],
+"license": "Dominio público",
+"source": "Mutopia-2011/11/13-23",
+"editor": "Chris Sawer"
+},
+{
+"id": "joplin-easy-winners",
+"title": "The Easy Winners",
+"composer": "Scott Joplin",
+"level": 4,
+"start": 56,
+"target": 84,
+"minutes": 25,
+"about": "Un rag elegante y muy cantable.",
+"focus": [
+"Ritmo",
+"Mano izquierda"
+],
+"tips": [
+"Primero la izquierda sola hasta que no pienses en ella.",
+"Pedal mínimo: solo en los bajos."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/01/08-352",
+"editor": "Tom Harke"
+},
+{
+"id": "albeniz-caleta",
+"title": "Rumores de la Caleta (Malagueña), op. 71 n.º 6",
+"composer": "Isaac Albéniz",
+"level": 4,
+"start": 80,
+"target": 132,
+"minutes": 25,
+"about": "Málaga junto al mar, con guitarra y cante.",
+"focus": [
+"Ritmo",
+"Pedal"
+],
+"tips": [
+"El rasgueo se hace con la muñeca, no con los dedos.",
+"La copla central, libre como un cantaor."
+],
+"license": "Dominio público",
+"source": "Mutopia-2006/12/29-898",
+"editor": "David Surtees"
+},
+{
+"id": "strauss-danubio",
+"title": "El Danubio azul (tema principal)",
+"composer": "Johann Strauss (hijo)",
+"level": 2,
+"start": 90,
+"target": 160,
+"minutes": 15,
+"about": "El vals de los valses. Se toca cada Año Nuevo en Viena.",
+"focus": [
+"Ritmo",
+"Pedal"
+],
+"tips": [
+"Izquierda de vals: bajo con peso y dos acordes ligeros.",
+"Pedal en el uno y arriba en el tres."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2014/03/24-519",
+"editor": "Nikos Kouremenos"
+},
+{
+"id": "grieg-montana",
+"title": "En la gruta del rey de la montaña",
+"composer": "Edvard Grieg",
+"level": 3,
+"start": 70,
+"target": 138,
+"minutes": 20,
+"about": "Empieza de puntillas y acaba en estampida.",
+"focus": [
+"Ritmo",
+"Dinámicas"
+],
+"tips": [
+"Empieza muy lento y muy suave: tienes que tener sitio para crecer.",
+"Todo picado; el pedal solo al final."
+],
+"license": "Dominio público",
+"source": "Mutopia-2013/12/07-1888",
+"editor": "Coyau"
+},
+{
+"id": "schumann-ruprecht",
+"title": "El criado Ruperto, op. 68 n.º 12",
+"composer": "Robert Schumann",
+"level": 3,
+"start": 80,
+"target": 126,
+"minutes": 20,
+"about": "El ayudante de san Nicolás, que asusta a los niños que se han portado mal.",
+"focus": [
+"Técnica",
+"Dinámicas"
+],
+"tips": [
+"Las dos manos en octavas, exactas y con genio.",
+"La parte central, misteriosa: solo un susurro."
+],
+"license": "CC BY-SA 4.0",
+"source": "Mutopia-2007/02/11-784",
+"editor": "Philippe Hézaine",
+"festival": "navidad"
+},
+{
+"id": "chaikovski-enero",
+"title": "Las estaciones: enero, junto a la chimenea",
+"composer": "P. I. Chaikovski",
+"level": 4,
+"start": 60,
+"target": 92,
+"minutes": 25,
+"about": "Una tarde de invierno frente al fuego.",
+"focus": [
+"Pedal",
+"Interpretación"
+],
+"tips": [
+"Frases cortas como suspiros, siempre bajando.",
+"Pedal corto entre frase y frase."
+],
+"license": "Dominio público",
+"source": "Mutopia-2007/11/26-1171",
+"editor": "Till Rettig"
+},
+{
+"id": "pop-jingle-2",
+"title": "Jingle Bells",
+"composer": "James Lord Pierpont, 1857",
+"level": 2,
+"start": 65,
+"target": 108,
+"minutes": 15,
+"about": "El estribillo y la estrofa del trineo más famoso del mundo.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "jingle",
+"festival": "navidad"
+},
+{
+"id": "pop-jingle-3",
+"title": "Jingle Bells",
+"composer": "James Lord Pierpont, 1857",
+"level": 3,
+"start": 65,
+"target": 108,
+"minutes": 20,
+"about": "El estribillo y la estrofa del trineo más famoso del mundo.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "jingle",
+"festival": "navidad"
+},
+{
+"id": "pop-nochedepaz-2",
+"title": "Noche de paz",
+"composer": "Franz Xaver Gruber, 1818",
+"level": 2,
+"start": 43,
+"target": 72,
+"minutes": 15,
+"about": "Cuenta la leyenda que nació porque el órgano de la iglesia se había estropeado. Se balancea como una cuna.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "nochedepaz",
+"festival": "navidad"
+},
+{
+"id": "pop-nochedepaz-3",
+"title": "Noche de paz",
+"composer": "Franz Xaver Gruber, 1818",
+"level": 3,
+"start": 43,
+"target": 72,
+"minutes": 20,
+"about": "Cuenta la leyenda que nació porque el órgano de la iglesia se había estropeado. Se balancea como una cuna.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "nochedepaz",
+"festival": "navidad"
+},
+{
+"id": "pop-adeste-1",
+"title": "Adeste fideles",
+"composer": "John F. Wade, hacia 1743",
+"level": 1,
+"start": 60,
+"target": 100,
+"minutes": 10,
+"about": "Un himno solemne: cada negra pesa y anda.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "adeste",
+"festival": "navidad"
+},
+{
+"id": "pop-adeste-2",
+"title": "Adeste fideles",
+"composer": "John F. Wade, hacia 1743",
+"level": 2,
+"start": 60,
+"target": 100,
+"minutes": 15,
+"about": "Un himno solemne: cada negra pesa y anda.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "adeste",
+"festival": "navidad"
+},
+{
+"id": "pop-adeste-3",
+"title": "Adeste fideles",
+"composer": "John F. Wade, hacia 1743",
+"level": 3,
+"start": 60,
+"target": 100,
+"minutes": 20,
+"about": "Un himno solemne: cada negra pesa y anda.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "adeste",
+"festival": "navidad"
+},
+{
+"id": "pop-joy-1",
+"title": "Joy to the World (Al mundo paz)",
+"composer": "Lowell Mason, 1839",
+"level": 1,
+"start": 55,
+"target": 92,
+"minutes": 10,
+"about": "Empieza bajando una escala entera, de do a do. Ocho notas y ya está medio tocada.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "joy",
+"festival": "navidad"
+},
+{
+"id": "pop-joy-2",
+"title": "Joy to the World (Al mundo paz)",
+"composer": "Lowell Mason, 1839",
+"level": 2,
+"start": 55,
+"target": 92,
+"minutes": 15,
+"about": "Empieza bajando una escala entera, de do a do. Ocho notas y ya está medio tocada.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "joy",
+"festival": "navidad"
+},
+{
+"id": "pop-joy-3",
+"title": "Joy to the World (Al mundo paz)",
+"composer": "Lowell Mason, 1839",
+"level": 3,
+"start": 55,
+"target": 92,
+"minutes": 20,
+"about": "Empieza bajando una escala entera, de do a do. Ocho notas y ya está medio tocada.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "joy",
+"festival": "navidad"
+},
+{
+"id": "pop-deck-1",
+"title": "Deck the Halls",
+"composer": "Popular de Gales",
+"level": 1,
+"start": 79,
+"target": 132,
+"minutes": 10,
+"about": "Alegre y saltarina, con el fa-la-la entre frase y frase.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "deck",
+"festival": "navidad"
+},
+{
+"id": "pop-deck-2",
+"title": "Deck the Halls",
+"composer": "Popular de Gales",
+"level": 2,
+"start": 79,
+"target": 132,
+"minutes": 15,
+"about": "Alegre y saltarina, con el fa-la-la entre frase y frase.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "deck",
+"festival": "navidad"
+},
+{
+"id": "pop-deck-3",
+"title": "Deck the Halls",
+"composer": "Popular de Gales",
+"level": 3,
+"start": 79,
+"target": 132,
+"minutes": 20,
+"about": "Alegre y saltarina, con el fa-la-la entre frase y frase.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "deck",
+"festival": "navidad"
+},
+{
+"id": "pop-wewish-1",
+"title": "We Wish You a Merry Christmas",
+"composer": "Popular de Inglaterra",
+"level": 1,
+"start": 86,
+"target": 144,
+"minutes": 10,
+"about": "Los músicos callejeros la cantaban pidiendo pudin.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "wewish",
+"festival": "navidad"
+},
+{
+"id": "pop-wewish-2",
+"title": "We Wish You a Merry Christmas",
+"composer": "Popular de Inglaterra",
+"level": 2,
+"start": 86,
+"target": 144,
+"minutes": 15,
+"about": "Los músicos callejeros la cantaban pidiendo pudin.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda hace vals: el bajo con peso y los dos acordes casi sin ruido.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "wewish",
+"festival": "navidad"
+},
+{
+"id": "pop-wewish-3",
+"title": "We Wish You a Merry Christmas",
+"composer": "Popular de Inglaterra",
+"level": 3,
+"start": 86,
+"target": 144,
+"minutes": 20,
+"about": "Los músicos callejeros la cantaban pidiendo pudin.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "wewish",
+"festival": "navidad"
+},
+{
+"id": "pop-tannenbaum-1",
+"title": "O Tannenbaum (Oh, abeto)",
+"composer": "Popular de Alemania, s. XVI",
+"level": 1,
+"start": 55,
+"target": 92,
+"minutes": 10,
+"about": "La canción del árbol de Navidad, tranquila y muy cantable.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "tannenbaum",
+"festival": "navidad"
+},
+{
+"id": "pop-tannenbaum-2",
+"title": "O Tannenbaum (Oh, abeto)",
+"composer": "Popular de Alemania, s. XVI",
+"level": 2,
+"start": 55,
+"target": 92,
+"minutes": 15,
+"about": "La canción del árbol de Navidad, tranquila y muy cantable.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda hace vals: el bajo con peso y los dos acordes casi sin ruido.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "tannenbaum",
+"festival": "navidad"
+},
+{
+"id": "pop-tannenbaum-3",
+"title": "O Tannenbaum (Oh, abeto)",
+"composer": "Popular de Alemania, s. XVI",
+"level": 3,
+"start": 55,
+"target": 92,
+"minutes": 20,
+"about": "La canción del árbol de Navidad, tranquila y muy cantable.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "tannenbaum",
+"festival": "navidad"
+},
+{
+"id": "pop-noel-1",
+"title": "The First Noel",
+"composer": "Popular de Cornualles",
+"level": 1,
+"start": 60,
+"target": 100,
+"minutes": 10,
+"about": "Toda la canción sube y baja por la escala. Ideal para practicar el paso del pulgar.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "noel",
+"festival": "navidad"
+},
+{
+"id": "pop-noel-2",
+"title": "The First Noel",
+"composer": "Popular de Cornualles",
+"level": 2,
+"start": 60,
+"target": 100,
+"minutes": 15,
+"about": "Toda la canción sube y baja por la escala. Ideal para practicar el paso del pulgar.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda hace vals: el bajo con peso y los dos acordes casi sin ruido.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "noel",
+"festival": "navidad"
+},
+{
+"id": "pop-noel-3",
+"title": "The First Noel",
+"composer": "Popular de Cornualles",
+"level": 3,
+"start": 60,
+"target": 100,
+"minutes": 20,
+"about": "Toda la canción sube y baja por la escala. Ideal para practicar el paso del pulgar.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "noel",
+"festival": "navidad"
+},
+{
+"id": "pop-hark-1",
+"title": "Hark! The Herald Angels Sing",
+"composer": "Felix Mendelssohn, 1840",
+"level": 1,
+"start": 62,
+"target": 104,
+"minutes": 10,
+"about": "Mendelssohn la escribió para celebrar la imprenta, y acabó siendo un villancico.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "hark",
+"festival": "navidad"
+},
+{
+"id": "pop-hark-2",
+"title": "Hark! The Herald Angels Sing",
+"composer": "Felix Mendelssohn, 1840",
+"level": 2,
+"start": 62,
+"target": 104,
+"minutes": 15,
+"about": "Mendelssohn la escribió para celebrar la imprenta, y acabó siendo un villancico.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "hark",
+"festival": "navidad"
+},
+{
+"id": "pop-hark-3",
+"title": "Hark! The Herald Angels Sing",
+"composer": "Felix Mendelssohn, 1840",
+"level": 3,
+"start": 62,
+"target": 104,
+"minutes": 20,
+"about": "Mendelssohn la escribió para celebrar la imprenta, y acabó siendo un villancico.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "hark",
+"festival": "navidad"
+},
+{
+"id": "pop-godrest-1",
+"title": "God Rest Ye Merry, Gentlemen",
+"composer": "Popular de Londres",
+"level": 1,
+"start": 70,
+"target": 116,
+"minutes": 10,
+"about": "Un villancico en modo menor: suena antiguo y misterioso.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "godrest",
+"festival": "navidad"
+},
+{
+"id": "pop-godrest-2",
+"title": "God Rest Ye Merry, Gentlemen",
+"composer": "Popular de Londres",
+"level": 2,
+"start": 70,
+"target": 116,
+"minutes": 15,
+"about": "Un villancico en modo menor: suena antiguo y misterioso.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "godrest",
+"festival": "navidad"
+},
+{
+"id": "pop-godrest-3",
+"title": "God Rest Ye Merry, Gentlemen",
+"composer": "Popular de Londres",
+"level": 3,
+"start": 70,
+"target": 116,
+"minutes": 20,
+"about": "Un villancico en modo menor: suena antiguo y misterioso.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "godrest",
+"festival": "navidad"
+},
+{
+"id": "pop-angels-1",
+"title": "Els àngels de la glòria (Gloria in excelsis)",
+"composer": "Popular de Francia",
+"level": 1,
+"start": 62,
+"target": 104,
+"minutes": 10,
+"about": "El «glo-o-o-ria» es una cadena de cuatro notas que baja escalón a escalón.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "angels",
+"festival": "navidad"
+},
+{
+"id": "pop-angels-2",
+"title": "Els àngels de la glòria (Gloria in excelsis)",
+"composer": "Popular de Francia",
+"level": 2,
+"start": 62,
+"target": 104,
+"minutes": 15,
+"about": "El «glo-o-o-ria» es una cadena de cuatro notas que baja escalón a escalón.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "angels",
+"festival": "navidad"
+},
+{
+"id": "pop-angels-3",
+"title": "Els àngels de la glòria (Gloria in excelsis)",
+"composer": "Popular de Francia",
+"level": 3,
+"start": 62,
+"target": 104,
+"minutes": 20,
+"about": "El «glo-o-o-ria» es una cadena de cuatro notas que baja escalón a escalón.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "angels",
+"festival": "navidad"
+},
+{
+"id": "pop-holynight-1",
+"title": "Oh, santa noche (Cantique de Noël)",
+"composer": "Adolphe Adam, 1847",
+"level": 1,
+"start": 54,
+"target": 90,
+"minutes": 10,
+"about": "Arpegios como olas y una melodía que crece hasta la nota más alta del final.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "holynight",
+"festival": "navidad"
+},
+{
+"id": "pop-holynight-2",
+"title": "Oh, santa noche (Cantique de Noël)",
+"composer": "Adolphe Adam, 1847",
+"level": 2,
+"start": 54,
+"target": 90,
+"minutes": 15,
+"about": "Arpegios como olas y una melodía que crece hasta la nota más alta del final.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "holynight",
+"festival": "navidad"
+},
+{
+"id": "pop-holynight-3",
+"title": "Oh, santa noche (Cantique de Noël)",
+"composer": "Adolphe Adam, 1847",
+"level": 3,
+"start": 54,
+"target": 90,
+"minutes": 20,
+"about": "Arpegios como olas y una melodía que crece hasta la nota más alta del final.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "holynight",
+"festival": "navidad"
+},
+{
+"id": "pop-campana-1",
+"title": "Campana sobre campana",
+"composer": "Popular de Andalucía",
+"level": 1,
+"start": 60,
+"target": 100,
+"minutes": 10,
+"about": "El villancico más cantado de España. En «Belén, campanas de Belén» la mano salta arriba.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "campana",
+"festival": "navidad"
+},
+{
+"id": "pop-campana-2",
+"title": "Campana sobre campana",
+"composer": "Popular de Andalucía",
+"level": 2,
+"start": 60,
+"target": 100,
+"minutes": 15,
+"about": "El villancico más cantado de España. En «Belén, campanas de Belén» la mano salta arriba.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "campana",
+"festival": "navidad"
+},
+{
+"id": "pop-campana-3",
+"title": "Campana sobre campana",
+"composer": "Popular de Andalucía",
+"level": 3,
+"start": 60,
+"target": 100,
+"minutes": 20,
+"about": "El villancico más cantado de España. En «Belén, campanas de Belén» la mano salta arriba.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "campana",
+"festival": "navidad"
+},
+{
+"id": "pop-peces-1",
+"title": "Los peces en el río",
+"composer": "Popular de España",
+"level": 1,
+"start": 62,
+"target": 104,
+"minutes": 10,
+"about": "«Pero mira cómo beben…»: notas repetidas que tienen que ir muy ligeras.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "peces",
+"festival": "navidad"
+},
+{
+"id": "pop-peces-2",
+"title": "Los peces en el río",
+"composer": "Popular de España",
+"level": 2,
+"start": 62,
+"target": 104,
+"minutes": 15,
+"about": "«Pero mira cómo beben…»: notas repetidas que tienen que ir muy ligeras.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "peces",
+"festival": "navidad"
+},
+{
+"id": "pop-peces-3",
+"title": "Los peces en el río",
+"composer": "Popular de España",
+"level": 3,
+"start": 62,
+"target": 104,
+"minutes": 20,
+"about": "«Pero mira cómo beben…»: notas repetidas que tienen que ir muy ligeras.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "peces",
+"festival": "navidad"
+},
+{
+"id": "pop-noimare-1",
+"title": "El noi de la mare",
+"composer": "Popular de Cataluña",
+"level": 1,
+"start": 55,
+"target": 92,
+"minutes": 10,
+"about": "Una nana catalana preciosa. Suave como si alguien durmiera al lado.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "noimare",
+"festival": "navidad"
+},
+{
+"id": "pop-noimare-2",
+"title": "El noi de la mare",
+"composer": "Popular de Cataluña",
+"level": 2,
+"start": 55,
+"target": 92,
+"minutes": 15,
+"about": "Una nana catalana preciosa. Suave como si alguien durmiera al lado.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda hace vals: el bajo con peso y los dos acordes casi sin ruido.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "noimare",
+"festival": "navidad"
+},
+{
+"id": "pop-noimare-3",
+"title": "El noi de la mare",
+"composer": "Popular de Cataluña",
+"level": 3,
+"start": 55,
+"target": 92,
+"minutes": 20,
+"about": "Una nana catalana preciosa. Suave como si alguien durmiera al lado.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "noimare",
+"festival": "navidad"
+},
+{
+"id": "pop-desembre-1",
+"title": "El vint-i-cinc de desembre (Fum, fum, fum)",
+"composer": "Popular de Cataluña",
+"level": 1,
+"start": 67,
+"target": 112,
+"minutes": 10,
+"about": "Rítmica y misteriosa. El «fum, fum, fum» va seco y con gracia.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "desembre",
+"festival": "navidad"
+},
+{
+"id": "pop-desembre-2",
+"title": "El vint-i-cinc de desembre (Fum, fum, fum)",
+"composer": "Popular de Cataluña",
+"level": 2,
+"start": 67,
+"target": 112,
+"minutes": 15,
+"about": "Rítmica y misteriosa. El «fum, fum, fum» va seco y con gracia.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "desembre",
+"festival": "navidad"
+},
+{
+"id": "pop-desembre-3",
+"title": "El vint-i-cinc de desembre (Fum, fum, fum)",
+"composer": "Popular de Cataluña",
+"level": 3,
+"start": 67,
+"target": 112,
+"minutes": 20,
+"about": "Rítmica y misteriosa. El «fum, fum, fum» va seco y con gracia.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "desembre",
+"festival": "navidad"
+},
+{
+"id": "pop-ocells-1",
+"title": "El cant dels ocells",
+"composer": "Popular de Cataluña",
+"level": 1,
+"start": 40,
+"target": 66,
+"minutes": 10,
+"about": "La melodía que Pau Casals tocaba siempre al acabar sus conciertos.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "ocells",
+"festival": "navidad"
+},
+{
+"id": "pop-ocells-2",
+"title": "El cant dels ocells",
+"composer": "Popular de Cataluña",
+"level": 2,
+"start": 40,
+"target": 66,
+"minutes": 15,
+"about": "La melodía que Pau Casals tocaba siempre al acabar sus conciertos.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "ocells",
+"festival": "navidad"
+},
+{
+"id": "pop-ocells-3",
+"title": "El cant dels ocells",
+"composer": "Popular de Cataluña",
+"level": 3,
+"start": 40,
+"target": 66,
+"minutes": 20,
+"about": "La melodía que Pau Casals tocaba siempre al acabar sus conciertos.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "ocells",
+"festival": "navidad"
+},
+{
+"id": "pop-chiquirritin-1",
+"title": "Ay, del chiquirritín",
+"composer": "Popular de España",
+"level": 1,
+"start": 83,
+"target": 138,
+"minutes": 10,
+"about": "Un villancico en 3/4 con mucho aire de baile.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "chiquirritin",
+"festival": "navidad"
+},
+{
+"id": "pop-chiquirritin-2",
+"title": "Ay, del chiquirritín",
+"composer": "Popular de España",
+"level": 2,
+"start": 83,
+"target": 138,
+"minutes": 15,
+"about": "Un villancico en 3/4 con mucho aire de baile.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda hace vals: el bajo con peso y los dos acordes casi sin ruido.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "chiquirritin",
+"festival": "navidad"
+},
+{
+"id": "pop-chiquirritin-3",
+"title": "Ay, del chiquirritín",
+"composer": "Popular de España",
+"level": 3,
+"start": 83,
+"target": 138,
+"minutes": 20,
+"about": "Un villancico en 3/4 con mucho aire de baile.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "chiquirritin",
+"festival": "navidad"
+},
+{
+"id": "pop-manger-1",
+"title": "Away in a Manger",
+"composer": "William J. Kirkpatrick, 1895",
+"level": 1,
+"start": 53,
+"target": 88,
+"minutes": 10,
+"about": "Una canción de cuna para el portal. Dedos blandos.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "manger",
+"festival": "navidad"
+},
+{
+"id": "pop-manger-2",
+"title": "Away in a Manger",
+"composer": "William J. Kirkpatrick, 1895",
+"level": 2,
+"start": 53,
+"target": 88,
+"minutes": 15,
+"about": "Una canción de cuna para el portal. Dedos blandos.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda hace vals: el bajo con peso y los dos acordes casi sin ruido.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "manger",
+"festival": "navidad"
+},
+{
+"id": "pop-manger-3",
+"title": "Away in a Manger",
+"composer": "William J. Kirkpatrick, 1895",
+"level": 3,
+"start": 53,
+"target": 88,
+"minutes": 20,
+"about": "Una canción de cuna para el portal. Dedos blandos.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "manger",
+"festival": "navidad"
+},
+{
+"id": "pop-carol-1",
+"title": "Carol of the Bells (Shchedryk)",
+"composer": "Mykola Leontóvich, 1916",
+"level": 1,
+"start": 90,
+"target": 150,
+"minutes": 10,
+"about": "Cuatro notas que se repiten como una campana hipnótica.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "carol",
+"festival": "navidad"
+},
+{
+"id": "pop-carol-2",
+"title": "Carol of the Bells (Shchedryk)",
+"composer": "Mykola Leontóvich, 1916",
+"level": 2,
+"start": 90,
+"target": 150,
+"minutes": 15,
+"about": "Cuatro notas que se repiten como una campana hipnótica.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda hace vals: el bajo con peso y los dos acordes casi sin ruido.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "carol",
+"festival": "navidad"
+},
+{
+"id": "pop-carol-3",
+"title": "Carol of the Bells (Shchedryk)",
+"composer": "Mykola Leontóvich, 1916",
+"level": 3,
+"start": 90,
+"target": 150,
+"minutes": 20,
+"about": "Cuatro notas que se repiten como una campana hipnótica.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "carol",
+"festival": "navidad"
+},
+{
+"id": "pop-auld-1",
+"title": "Auld Lang Syne (el vals de las velas)",
+"composer": "Popular de Escocia, letra de Robert Burns",
+"level": 1,
+"start": 53,
+"target": 88,
+"minutes": 10,
+"about": "La canción con la que medio mundo despide el año.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "auld",
+"festival": "nochevieja"
+},
+{
+"id": "pop-auld-2",
+"title": "Auld Lang Syne (el vals de las velas)",
+"composer": "Popular de Escocia, letra de Robert Burns",
+"level": 2,
+"start": 53,
+"target": 88,
+"minutes": 15,
+"about": "La canción con la que medio mundo despide el año.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "auld",
+"festival": "nochevieja"
+},
+{
+"id": "pop-auld-3",
+"title": "Auld Lang Syne (el vals de las velas)",
+"composer": "Popular de Escocia, letra de Robert Burns",
+"level": 3,
+"start": 53,
+"target": 88,
+"minutes": 20,
+"about": "La canción con la que medio mundo despide el año.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "auld",
+"festival": "nochevieja"
+},
+{
+"id": "pop-reyes-1",
+"title": "Ya vienen los Reyes Magos",
+"composer": "Popular de España",
+"level": 1,
+"start": 79,
+"target": 132,
+"minutes": 10,
+"about": "Para la noche del 5 de enero, con el «olé, olé, Holanda y olé».",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "reyes",
+"festival": "reyes"
+},
+{
+"id": "pop-reyes-2",
+"title": "Ya vienen los Reyes Magos",
+"composer": "Popular de España",
+"level": 2,
+"start": 79,
+"target": 132,
+"minutes": 15,
+"about": "Para la noche del 5 de enero, con el «olé, olé, Holanda y olé».",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda hace vals: el bajo con peso y los dos acordes casi sin ruido.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "reyes",
+"festival": "reyes"
+},
+{
+"id": "pop-reyes-3",
+"title": "Ya vienen los Reyes Magos",
+"composer": "Popular de España",
+"level": 3,
+"start": 79,
+"target": 132,
+"minutes": 20,
+"about": "Para la noche del 5 de enero, con el «olé, olé, Holanda y olé».",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "reyes",
+"festival": "reyes"
+},
+{
+"id": "pop-kings-1",
+"title": "We Three Kings (Los tres Reyes)",
+"composer": "John H. Hopkins, 1857",
+"level": 1,
+"start": 43,
+"target": 72,
+"minutes": 10,
+"about": "Balanceo de camello en menor y un estribillo luminoso en mayor.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "kings",
+"festival": "reyes"
+},
+{
+"id": "pop-kings-2",
+"title": "We Three Kings (Los tres Reyes)",
+"composer": "John H. Hopkins, 1857",
+"level": 2,
+"start": 43,
+"target": 72,
+"minutes": 15,
+"about": "Balanceo de camello en menor y un estribillo luminoso en mayor.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "kings",
+"festival": "reyes"
+},
+{
+"id": "pop-kings-3",
+"title": "We Three Kings (Los tres Reyes)",
+"composer": "John H. Hopkins, 1857",
+"level": 3,
+"start": 43,
+"target": 72,
+"minutes": 20,
+"about": "Balanceo de camello en menor y un estribillo luminoso en mayor.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "kings",
+"festival": "reyes"
+},
+{
+"id": "pop-venecia-1",
+"title": "El carnaval de Venecia",
+"composer": "Popular de Nápoles",
+"level": 1,
+"start": 65,
+"target": 108,
+"minutes": 10,
+"about": "Máscaras, góndolas y una melodía que Paganini llenó de fuegos artificiales.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "venecia",
+"festival": "carnaval"
+},
+{
+"id": "pop-venecia-2",
+"title": "El carnaval de Venecia",
+"composer": "Popular de Nápoles",
+"level": 2,
+"start": 65,
+"target": 108,
+"minutes": 15,
+"about": "Máscaras, góndolas y una melodía que Paganini llenó de fuegos artificiales.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "venecia",
+"festival": "carnaval"
+},
+{
+"id": "pop-venecia-3",
+"title": "El carnaval de Venecia",
+"composer": "Popular de Nápoles",
+"level": 3,
+"start": 65,
+"target": 108,
+"minutes": 20,
+"about": "Máscaras, góndolas y una melodía que Paganini llenó de fuegos artificiales.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "venecia",
+"festival": "carnaval"
+},
+{
+"id": "pop-cucaracha-1",
+"title": "La cucaracha",
+"composer": "Popular de México",
+"level": 1,
+"start": 70,
+"target": 116,
+"minutes": 10,
+"about": "Contratiempos: la melodía entra siempre después del golpe.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "cucaracha",
+"festival": "carnaval"
+},
+{
+"id": "pop-cucaracha-2",
+"title": "La cucaracha",
+"composer": "Popular de México",
+"level": 2,
+"start": 70,
+"target": 116,
+"minutes": 15,
+"about": "Contratiempos: la melodía entra siempre después del golpe.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "cucaracha",
+"festival": "carnaval"
+},
+{
+"id": "pop-cucaracha-3",
+"title": "La cucaracha",
+"composer": "Popular de México",
+"level": 3,
+"start": 70,
+"target": 116,
+"minutes": 20,
+"about": "Contratiempos: la melodía entra siempre después del golpe.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "cucaracha",
+"festival": "carnaval"
+},
+{
+"id": "pop-plaisir-1",
+"title": "Plaisir d’amour",
+"composer": "Jean-Paul-Égide Martini, 1784",
+"level": 1,
+"start": 46,
+"target": 76,
+"minutes": 10,
+"about": "Una de las canciones de amor más bonitas de la historia. Sin prisa ninguna.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "plaisir",
+"festival": "valentin"
+},
+{
+"id": "pop-plaisir-2",
+"title": "Plaisir d’amour",
+"composer": "Jean-Paul-Égide Martini, 1784",
+"level": 2,
+"start": 46,
+"target": 76,
+"minutes": 15,
+"about": "Una de las canciones de amor más bonitas de la historia. Sin prisa ninguna.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda hace vals: el bajo con peso y los dos acordes casi sin ruido.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "plaisir",
+"festival": "valentin"
+},
+{
+"id": "pop-plaisir-3",
+"title": "Plaisir d’amour",
+"composer": "Jean-Paul-Égide Martini, 1784",
+"level": 3,
+"start": 46,
+"target": 76,
+"minutes": 20,
+"about": "Una de las canciones de amor más bonitas de la historia. Sin prisa ninguna.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "plaisir",
+"festival": "valentin"
+},
+{
+"id": "pop-auralee-1",
+"title": "Aura Lee",
+"composer": "George R. Poulton, 1861",
+"level": 1,
+"start": 53,
+"target": 88,
+"minutes": 10,
+"about": "La balada en la que se basó una canción de amor famosísima de los años cincuenta.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "auralee",
+"festival": "valentin"
+},
+{
+"id": "pop-auralee-2",
+"title": "Aura Lee",
+"composer": "George R. Poulton, 1861",
+"level": 2,
+"start": 53,
+"target": 88,
+"minutes": 15,
+"about": "La balada en la que se basó una canción de amor famosísima de los años cincuenta.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "auralee",
+"festival": "valentin"
+},
+{
+"id": "pop-auralee-3",
+"title": "Aura Lee",
+"composer": "George R. Poulton, 1861",
+"level": 3,
+"start": 53,
+"target": 88,
+"minutes": 20,
+"about": "La balada en la que se basó una canción de amor famosísima de los años cincuenta.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "auralee",
+"festival": "valentin"
+},
+{
+"id": "pop-danny-1",
+"title": "Danny Boy (Londonderry Air)",
+"composer": "Popular de Irlanda",
+"level": 1,
+"start": 40,
+"target": 66,
+"minutes": 10,
+"about": "El corazón de Irlanda en una melodía. Crece hasta el agudo y se deshace.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "danny",
+"festival": "patricio"
+},
+{
+"id": "pop-danny-2",
+"title": "Danny Boy (Londonderry Air)",
+"composer": "Popular de Irlanda",
+"level": 2,
+"start": 40,
+"target": 66,
+"minutes": 15,
+"about": "El corazón de Irlanda en una melodía. Crece hasta el agudo y se deshace.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "danny",
+"festival": "patricio"
+},
+{
+"id": "pop-danny-3",
+"title": "Danny Boy (Londonderry Air)",
+"composer": "Popular de Irlanda",
+"level": 3,
+"start": 40,
+"target": 66,
+"minutes": 20,
+"about": "El corazón de Irlanda en una melodía. Crece hasta el agudo y se deshace.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "danny",
+"festival": "patricio"
+},
+{
+"id": "pop-washer-1",
+"title": "Irish Washerwoman",
+"composer": "Popular de Irlanda",
+"level": 1,
+"start": 86,
+"target": 144,
+"minutes": 10,
+"about": "Una giga para bailar: dos impulsos por compás y dedos ligeros.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "washer",
+"festival": "patricio"
+},
+{
+"id": "pop-washer-2",
+"title": "Irish Washerwoman",
+"composer": "Popular de Irlanda",
+"level": 2,
+"start": 86,
+"target": 144,
+"minutes": 15,
+"about": "Una giga para bailar: dos impulsos por compás y dedos ligeros.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "washer",
+"festival": "patricio"
+},
+{
+"id": "pop-washer-3",
+"title": "Irish Washerwoman",
+"composer": "Popular de Irlanda",
+"level": 3,
+"start": 86,
+"target": 144,
+"minutes": 20,
+"about": "Una giga para bailar: dos impulsos por compás y dedos ligeros.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "washer",
+"festival": "patricio"
+},
+{
+"id": "pop-molly-1",
+"title": "Molly Malone",
+"composer": "Popular de Dublín",
+"level": 1,
+"start": 65,
+"target": 108,
+"minutes": 10,
+"about": "Dublín tiene una estatua de Molly con su carro de berberechos.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "molly",
+"festival": "patricio"
+},
+{
+"id": "pop-molly-2",
+"title": "Molly Malone",
+"composer": "Popular de Dublín",
+"level": 2,
+"start": 65,
+"target": 108,
+"minutes": 15,
+"about": "Dublín tiene una estatua de Molly con su carro de berberechos.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda hace vals: el bajo con peso y los dos acordes casi sin ruido.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "molly",
+"festival": "patricio"
+},
+{
+"id": "pop-molly-3",
+"title": "Molly Malone",
+"composer": "Popular de Dublín",
+"level": 3,
+"start": 65,
+"target": 108,
+"minutes": 20,
+"about": "Dublín tiene una estatua de Molly con su carro de berberechos.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "molly",
+"festival": "patricio"
+},
+{
+"id": "pop-cabeza-1",
+"title": "Oh, rostro ensangrentado (coral de la Pasión)",
+"composer": "Hans Leo Hassler, 1601; lo usó J. S. Bach",
+"level": 1,
+"start": 40,
+"target": 63,
+"minutes": 10,
+"about": "Bach la puso cinco veces en la Pasión según san Mateo. Cada acorde es un paso.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "cabeza",
+"festival": "santa"
+},
+{
+"id": "pop-cabeza-2",
+"title": "Oh, rostro ensangrentado (coral de la Pasión)",
+"composer": "Hans Leo Hassler, 1601; lo usó J. S. Bach",
+"level": 2,
+"start": 40,
+"target": 63,
+"minutes": 15,
+"about": "Bach la puso cinco veces en la Pasión según san Mateo. Cada acorde es un paso.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "cabeza",
+"festival": "santa"
+},
+{
+"id": "pop-cabeza-3",
+"title": "Oh, rostro ensangrentado (coral de la Pasión)",
+"composer": "Hans Leo Hassler, 1601; lo usó J. S. Bach",
+"level": 3,
+"start": 40,
+"target": 63,
+"minutes": 20,
+"about": "Bach la puso cinco veces en la Pasión según san Mateo. Cada acorde es un paso.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "cabeza",
+"festival": "santa"
+},
+{
+"id": "pop-easter-1",
+"title": "Himno de Pascua",
+"composer": "Lyra Davidica, 1708",
+"level": 1,
+"start": 65,
+"target": 108,
+"minutes": 10,
+"about": "Brillante y con adornos: suena a mañana de fiesta.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "easter",
+"festival": "santa"
+},
+{
+"id": "pop-easter-2",
+"title": "Himno de Pascua",
+"composer": "Lyra Davidica, 1708",
+"level": 2,
+"start": 65,
+"target": 108,
+"minutes": 15,
+"about": "Brillante y con adornos: suena a mañana de fiesta.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "easter",
+"festival": "santa"
+},
+{
+"id": "pop-easter-3",
+"title": "Himno de Pascua",
+"composer": "Lyra Davidica, 1708",
+"level": 3,
+"start": 65,
+"target": 108,
+"minutes": 20,
+"about": "Brillante y con adornos: suena a mañana de fiesta.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "easter",
+"festival": "santa"
+},
+{
+"id": "pop-brahms-1",
+"title": "Canción de cuna",
+"composer": "Johannes Brahms, 1868",
+"level": 1,
+"start": 40,
+"target": 66,
+"minutes": 10,
+"about": "La nana más famosa. Brahms la escribió para una amiga que acababa de ser madre.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "brahms",
+"festival": "madre"
+},
+{
+"id": "pop-brahms-2",
+"title": "Canción de cuna",
+"composer": "Johannes Brahms, 1868",
+"level": 2,
+"start": 40,
+"target": 66,
+"minutes": 15,
+"about": "La nana más famosa. Brahms la escribió para una amiga que acababa de ser madre.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "brahms",
+"festival": "madre"
+},
+{
+"id": "pop-brahms-3",
+"title": "Canción de cuna",
+"composer": "Johannes Brahms, 1868",
+"level": 3,
+"start": 40,
+"target": 66,
+"minutes": 20,
+"about": "La nana más famosa. Brahms la escribió para una amiga que acababa de ser madre.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "brahms",
+"festival": "madre"
+},
+{
+"id": "pop-gruta-1",
+"title": "En la gruta del rey de la montaña (fácil)",
+"composer": "Edvard Grieg, 1875",
+"level": 1,
+"start": 58,
+"target": 96,
+"minutes": 10,
+"about": "De puntillas al principio y corriendo al final. ¡Que no te oigan los trols!",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "gruta",
+"festival": "halloween"
+},
+{
+"id": "pop-gruta-2",
+"title": "En la gruta del rey de la montaña (fácil)",
+"composer": "Edvard Grieg, 1875",
+"level": 2,
+"start": 58,
+"target": 96,
+"minutes": 15,
+"about": "De puntillas al principio y corriendo al final. ¡Que no te oigan los trols!",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "gruta",
+"festival": "halloween"
+},
+{
+"id": "pop-marioneta-1",
+"title": "Marcha fúnebre de una marioneta",
+"composer": "Charles Gounod, 1872",
+"level": 1,
+"start": 83,
+"target": 138,
+"minutes": 10,
+"about": "Un títere muerto y un cortejo que intenta aguantarse la risa. La usaba Hitchcock en su programa.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "marioneta",
+"festival": "halloween"
+},
+{
+"id": "pop-marioneta-2",
+"title": "Marcha fúnebre de una marioneta",
+"composer": "Charles Gounod, 1872",
+"level": 2,
+"start": 83,
+"target": 138,
+"minutes": 15,
+"about": "Un títere muerto y un cortejo que intenta aguantarse la risa. La usaba Hitchcock en su programa.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "marioneta",
+"festival": "halloween"
+},
+{
+"id": "pop-marioneta-3",
+"title": "Marcha fúnebre de una marioneta",
+"composer": "Charles Gounod, 1872",
+"level": 3,
+"start": 83,
+"target": 138,
+"minutes": 20,
+"about": "Un títere muerto y un cortejo que intenta aguantarse la risa. La usaba Hitchcock en su programa.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "marioneta",
+"festival": "halloween"
+},
+{
+"id": "pop-maoz-1",
+"title": "Ma’oz Tzur",
+"composer": "Popular judía de Alemania",
+"level": 1,
+"start": 58,
+"target": 96,
+"minutes": 10,
+"about": "La canción que se canta al encender las velas de Janucá.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "maoz",
+"festival": "hanuka"
+},
+{
+"id": "pop-maoz-2",
+"title": "Ma’oz Tzur",
+"composer": "Popular judía de Alemania",
+"level": 2,
+"start": 58,
+"target": 96,
+"minutes": 15,
+"about": "La canción que se canta al encender las velas de Janucá.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "maoz",
+"festival": "hanuka"
+},
+{
+"id": "pop-maoz-3",
+"title": "Ma’oz Tzur",
+"composer": "Popular judía de Alemania",
+"level": 3,
+"start": 58,
+"target": 96,
+"minutes": 20,
+"about": "La canción que se canta al encender las velas de Janucá.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "maoz",
+"festival": "hanuka"
+},
+{
+"id": "pop-molihua-1",
+"title": "Mo Li Hua (Flor de jazmín)",
+"composer": "Popular de China",
+"level": 1,
+"start": 48,
+"target": 80,
+"minutes": 10,
+"about": "Solo usa cinco notas: la escala pentatónica. Puccini la metió en «Turandot».",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "molihua",
+"festival": "chino"
+},
+{
+"id": "pop-molihua-2",
+"title": "Mo Li Hua (Flor de jazmín)",
+"composer": "Popular de China",
+"level": 2,
+"start": 48,
+"target": 80,
+"minutes": 15,
+"about": "Solo usa cinco notas: la escala pentatónica. Puccini la metió en «Turandot».",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "molihua",
+"festival": "chino"
+},
+{
+"id": "pop-molihua-3",
+"title": "Mo Li Hua (Flor de jazmín)",
+"composer": "Popular de China",
+"level": 3,
+"start": 48,
+"target": 80,
+"minutes": 20,
+"about": "Solo usa cinco notas: la escala pentatónica. Puccini la metió en «Turandot».",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "molihua",
+"festival": "chino"
+},
+{
+"id": "pop-greensleeves-1",
+"title": "Greensleeves",
+"composer": "Popular de Inglaterra, s. XVI",
+"level": 1,
+"start": 54,
+"target": 90,
+"minutes": 10,
+"about": "Una balada antigua en compás de balanceo, con ese sabor medieval.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "greensleeves"
+},
+{
+"id": "pop-greensleeves-2",
+"title": "Greensleeves",
+"composer": "Popular de Inglaterra, s. XVI",
+"level": 2,
+"start": 54,
+"target": 90,
+"minutes": 15,
+"about": "Una balada antigua en compás de balanceo, con ese sabor medieval.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "greensleeves"
+},
+{
+"id": "pop-greensleeves-3",
+"title": "Greensleeves",
+"composer": "Popular de Inglaterra, s. XVI",
+"level": 3,
+"start": 54,
+"target": 90,
+"minutes": 20,
+"about": "Una balada antigua en compás de balanceo, con ese sabor medieval.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "greensleeves"
+},
+{
+"id": "pop-scarborough-1",
+"title": "Scarborough Fair",
+"composer": "Popular de Inglaterra",
+"level": 1,
+"start": 65,
+"target": 108,
+"minutes": 10,
+"about": "Modo dórico: parece menor, pero con una nota más luminosa. Perejil, salvia, romero y tomillo.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "scarborough"
+},
+{
+"id": "pop-scarborough-2",
+"title": "Scarborough Fair",
+"composer": "Popular de Inglaterra",
+"level": 2,
+"start": 65,
+"target": 108,
+"minutes": 15,
+"about": "Modo dórico: parece menor, pero con una nota más luminosa. Perejil, salvia, romero y tomillo.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda hace vals: el bajo con peso y los dos acordes casi sin ruido.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "scarborough"
+},
+{
+"id": "pop-scarborough-3",
+"title": "Scarborough Fair",
+"composer": "Popular de Inglaterra",
+"level": 3,
+"start": 65,
+"target": 108,
+"minutes": 20,
+"about": "Modo dórico: parece menor, pero con una nota más luminosa. Perejil, salvia, romero y tomillo.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "scarborough"
+},
+{
+"id": "pop-amazing-1",
+"title": "Amazing Grace",
+"composer": "Popular de Estados Unidos, 1835",
+"level": 1,
+"start": 50,
+"target": 84,
+"minutes": 10,
+"about": "Solo cinco notas y muchísimo sentimiento.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "amazing"
+},
+{
+"id": "pop-amazing-2",
+"title": "Amazing Grace",
+"composer": "Popular de Estados Unidos, 1835",
+"level": 2,
+"start": 50,
+"target": 84,
+"minutes": 15,
+"about": "Solo cinco notas y muchísimo sentimiento.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda hace vals: el bajo con peso y los dos acordes casi sin ruido.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "amazing"
+},
+{
+"id": "pop-amazing-3",
+"title": "Amazing Grace",
+"composer": "Popular de Estados Unidos, 1835",
+"level": 3,
+"start": 50,
+"target": 84,
+"minutes": 20,
+"about": "Solo cinco notas y muchísimo sentimiento.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "amazing"
+},
+{
+"id": "pop-saints-1",
+"title": "When the Saints Go Marching In",
+"composer": "Popular de Nueva Orleans",
+"level": 1,
+"start": 79,
+"target": 132,
+"minutes": 10,
+"about": "El himno del jazz de Nueva Orleans. Pide un poco de baile.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "saints"
+},
+{
+"id": "pop-saints-2",
+"title": "When the Saints Go Marching In",
+"composer": "Popular de Nueva Orleans",
+"level": 2,
+"start": 79,
+"target": 132,
+"minutes": 15,
+"about": "El himno del jazz de Nueva Orleans. Pide un poco de baile.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "saints"
+},
+{
+"id": "pop-saints-3",
+"title": "When the Saints Go Marching In",
+"composer": "Popular de Nueva Orleans",
+"level": 3,
+"start": 79,
+"target": 132,
+"minutes": 20,
+"about": "El himno del jazz de Nueva Orleans. Pide un poco de baile.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "saints"
+},
+{
+"id": "pop-susanna-1",
+"title": "Oh! Susanna",
+"composer": "Stephen Foster, 1848",
+"level": 1,
+"start": 70,
+"target": 116,
+"minutes": 10,
+"about": "La canción del banjo en la rodilla. Alegre y muy saltarina.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "susanna"
+},
+{
+"id": "pop-susanna-2",
+"title": "Oh! Susanna",
+"composer": "Stephen Foster, 1848",
+"level": 2,
+"start": 70,
+"target": 116,
+"minutes": 15,
+"about": "La canción del banjo en la rodilla. Alegre y muy saltarina.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "susanna"
+},
+{
+"id": "pop-susanna-3",
+"title": "Oh! Susanna",
+"composer": "Stephen Foster, 1848",
+"level": 3,
+"start": 70,
+"target": 116,
+"minutes": 20,
+"about": "La canción del banjo en la rodilla. Alegre y muy saltarina.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "susanna"
+},
+{
+"id": "pop-clementine-1",
+"title": "Oh My Darling, Clementine",
+"composer": "Percy Montrose, 1884",
+"level": 1,
+"start": 70,
+"target": 116,
+"minutes": 10,
+"about": "Una canción de buscadores de oro con ritmo de vals.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "clementine"
+},
+{
+"id": "pop-clementine-2",
+"title": "Oh My Darling, Clementine",
+"composer": "Percy Montrose, 1884",
+"level": 2,
+"start": 70,
+"target": 116,
+"minutes": 15,
+"about": "Una canción de buscadores de oro con ritmo de vals.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda hace vals: el bajo con peso y los dos acordes casi sin ruido.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "clementine"
+},
+{
+"id": "pop-clementine-3",
+"title": "Oh My Darling, Clementine",
+"composer": "Percy Montrose, 1884",
+"level": 3,
+"start": 70,
+"target": 116,
+"minutes": 20,
+"about": "Una canción de buscadores de oro con ritmo de vals.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "clementine"
+},
+{
+"id": "pop-swanee-1",
+"title": "Swanee River (Old Folks at Home)",
+"composer": "Stephen Foster, 1851",
+"level": 1,
+"start": 50,
+"target": 84,
+"minutes": 10,
+"about": "El salto de octava del principio es toda una aventura para la mano.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "swanee"
+},
+{
+"id": "pop-swanee-2",
+"title": "Swanee River (Old Folks at Home)",
+"composer": "Stephen Foster, 1851",
+"level": 2,
+"start": 50,
+"target": 84,
+"minutes": 15,
+"about": "El salto de octava del principio es toda una aventura para la mano.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "swanee"
+},
+{
+"id": "pop-swanee-3",
+"title": "Swanee River (Old Folks at Home)",
+"composer": "Stephen Foster, 1851",
+"level": 3,
+"start": 50,
+"target": 84,
+"minutes": 20,
+"about": "El salto de octava del principio es toda una aventura para la mano.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "swanee"
+},
+{
+"id": "pop-lomond-1",
+"title": "Loch Lomond",
+"composer": "Popular de Escocia",
+"level": 1,
+"start": 50,
+"target": 84,
+"minutes": 10,
+"about": "Dos amigos, dos caminos y un lago escocés.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "lomond"
+},
+{
+"id": "pop-lomond-2",
+"title": "Loch Lomond",
+"composer": "Popular de Escocia",
+"level": 2,
+"start": 50,
+"target": 84,
+"minutes": 15,
+"about": "Dos amigos, dos caminos y un lago escocés.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "lomond"
+},
+{
+"id": "pop-lomond-3",
+"title": "Loch Lomond",
+"composer": "Popular de Escocia",
+"level": 3,
+"start": 50,
+"target": 84,
+"minutes": 20,
+"about": "Dos amigos, dos caminos y un lago escocés.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "lomond"
+},
+{
+"id": "pop-rising-1",
+"title": "The House of the Rising Sun",
+"composer": "Popular de Estados Unidos",
+"level": 1,
+"start": 68,
+"target": 114,
+"minutes": 10,
+"about": "En 6/8 y con arpegios: el tema perfecto para aprender acordes rotos.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "rising"
+},
+{
+"id": "pop-rising-2",
+"title": "The House of the Rising Sun",
+"composer": "Popular de Estados Unidos",
+"level": 2,
+"start": 68,
+"target": 114,
+"minutes": 15,
+"about": "En 6/8 y con arpegios: el tema perfecto para aprender acordes rotos.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "rising"
+},
+{
+"id": "pop-rising-3",
+"title": "The House of the Rising Sun",
+"composer": "Popular de Estados Unidos",
+"level": 3,
+"start": 68,
+"target": 114,
+"minutes": 20,
+"about": "En 6/8 y con arpegios: el tema perfecto para aprender acordes rotos.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "rising"
+},
+{
+"id": "pop-yankee-1",
+"title": "Yankee Doodle",
+"composer": "Popular de Estados Unidos",
+"level": 1,
+"start": 76,
+"target": 126,
+"minutes": 10,
+"about": "Una broma de soldados que acabó siendo himno.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "yankee"
+},
+{
+"id": "pop-yankee-2",
+"title": "Yankee Doodle",
+"composer": "Popular de Estados Unidos",
+"level": 2,
+"start": 76,
+"target": 126,
+"minutes": 15,
+"about": "Una broma de soldados que acabó siendo himno.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "yankee"
+},
+{
+"id": "pop-yankee-3",
+"title": "Yankee Doodle",
+"composer": "Popular de Estados Unidos",
+"level": 3,
+"start": 76,
+"target": 126,
+"minutes": 20,
+"about": "Una broma de soldados que acabó siendo himno.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "yankee"
+},
+{
+"id": "pop-ciao-1",
+"title": "Bella ciao",
+"composer": "Popular de Italia",
+"level": 1,
+"start": 72,
+"target": 120,
+"minutes": 10,
+"about": "La canción de los partisanos italianos, con un «ciao, ciao, ciao» imposible de olvidar.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "ciao"
+},
+{
+"id": "pop-ciao-2",
+"title": "Bella ciao",
+"composer": "Popular de Italia",
+"level": 2,
+"start": 72,
+"target": 120,
+"minutes": 15,
+"about": "La canción de los partisanos italianos, con un «ciao, ciao, ciao» imposible de olvidar.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "ciao"
+},
+{
+"id": "pop-ciao-3",
+"title": "Bella ciao",
+"composer": "Popular de Italia",
+"level": 3,
+"start": 72,
+"target": 120,
+"minutes": 20,
+"about": "La canción de los partisanos italianos, con un «ciao, ciao, ciao» imposible de olvidar.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "ciao"
+},
+{
+"id": "pop-funiculi-1",
+"title": "Funiculì, funiculà",
+"composer": "Luigi Denza, 1880",
+"level": 1,
+"start": 101,
+"target": 168,
+"minutes": 10,
+"about": "Se compuso para inaugurar el funicular del Vesubio. ¡Fiesta pura!",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "funiculi"
+},
+{
+"id": "pop-funiculi-2",
+"title": "Funiculì, funiculà",
+"composer": "Luigi Denza, 1880",
+"level": 2,
+"start": 101,
+"target": 168,
+"minutes": 15,
+"about": "Se compuso para inaugurar el funicular del Vesubio. ¡Fiesta pura!",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "funiculi"
+},
+{
+"id": "pop-funiculi-3",
+"title": "Funiculì, funiculà",
+"composer": "Luigi Denza, 1880",
+"level": 3,
+"start": 101,
+"target": 168,
+"minutes": 20,
+"about": "Se compuso para inaugurar el funicular del Vesubio. ¡Fiesta pura!",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "funiculi"
+},
+{
+"id": "pop-lucia-1",
+"title": "Santa Lucia",
+"composer": "Teodoro Cottrau, 1849",
+"level": 1,
+"start": 67,
+"target": 112,
+"minutes": 10,
+"about": "Una barcarola napolitana: el mar de noche y una barca.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "lucia"
+},
+{
+"id": "pop-lucia-2",
+"title": "Santa Lucia",
+"composer": "Teodoro Cottrau, 1849",
+"level": 2,
+"start": 67,
+"target": 112,
+"minutes": 15,
+"about": "Una barcarola napolitana: el mar de noche y una barca.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda hace vals: el bajo con peso y los dos acordes casi sin ruido.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "lucia"
+},
+{
+"id": "pop-lucia-3",
+"title": "Santa Lucia",
+"composer": "Teodoro Cottrau, 1849",
+"level": 3,
+"start": 67,
+"target": 112,
+"minutes": 20,
+"about": "Una barcarola napolitana: el mar de noche y una barca.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "lucia"
+},
+{
+"id": "pop-korobe-1",
+"title": "Korobeiniki",
+"composer": "Popular de Rusia, 1861",
+"level": 1,
+"start": 83,
+"target": 138,
+"minutes": 10,
+"about": "La has oído mil veces en un videojuego de bloques que caen.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "korobe"
+},
+{
+"id": "pop-korobe-2",
+"title": "Korobeiniki",
+"composer": "Popular de Rusia, 1861",
+"level": 2,
+"start": 83,
+"target": 138,
+"minutes": 15,
+"about": "La has oído mil veces en un videojuego de bloques que caen.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "korobe"
+},
+{
+"id": "pop-korobe-3",
+"title": "Korobeiniki",
+"composer": "Popular de Rusia, 1861",
+"level": 3,
+"start": 83,
+"target": 138,
+"minutes": 20,
+"about": "La has oído mil veces en un videojuego de bloques que caen.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "korobe"
+},
+{
+"id": "pop-kalinka-1",
+"title": "Kalinka",
+"composer": "Iván Lariónov, 1860",
+"level": 1,
+"start": 72,
+"target": 120,
+"minutes": 10,
+"about": "Empieza despacio y acelera hasta que no puedas más.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "kalinka"
+},
+{
+"id": "pop-kalinka-2",
+"title": "Kalinka",
+"composer": "Iván Lariónov, 1860",
+"level": 2,
+"start": 72,
+"target": 120,
+"minutes": 15,
+"about": "Empieza despacio y acelera hasta que no puedas más.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "kalinka"
+},
+{
+"id": "pop-kalinka-3",
+"title": "Kalinka",
+"composer": "Iván Lariónov, 1860",
+"level": 3,
+"start": 72,
+"target": 120,
+"minutes": 20,
+"about": "Empieza despacio y acelera hasta que no puedas más.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "kalinka"
+},
+{
+"id": "pop-sakura-1",
+"title": "Sakura (Flor de cerezo)",
+"composer": "Popular de Japón",
+"level": 1,
+"start": 43,
+"target": 72,
+"minutes": 10,
+"about": "Usa una escala japonesa: con cinco notas ya estás en Kioto.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "sakura"
+},
+{
+"id": "pop-sakura-2",
+"title": "Sakura (Flor de cerezo)",
+"composer": "Popular de Japón",
+"level": 2,
+"start": 43,
+"target": 72,
+"minutes": 15,
+"about": "Usa una escala japonesa: con cinco notas ya estás en Kioto.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "sakura"
+},
+{
+"id": "pop-sakura-3",
+"title": "Sakura (Flor de cerezo)",
+"composer": "Popular de Japón",
+"level": 3,
+"start": 43,
+"target": 72,
+"minutes": 20,
+"about": "Usa una escala japonesa: con cinco notas ya estás en Kioto.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "sakura"
+},
+{
+"id": "pop-marsellesa-1",
+"title": "La Marsellesa",
+"composer": "Claude Joseph Rouget de Lisle, 1792",
+"level": 1,
+"start": 65,
+"target": 108,
+"minutes": 10,
+"about": "El himno de Francia. Puntillos firmes y la cabeza bien alta.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "marsellesa"
+},
+{
+"id": "pop-marsellesa-2",
+"title": "La Marsellesa",
+"composer": "Claude Joseph Rouget de Lisle, 1792",
+"level": 2,
+"start": 65,
+"target": 108,
+"minutes": 15,
+"about": "El himno de Francia. Puntillos firmes y la cabeza bien alta.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "marsellesa"
+},
+{
+"id": "pop-marsellesa-3",
+"title": "La Marsellesa",
+"composer": "Claude Joseph Rouget de Lisle, 1792",
+"level": 3,
+"start": 65,
+"target": 108,
+"minutes": 20,
+"about": "El himno de Francia. Puntillos firmes y la cabeza bien alta.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "marsellesa"
+},
+{
+"id": "pop-sailor-1",
+"title": "Drunken Sailor",
+"composer": "Popular de marineros",
+"level": 1,
+"start": 76,
+"target": 126,
+"minutes": 10,
+"about": "Una canción de trabajo de los barcos, en modo dórico.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "sailor"
+},
+{
+"id": "pop-sailor-2",
+"title": "Drunken Sailor",
+"composer": "Popular de marineros",
+"level": 2,
+"start": 76,
+"target": 126,
+"minutes": 15,
+"about": "Una canción de trabajo de los barcos, en modo dórico.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "sailor"
+},
+{
+"id": "pop-sailor-3",
+"title": "Drunken Sailor",
+"composer": "Popular de marineros",
+"level": 3,
+"start": 76,
+"target": 126,
+"minutes": 20,
+"about": "Una canción de trabajo de los barcos, en modo dórico.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "sailor"
+},
+{
+"id": "pop-range-1",
+"title": "Home on the Range",
+"composer": "Daniel E. Kelley, 1873",
+"level": 1,
+"start": 67,
+"target": 112,
+"minutes": 10,
+"about": "El Oeste americano al atardecer, en compás de vals.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "range"
+},
+{
+"id": "pop-range-2",
+"title": "Home on the Range",
+"composer": "Daniel E. Kelley, 1873",
+"level": 2,
+"start": 67,
+"target": 112,
+"minutes": 15,
+"about": "El Oeste americano al atardecer, en compás de vals.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda hace vals: el bajo con peso y los dos acordes casi sin ruido.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "range"
+},
+{
+"id": "pop-range-3",
+"title": "Home on the Range",
+"composer": "Daniel E. Kelley, 1873",
+"level": 3,
+"start": 67,
+"target": 112,
+"minutes": 20,
+"about": "El Oeste americano al atardecer, en compás de vals.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "range"
+},
+{
+"id": "pop-skye-1",
+"title": "Skye Boat Song",
+"composer": "Popular de Escocia, 1884",
+"level": 1,
+"start": 58,
+"target": 96,
+"minutes": 10,
+"about": "Una barca de noche hacia la isla de Skye. Se balancea sola.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "skye"
+},
+{
+"id": "pop-skye-2",
+"title": "Skye Boat Song",
+"composer": "Popular de Escocia, 1884",
+"level": 2,
+"start": 58,
+"target": 96,
+"minutes": 15,
+"about": "Una barca de noche hacia la isla de Skye. Se balancea sola.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda hace vals: el bajo con peso y los dos acordes casi sin ruido.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "skye"
+},
+{
+"id": "pop-skye-3",
+"title": "Skye Boat Song",
+"composer": "Popular de Escocia, 1884",
+"level": 3,
+"start": 58,
+"target": 96,
+"minutes": 20,
+"about": "Una barca de noche hacia la isla de Skye. Se balancea sola.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "skye"
+},
+{
+"id": "pop-clair-1",
+"title": "Au clair de la lune",
+"composer": "Popular de Francia",
+"level": 1,
+"start": 60,
+"target": 100,
+"minutes": 10,
+"about": "Una de las primeras canciones que toca cualquier niño francés.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "clair"
+},
+{
+"id": "pop-clair-2",
+"title": "Au clair de la lune",
+"composer": "Popular de Francia",
+"level": 2,
+"start": 60,
+"target": 100,
+"minutes": 15,
+"about": "Una de las primeras canciones que toca cualquier niño francés.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "clair"
+},
+{
+"id": "pop-clair-3",
+"title": "Au clair de la lune",
+"composer": "Popular de Francia",
+"level": 3,
+"start": 60,
+"target": 100,
+"minutes": 20,
+"about": "Una de las primeras canciones que toca cualquier niño francés.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "clair"
+},
+{
+"id": "pop-avignon-1",
+"title": "Sur le pont d’Avignon",
+"composer": "Popular de Francia",
+"level": 1,
+"start": 70,
+"target": 116,
+"minutes": 10,
+"about": "Un corro en un puente que hoy se corta a la mitad del río.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "avignon"
+},
+{
+"id": "pop-avignon-2",
+"title": "Sur le pont d’Avignon",
+"composer": "Popular de Francia",
+"level": 2,
+"start": 70,
+"target": 116,
+"minutes": 15,
+"about": "Un corro en un puente que hoy se corta a la mitad del río.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "avignon"
+},
+{
+"id": "pop-avignon-3",
+"title": "Sur le pont d’Avignon",
+"composer": "Popular de Francia",
+"level": 3,
+"start": 70,
+"target": 116,
+"minutes": 20,
+"about": "Un corro en un puente que hoy se corta a la mitad del río.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "avignon"
+},
+{
+"id": "pop-camptown-1",
+"title": "Camptown Races",
+"composer": "Stephen Foster, 1850",
+"level": 1,
+"start": 70,
+"target": 116,
+"minutes": 10,
+"about": "Una carrera de caballos con el «doo-dah» en eco.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "camptown"
+},
+{
+"id": "pop-camptown-2",
+"title": "Camptown Races",
+"composer": "Stephen Foster, 1850",
+"level": 2,
+"start": 70,
+"target": 116,
+"minutes": 15,
+"about": "Una carrera de caballos con el «doo-dah» en eco.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "camptown"
+},
+{
+"id": "pop-camptown-3",
+"title": "Camptown Races",
+"composer": "Stephen Foster, 1850",
+"level": 3,
+"start": 70,
+"target": 116,
+"minutes": 20,
+"about": "Una carrera de caballos con el «doo-dah» en eco.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "camptown"
+},
+{
+"id": "pop-battle-1",
+"title": "El himno de batalla (Glory, Hallelujah)",
+"composer": "William Steffe, 1856",
+"level": 1,
+"start": 60,
+"target": 100,
+"minutes": 10,
+"about": "Puntillos sin parar: largo-corto, largo-corto.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "battle"
+},
+{
+"id": "pop-battle-2",
+"title": "El himno de batalla (Glory, Hallelujah)",
+"composer": "William Steffe, 1856",
+"level": 2,
+"start": 60,
+"target": 100,
+"minutes": 15,
+"about": "Puntillos sin parar: largo-corto, largo-corto.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "battle"
+},
+{
+"id": "pop-battle-3",
+"title": "El himno de batalla (Glory, Hallelujah)",
+"composer": "William Steffe, 1856",
+"level": 3,
+"start": 60,
+"target": 100,
+"minutes": 20,
+"about": "Puntillos sin parar: largo-corto, largo-corto.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "battle"
+},
+{
+"id": "pop-redriver-1",
+"title": "Red River Valley",
+"composer": "Popular de Norteamérica",
+"level": 1,
+"start": 58,
+"target": 96,
+"minutes": 10,
+"about": "Una despedida tranquila, de las que se cantan alrededor del fuego.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "redriver"
+},
+{
+"id": "pop-redriver-2",
+"title": "Red River Valley",
+"composer": "Popular de Norteamérica",
+"level": 2,
+"start": 58,
+"target": 96,
+"minutes": 15,
+"about": "Una despedida tranquila, de las que se cantan alrededor del fuego.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "redriver"
+},
+{
+"id": "pop-redriver-3",
+"title": "Red River Valley",
+"composer": "Popular de Norteamérica",
+"level": 3,
+"start": 58,
+"target": 96,
+"minutes": 20,
+"about": "Una despedida tranquila, de las que se cantan alrededor del fuego.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "redriver"
+},
+{
+"id": "pop-homesweet-1",
+"title": "Home, Sweet Home",
+"composer": "Henry Bishop, 1823",
+"level": 1,
+"start": 46,
+"target": 76,
+"minutes": 10,
+"about": "Hogar, dulce hogar. Escribe cada frase como si suspiraras.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "homesweet"
+},
+{
+"id": "pop-homesweet-2",
+"title": "Home, Sweet Home",
+"composer": "Henry Bishop, 1823",
+"level": 2,
+"start": 46,
+"target": 76,
+"minutes": 15,
+"about": "Hogar, dulce hogar. Escribe cada frase como si suspiraras.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "homesweet"
+},
+{
+"id": "pop-homesweet-3",
+"title": "Home, Sweet Home",
+"composer": "Henry Bishop, 1823",
+"level": 3,
+"start": 46,
+"target": 76,
+"minutes": 20,
+"about": "Hogar, dulce hogar. Escribe cada frase como si suspiraras.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "homesweet"
+},
+{
+"id": "pop-swinglow-1",
+"title": "Swing Low, Sweet Chariot",
+"composer": "Espiritual afroamericano",
+"level": 1,
+"start": 48,
+"target": 80,
+"minutes": 10,
+"about": "Una llamada y una respuesta. Déjala mecerse.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "swinglow"
+},
+{
+"id": "pop-swinglow-2",
+"title": "Swing Low, Sweet Chariot",
+"composer": "Espiritual afroamericano",
+"level": 2,
+"start": 48,
+"target": 80,
+"minutes": 15,
+"about": "Una llamada y una respuesta. Déjala mecerse.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "swinglow"
+},
+{
+"id": "pop-swinglow-3",
+"title": "Swing Low, Sweet Chariot",
+"composer": "Espiritual afroamericano",
+"level": 3,
+"start": 48,
+"target": 80,
+"minutes": 20,
+"about": "Una llamada y una respuesta. Déjala mecerse.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "swinglow"
+},
+{
+"id": "pop-row-1",
+"title": "Row, Row, Row Your Boat",
+"composer": "Popular de Estados Unidos, 1852",
+"level": 1,
+"start": 76,
+"target": 126,
+"minutes": 10,
+"about": "Se puede cantar en canon: cuando termines la primera frase, entra otro.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "row"
+},
+{
+"id": "pop-row-2",
+"title": "Row, Row, Row Your Boat",
+"composer": "Popular de Estados Unidos, 1852",
+"level": 2,
+"start": 76,
+"target": 126,
+"minutes": 15,
+"about": "Se puede cantar en canon: cuando termines la primera frase, entra otro.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "row"
+},
+{
+"id": "pop-row-3",
+"title": "Row, Row, Row Your Boat",
+"composer": "Popular de Estados Unidos, 1852",
+"level": 3,
+"start": 76,
+"target": 126,
+"minutes": 20,
+"about": "Se puede cantar en canon: cuando termines la primera frase, entra otro.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "row"
+},
+{
+"id": "pop-ratones-1",
+"title": "Three Blind Mice",
+"composer": "Popular de Inglaterra, 1609",
+"level": 1,
+"start": 68,
+"target": 114,
+"minutes": 10,
+"about": "Tres notas que bajan. Una de las melodías impresas más antiguas que seguimos cantando.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "ratones"
+},
+{
+"id": "pop-ratones-2",
+"title": "Three Blind Mice",
+"composer": "Popular de Inglaterra, 1609",
+"level": 2,
+"start": 68,
+"target": 114,
+"minutes": 15,
+"about": "Tres notas que bajan. Una de las melodías impresas más antiguas que seguimos cantando.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "ratones"
+},
+{
+"id": "pop-ratones-3",
+"title": "Three Blind Mice",
+"composer": "Popular de Inglaterra, 1609",
+"level": 3,
+"start": 68,
+"target": 114,
+"minutes": 20,
+"about": "Tres notas que bajan. Una de las melodías impresas más antiguas que seguimos cantando.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "ratones"
+},
+{
+"id": "pop-mambru-1",
+"title": "Porque es un chico excelente (Mambrú)",
+"composer": "Popular de Francia, s. XVIII",
+"level": 1,
+"start": 83,
+"target": 138,
+"minutes": 10,
+"about": "Para celebrar lo que quieras. Es la misma música que «Mambrú se fue a la guerra».",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "mambru"
+},
+{
+"id": "pop-mambru-2",
+"title": "Porque es un chico excelente (Mambrú)",
+"composer": "Popular de Francia, s. XVIII",
+"level": 2,
+"start": 83,
+"target": 138,
+"minutes": 15,
+"about": "Para celebrar lo que quieras. Es la misma música que «Mambrú se fue a la guerra».",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "mambru"
+},
+{
+"id": "pop-mambru-3",
+"title": "Porque es un chico excelente (Mambrú)",
+"composer": "Popular de Francia, s. XVIII",
+"level": 3,
+"start": 83,
+"target": 138,
+"minutes": 20,
+"about": "Para celebrar lo que quieras. Es la misma música que «Mambrú se fue a la guerra».",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "mambru"
+},
+{
+"id": "pop-popgoes-1",
+"title": "Pop Goes the Weasel",
+"composer": "Popular de Inglaterra",
+"level": 1,
+"start": 97,
+"target": 162,
+"minutes": 10,
+"about": "La de la caja sorpresa. ¡Pop!",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "popgoes"
+},
+{
+"id": "pop-popgoes-2",
+"title": "Pop Goes the Weasel",
+"composer": "Popular de Inglaterra",
+"level": 2,
+"start": 97,
+"target": 162,
+"minutes": 15,
+"about": "La de la caja sorpresa. ¡Pop!",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "popgoes"
+},
+{
+"id": "pop-popgoes-3",
+"title": "Pop Goes the Weasel",
+"composer": "Popular de Inglaterra",
+"level": 3,
+"start": 97,
+"target": 162,
+"minutes": 20,
+"about": "La de la caja sorpresa. ¡Pop!",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "popgoes"
+},
+{
+"id": "pop-cancan-1",
+"title": "Can-can",
+"composer": "Jacques Offenbach, 1858",
+"level": 1,
+"start": 79,
+"target": 132,
+"minutes": 10,
+"about": "El galop de «Orfeo en los infiernos». Dedos rápidos y sonrisa.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "cancan"
+},
+{
+"id": "pop-cancan-2",
+"title": "Can-can",
+"composer": "Jacques Offenbach, 1858",
+"level": 2,
+"start": 79,
+"target": 132,
+"minutes": 15,
+"about": "El galop de «Orfeo en los infiernos». Dedos rápidos y sonrisa.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "cancan"
+},
+{
+"id": "pop-cancan-3",
+"title": "Can-can",
+"composer": "Jacques Offenbach, 1858",
+"level": 3,
+"start": 79,
+"target": 132,
+"minutes": 20,
+"about": "El galop de «Orfeo en los infiernos». Dedos rápidos y sonrisa.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "cancan"
+},
+{
+"id": "pop-ladonna-1",
+"title": "La donna è mobile",
+"composer": "Giuseppe Verdi, 1851",
+"level": 1,
+"start": 43,
+"target": 72,
+"minutes": 10,
+"about": "El aria de «Rigoletto». Verdi la escondió hasta el estreno para que nadie la silbara antes.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "ladonna"
+},
+{
+"id": "pop-ladonna-2",
+"title": "La donna è mobile",
+"composer": "Giuseppe Verdi, 1851",
+"level": 2,
+"start": 43,
+"target": 72,
+"minutes": 15,
+"about": "El aria de «Rigoletto». Verdi la escondió hasta el estreno para que nadie la silbara antes.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "ladonna"
+},
+{
+"id": "pop-ladonna-3",
+"title": "La donna è mobile",
+"composer": "Giuseppe Verdi, 1851",
+"level": 3,
+"start": 43,
+"target": 72,
+"minutes": 20,
+"about": "El aria de «Rigoletto». Verdi la escondió hasta el estreno para que nadie la silbara antes.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "ladonna"
+},
+{
+"id": "pop-ashgrove-1",
+"title": "The Ash Grove",
+"composer": "Popular de Gales",
+"level": 1,
+"start": 72,
+"target": 120,
+"minutes": 10,
+"about": "La arboleda galesa. Melodía de manual para trabajar el legato.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "ashgrove"
+},
+{
+"id": "pop-ashgrove-2",
+"title": "The Ash Grove",
+"composer": "Popular de Gales",
+"level": 2,
+"start": 72,
+"target": 120,
+"minutes": 15,
+"about": "La arboleda galesa. Melodía de manual para trabajar el legato.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda hace vals: el bajo con peso y los dos acordes casi sin ruido.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "ashgrove"
+},
+{
+"id": "pop-ashgrove-3",
+"title": "The Ash Grove",
+"composer": "Popular de Gales",
+"level": 3,
+"start": 72,
+"target": 120,
+"minutes": 20,
+"about": "La arboleda galesa. Melodía de manual para trabajar el legato.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "ashgrove"
+},
+{
+"id": "pop-allnight-1",
+"title": "All Through the Night (Ar Hyd y Nos)",
+"composer": "Popular de Gales",
+"level": 1,
+"start": 46,
+"target": 76,
+"minutes": 10,
+"about": "Una nana galesa. Sin prisa y con la mano muy blanda.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "allnight"
+},
+{
+"id": "pop-allnight-2",
+"title": "All Through the Night (Ar Hyd y Nos)",
+"composer": "Popular de Gales",
+"level": 2,
+"start": 46,
+"target": 76,
+"minutes": 15,
+"about": "Una nana galesa. Sin prisa y con la mano muy blanda.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "allnight"
+},
+{
+"id": "pop-allnight-3",
+"title": "All Through the Night (Ar Hyd y Nos)",
+"composer": "Popular de Gales",
+"level": 3,
+"start": 46,
+"target": 76,
+"minutes": 20,
+"about": "Una nana galesa. Sin prisa y con la mano muy blanda.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "allnight"
+},
+{
+"id": "pop-suogan-1",
+"title": "Suo Gân",
+"composer": "Popular de Gales",
+"level": 1,
+"start": 43,
+"target": 72,
+"minutes": 10,
+"about": "Otra nana galesa, que sale en una película de Spielberg.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "suogan"
+},
+{
+"id": "pop-suogan-2",
+"title": "Suo Gân",
+"composer": "Popular de Gales",
+"level": 2,
+"start": 43,
+"target": 72,
+"minutes": 15,
+"about": "Otra nana galesa, que sale en una película de Spielberg.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "suogan"
+},
+{
+"id": "pop-suogan-3",
+"title": "Suo Gân",
+"composer": "Popular de Gales",
+"level": 3,
+"start": 43,
+"target": 72,
+"minutes": 20,
+"about": "Otra nana galesa, que sale en una película de Spielberg.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "suogan"
+},
+{
+"id": "pop-minstrel-1",
+"title": "The Minstrel Boy",
+"composer": "Popular de Irlanda",
+"level": 1,
+"start": 58,
+"target": 96,
+"minutes": 10,
+"about": "Un músico que se va a la guerra con su arpa a la espalda.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "minstrel"
+},
+{
+"id": "pop-minstrel-2",
+"title": "The Minstrel Boy",
+"composer": "Popular de Irlanda",
+"level": 2,
+"start": 58,
+"target": 96,
+"minutes": 15,
+"about": "Un músico que se va a la guerra con su arpa a la espalda.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "minstrel"
+},
+{
+"id": "pop-minstrel-3",
+"title": "The Minstrel Boy",
+"composer": "Popular de Irlanda",
+"level": 3,
+"start": 58,
+"target": 96,
+"minutes": 20,
+"about": "Un músico que se va a la guerra con su arpa a la espalda.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "minstrel"
+},
+{
+"id": "pop-scotland-1",
+"title": "Scotland the Brave",
+"composer": "Popular de Escocia",
+"level": 1,
+"start": 67,
+"target": 112,
+"minutes": 10,
+"about": "El himno de las gaitas. Con paso de desfile.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "scotland"
+},
+{
+"id": "pop-scotland-2",
+"title": "Scotland the Brave",
+"composer": "Popular de Escocia",
+"level": 2,
+"start": 67,
+"target": 112,
+"minutes": 15,
+"about": "El himno de las gaitas. Con paso de desfile.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "scotland"
+},
+{
+"id": "pop-scotland-3",
+"title": "Scotland the Brave",
+"composer": "Popular de Escocia",
+"level": 3,
+"start": 67,
+"target": 112,
+"minutes": 20,
+"about": "El himno de las gaitas. Con paso de desfile.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "scotland"
+},
+{
+"id": "pop-mary-1",
+"title": "Mary Had a Little Lamb",
+"composer": "Popular de Estados Unidos, 1830",
+"level": 1,
+"start": 65,
+"target": 108,
+"minutes": 10,
+"about": "Tres notas y una corderita. Fue lo primero que grabó Edison.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "mary"
+},
+{
+"id": "pop-mary-2",
+"title": "Mary Had a Little Lamb",
+"composer": "Popular de Estados Unidos, 1830",
+"level": 2,
+"start": 65,
+"target": 108,
+"minutes": 15,
+"about": "Tres notas y una corderita. Fue lo primero que grabó Edison.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "mary"
+},
+{
+"id": "pop-mary-3",
+"title": "Mary Had a Little Lamb",
+"composer": "Popular de Estados Unidos, 1830",
+"level": 3,
+"start": 65,
+"target": 108,
+"minutes": 20,
+"about": "Tres notas y una corderita. Fue lo primero que grabó Edison.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "mary"
+},
+{
+"id": "pop-rover-1",
+"title": "The Wild Rover",
+"composer": "Popular de Irlanda",
+"level": 1,
+"start": 79,
+"target": 132,
+"minutes": 10,
+"about": "El estribillo lleva cuatro golpes en la mesa. ¡Ponlos con la izquierda!",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "rover"
+},
+{
+"id": "pop-rover-2",
+"title": "The Wild Rover",
+"composer": "Popular de Irlanda",
+"level": 2,
+"start": 79,
+"target": 132,
+"minutes": 15,
+"about": "El estribillo lleva cuatro golpes en la mesa. ¡Ponlos con la izquierda!",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda hace vals: el bajo con peso y los dos acordes casi sin ruido.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "rover"
+},
+{
+"id": "pop-rover-3",
+"title": "The Wild Rover",
+"composer": "Popular de Irlanda",
+"level": 3,
+"start": 79,
+"target": 132,
+"minutes": 20,
+"about": "El estribillo lleva cuatro golpes en la mesa. ¡Ponlos con la izquierda!",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "rover"
+},
+{
+"id": "pop-whiskey-1",
+"title": "Whiskey in the Jar",
+"composer": "Popular de Irlanda",
+"level": 1,
+"start": 72,
+"target": 120,
+"minutes": 10,
+"about": "Un bandolero, una traición y una melodía pegadiza.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "whiskey"
+},
+{
+"id": "pop-whiskey-2",
+"title": "Whiskey in the Jar",
+"composer": "Popular de Irlanda",
+"level": 2,
+"start": 72,
+"target": 120,
+"minutes": 15,
+"about": "Un bandolero, una traición y una melodía pegadiza.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "whiskey"
+},
+{
+"id": "pop-whiskey-3",
+"title": "Whiskey in the Jar",
+"composer": "Popular de Irlanda",
+"level": 3,
+"start": 72,
+"target": 120,
+"minutes": 20,
+"about": "Un bandolero, una traición y una melodía pegadiza.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "whiskey"
+},
+{
+"id": "pop-jubilate-2",
+"title": "Himno de la alegría (con acordes)",
+"composer": "Ludwig van Beethoven, 1824",
+"level": 2,
+"start": 72,
+"target": 120,
+"minutes": 15,
+"about": "El himno de Europa en tres niveles: desde una nota por mano hasta acordes y pedal.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "jubilate"
+},
+{
+"id": "pop-jubilate-3",
+"title": "Himno de la alegría (con acordes)",
+"composer": "Ludwig van Beethoven, 1824",
+"level": 3,
+"start": 72,
+"target": 120,
+"minutes": 20,
+"about": "El himno de Europa en tres niveles: desde una nota por mano hasta acordes y pedal.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "jubilate"
+},
+{
+"id": "pop-balanguera-1",
+"title": "La Balanguera",
+"composer": "Amadeu Vives, 1926",
+"level": 1,
+"start": 54,
+"target": 90,
+"minutes": 10,
+"about": "Hoy es el himno de Mallorca. Habla de una hilandera que teje el tiempo.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "balanguera"
+},
+{
+"id": "pop-balanguera-2",
+"title": "La Balanguera",
+"composer": "Amadeu Vives, 1926",
+"level": 2,
+"start": 54,
+"target": 90,
+"minutes": 15,
+"about": "Hoy es el himno de Mallorca. Habla de una hilandera que teje el tiempo.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "balanguera"
+},
+{
+"id": "pop-balanguera-3",
+"title": "La Balanguera",
+"composer": "Amadeu Vives, 1926",
+"level": 3,
+"start": 54,
+"target": 90,
+"minutes": 20,
+"about": "Hoy es el himno de Mallorca. Habla de una hilandera que teje el tiempo.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "balanguera"
+},
+{
+"id": "pop-gegant-1",
+"title": "El gegant del pi",
+"composer": "Popular de Cataluña",
+"level": 1,
+"start": 67,
+"target": 112,
+"minutes": 10,
+"about": "El gigante más famoso de Barcelona, que baila por el Pi cada fiesta mayor.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "gegant"
+},
+{
+"id": "pop-gegant-2",
+"title": "El gegant del pi",
+"composer": "Popular de Cataluña",
+"level": 2,
+"start": 67,
+"target": 112,
+"minutes": 15,
+"about": "El gigante más famoso de Barcelona, que baila por el Pi cada fiesta mayor.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "gegant"
+},
+{
+"id": "pop-gegant-3",
+"title": "El gegant del pi",
+"composer": "Popular de Cataluña",
+"level": 3,
+"start": 67,
+"target": 112,
+"minutes": 20,
+"about": "El gigante más famoso de Barcelona, que baila por el Pi cada fiesta mayor.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "gegant"
+},
+{
+"id": "pop-tambors-1",
+"title": "Els tres tambors",
+"composer": "Popular de Cataluña",
+"level": 1,
+"start": 60,
+"target": 100,
+"minutes": 10,
+"about": "Tres tambores vuelven de la guerra, y el más joven lleva un ramo de flores.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "tambors"
+},
+{
+"id": "pop-tambors-2",
+"title": "Els tres tambors",
+"composer": "Popular de Cataluña",
+"level": 2,
+"start": 60,
+"target": 100,
+"minutes": 15,
+"about": "Tres tambores vuelven de la guerra, y el más joven lleva un ramo de flores.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "tambors"
+},
+{
+"id": "pop-tambors-3",
+"title": "Els tres tambors",
+"composer": "Popular de Cataluña",
+"level": 3,
+"start": 60,
+"target": 100,
+"minutes": 20,
+"about": "Tres tambores vuelven de la guerra, y el más joven lleva un ramo de flores.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "tambors"
+},
+{
+"id": "pop-virolai-1",
+"title": "Virolai (Rosa d’abril)",
+"composer": "Josep Rodoreda, 1880",
+"level": 1,
+"start": 43,
+"target": 72,
+"minutes": 10,
+"about": "El himno de la Virgen de Montserrat. Primera parte, muy cantada.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "virolai"
+},
+{
+"id": "pop-virolai-2",
+"title": "Virolai (Rosa d’abril)",
+"composer": "Josep Rodoreda, 1880",
+"level": 2,
+"start": 43,
+"target": 72,
+"minutes": 15,
+"about": "El himno de la Virgen de Montserrat. Primera parte, muy cantada.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "virolai"
+},
+{
+"id": "pop-virolai-3",
+"title": "Virolai (Rosa d’abril)",
+"composer": "Josep Rodoreda, 1880",
+"level": 3,
+"start": 43,
+"target": 72,
+"minutes": 20,
+"about": "El himno de la Virgen de Montserrat. Primera parte, muy cantada.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "virolai"
+}
+]

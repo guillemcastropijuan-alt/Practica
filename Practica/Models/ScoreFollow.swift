@@ -41,6 +41,13 @@ final class ScoreFollow {
     let space: CGFloat
     let lines: [Line]
     let visits: [Visit]
+    /// Dedo y mano de cada nota del MIDI, en su orden. Mandan los dedos que puso el editor de la partitura
+    private(set) var fingers: [Int] = []
+    private(set) var hands: [Hand] = []
+    private(set) var pedal: [PedalSpan] = []
+    /// Negras por compás y de anacrusa
+    private(set) var bar: Double?
+    private(set) var pickup: Double?
 
     private struct File: Decodable {
         let sp: Double
@@ -48,6 +55,11 @@ final class ScoreFollow {
         let lines: [[Int]]
         let visits: [[Int]]
         let notes: [[Int]]
+        let dedos: String?
+        let manos: String?
+        let pedal: [[Int]]?
+        let compas: Double?
+        let anacrusa: Double?
     }
 
     private init?(id: String) {
@@ -72,6 +84,11 @@ final class ScoreFollow {
                                          hand: v[3] == 0 ? .right : .left, head: head))
         }
         visits = list
+        fingers = file.dedos?.compactMap(\.wholeNumberValue) ?? []
+        hands = file.manos?.map { $0 == "i" ? .left : .right } ?? []
+        pedal = file.pedal?.filter { $0.count == 2 }.map { PedalSpan(down: Double($0[0]) / 1000, up: Double($0[1]) / 1000) } ?? []
+        bar = file.compas
+        pickup = file.anacrusa
         guard !lines.isEmpty, !visits.isEmpty, visits.allSatisfy({ lines.indices.contains($0.line) }) else { return nil }
     }
 

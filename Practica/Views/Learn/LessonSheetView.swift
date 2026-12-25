@@ -67,6 +67,14 @@ struct LessonSheetView: View {
             }
         case .barBeats:
             section("Compases") { TimeSignaturesRow() }
+        case .pedal(let drills):
+            section("Acordes para practicar el pedal") {
+                VStack(alignment: .leading, spacing: 6) {
+                    ForEach(Array(drills.enumerated()), id: \.offset) { i, drill in
+                        Text("\(i + 1).  \(drill.chords.map(\.name).joined(separator: "   "))").font(.headline)
+                    }
+                }
+            }
         case .buildChord(let chords):
             section("Acordes") {
                 VStack(alignment: .leading, spacing: 8) {

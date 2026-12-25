@@ -7,11 +7,13 @@ struct MIDINotes {
         let length: Int
         let midi: Int
         let track: Int
+        /// Si se sabe con seguridad qué mano la toca
+        var hand: Hand? = nil
     }
 
     let ticksPerQuarter: Int
-    let beatsPerBar: Double
-    let notes: [Note]
+    var beatsPerBar: Double
+    var notes: [Note]
     /// Pistas que toca la mano derecha (el resto, la izquierda)
     let rightTracks: Set<Int>
     /// Dedo de cada nota (mismo orden que `notes`)
@@ -20,6 +22,7 @@ struct MIDINotes {
     var pickup: Double = 0
     /// Pieza de la biblioteca (para seguir su partitura)
     var id: String?
+    var pedal: [PedalSpan] = []
 
     var barTicks: Int { max(1, Int(beatsPerBar * Double(ticksPerQuarter))) }
     var lastTick: Int { notes.map { $0.tick + $0.length }.max() ?? 0 }
@@ -39,8 +42,30 @@ struct MIDINotes {
         guard var piece = load(url) else { return nil }
         piece.pickup = pickups[id] ?? 0
         piece.id = id
-        piece.assignFingers(guide: PieceGuides.guide(for: id))
+        let guide = PieceGuides.guide(for: id)
+        if let score = ScoreFollow.load(id), score.fingers.count == piece.notes.count, score.hands.count == piece.notes.count {
+            piece.beatsPerBar = score.bar ?? piece.beatsPerBar
+            piece.pickup = score.pickup ?? piece.pickup
+            piece.pedal = score.pedal
+            for i in piece.notes.indices { piece.notes[i].hand = score.hands[i] }
+            piece.fingers = score.fingers
+            piece.applyGuide(guide)
+        } else {
+            piece.assignFingers(guide: guide)
+        }
         return piece
+    }
+
+    /// En los compases que se explican en una clase guiada, los dedos de la clase
+    private mutating func applyGuide(_ guide: PieceGuide?) {
+        let written = guide?.steps.compactMap(\.clip).filter { $0.hands.count == 1 }.flatMap(\.notes) ?? []
+        guard let end = written.map(\.beat).max() else { return }
+        let q = Double(ticksPerQuarter)
+        for (i, note) in notes.enumerated() where Double(note.tick) / q <= end + 0.02 {
+            if let match = written.first(where: { $0.hand == hand(of: note) && $0.midi == note.midi && abs($0.beat - Double(note.tick) / q) < 0.02 }) {
+                fingers[i] = match.finger
+            }
+        }
     }
 
     /// Digitación automática; donde hay clase guiada, manda la de la clase
@@ -178,7 +203,7 @@ struct MIDINotes {
             p = end
         }
         guard !notes.isEmpty else { return nil }
-        notes.sort { ($0.tick, $0.midi) < ($1.tick, $1.midi) }
+        notes.sort { ($0.tick, $0.midi, $0.track) < ($1.tick, $1.midi, $1.track) }
 
         // ¿Qué pista es cada mano? La de notas más agudas, la derecha
         let tracks = Dictionary(grouping: notes, by: \.track)
@@ -200,6 +225,7 @@ struct MIDINotes {
     // MARK: Fragmentos
 
     func hand(of note: Note) -> Hand {
+        if let hand = note.hand { return hand }
         if rightTracks.isEmpty { return note.midi >= 60 ? .right : .left }
         return rightTracks.contains(note.track) ? .right : .left
     }
@@ -218,6 +244,10 @@ struct MIDINotes {
         var clip = HandClip(title: "Compases \(first + 1)-\(min(last, bars))", bpm: bpm, notes: list, tips: [])
         clip.bars = ClipBars(first: first + 1, beats: beatsPerBar, pickup: first == 0 ? pickup : 0)
         clip.score = id.map { ClipScore(id: $0, start: Double(start) / q) }
+        let from = Double(start) / q, to = Double(end) / q
+        clip.pedal = pedal.filter { $0.up > from + 0.05 && $0.down < to - 0.05 }.map {
+            PedalSpan(down: max(0, $0.down - from), up: min($0.up, to) - from)
+        }
         return clip
     }
 

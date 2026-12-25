@@ -27,33 +27,73 @@ struct SongListView: View {
         var id: String { rawValue }
     }
 
-    private var isChristmas: Bool { Calendar.current.component(.month, from: Date()) == 12 }
+    /// Fiestas de ahora (desde un mes antes)
+    @State private var festivals = Festival.current()
 
+    private var query: String { search.trimmingCharacters(in: .whitespaces) }
+
+    /// Buscando salen las de todos los niveles; si no, las del nivel elegido
     private var songs: [Playable] {
-        // En diciembre, los villancicos primero
-        let simple = Songs.all.sorted { a, b in
-            if isChristmas, a.christmas != b.christmas { return a.christmas }
-            return a.level < b.level
-        }.map(Playable.init)
-        let pieces = LibraryCatalog.all
-        let query = search.trimmingCharacters(in: .whitespaces)
-        if !query.isEmpty {
-            return (simple + pieces.map(Playable.init)).filter {
-                $0.title.localizedStandardContains(query) || $0.author.localizedStandardContains(query)
-                    || ($0.item?.composer.localizedStandardContains(query) ?? false)
-            }
+        let simple = Songs.all.filter { $0.festival == nil }.sorted { $0.level < $1.level }.map(Playable.init)
+        let pieces = LibraryCatalog.all.filter { $0.festival == nil }
+        guard query.isEmpty else {
+            let now = festivals.flatMap { festive($0, level: nil) }
+            return (now + simple + pieces.map(Playable.init)).filter(matches)
         }
+        let popular = pieces.filter { $0.family != nil }, classics = pieces.filter { $0.family == nil }
         switch level {
-        case .easy: return simple + pieces.filter { $0.level == .beginner }.map(Playable.init)
-        case .medium: return pieces.filter { $0.level == .elementary }.map(Playable.init)
-        case .hard: return pieces.filter { $0.level == .intermediate || $0.level == .advanced }.map(Playable.init)
+        case .easy:
+            return simple + mix(popular.filter { $0.level == .beginner }, classics.filter { $0.level == .beginner })
+        case .medium:
+            return mix(popular.filter { $0.level == .elementary }, classics.filter { $0.level == .elementary })
+        case .hard:
+            return mix(popular.filter { $0.level == .intermediate }, classics.filter { $0.level == .intermediate })
+                + classics.filter { $0.level == .advanced }.map(Playable.init)
         case .mine: return []
         }
     }
 
+    /// Populares y clásicas alternadas, para que no salgan todas seguidas
+    private func mix(_ a: [LibraryPiece], _ b: [LibraryPiece]) -> [Playable] {
+        guard !a.isEmpty, !b.isEmpty else { return (a + b).map(Playable.init) }
+        var out: [LibraryPiece] = []
+        var i = 0, j = 0
+        while i < a.count || j < b.count {
+            if j >= b.count || (i < a.count && i * b.count <= j * a.count) {
+                out.append(a[i])
+                i += 1
+            } else {
+                out.append(b[j])
+                j += 1
+            }
+        }
+        return out.map(Playable.init)
+    }
+
+    private func festive(_ festival: Festival, level: Level?) -> [Playable] {
+        let simple = level == nil || level == .easy ? Songs.all.filter { $0.festival == festival }.map(Playable.init) : []
+        let pieces = LibraryCatalog.all.filter { piece in
+            guard piece.festival == festival else { return false }
+            switch level {
+            case nil: return true
+            case .easy: return piece.level == .beginner
+            case .medium: return piece.level == .elementary
+            case .hard: return piece.level.rawValue >= LibraryLevel.intermediate.rawValue
+            case .mine: return false
+            }
+        }
+        return simple + pieces.map(Playable.init)
+    }
+
+    private func matches(_ song: Playable) -> Bool {
+        song.title.localizedStandardContains(query) || song.author.localizedStandardContains(query)
+            || (song.item?.composer.localizedStandardContains(query) ?? false)
+            || (song.item?.title.localizedStandardContains(query) ?? false)
+            || (song.item?.festival?.title.localizedStandardContains(query) ?? song.song?.festival?.title.localizedStandardContains(query) ?? false)
+    }
+
     /// Solo lo que ha añadido él: ni obras de la biblioteca ni resúmenes de lecciones
     private var own: [Piece] {
-        let query = search.trimmingCharacters(in: .whitespaces)
         guard level == .mine || !query.isEmpty else { return [] }
         return store.visiblePieces.filter { $0.lessonID == nil }
             .filter { query.isEmpty || $0.title.localizedStandardContains(query) || $0.composer.localizedStandardContains(query) }
@@ -71,7 +111,21 @@ struct SongListView: View {
                 }
                 ScrollView {
                     LazyVStack(spacing: 14) {
-                        if search.isEmpty { levels }
+                        if search.isEmpty {
+                            levels
+                            ForEach(festivals) { festival in
+                                let list = festive(festival, level: level)
+                                if !list.isEmpty {
+                                    sectionTitle(festival.title, festival.symbol)
+                                    ForEach(list) { song in
+                                        Button { tap(song) } label: { row(song) }.buttonStyle(.plain)
+                                    }
+                                }
+                            }
+                            if level != .mine, festivals.contains(where: { !festive($0, level: level).isEmpty }) {
+                                sectionTitle("Todo el año", "music.note")
+                            }
+                        }
                         ForEach(songs) { song in
                             Button { tap(song) } label: { row(song) }.buttonStyle(.plain)
                         }
@@ -102,6 +156,7 @@ struct SongListView: View {
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $mine) { PieceDetailView(pieceID: $0.id) }
         }
+        .onAppear { festivals = Festival.current() }
         .fullScreenCover(item: $open) { song in
             SongScreen(song: song).fontDesign(.rounded).tint(Theme.red)
         }
@@ -173,13 +228,32 @@ struct SongListView: View {
         .padding(.bottom, 4)
     }
 
+    private func sectionTitle(_ text: String, _ symbol: String) -> some View {
+        Label(text, systemImage: symbol)
+            .heavy(.title3)
+            .foregroundStyle(Theme.ink)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.top, 8)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private func levelName(_ song: Playable) -> String {
+        guard let item = song.item else { return "Fácil" }
+        switch item.level {
+        case .beginner: return "Fácil"
+        case .elementary: return "Medio"
+        case .intermediate, .advanced: return "Difícil"
+        }
+    }
+
     private func row(_ song: Playable) -> some View {
         let done = store.isPlayed(song.id)
         let blocked = isLocked(song)
+        let festival = song.item?.festival ?? song.song?.festival
         return rowBody(title: song.title,
-                       subtitle: song.author,
-                       icon: blocked ? "lock.fill" : done ? "checkmark" : (song.song?.christmas ?? false) ? "snowflake" : "music.note",
-                       tone: done ? .green : song.song?.christmas == true ? .red : .purple,
+                       subtitle: query.isEmpty ? song.author : "\(levelName(song)) · \(song.author)",
+                       icon: blocked ? "lock.fill" : done ? "checkmark" : festival?.symbol ?? "music.note",
+                       tone: done ? .green : festival != nil ? .red : .purple,
                        stars: done ? store.stars(song.id) : 0)
     }
 

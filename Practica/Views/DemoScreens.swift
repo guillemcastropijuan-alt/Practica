@@ -4,7 +4,7 @@ import SwiftUI
 /// Solo para las capturas del simulador: abre una pantalla concreta
 struct DemoScreens: View {
     private static let names = ["bienvenida", "leccion", "nota", "ritmo", "test", "fin", "mira", "aprende", "aprende-juntas",
-                                "toca", "resultado", "componer", "profe", "adorno", "guia", "galeria", "camino-abajo", "leida", "leida-mira", "voces", "tritono", "napolitana"]
+                                "toca", "resultado", "componer", "profe", "adorno", "guia", "galeria", "camino-abajo", "leida", "leida-mira", "voces", "tritono", "pedal", "mira-pedal", "aprende-pedal", "revisar", "napolitana"]
     static var name: String? {
         guard let wanted = DemoData.requestedScreen, names.contains(wanted) else { return nil }
         return wanted
@@ -19,6 +19,10 @@ struct DemoScreens: View {
         case "ritmo": exercise("p-ritmo-1")
         case "test": exercise("a-septimas-test")
         case "fin": DemoFinish()
+        case "pedal": exercise("d-cambio")
+        case "mira-pedal": song("chopin-nocturno-72", .watch)
+        case "aprende-pedal": DemoLearn(id: "pop-rising-3", both: true)
+        case "revisar": DemoCheck()
         case "mira": song("beethoven-para-elisa", .watch)
         case "toca": song("cancion-oda", .play)
         case "aprende": DemoLearn(id: "cancion-oda", both: false)
@@ -62,7 +66,7 @@ struct DemoScreens: View {
 
     @ViewBuilder
     private func song(_ id: String, _ mode: SongMode) -> some View {
-        if let step = Journey.steps.first(where: { $0.id == id }), let song = Playable(step) { SongScreen(song: song, mode: mode) }
+        if let song = Journey.steps.first(where: { $0.id == id }).flatMap(Playable.init) ?? LibraryCatalog.piece(id).map({ Playable($0) }) { SongScreen(song: song, mode: mode) }
     }
 
     private var composition: Composition {
@@ -138,6 +142,7 @@ private struct DemoOwn: View {
         } else {
             Text(text).task {
                 let name = "demo-lectura.pdf"
+                try? FileManager.default.createDirectory(at: Paths.scores, withIntermediateDirectories: true)
                 if let url = Bundle.main.url(forResource: "bach-minueto-sol", withExtension: "pdf") {
                     try? FileManager.default.copyItem(at: url, to: Paths.scores.appendingPathComponent(name))
                 }
@@ -151,6 +156,42 @@ private struct DemoOwn: View {
                 case .failure(let error): text = error.localizedDescription
                 }
             }
+        }
+    }
+}
+
+/// Repasa todas las canciones: que carguen, que cuadren dedos y manos, y que las fiestas salgan cuando toca
+private struct DemoCheck: View {
+    @State private var text = "Revisando…"
+
+    var body: some View {
+        ScrollView { Text(text).font(.footnote.monospaced()).padding() }.task {
+            var lines: [String] = []
+            let day = DateFormatter()
+            day.dateFormat = "d/M/yy"
+            for festival in Festival.allCases {
+                if let d = festival.dates(2027) { lines.append("\(festival.title): \(day.string(from: d.first)) a \(day.string(from: d.last))") }
+            }
+            lines.append("Ahora: " + Festival.current().map(\.title).joined(separator: ", "))
+            text = lines.joined(separator: "\n")
+            let start = Date()
+            let result = await Task.detached { () -> [String] in
+                var bad: [String] = []
+                for item in LibraryCatalog.all {
+                    guard let data = PlayableData.load(item.id, song: nil, bpm: Double(item.targetBPM)) else {
+                        bad.append("\(item.id): no carga")
+                        continue
+                    }
+                    guard let score = data.score else { continue }
+                    if score.fingers.count != data.clip.notes.count { bad.append("\(item.id): dedos \(score.fingers.count) notas \(data.clip.notes.count)") }
+                    if !score.matches(data.clip, from: 0) { bad.append("\(item.id): la partitura no cuadra") }
+                }
+                return bad
+            }.value
+            lines.append("\(LibraryCatalog.all.count) obras en \(String(format: "%.1f", Date().timeIntervalSince(start))) s. Con problemas: \(result.count)")
+            lines += result.prefix(40)
+            text = lines.joined(separator: "\n")
+            for line in lines { NSLog("PRACTICA revisar %@", line) }
         }
     }
 }

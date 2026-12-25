@@ -26,6 +26,7 @@ struct SongScreen: View {
     @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
     @AppStorage("escucharPiano") private var prefersPiano = false
+    @AppStorage("conPedal") private var withPedal = true
     @State private var mode: SongMode
     @State private var data: PlayableData?
     @State private var player: HandGuidePlayer?
@@ -146,6 +147,9 @@ struct SongScreen: View {
                 if song.own == nil { Button { sheet = .about } label: { Label("Trucos y datos", systemImage: "lightbulb") } }
                 if song.hasSheet { Button { sheet = .score } label: { Label("Partitura completa", systemImage: "doc.richtext") } }
                 if song.own != nil { Button { sheet = .review } label: { Label("Corregir notas y tempo", systemImage: "pencil") } }
+                if data?.clip.pedal.isEmpty == false {
+                    Toggle(isOn: $withPedal) { Label("Con pedal", systemImage: "shoe.fill") }
+                }
                 Button { sheet = .recorder } label: { Label("Grabarme", systemImage: "mic") }
                 Button { sheet = .tutor } label: { Label("Preguntar al profe", systemImage: "questionmark.bubble") }
             } label: {
@@ -189,8 +193,12 @@ struct SongScreen: View {
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
             }
+            if withPedal, !player.clip.pedal.isEmpty {
+                PedalStrip(spans: player.clip.pedal, beat: player.beat, down: player.clip.pedalDown(at: player.beat))
+            }
             bottom(player, data)
         }
+        .onChange(of: withPedal) { _, on in player.usesPedal = on }
         .padding(.horizontal, 14)
         .padding(.bottom, 10)
         .onChange(of: player.playing) { _, playing in
@@ -388,6 +396,7 @@ struct SongScreen: View {
         }
         let new = HandGuidePlayer(clip: ready.clip, tracks: ready.tracks)
         new.speed = 0.8
+        new.usesPedal = withPedal
         #if DEBUG
         NSLog("PRACTICA preparada %@ en %.2f s", id, Date().timeIntervalSince(start))
         if DemoData.requestedScreen != nil && mode == .watch { new.beat = min(ready.clip.length * 0.5, 13.1) }

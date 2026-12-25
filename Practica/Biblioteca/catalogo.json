@@ -3961,28 +3961,6 @@
 "artist": "Nikolái Rimski-Kórsakov"
 },
 {
-"id": "rimsky-novelette",
-"title": "Novelette op. 11 n.º 2",
-"composer": "N. Rimski-Kórsakov",
-"level": 3,
-"start": 84,
-"target": 126,
-"minutes": 20,
-"about": "Un cuento corto ruso.",
-"focus": [
-"Ritmo",
-"Melodía"
-],
-"tips": [
-"Acordes juntos.",
-"Canta el centro."
-],
-"license": "CC BY-SA 4.0",
-"source": "Mutopia-2008/05/21-1425",
-"editor": "Thomas Amthor",
-"artist": "Nikolái Rimski-Kórsakov"
-},
-{
 "id": "scriabin-16-3",
 "title": "Preludio op. 16 n.º 3",
 "composer": "Aleksandr Skriabin",
@@ -14437,28 +14415,6 @@
 "source": "musescore.com/user/27725609/scores/5966357",
 "editor": "Abdullayev Mushfig",
 "artist": "Popular"
-},
-{
-"id": "america-beautiful",
-"title": "America the Beautiful",
-"composer": "Samuel A. Ward",
-"level": 2,
-"start": 60,
-"target": 88,
-"minutes": 15,
-"about": "El otro himno de Estados Unidos.",
-"focus": [
-"Manos juntas",
-"Melodía"
-],
-"tips": [
-"Coral a cuatro voces.",
-"Frases de cuatro compases."
-],
-"license": "Dominio público",
-"source": "musescore.com/user/2975/scores/6236566",
-"editor": "Marc Sabatella",
-"artist": "Samuel A. Ward"
 },
 {
 "id": "rule-britannia",

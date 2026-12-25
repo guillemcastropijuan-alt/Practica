@@ -86,7 +86,6 @@ bach-cromatica-fuga|BachJS/BWV903/bwv903fug/bwv903fug.ly|Fuga cromática BWV 903
 scarlatti-k491|ScarlattiD/K491/scarlatti-k491/scarlatti-k491.ly|Sonata en re K 491|Domenico Scarlatti|i|90|130|Una sevillana en palacio.|Paradas bien contadas.|Pasos firmes.|Ritmo
 scarlatti-k455|ScarlattiD/K455/scarlatti-k455/scarlatti-k455.ly|Sonata en sol K 455|Domenico Scarlatti|a|100|160|Castañuelas a toda mecha.|Notas repetidas 4-3-2-1.|Ligero.|Técnica
 rimsky-scherzino|Rimsky-KorsakovN/O11/rimsky-korsakov-op11-3/rimsky-korsakov-op11-3.ly|Scherzino op. 11 n.º 3|N. Rimski-Kórsakov|i|90|144|Rimski para piano, sin moscardón.|Chispeante.|Ligero.|Técnica
-rimsky-novelette|Rimsky-KorsakovN/O11/rimsky-korsakov-op11-2/rimsky-korsakov-op11-2.ly|Novelette op. 11 n.º 2|N. Rimski-Kórsakov|i|84|126|Un cuento corto ruso.|Acordes juntos.|Canta el centro.|Ritmo,Melodía
 scriabin-16-3|ScriabinA/O16/scriabine-op16-no3/scriabine-op16-no3.ly|Preludio op. 16 n.º 3|Aleksandr Skriabin|i|50|76|Un sueño en sol bemol.|Sonido redondo.|Pedal largo.|Pedal,Melodía
 scriabin-16-5|ScriabinA/O16/scriabine-op16-no5/scriabine-op16-no5.ly|Preludio op. 16 n.º 5|Aleksandr Skriabin|i|60|96|Un juego de niños.|Ligero.|Sin exagerar.|Interpretación
 pejacevic-gondola|PejacsevichD/O4/Gondellied/Gondellied.ly|Canción de góndola op. 4|Dora Pejačević|i|60|92|Una compositora croata que merece más fama.|Vaivén de agua.|Melodía cálida.|Melodía,Pedal

@@ -4,7 +4,7 @@ import SwiftUI
 /// Solo para las capturas del simulador: abre una pantalla concreta
 struct DemoScreens: View {
     private static let names = ["bienvenida", "leccion", "nota", "ritmo", "test", "fin", "mira", "aprende", "aprende-juntas",
-                                "toca", "resultado", "componer", "profe", "adorno", "guia", "galeria", "camino-abajo", "leida", "leida-mira", "voces", "tritono", "pedal", "mira-pedal", "aprende-pedal", "revisar", "napolitana", "lacrimosa", "horizontal", "aprende-horizontal", "toca-horizontal", "banda", "dedos", "repaso", "repaso-trozo"]
+                                "toca", "resultado", "componer", "profe", "adorno", "guia", "galeria", "camino-abajo", "leida", "leida-mira", "voces", "tritono", "pedal", "mira-pedal", "aprende-pedal", "nueva", "nueva-album", "autores", "autor", "revisar", "napolitana", "lacrimosa", "horizontal", "aprende-horizontal", "toca-horizontal", "banda", "dedos", "repaso", "repaso-trozo"]
     static var name: String? {
         guard let wanted = DemoData.requestedScreen, names.contains(wanted) else { return nil }
         return wanted
@@ -31,7 +31,6 @@ struct DemoScreens: View {
         case "nueva-album": song("chaikovski-dulce-sueno", .watch)
         case "autores": NavigationStack { AuthorsView { _ in } }
         case "autor": NavigationStack { AuthorSongsView(author: .init(name: "Piotr Ilich Chaikovski", count: 40)) { _ in } }
-        case "canciones": SongListView()
         case "banda": song("pop-rising-2", .watch)
         case "dedos": DemoFingers()
         case "repaso": ReviewView()

@@ -473,5 +473,4 @@ foster-old-folks|3316|Old Folks at Home, con variaciones|Stephen Foster|i|80|120
 ferrocarril|3445|He trabajado en el ferrocarril|Popular americana|i|66|104|Una canción de trabajadores con mucho ritmo.|Izquierda de tren.|Cinco bemoles: repásalos.|Ritmo
 riverside|3424|Down by the Riverside|Espiritual|i|90|150|Dejo la espada junto al río.|Con balanceo.|Acordes con energía.|Ritmo
 lezginka|3459|Lezginka|Popular del Cáucaso|a|90|140|Un baile del Cáucaso a toda máquina.|Seis por ocho y tres por cuatro mezclados.|Muñeca suelta.|Ritmo,Técnica
-america-beautiful|3265|America the Beautiful|Samuel A. Ward|e|60|88|El otro himno de Estados Unidos.|Coral a cuatro voces.|Frases de cuatro compases.|Manos juntas,Melodía
 rule-britannia|3373|Rule, Britannia!|Thomas Arne|e|76|112|La de la última noche de los Proms.|Con orgullo.|Notas rápidas claras.|Ritmo

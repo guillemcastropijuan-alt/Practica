@@ -49,7 +49,7 @@ struct LibraryCreditsView: View {
                 Link("Licencia CC BY-SA 4.0", destination: URL(string: "https://creativecommons.org/licenses/by-sa/4.0/deed.es")!)
                 Link("Licencia CC BY 4.0", destination: URL(string: "https://creativecommons.org/licenses/by/4.0/deed.es")!)
                 Link("Mutopia Project", destination: URL(string: "https://www.mutopiaproject.org")!)
-                Link("Colección PDMX", destination: URL(string: "https://zenodo.org/records/13763756")!)
+                Link("Colección PDMX", destination: URL(string: "https://zenodo.org/records/15571083")!)
                 Link("Verovio y fuente Leipzig", destination: URL(string: "https://www.verovio.org")!)
                 Link("FreePats", destination: URL(string: "https://freepats.zenvoid.org")!)
                 Link("Licencia MIT (Fluid R3)", destination: URL(string: "https://opensource.org/license/mit")!)

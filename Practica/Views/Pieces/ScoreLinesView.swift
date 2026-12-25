@@ -24,6 +24,10 @@ struct ScoreLinesView: View {
     var filter: HandFilter = .both
     /// Para enseñar el resultado en vez de seguir la música
     var marks: ScoreMarks? = nil
+    /// Compases que conviene revisar (en negras) y nota elegida, al corregir una lectura
+    var doubts: [ClosedRange<Double>] = []
+    var selected: ScoreFollow.Note? = nil
+    var onNote: ((ScoreFollow.Note) -> Void)? = nil
     /// Al tocar una línea, saltar a ella
     var onSelect: ((Double) -> Void)? = nil
 
@@ -43,9 +47,9 @@ struct ScoreLinesView: View {
                     LazyVStack(spacing: 6) {
                         ForEach(shown, id: \.self) { i in
                             ScoreRow(score: score, visit: i, width: geo.size.width - 12,
-                                     beat: marks != nil ? .infinity : i == now ? beat : i < now ? .infinity : -.infinity,
-                                     active: marks != nil || i == now, start: range.lowerBound, end: range.upperBound,
-                                     filter: filter, marks: marks)
+                                     beat: marks != nil || onNote != nil ? .infinity : i == now ? beat : i < now ? .infinity : -.infinity,
+                                     active: marks != nil || onNote != nil || i == now, start: range.lowerBound, end: range.upperBound,
+                                     filter: filter, marks: marks, doubts: doubts, selected: selected, onNote: onNote)
                                 .contentShape(Rectangle())
                                 .onTapGesture { onSelect?(max(range.lowerBound, score.visits[i].beat)) }
                                 .id(i)
@@ -79,6 +83,9 @@ private struct ScoreRow: View {
     let end: Double
     let filter: HandFilter
     let marks: ScoreMarks?
+    let doubts: [ClosedRange<Double>]
+    let selected: ScoreFollow.Note?
+    let onNote: ((ScoreFollow.Note) -> Void)?
     @State private var image: UIImage?
 
     private var line: ScoreFollow.Line { score.lines[score.visits[visit].line] }
@@ -94,6 +101,7 @@ private struct ScoreRow: View {
             Canvas { context, _ in light(in: context) }
         }
         .frame(width: width, height: height)
+        .simultaneousGesture(SpatialTapGesture().onEnded { pick($0.location) }, including: onNote == nil ? .subviews : .all)
         .opacity(active ? 1 : 0.38)
         .animation(.easeInOut(duration: 0.3), value: active)
         .task(id: width) {
@@ -102,17 +110,46 @@ private struct ScoreRow: View {
         }
     }
 
+    private func rect(_ head: CGRect) -> CGRect {
+        CGRect(x: inset + line.prefixWidth * scale + (head.minX - line.rect.minX) * scale, y: (head.minY - line.rect.minY) * scale,
+               width: head.width * scale, height: head.height * scale)
+    }
+
+    /// La nota más cercana al dedo
+    private func pick(_ point: CGPoint) {
+        func far(_ note: ScoreFollow.Note) -> CGFloat {
+            let r = rect(note.head)
+            return hypot(r.midX - point.x, (r.midY - point.y) * 1.4)
+        }
+        guard let near = score.visits[visit].notes.min(by: { far($0) < far($1) }), far(near) < 34 else { return }
+        onNote?(near)
+    }
+
     private func light(in context: GraphicsContext) {
         guard beat > -.infinity else { return }
         let line = line
         let k = scale
         let left = inset + line.prefixWidth * k
+        // Compases dudosos, con fondo amarillo
+        for doubt in doubts {
+            let inside = score.visits[visit].notes.filter { $0.beat >= doubt.lowerBound - 0.01 && $0.beat < doubt.upperBound - 0.01 }.map { rect($0.head) }
+            guard let first = inside.first else { continue }
+            let box = inside.dropFirst().reduce(first) { $0.union($1) }
+            context.fill(Path(roundedRect: CGRect(x: box.minX - 10, y: 2, width: box.width + 20, height: line.rect.height * k - 4), cornerRadius: 8),
+                         with: .color(Theme.gold.opacity(0.35)))
+        }
         // Primero los halos de lo que suena; encima, las cabezas de color
         var sounding: [(CGRect, Color)] = []
         for note in score.visits[visit].notes where note.beat <= beat + 0.002 && note.beat >= start - 0.01 && note.beat < end && filter.allows(note.hand) {
             let ink = HandInk.of(note.hand)
             let head = CGRect(x: left + (note.head.minX - line.rect.minX) * k, y: (note.head.minY - line.rect.minY) * k,
                               width: note.head.width * k, height: note.head.height * k)
+            if onNote != nil {
+                let chosen = selected.map { $0.head == note.head && $0.beat == note.beat } ?? false
+                if chosen { context.fill(Path(ellipseIn: head.insetBy(dx: -head.width * 0.7, dy: -head.height * 0.9)), with: .color(Theme.felt.opacity(0.35))) }
+                context.fill(Path(ellipseIn: head), with: .color(chosen ? Theme.felt : ink.base))
+                continue
+            }
             if let marks {
                 let wrong = marks.isWrong(note.beat)
                 context.fill(Path(ellipseIn: head), with: .color(wrong ? Theme.felt : Theme.leaf))

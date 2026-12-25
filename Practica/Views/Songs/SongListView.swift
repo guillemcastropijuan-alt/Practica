@@ -1,6 +1,7 @@
 import PhotosUI
 import SwiftUI
 import UniformTypeIdentifiers
+import VisionKit
 
 /// Todas las canciones, por dificultad, y las partituras propias
 struct SongListView: View {
@@ -15,7 +16,11 @@ struct SongListView: View {
     @State private var pickingPhoto = false
     @State private var photo: PhotosPickerItem?
     @State private var asking = false
+    @State private var scanning = false
+    @State private var playing: OwnPiece?
     @State private var errorText: String?
+
+    private struct OwnPiece: Identifiable { let id: UUID }
 
     private enum Level: String, CaseIterable, Identifiable {
         case easy = "Fácil", medium = "Medio", hard = "Difícil", mine = "Mías"
@@ -71,10 +76,10 @@ struct SongListView: View {
                             Button { tap(song) } label: { row(song) }.buttonStyle(.plain)
                         }
                         ForEach(own) { piece in
-                            Button { mine = piece } label: { row(piece) }.buttonStyle(.plain)
+                            Button { tap(piece) } label: { row(piece) }.buttonStyle(.plain)
                         }
                         if level == .mine && own.isEmpty && search.isEmpty {
-                            Text("Añade el PDF o una foto de una partitura y la tendrás aquí para leerla, con tus notas y grabaciones.")
+                            Text("Añade el PDF, una foto o el archivo de MuseScore. La app lee las notas y te enseña a tocarla con las manos, como las demás.")
                                 .strong(.headline)
                                 .foregroundStyle(Theme.grey)
                                 .multilineTextAlignment(.center)
@@ -100,12 +105,23 @@ struct SongListView: View {
         .fullScreenCover(item: $open) { song in
             SongScreen(song: song).fontDesign(.rounded).tint(Theme.red)
         }
+        .fullScreenCover(item: $playing) { own in
+            OwnSongView(pieceID: own.id) { mine = store.piece(own.id) }.fontDesign(.rounded).tint(Theme.red)
+        }
+        .fullScreenCover(isPresented: $scanning) {
+            DocumentScanner { images in
+                scanning = false
+                add(images)
+            }
+            .ignoresSafeArea()
+        }
         .sheet(item: $paywall) { PaywallView(highlight: $0) }
         .confirmationDialog("¿De dónde la sacas?", isPresented: $asking, titleVisibility: .visible) {
-            Button("PDF o imagen de Archivos") { importing = true }
-            Button("Foto") { pickingPhoto = true }
+            if VNDocumentCameraViewController.isSupported { Button("Escanear el papel con la cámara") { scanning = true } }
+            Button("PDF, MIDI o MusicXML de Archivos") { importing = true }
+            Button("Una foto que ya tengo") { pickingPhoto = true }
         }
-        .fileImporter(isPresented: $importing, allowedContentTypes: [.pdf, .image]) { result in
+        .fileImporter(isPresented: $importing, allowedContentTypes: Self.types) { result in
             switch result {
             case .success(let url): add(url)
             case .failure(let error): errorText = error.localizedDescription
@@ -209,6 +225,34 @@ struct SongListView: View {
 
     // MARK: Acciones
 
+    private static let types: [UTType] = [.pdf, .image, .midi] + ["musicxml", "mxl", "xml"].compactMap { UTType(filenameExtension: $0) }
+
+    /// Con partitura o ya leída, a tocar; si no, a su ficha
+    private func tap(_ piece: Piece) {
+        if OwnScore.exists(piece.id) || !piece.scores.isEmpty { playing = OwnPiece(id: piece.id) } else { mine = piece }
+    }
+
+    private func open(_ piece: Piece) {
+        level = .mine
+        // Que se cierre antes el selector de archivos
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { MainActor.assumeIsolated { playing = OwnPiece(id: piece.id) } }
+    }
+
+    private func add(_ images: [UIImage]) {
+        guard !images.isEmpty else { return }
+        let piece = Piece(title: "Partitura del \(Fmt.date(Date(), "d MMM"))")
+        store.addPiece(piece)
+        do {
+            for (i, image) in images.enumerated() {
+                guard let jpeg = image.jpegData(compressionQuality: 0.9) else { continue }
+                try store.addScore(to: piece.id, imageData: jpeg, displayName: "Página \(i + 1)")
+            }
+            open(piece)
+        } catch {
+            errorText = error.localizedDescription
+        }
+    }
+
     private func isLocked(_ song: Playable) -> Bool {
         guard let item = song.item else { return false }
         return item.level != .beginner && !pro.canUse(.library)
@@ -222,13 +266,27 @@ struct SongListView: View {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         let name = url.deletingPathExtension().lastPathComponent
+        if MusicImport.extensions.contains(url.pathExtension.lowercased()) {
+            guard let reading = MusicImport.read(url), !reading.notes.isEmpty else {
+                errorText = "Este archivo no tiene notas que pueda leer."
+                return
+            }
+            let piece = Piece(title: name)
+            do {
+                try OwnScore(pieceID: piece.id, reading: reading).save()
+                store.addPiece(piece)
+                open(piece)
+            } catch {
+                errorText = error.localizedDescription
+            }
+            return
+        }
         let isPDF = UTType(filenameExtension: url.pathExtension)?.conforms(to: .pdf) ?? false
         let piece = Piece(title: name)
         store.addPiece(piece)
         do {
             try store.addScore(to: piece.id, from: url, displayName: name, kind: isPDF ? .pdf : .image)
-            level = .mine
-            mine = store.piece(piece.id)
+            open(piece)
         } catch {
             store.deletePiece(piece.id)
             errorText = error.localizedDescription
@@ -243,8 +301,7 @@ struct SongListView: View {
             let piece = Piece(title: "Partitura del \(Fmt.date(Date(), "d MMM"))")
             store.addPiece(piece)
             try store.addScore(to: piece.id, imageData: jpeg, displayName: "Foto 1")
-            level = .mine
-            mine = store.piece(piece.id)
+            open(piece)
         } catch {
             errorText = error.localizedDescription
         }

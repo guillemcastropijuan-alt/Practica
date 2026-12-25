@@ -346,7 +346,7 @@ struct HandGuideView: View {
     private var stages: [HandFilter] {
         guard player.filter == .both, let r = player.tracks[.right], let l = player.tracks[.left] else { return [player.filter] }
         let width = max(r.maxX, l.maxX) - min(r.minX, l.minX)
-        return width > 21 ? [.right, .left] : [.both]
+        return width > 21 ? [.left, .right] : [.both]
     }
 
     /// Movimiento que toca hacer ahora
@@ -379,7 +379,7 @@ struct HandGuideView: View {
             ForEach(stages) { stage in
                 HandStage(clip: clip, beat: player.beat, filter: stage, height: stages.count > 1 ? (scoreVisible ? 190 : 265) : (scoreVisible ? 290 : 325),
                           showFalling: showFalling && !(scoreVisible && stages.count > 1), tracks: player.tracks,
-                          targets: player.targets, wrongKey: player.wrongKey) { midi in
+                          targets: player.targets, wrongKey: player.wrongKey, showsOther: stages.count > 1) { midi in
                     player.input(midi, fromScreen: true)
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))

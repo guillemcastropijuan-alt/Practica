@@ -241,6 +241,13 @@ struct PianoKeyboard: View {
                     Text(WrittenNote(step: whiteStep(midi)).name.lowercased())
                         .font(.system(width > 34 ? .subheadline : .caption2, design: .rounded, weight: .heavy))
                         .foregroundStyle(mark != nil || !used ? Color.white : Theme.ebony)
+                    // El número de octava, debajo de cada do (el central es el 4)
+                    if midi % 12 == 0 {
+                        Text("\(midi / 12 - 1)")
+                            .font(.system(width > 34 ? .subheadline : .caption2, design: .rounded, weight: .black))
+                            .foregroundStyle(mark != nil || !used ? Color.white : midi == 60 ? Theme.felt : Theme.grey)
+                            .padding(.top, -6)
+                    }
                 }
             }
             .padding(.bottom, 16)

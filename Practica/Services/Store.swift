@@ -241,6 +241,7 @@ final class Store {
     func deletePiece(_ id: UUID) {
         if let p = piece(id) {
             for att in p.scores { try? FileManager.default.removeItem(at: att.url) }
+            OwnScore.delete(id)
         }
         mutate(immediate: true) { d in
             d.pieces.removeAll { $0.id == id }

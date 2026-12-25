@@ -29,8 +29,8 @@ struct LearnView: View {
             header
             if let player {
                 stepKeys(player)
-                if let place = player.clip.score {
-                    ScoreLinesView(score: data.score, beat: place.start + max(0, player.beat),
+                if let place = player.clip.score, let score = data.score {
+                    ScoreLinesView(score: score, beat: place.start + max(0, player.beat),
                                    range: place.start...(place.start + max(0.1, player.clip.length)), filter: player.filter)
                         .frame(minHeight: 110, maxHeight: 190)
                         .padding(.horizontal, 16)
@@ -214,7 +214,7 @@ struct LearnView: View {
                 ForEach(stages) { stage in
                     HandStage(clip: player.clip, beat: player.beat, filter: stage, height: stages.count > 1 ? 150 : 215,
                               showFalling: false, tracks: player.tracks,
-                              targets: player.targets, wrongKey: player.wrongKey) { midi in
+                              targets: player.targets, wrongKey: player.wrongKey, showsOther: stages.count > 1) { midi in
                         player.input(midi, fromScreen: true)
                     }
                 }
@@ -234,7 +234,7 @@ struct LearnView: View {
     private func stages(_ player: HandGuidePlayer) -> [HandFilter] {
         guard player.filter == .both else { return [player.filter] }
         guard let r = player.tracks[.right], let l = player.tracks[.left] else { return [.both] }
-        return max(r.maxX, l.maxX) - min(r.minX, l.minX) > 21 ? [.right, .left] : [.both]
+        return max(r.maxX, l.maxX) - min(r.minX, l.minX) > 21 ? [.left, .right] : [.both]
     }
 
     /// Octavas enteras: las del trozo si caben dos como mucho; si no, las de la nota que toca
@@ -293,8 +293,7 @@ struct LearnView: View {
     private func open(_ index: Int) {
         player?.pause()
         chunk = max(0, min(data.chunks.count - 1, index))
-        let slow = Double(song.item?.startBPM ?? Int((song.song?.clip.bpm ?? 90) * 0.7))
-        let new = HandGuidePlayer(clip: data.part(chunk, bpm: slow))
+        let new = HandGuidePlayer(clip: data.part(chunk, bpm: song.slowBPM))
         new.speed = 1
         new.onWaitFinished = { mistakes, total in done(mistakes, total) }
         new.onWatched = { after(0.4) { if player?.playing == false && player?.waitMode == false { wait(new) } } }

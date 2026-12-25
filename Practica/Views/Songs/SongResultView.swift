@@ -26,12 +26,16 @@ struct SongResultView: View {
                     Spacer(minLength: 8)
                     StarRow(stars: result.stars, size: 28)
                 }
-                ScoreLinesView(score: data.score, beat: firstError ?? 0, range: 0...max(0.1, data.clip.length),
-                               filter: result.filter, marks: ScoreMarks(result.errors.keys))
-                    .frame(maxHeight: .infinity)
-                    .padding(8)
-                    .background(Color.white, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
-                    .keyShape(.white, radius: 26, edge: 6)
+                if let score = data.score {
+                    ScoreLinesView(score: score, beat: firstError ?? 0, range: 0...max(0.1, data.clip.length),
+                                   filter: result.filter, marks: ScoreMarks(result.errors.keys))
+                        .frame(maxHeight: .infinity)
+                        .padding(8)
+                        .background(Color.white, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+                        .keyShape(.white, radius: 26, edge: 6)
+                } else {
+                    Spacer(minLength: 0)
+                }
                 Text(explanation)
                     .strong(.title3)
                     .fixedSize(horizontal: false, vertical: true)

@@ -48,14 +48,17 @@ struct HandStage: View {
     /// Modo espera: teclas que tocan ahora y la última equivocada
     var targets: [HandNote] = []
     var wrongKey: Int? = nil
+    /// Con un teclado para cada mano: si la otra mano pasa por aquí, también se ve
+    var showsOther = false
     var onTap: ((Int) -> Void)? = nil
 
     var body: some View {
-        let list = visibleTracks
+        let list = tracks(of: [Hand.left, .right].filter { filter.allows($0) })
+        let others = showsOther ? tracks(of: [Hand.left, .right].filter { !filter.allows($0) }) : []
         GeometryReader { geo in
             let layout = StageLayout(tracks: list, beat: beat, size: geo.size, falling: showFalling)
             Canvas { context, _ in
-                draw(list, layout, in: &context)
+                draw(list, others, layout, in: &context)
             }
             .contentShape(Rectangle())
             .gesture(SpatialTapGesture().onEnded { tap in
@@ -68,9 +71,9 @@ struct HandStage: View {
         .accessibilityLabel("Teclado con las manos")
     }
 
-    private var visibleTracks: [HandTrack] {
-        // La izquierda primero: si se cruzan, la derecha queda encima
-        [Hand.left, .right].filter { filter.allows($0) }.compactMap { (hand: Hand) -> HandTrack? in
+    /// La izquierda primero: si se cruzan, la derecha queda encima
+    private func tracks(of hands: [Hand]) -> [HandTrack] {
+        hands.compactMap { (hand: Hand) -> HandTrack? in
             if let tracks { return tracks[hand] }
             return HandTrack(clip: clip, hand: hand)
         }
@@ -78,13 +81,19 @@ struct HandStage: View {
 
     // MARK: Dibujo
 
-    private func draw(_ list: [HandTrack], _ l: StageLayout, in context: inout GraphicsContext) {
+    private func draw(_ list: [HandTrack], _ others: [HandTrack], _ l: StageLayout, in context: inout GraphicsContext) {
         context.fill(Path(CGRect(x: 0, y: l.rain + l.keyHeight, width: l.size.width, height: 0.55 * l.white)), with: .color(PianoInk.slip))
         if l.rain > 0 { drawFalling(list, l, in: context) }
-        drawKeys(list, l, in: context)
+        drawKeys(others + list, l, in: context)
         // Sombra de la tapa y tira de fieltro rojo, como en un piano
         context.fill(Path(CGRect(x: 0, y: l.rain, width: l.size.width, height: 0.9 * l.white)), with: .color(.black.opacity(0.10)))
         context.fill(Path(CGRect(x: 0, y: l.rain - 1.5, width: l.size.width, height: 3)), with: .color(PianoInk.felt))
+        // La otra mano, más suave y por debajo, para no confundirla con la de este teclado
+        for track in others {
+            var soft = context
+            soft.opacity = 0.55
+            soft.drawLayer { drawHand(track, l, in: $0) }
+        }
         for track in list { drawHand(track, l, in: context) }
     }
 
@@ -142,11 +151,15 @@ struct HandStage: View {
         }
         // Nombre de los do, en la parte de arriba para que la mano no los tape
         for midi in l.keys where midi % 12 == 0 {
-            context.draw(Text(midi == 60 ? "do\n●" : "do").font(.system(size: 7.5, weight: .bold)).foregroundColor(Color(white: 0.45)),
-                         at: CGPoint(x: l.rect(midi).midX - l.white * 0.12, y: l.rain + 14))
+            // Debajo, el número de octava: el do central es el 4
+            let middle = midi == 60
+            let label = Text("do\n").font(.system(size: 8, weight: .bold, design: .rounded))
+                + Text("\(midi / 12 - 1)").font(.system(size: 11, weight: .black, design: .rounded))
+            context.draw(label.foregroundColor(middle ? PianoInk.felt : Color(white: 0.4)),
+                         at: CGPoint(x: l.rect(midi).midX - l.white * 0.12, y: l.rain + 16))
         }
         // Lo que hay que tocar ahora
-        for note in targets where filter.allows(note.hand) {
+        for note in targets where showsOther || filter.allows(note.hand) {
             let rect = l.rect(note.midi).insetBy(dx: 1.5, dy: 1.5)
             context.stroke(Path(roundedRect: rect, cornerRadius: 4), with: .color(HandInk.of(note.hand).edge), lineWidth: 3)
         }

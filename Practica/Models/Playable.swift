@@ -7,6 +7,8 @@ struct Playable: Identifiable {
     let author: String
     let song: Song?
     let item: LibraryPiece?
+    /// Partitura añadida por él y leída por la app
+    var own: OwnScore? = nil
 
     init(_ song: Song) {
         id = song.scoreID
@@ -24,6 +26,15 @@ struct Playable: Identifiable {
         self.item = item
     }
 
+    init(_ piece: Piece, _ own: OwnScore) {
+        id = own.id
+        title = piece.title
+        author = piece.composer.isEmpty ? "Añadida por ti" : piece.composer
+        song = nil
+        item = nil
+        self.own = own
+    }
+
     init?(_ step: JourneyStep) {
         switch step {
         case .song(let s): self.init(s)
@@ -33,7 +44,17 @@ struct Playable: Identifiable {
     }
 
     /// Al empezar, mejor una mano: la app toca la otra
-    var startsWithOneHand: Bool { song != nil || item?.level == .beginner }
+    var startsWithOneHand: Bool { song != nil || own != nil || item?.level == .beginner }
+
+    /// Velocidad para aprenderla por trozos
+    var slowBPM: Double {
+        if let item { return Double(item.startBPM) }
+        return (song?.clip.bpm ?? own?.reading.bpm ?? 90) * 0.65
+    }
+
+    /// La partitura completa
+    var pdfURL: URL? { own.map(\.pdf) ?? Bundle.main.url(forResource: id, withExtension: "pdf") }
+    var hasSheet: Bool { own?.reading.lines.isEmpty != true }
 }
 
 /// Todo lo que hace falta para tocar una canción, preparado fuera del hilo principal
@@ -44,7 +65,8 @@ struct PlayableData {
         let label: String
     }
 
-    let score: ScoreFollow
+    /// Sin partitura (un MIDI o un MusicXML suelto) se ven caer las notas
+    let score: ScoreFollow?
     let clip: HandClip
     let tracks: [Hand: HandTrack]
     let chunks: [Chunk]
@@ -60,6 +82,26 @@ struct PlayableData {
 
     func chunk(at beat: Double) -> Int {
         chunks.lastIndex { $0.start <= beat + 0.001 } ?? 0
+    }
+
+    static func load(_ own: OwnScore) -> PlayableData? {
+        let r = own.reading
+        guard !r.notes.isEmpty else { return nil }
+        let notes = MIDINotes.fingered(r.notes.map {
+            HandNote(beat: $0.beat, duration: $0.duration, midi: $0.midi, finger: 1, hand: $0.left ? .left : .right)
+        }.sorted { ($0.beat, $0.midi) < ($1.beat, $1.midi) })
+        var clip = HandClip(title: "Mi partitura", bpm: r.bpm, notes: notes, tips: [])
+        let score = ScoreFollow(reading: r, id: own.id + "-\(r.revision)", pdf: own.pdf)
+        if score != nil { clip.score = ClipScore(id: own.id, start: 0) }
+        let end = clip.length
+        let starts = r.bars.map(\.beat).filter { $0 < end - 0.01 }
+        let chunks = stride(from: 0, to: max(1, starts.count), by: 4).map { i in
+            Chunk(start: i < starts.count ? starts[i] : 0, end: i + 4 < starts.count ? starts[i + 4] : end,
+                  label: "Compases \(i + 1)-\(min(max(1, starts.count), i + 4))")
+        }
+        var tracks: [Hand: HandTrack] = [:]
+        for hand in clip.hands { tracks[hand] = HandTrack(clip: clip, hand: hand) }
+        return PlayableData(score: score, clip: clip, tracks: tracks, chunks: chunks)
     }
 
     static func load(_ id: String, song: HandClip?, bpm: Double) -> PlayableData? {

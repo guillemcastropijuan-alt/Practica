@@ -43,7 +43,7 @@ struct SongScreen: View {
     }
 
     private enum Extra: String, Identifiable {
-        case tutor, about, score, recorder
+        case tutor, about, score, recorder, review
         var id: String { rawValue }
     }
 
@@ -115,7 +115,9 @@ struct SongScreen: View {
             switch extra {
             case .tutor: TutorView(context: "Está tocando «\(song.title)» de \(song.author).")
             case .about: SongInfoView(song: song).fontDesign(.rounded)
-            case .score: BundledScoreViewer(url: Bundle.main.url(forResource: song.id, withExtension: "pdf"), title: song.title)
+            case .score: BundledScoreViewer(url: song.pdfURL, title: song.title)
+            case .review:
+                if let own = song.own { ReadingReviewView(own: own, title: song.title) { sheet = nil }.fontDesign(.rounded) }
             case .recorder: RecorderSheet(pieceID: nil)
             }
         }
@@ -141,8 +143,9 @@ struct SongScreen: View {
                 .frame(maxWidth: .infinity)
                 .accessibilityAddTraits(.isHeader)
             Menu {
-                Button { sheet = .about } label: { Label("Trucos y datos", systemImage: "lightbulb") }
-                Button { sheet = .score } label: { Label("Partitura completa", systemImage: "doc.richtext") }
+                if song.own == nil { Button { sheet = .about } label: { Label("Trucos y datos", systemImage: "lightbulb") } }
+                if song.hasSheet { Button { sheet = .score } label: { Label("Partitura completa", systemImage: "doc.richtext") } }
+                if song.own != nil { Button { sheet = .review } label: { Label("Corregir notas y tempo", systemImage: "pencil") } }
                 Button { sheet = .recorder } label: { Label("Grabarme", systemImage: "mic") }
                 Button { sheet = .tutor } label: { Label("Preguntar al profe", systemImage: "questionmark.bubble") }
             } label: {
@@ -169,15 +172,19 @@ struct SongScreen: View {
     private func content(_ player: HandGuidePlayer, _ data: PlayableData) -> some View {
         let stages = stages(player)
         return VStack(spacing: 8) {
-            ScoreLinesView(score: data.score, beat: player.beat, range: 0...max(0.1, player.clip.length), filter: player.filter) { beat in
-                if mode == .watch { player.jump(to: beat) }
+            if let score = data.score {
+                ScoreLinesView(score: score, beat: player.beat, range: 0...max(0.1, player.clip.length), filter: player.filter) { beat in
+                    if mode == .watch { player.jump(to: beat) }
+                }
+                .frame(maxHeight: .infinity)
+            } else {
+                Spacer(minLength: 0)
             }
-            .frame(maxHeight: .infinity)
             KeyProgress(value: max(0, player.beat) / max(0.1, player.clip.length), color: Theme.gold, track: Theme.ebonyKey, height: 6)
             ForEach(stages) { stage in
-                HandStage(clip: player.clip, beat: player.beat, filter: stage, height: stages.count > 1 ? 158 : 235,
-                          showFalling: false, tracks: player.tracks,
-                          targets: player.targets, wrongKey: player.wrongKey) { midi in
+                HandStage(clip: player.clip, beat: player.beat, filter: stage, height: (stages.count > 1 ? 158 : 235) + (data.score == nil ? 90 : 0),
+                          showFalling: data.score == nil, tracks: player.tracks,
+                          targets: player.targets, wrongKey: player.wrongKey, showsOther: stages.count > 1) { midi in
                     player.input(midi, fromScreen: true)
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -195,7 +202,7 @@ struct SongScreen: View {
     private func stages(_ player: HandGuidePlayer) -> [HandFilter] {
         guard player.filter == .both else { return [player.filter] }
         guard let r = player.tracks[.right], let l = player.tracks[.left] else { return [.both] }
-        return max(r.maxX, l.maxX) - min(r.minX, l.minX) > 21 ? [.right, .left] : [.both]
+        return max(r.maxX, l.maxX) - min(r.minX, l.minX) > 21 ? [.left, .right] : [.both]
     }
 
     private func bottom(_ player: HandGuidePlayer, _ data: PlayableData) -> some View {
@@ -369,8 +376,12 @@ struct SongScreen: View {
         let id = song.id
         let clip = song.song?.clip
         let bpm = Double(song.item?.targetBPM ?? 90)
+        let own = song.own
         let start = Date()
-        let ready = await Task.detached { PlayableData.load(id, song: clip, bpm: bpm) }.value
+        let ready = await Task.detached {
+            if let own { return PlayableData.load(own) }
+            return PlayableData.load(id, song: clip, bpm: bpm)
+        }.value
         guard let ready else {
             failed = true
             return

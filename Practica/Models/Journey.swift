@@ -99,11 +99,19 @@ enum Journey {
             "kuhlau-sonatina-1", "beethoven-sonata-49-2", "a-menor-melodica", "chopin-preludio-4",
             "satie-gnossienne-1", "bach-invencion-8", "grieg-hoja-album", "mozart-k545",
         ]),
+        ("Acordes con color", [
+            "a-dos-cinco-uno", "x-voces", "x-sus", "chopin-preludio-20", "a-dominante-secundaria", "x-novenas",
+            "x-prestados", "schumann-ensueno", "x-disminuido", "a-modular", "x-cadencia-rota", "a-medio-pedal",
+            "x-romanos", "x-napolitana", "beethoven-claro-de-luna", "x-sexta-aumentada", "x-tritono",
+            "beethoven-patetica-2",
+        ]),
+        ("Modos, voces y ritmos raros", [
+            "x-modos", "x-dorico", "x-lidio", "x-notas-paso", "x-frigio", "x-contrapunto", "x-canon", "x-fuga",
+            "x-irregulares", "x-hemiola", "x-swing", "x-tonos-enteros", "x-octatonica", "chopin-preludio-15",
+        ]),
         ("El gran repertorio", [
-            "a-dos-cinco-uno", "a-dominante-secundaria", "chopin-preludio-20", "a-modular", "schumann-ensueno",
-            "a-medio-pedal", "beethoven-claro-de-luna", "beethoven-patetica-2", "chopin-preludio-15", "a-dos-tres",
-            "debussy-arabesca-1", "chopin-nocturno-9-2", "mozart-marcha-turca", "chopin-vals-64-1",
-            "debussy-claro-de-luna", "a-tres-cuatro", "chopin-fantasia-impromptu",
+            "a-dos-tres", "debussy-arabesca-1", "x-rubato", "chopin-nocturno-9-2", "mozart-marcha-turca",
+            "chopin-vals-64-1", "debussy-claro-de-luna", "a-tres-cuatro", "chopin-fantasia-impromptu",
         ]),
     ]
 

@@ -75,6 +75,24 @@ final class ScoreFollow {
         guard !lines.isEmpty, !visits.isEmpty, visits.allSatisfy({ lines.indices.contains($0.line) }) else { return nil }
     }
 
+    /// Partitura propia, ya leída por la app
+    init?(reading: ScoreReading, id: String, pdf: URL) {
+        guard !reading.lines.isEmpty else { return nil }
+        self.id = id
+        pdfURL = pdf
+        space = CGFloat(reading.space)
+        lines = reading.lines.map { l in
+            Line(page: l.page, rect: CGRect(x: l.x0, y: l.y0, width: l.x1 - l.x0, height: l.y1 - l.y0),
+                 prefix: l.p1 > l.p0 ? CGFloat(l.p0)...CGFloat(l.p1) : nil)
+        }
+        var list = reading.lines.enumerated().map { Visit(beat: $1.beat, line: $0) }
+        for n in reading.notes where list.indices.contains(n.line) {
+            list[n.line].notes.append(Note(beat: n.beat, duration: n.duration, midi: n.midi, hand: n.left ? .left : .right,
+                                           head: CGRect(x: n.x, y: n.y, width: n.w, height: n.h)))
+        }
+        visits = list
+    }
+
     private static let lock = NSLock()
     private static var cache: [String: ScoreFollow] = [:]
 

@@ -65,6 +65,17 @@ struct MIDINotes {
         fingers = result
     }
 
+    /// Notas leídas de una partitura propia (tiempos en negras), con dedos calculados
+    static func fingered(_ list: [HandNote]) -> [HandNote] {
+        let q = 960.0
+        var midi = MIDINotes(ticksPerQuarter: Int(q), beatsPerBar: 4,
+                             notes: list.map { Note(tick: Int(($0.beat * q).rounded()), length: max(1, Int(($0.duration * q).rounded())),
+                                                    midi: $0.midi, track: $0.hand == .right ? 0 : 1) },
+                             rightTracks: [0])
+        midi.assignFingers(guide: nil)
+        return zip(list, midi.fingers).map { HandNote(beat: $0.beat, duration: $0.duration, midi: $0.midi, finger: $1, hand: $0.hand) }
+    }
+
     // MARK: Lectura del archivo
 
     static func load(_ url: URL) -> MIDINotes? {

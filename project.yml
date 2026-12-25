@@ -24,6 +24,7 @@ targets:
         # Grabaciones, partituras y copias visibles en la app Archivos
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
+        NSCameraUsageDescription: "Práctica usa la cámara para escanear tus partituras de papel."
         NSMicrophoneUsageDescription: "Práctica usa el micrófono para grabar tus sesiones y que puedas escucharte."
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
@@ -39,4 +40,8 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         SWIFT_VERSION: "5.0"
+        SWIFT_OBJC_BRIDGING_HEADER: Practica/Lector/Practica-Bridging-Header.h
+        # El lector de partituras es C: siempre a toda velocidad
+        GCC_OPTIMIZATION_LEVEL: 3
+        OTHER_CFLAGS: "-ffast-math"
         GENERATE_INFOPLIST_FILE: NO

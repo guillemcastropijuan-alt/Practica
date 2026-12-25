@@ -4,6 +4,11 @@ import Foundation
 enum AdvancedLessons {
     private static func q(_ text: String, _ options: [String], _ correct: Int,
                           sound: SoundClip? = nil, glyph: String? = nil, keys: [Int]? = nil) -> QuizQuestion {
+        question(text, options, correct, sound: sound, glyph: glyph, keys: keys)
+    }
+
+    static func question(_ text: String, _ options: [String], _ correct: Int,
+                         sound: SoundClip? = nil, glyph: String? = nil, keys: [Int]? = nil) -> QuizQuestion {
         // La buena no cae siempre en el mismo sitio, pero cada pregunta sale siempre igual
         let turn = text.unicodeScalars.reduce(0) { ($0 * 17 + Int($1.value)) % 100_003 } / 7 % options.count
         let shown = options.indices.map { options[($0 + turn) % options.count] }

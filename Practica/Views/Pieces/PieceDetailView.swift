@@ -19,6 +19,7 @@ struct PieceDetailView: View {
     @State private var confirmDelete = false
     @State private var showRecorder = false
     @State private var showMetronome = false
+    @State private var showSong = false
     @State private var errorText: String?
 
     var body: some View {
@@ -67,6 +68,21 @@ struct PieceDetailView: View {
                 }
             }
 
+            Section {
+                Button {
+                    showSong = true
+                } label: {
+                    Label(OwnScore.exists(piece.id) ? "Mira, aprende y toca" : "Leer las notas y ver las manos", systemImage: "hand.raised.fingers.spread.fill")
+                }
+                .disabled(piece.scores.isEmpty && !OwnScore.exists(piece.id))
+                if OwnScore.exists(piece.id), !piece.scores.isEmpty {
+                    Button("Volver a leer la partitura") {
+                        OwnScore.delete(piece.id)
+                        showSong = true
+                    }
+                }
+            }
+
             summarySection(piece)
             tempoSection(piece)
             scoresSection(piece)
@@ -107,6 +123,9 @@ struct PieceDetailView: View {
             }
         }
         .sheet(isPresented: $showEdit) { PieceEditorView(piece: piece) }
+        .fullScreenCover(isPresented: $showSong) {
+            OwnSongView(pieceID: piece.id) {}.fontDesign(.rounded).tint(Theme.red)
+        }
         .sheet(isPresented: $showMetronome) {
             NavigationStack {
                 MetronomeControls()

@@ -4,7 +4,7 @@ import SwiftUI
 /// Solo para las capturas del simulador: abre una pantalla concreta
 struct DemoScreens: View {
     private static let names = ["bienvenida", "leccion", "nota", "ritmo", "test", "fin", "mira", "aprende", "aprende-juntas",
-                                "toca", "resultado", "componer", "profe", "adorno", "guia", "galeria", "camino-abajo"]
+                                "toca", "resultado", "componer", "profe", "adorno", "guia", "galeria", "camino-abajo", "leida", "leida-mira", "voces", "tritono", "napolitana"]
     static var name: String? {
         guard let wanted = DemoData.requestedScreen, names.contains(wanted) else { return nil }
         return wanted
@@ -28,6 +28,11 @@ struct DemoScreens: View {
         case "profe": TutorView(demoQuestion: "¿Cómo paso el pulgar?")
         case "galeria": HandGallery()
         case "camino-abajo": DemoPathEnd()
+        case "leida": DemoOwn(review: true)
+        case "leida-mira": DemoOwn(review: false)
+        case "voces": lesson("x-voces")
+        case "tritono": lesson("x-tritono")
+        case "napolitana": lesson("x-napolitana")
         case "guia":
             if let item = LibraryCatalog.piece("bach-minueto-sol"), let guide = PieceGuides.guide(for: item.id) {
                 NavigationStack { PieceGuideView(item: item, guide: guide, startPage: 4) }
@@ -113,6 +118,39 @@ private struct DemoResult: View {
            let data = PlayableData.load(song.id, song: song.song?.clip, bpm: 90) {
             SongResultView(song: song, data: data, result: SongResult(total: 62, errors: [7: 60], filter: .right), hasNext: false,
                            onReview: { _ in }, onAgain: {}, onClose: {}, onNext: { _ in })
+        }
+    }
+}
+
+/// Lee de verdad una partitura en PDF, como si la hubiera añadido el usuario
+private struct DemoOwn: View {
+    let review: Bool
+    @State private var own: OwnScore?
+    @State private var text = "Leyendo…"
+
+    var body: some View {
+        if let own {
+            if review {
+                ReadingReviewView(own: own, title: "Minueto", isNew: true) {}
+            } else {
+                SongScreen(song: Playable(Piece(title: "Mi partitura"), own))
+            }
+        } else {
+            Text(text).task {
+                let name = "demo-lectura.pdf"
+                if let url = Bundle.main.url(forResource: "bach-minueto-sol", withExtension: "pdf") {
+                    try? FileManager.default.copyItem(at: url, to: Paths.scores.appendingPathComponent(name))
+                }
+                let start = Date()
+                let result = await Task.detached { Result { try ScoreReader.read([Attachment(fileName: name)], pieceID: UUID()) { _, _ in } } }.value
+                switch result {
+                case .success(let score):
+                    NSLog("PRACTICA leida: %d notas, %d compases, %d dudosos, tempo %.0f, en %.2f s", score.reading.notes.count,
+                          score.reading.bars.count, score.reading.doubtful.count, score.reading.bpm, Date().timeIntervalSince(start))
+                    own = score
+                case .failure(let error): text = error.localizedDescription
+                }
+            }
         }
     }
 }

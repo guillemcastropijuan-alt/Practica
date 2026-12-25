@@ -6,3 +6,4 @@ Payload/
 build.log
 errores.txt
 .DS_Store
+__pycache__

@@ -58,7 +58,7 @@ def losses(o,W,P):
     w=torch.tensor(4.);La=La+F.binary_cross_entropy_with_logits(q[:,11],z[:,7],pos_weight=w)+F.binary_cross_entropy_with_logits(q[:,12],z[:,8],pos_weight=w)
     Lo=F.l1_loss(torch.sigmoid(a[:,13:15]),P[:,9:11]);return L,La,Lo
 def main():
-    mins=float(sys.argv[1]);lr=float(sys.argv[2]);fs=sorted(glob.glob('ds/*.pkl'));D=load([f for f in fs if f!='ds/0.pkl']);print(len(D),flush=True)
+    mins=float(sys.argv[1]);lr=float(sys.argv[2]);fs=sorted(glob.glob('ds/*.pkl'));D=load([f for f in fs if f!='ds/0.pkl' and '/ly' not in f]);D2=load([f for f in fs if '/ly' in f]);print(len(D),len(D2),flush=True)
     n=Net().to(memory_format=torch.channels_last)
     if os.path.exists('net.pt') and len(sys.argv)<4: n.load_state_dict(torch.load('net.pt'))
     opt=torch.optim.AdamW(n.parameters(),lr=lr,weight_decay=1e-4);t0=time.time();it=0;S=np.zeros(3)
@@ -66,7 +66,7 @@ def main():
     qx=mp.Queue(8)
     def work(k):
         torch.set_num_threads(1);np.random.seed(k*991+int(time.time())%9999);random.seed(k*77+int(time.time()))
-        while True: qx.put([torch.from_numpy(z) for z in batch(D,10)])
+        while True: qx.put([torch.from_numpy(z) for z in batch(D2 if random.random()<.45 else D,10)])
     ps=[mp.Process(target=work,args=(k,),daemon=True) for k in range(2)];[p.start() for p in ps]
     while True:
         f=(time.time()-t0)/60/mins

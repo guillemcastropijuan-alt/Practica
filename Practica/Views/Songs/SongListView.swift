@@ -165,7 +165,7 @@ struct SongListView: View {
     private var levels: some View {
         HStack(spacing: 8) {
             ForEach(Level.allCases) { l in
-                Button(l.rawValue) { level = l }
+                Button { level = l } label: { Text(l.rawValue).lineLimit(1).fixedSize(horizontal: true, vertical: false) }
                     .buttonStyle(KeyButtonStyle(tone: level == l ? .selected : .white, height: 46, radius: 14, edge: 4, font: .callout))
                     .accessibilityAddTraits(level == l ? .isSelected : [])
             }

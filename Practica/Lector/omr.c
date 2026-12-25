@@ -72,7 +72,8 @@ static int same(float a, float b) { return fabsf(a - b) < .02f; }
 
 // Tresillos y seisillos: primero los que llevan número; si aun así sobra, los que van sin él
 static void tuplets(Ev *e, int n, const Syms *s, float x0, float x1, float L) {
-    for (int i = 0; i < s->n; i++) { Sym *q = &s->v[i]; if ((q->c != TU3 && q->c != TU6) || q->x < x0 || q->x > x1) continue; int want = q->c == TU3 ? 3 : 6, ba = -1, bz = 0; float bd = 13;
+    if (L > 0 && (same(total(e, n), L) || total(e, n) < L)) return;
+    for (int i = 0; i < s->n; i++) { Sym *q = &s->v[i]; if (L > 0 && same(total(e, n), L)) return; if ((q->c != TU3 && q->c != TU6) || q->x < x0 || q->x > x1) continue; int want = q->c == TU3 ? 3 : 6, ba = -1, bz = 0; float bd = 13;
         for (int a = 0; a < n; a++) { float sum = 0, mn = 9; for (int z = a; z < n; z++) { if (z > a && e[z].x - e[z - 1].x < 7) { continue; } if (e[z].scale != 1) break; sum += e[z].len; if (e[z].len < mn) mn = e[z].len; float u = sum / want; if (sum > 6.1f) break;
                 if (z == a || !(same(u, mn) || same(u, mn * 2)) || !(same(u, .5f) || same(u, .25f) || same(u, 1) || same(u, .125f) || same(u, 2))) continue; float d = fabsf((e[a].x + e[z].x) / 2 - q->x) + (same(u, mn) ? 0 : 1); if (d < bd) { bd = d; ba = a; bz = z; } } }
         if (ba >= 0) for (int k = ba; k <= bz; k++) e[k].scale = 2.0f / 3; }
@@ -84,12 +85,24 @@ static void tuplets(Ev *e, int n, const Syms *s, float x0, float x1, float L) {
         // Algún puntillo de más o una figura mal leída: se prueba a cambiar una sola
         break; }
 }
+// Lo que no casa con el otro pentagrama, que está alineado en vertical (xs en las unidades de esta tira)
+static float mismatch(const Ev *e, int n, const float *xs, const float *ts, int nc) {
+    float bad = 0; if (!xs) return 0; for (int i = 0; i < n; i++) for (int k = 0; k < nc; k++) { float dx = xs[k] - e[i].x, dt = ts[k] - e[i].on; if (fabsf(dx) < 6 ? fabsf(dt) > .02f : fabsf(dx) > 11 && dx * dt <= 0) { bad += 1; break; } } return bad / n;
+}
 // Si el compás no cuadra, se busca un único cambio pequeño que lo arregle
-static int repair(Ev *e, int n, float L) {
+static int repair(Ev *e, int n, float L, const float *xs, const float *ts, int nc) {
     float t = total(e, n); if (same(t, L)) return 1; int bi = -1; float bl = 0, bc = 9;
-    for (int i = 0; i < n; i++) { float o = e[i].len, b = base(0, HALF, 0); (void)b; float raw = e[i].dots == 1 ? o / 1.5f : e[i].dots == 2 ? o / 1.75f : o; float alt[6] = {raw, raw * 1.5f, raw / 2, raw * 2, raw * .75f, raw * 3};
-        for (int k = 0; k < 6; k++) { if (same(alt[k], o)) continue; e[i].len = alt[k]; float c = (k < 2 ? 1 : k == 2 ? 1.5f : 2) + (e[i].rest ? 0 : .3f); if (c < bc && same(total(e, n), L)) { bc = c; bi = i; bl = alt[k]; } } e[i].len = o; }
-    if (bi < 0) return 0; e[bi].len = bl; return 1;
+    for (int i = 0; i < n; i++) { float o = e[i].len, raw = e[i].dots == 1 ? o / 1.5f : e[i].dots == 2 ? o / 1.75f : o; float alt[6] = {raw, raw * 1.5f, raw / 2, raw * 2, raw * .75f, raw * 3};
+        for (int k = 0; k < 6; k++) { if (same(alt[k], o)) continue; e[i].len = alt[k]; float c = (k < 2 ? 1 : k == 2 ? 1.5f : 2) + (e[i].rest ? 0 : .3f); if (c < bc && same(total(e, n), L)) { c += 6 * mismatch(e, n, xs, ts, nc); if (c < bc) { bc = c; bi = i; bl = alt[k]; } } } e[i].len = o; }
+    if (bi < 0) return 0; e[bi].len = bl; total(e, n); return 1;
+}
+// Los dos pentagramas a la vez: para figuras que empiezan en una mano y siguen en la otra
+static int joint(Ev **E, const int *en, int cnt, const OmrStaff *st, float M) {
+    Ev J[512]; int src[512][2], n = 0; for (int s = 0; s < cnt; s++) for (int e = 0; e < en[s] && n < 500; e++) { if (E[s][e].rest == RW && en[s] == 1) continue; J[n] = E[s][e]; J[n].scale = 1; float X, Y; omr_strip_point(&st[s], E[s][e].x, 104, &X, &Y); J[n].x = X / st[s].pitch * 10; J[n].ms = n; src[n][0] = s; src[n][1] = e; n++; }
+    if (n < 2) return 0; qsort(J, n, sizeof(Ev), byevx); int ok = same(total(J, n), M); static const float u[5] = {0, .5f, .25f, 1, .125f};
+    for (int k = 1; k < 5 && !ok; k++) for (int dir = 0; dir < 3 && !ok; dir++) { Ev c[512]; memcpy(c, J, sizeof(Ev) * n); int run[3], r = 0, g = 0; for (int i = 0; i < n; i++) { if (!same(c[i].len, u[k]) || (dir && !c[i].rest && c[i].stem != dir)) continue; if (r && c[i].x - c[run[r - 1]].x < 7) continue; run[r++] = i; if (r == 3) { for (int j = 0; j < 3; j++) { c[run[j]].scale = 2.0f / 3; for (int q = run[j] + 1; q < n && c[q].x - c[run[j]].x < 7; q++) if (same(c[q].len, u[k])) c[q].scale = 2.0f / 3; } r = 0; g++; } }
+        if (g && same(total(c, n), M)) { memcpy(J, c, sizeof(Ev) * n); ok = 1; } }
+    if (!ok) return 0; total(J, n); for (int i = 0; i < n; i++) { Ev *e = &E[src[J[i].ms][0]][src[J[i].ms][1]]; e->on = J[i].on; e->end = J[i].end; e->scale = J[i].scale; } return 1;
 }
 
 OmrPage *omr_read(const uint8_t *g, int w, int h, const uint16_t *wt, OmrState *state) {
@@ -133,7 +146,9 @@ again:
         for (int s = 0; s < cnt; s++) { Syms *y = &S[top + s]; int i = 0; clef[s] = s == cnt - 1 && cnt > 1 ? 'F' : 'G'; float ex = 0;
             for (i = 0; i < y->n && y->v[i].x < 90; i++) if (y->v[i].c == CG || y->v[i].c == CF) { clef[s] = y->v[i].c == CG ? 'G' : 'F'; ex = y->v[i].x + 14; i++; break; } if (ex == 0) i = 0;
             while (i < y->n && (y->v[i].c == BAR || y->v[i].c == RPS || y->v[i].c == TU3)) i++;
-            float kx = 0; int nx = i; key[s] = keysig(y, i, clef[s], &nx, &kx); if (kx > 0) { ex = kx + 8; i = nx; } else key[s] = 0;
+            float kx = 0; int nx = i; key[s] = keysig(y, i, clef[s], &nx, &kx);
+            if (ex == 0 || key[s] == 99 || abs(key[s]) < 1) { // sin clave vista (o no encaja): la armadura también la delata
+                int c0 = clef[s] == 'G' ? 'F' : 'G', n2 = i; float k2x = 0; int k2 = keysig(y, i, c0, &n2, &k2x); int now = key[s] == 99 ? 0 : abs(key[s]); if (k2 != 99 && abs(k2) >= 2 && abs(k2) > now && n2 > nx) { clef[s] = c0; key[s] = k2; nx = n2; kx = k2x; } } if (kx > 0) { ex = kx + 8; i = nx; } else key[s] = 0;
             while (i < y->n && (y->v[i].c == BAR || y->v[i].c == RPS || y->v[i].c == TU3)) i++;
             // Compás
             { int nu, de; if (timesig(y, &i, y->n - 1, &nu, &de, &ex)) { sn[s] = nu; sd[s] = de; } }
@@ -181,13 +196,18 @@ again:
                 if (en[s] == 1 && E[s][0].rest == RW) { E[s][0].len = L > 0 ? L : 4; len[s] = 0; any = 1; continue; }
                 tuplets(E[s], en[s], y, ax - 1, bxx + 1, L); len[s] = en[s] ? total(E[s], en[s]) : 0; if (en[s]) any = 1; if (len[s] > mx) mx = len[s]; }
             if (!any) { for (int s = 0; s < cnt; s++) free(E[s]); left = right; continue; }
-            if (!force) { float f0 = 0; int same2 = 0; for (int s = 0; s < cnt; s++) if (len[s] > 0) { if (f0 == 0) { f0 = len[s]; same2 = 1; } else if (same(f0, len[s])) same2++; } if (same2 >= (cnt > 1 ? 2 : 1) && f0 < 16) hist[(int)lroundf(f0 * 24)]++; }
+            if (!force) { float f0 = 0; int same2 = 0; for (int s = 0; s < cnt; s++) if (len[s] > 0) { if (f0 == 0) { f0 = len[s]; same2 = 1; } else if (same(f0, len[s])) same2++; else if (same(f0, len[s] * 1.5f)) { f0 = len[s]; same2++; } else if (same(f0 * 1.5f, len[s])) same2++; } if (same2 >= (cnt > 1 ? 2 : 1) && f0 < 16) hist[(int)lroundf(f0 * 24)]++; }
             // Longitud del compás: la escrita, salvo anacrusas y compases cortados
             float M = L > 0 ? L : mx; int ok = 1, agree = 1; float first = 0; for (int s = 0; s < cnt; s++) if (len[s] > 0) { if (first == 0) first = len[s]; else if (!same(first, len[s])) agree = 0; }
             if (L > 0 && first > 0 && agree && first < L - .02f && (cb == 0 || m == nb - 1 || m == 0 || first >= .5f)) { int both = 0; for (int s = 0; s < cnt; s++) both += len[s] > 0; if (both == cnt || cb == 0) M = first; }
+            if (L > 0 && agree && cnt > 1) for (int k = 2; k < 5; k++) { int both = 0; for (int s = 0; s < cnt; s++) both += len[s] > 0; if (both == cnt && same(first, L * k)) M = first; }
             if (M <= 0) M = 4;
             float cx[4][256], ct[4][256]; int cc[4] = {0}, good[4] = {0}, bestS = -1;
-            for (int s = 0; s < cnt; s++) { if (!en[s]) { good[s] = 1; continue; } if (len[s] == 0) { good[s] = 1; E[s][0].len = M; E[s][0].on = 0; E[s][0].end = M; continue; } good[s] = repair(E[s], en[s], M); len[s] = solve(E[s], en[s], 14, cx[s], ct[s], &cc[s]); if (good[s] && (bestS < 0 || cc[s] > cc[bestS])) bestS = s; if (!good[s]) ok = 0; }
+            int fits = 1, together = 0; for (int s = 0; s < cnt; s++) if (len[s] > 0 && !same(len[s], M)) fits = 0;
+            if (!fits && cnt > 1) together = joint(E, en, cnt, &st[top], M);
+            for (int s = 0; s < cnt; s++) { if (together) { good[s] = 1; if (en[s] && len[s] == 0) { E[s][0].len = M; E[s][0].on = 0; E[s][0].end = M; } continue; } if (!en[s]) { good[s] = 1; continue; } if (len[s] == 0) { good[s] = 1; E[s][0].len = M; E[s][0].on = 0; E[s][0].end = M; continue; } good[s] = same(total(E[s], en[s]), M); len[s] = solve(E[s], en[s], 14, cx[s], ct[s], &cc[s]); if (good[s] && (bestS < 0 || cc[s] > cc[bestS])) bestS = s; }
+            if (!together) for (int s = 0; s < cnt; s++) { if (good[s] || !en[s]) continue; float rx[256]; if (bestS >= 0) for (int k = 0; k < cc[bestS]; k++) { float X, Y; omr_strip_point(&st[top + bestS], cx[bestS][k], 104, &X, &Y); rx[k] = 30 + (X - st[top + s].x0) / st[top + s].pitch * OMR_SP; }
+                good[s] = repair(E[s], en[s], M, bestS >= 0 ? rx : 0, bestS >= 0 ? ct[bestS] : 0, bestS >= 0 ? cc[bestS] : 0); len[s] = solve(E[s], en[s], 14, cx[s], ct[s], &cc[s]); if (good[s] && (bestS < 0 || cc[s] > cc[bestS])) bestS = s; if (!good[s]) ok = 0; }
             // El pentagrama que no cuadra se coloca mirando al otro, que está alineado en vertical
             for (int s = 0; s < cnt; s++) if (!good[s]) { if (bestS >= 0 && cc[bestS] > 1) { float prev = -1; for (int e = 0; e < en[s]; e++) { float X = E[s][e].x, *px = cx[bestS], *pt = ct[bestS]; Sym *u = &S[top + s].v[E[s][e].a]; Sym *v = 0; float bd = 1e9; int bj = 0; (void)X;
                         for (int j = 0; j < cc[bestS]; j++) { float QX, QY; omr_strip_point(&st[top + bestS], px[j], 104, &QX, &QY); float d = fabsf(QX - u->px); if (d < bd) { bd = d; bj = j; } } (void)v; float t;
@@ -202,7 +222,7 @@ again:
             if (cb % 64 == 0) R->bars = realloc(R->bars, sizeof(OmrBar) * (cb + 64)); R->bars[cb++] = (OmrBar){beat, M, left, right, cl, ok}; beat += M; left = right; }
         ln.bars = cb - ln.firstBar; if (ln.bars) { if (cl % 32 == 0) R->lines = realloc(R->lines, sizeof(OmrLine) * (cl + 32)); R->lines[cl++] = ln; } } }
     if (!force) { int bi = 0, tot = 0; for (int i = 1; i < 400; i++) { tot += hist[i]; if (hist[i] > hist[bi]) bi = i; } float L = num ? num * 4.0f / den : 0, md = bi / 24.0f;
-        if (bi && tot >= 3 && !same(md, L) && hist[bi] * 10 >= tot * (num ? 6 : 3) && (num == 0 || cb - seen < cb)) { force = 1; if (same(md, roundf(md))) { fn = (int)roundf(md); fd = 4; } else { fn = (int)roundf(md * 2); fd = 8; } for (int i = 0; i < ns; i++) memcpy(S[i].v, S0[i].v, sizeof(Sym) * S0[i].n); goto again; } }
+        if (bi && md >= 1 && md <= 6.01f && tot >= 3 && !same(md, L) && hist[bi] * 10 >= tot * (num ? 6 : 3) && (num == 0 || cb - seen < cb)) { force = 1; if (same(md, roundf(md))) { fn = (int)roundf(md); fd = 4; } else { fn = (int)roundf(md * 2); fd = 8; } for (int i = 0; i < ns; i++) memcpy(S[i].v, S0[i].v, sizeof(Sym) * S0[i].n); goto again; } }
     if (cl) state->started = 1; for (int i = 0; i < ns; i++) free(S0[i].v); free(S0);
     state->num = num; state->den = den; state->fifths = fifths; R->num = num; R->den = den; R->fifths = fifths; R->noteCount = cn; R->lineCount = cl; R->barCount = cb;
     for (int i = 0; i < ns; i++) { free(S[i].v); free(st[i].cy); } free(S); free(join); free(b); return R;

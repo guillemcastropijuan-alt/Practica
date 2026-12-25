@@ -61,8 +61,8 @@ jobs:
           xcrun simctl ui "$DEVICE" appearance light
           shoot camino camino
           shoot mira mira
-          for i in 2 3 4 5; do sleep 25; xcrun simctl io "$DEVICE" screenshot capturas/mira$i.png; done
-          for s in aprende-juntas adorno componer; do shoot "$s" "$s"; done
+          sleep 20; xcrun simctl io "$DEVICE" screenshot capturas/mira2.png
+          for s in leida leida-mira aprende-juntas nota voces tritono canciones; do shoot "$s" "$s"; done
           ls -la capturas
           cp ~/Library/Logs/DiagnosticReports/Practica*.ips capturas/ 2>/dev/null || true
           xcrun simctl spawn "$DEVICE" log show --last 8m --predicate 'eventMessage CONTAINS "PRACTICA"' --style compact 2>/dev/null | tail -20 > capturas/tiempos.txt || true

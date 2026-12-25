@@ -1,0 +1,477 @@
+chaikovski-invierno|3061:24-88|Mañana de invierno, op. 39 n.º 2|P. I. Chaikovski|e|84|132|Frío en la ventana y prisa por salir: del Álbum para la juventud.|Los puntillos, cortos y nerviosos; la frase no se para.|El pedal, un toque por acorde y fuera.|Ritmo,Pedal
+chaikovski-caballito|3061:88-160|El caballito, op. 39 n.º 3|P. I. Chaikovski|e|100|180|Un galope de juguete de principio a fin.|Todo desde la muñeca y muy corto, sin apretar los brazos.|Empieza a la mitad de velocidad: lo que importa es que sea igual todo el rato.|Técnica,Ritmo
+chaikovski-mama|3061:160-196|Mamá, op. 39 n.º 4|P. I. Chaikovski|e|60|88|Dos voces que van de la mano, con mucha ternura.|La derecha lleva dos voces: canta la de arriba.|La izquierda se liga como un violonchelo.|Melodía,Interpretación
+chaikovski-muneca-enferma|3061:244-286|La muñeca enferma, op. 39 n.º 6|P. I. Chaikovski|e|40|56|Suspiros sueltos: casi todo es silencio y pedal.|Cada nota de la melodía llega sola: escúchala hasta que se apaga.|Cambia el pedal en cada compás, con el bajo.|Pedal,Interpretación
+chaikovski-entierro-muneca|3061:286-334|El entierro de la muñeca, op. 39 n.º 7|P. I. Chaikovski|e|42|58|Una marcha fúnebre en miniatura.|El ritmo de la marcha no se mueve ni un milímetro.|Muy piano, pero con los acordes juntos.|Ritmo,Dinámicas
+chaikovski-vals-39|3061:334-419|Vals, op. 39 n.º 8|P. I. Chaikovski|i|110|176|Un vals de salón que en medio se pone travieso.|La izquierda: bajo con peso y dos acordes de puntillas.|En el centro el acento cambia de sitio: cuéntalo en voz alta.|Ritmo,Mano izquierda
+chaikovski-muneca-nueva|3061:419-476|La muñeca nueva, op. 39 n.º 9|P. I. Chaikovski|e|84|138|La alegría de estrenar juguete, casi sin respirar.|Frases de dos notas: apoya la primera y suelta la segunda.|La izquierda, ligera como un reloj.|Melodía,Ritmo
+chaikovski-mazurca|3061:476-528|Mazurca, op. 39 n.º 10|P. I. Chaikovski|e|96|144|Un baile polaco con los acentos donde no te los esperas.|Marca el segundo o el tercer tiempo, nunca siempre el primero.|El puntillo, bien apretado.|Ritmo,Interpretación
+chaikovski-campesino|3061:558-581|El campesino toca el acordeón, op. 39 n.º 12|P. I. Chaikovski|b|44|60|Un acordeón que se queda enganchado en los mismos dos acordes.|Los acordes, con todas las notas a la vez.|Al final se va apagando: guárdate sonido para bajar.|Lectura,Dinámicas
+chaikovski-kamarinskaya|3061:581-630|Canción popular (Kamarinskaya), op. 39 n.º 13|P. I. Chaikovski|i|100|168|Una melodía rusa que cambia de traje en cada vuelta.|Dedos cerca de la tecla y muñeca suelta.|Cada variación con un color distinto.|Técnica,Ritmo
+chaikovski-polca|3061:630-660|Polca, op. 39 n.º 14|P. I. Chaikovski|e|66|100|Saltarina, elegante y un poco presumida.|Las notitas de adorno van muy pegadas a la siguiente.|La izquierda salta: mira la mano antes de moverla.|Ritmo,Técnica
+chaikovski-italiana|3061:660-709|Canción italiana, op. 39 n.º 15|P. I. Chaikovski|e|66|100|Lo que Chaikovski oyó cantar por la calle en Milán.|La izquierda suena a guitarra: seca y ligera.|La melodía, con chispa en los acentos.|Ritmo,Melodía
+chaikovski-alemana|3061:742-768|Canción alemana, op. 39 n.º 17|P. I. Chaikovski|e|72|112|Un baile de pueblo con aire de canto tirolés.|Los saltos de la derecha, girando la muñeca.|La izquierda marca el uno y descansa.|Ritmo,Técnica
+chaikovski-napolitana|3061:768-822|Canción napolitana, op. 39 n.º 18|P. I. Chaikovski|i|60|92|La melodía de trompeta que luego metió en El lago de los cisnes.|Las notas repetidas, cambiando de dedo.|El final acelera: apréndelo aparte.|Técnica,Ritmo
+chaikovski-ninera|3061:822-870|El cuento de la niñera, op. 39 n.º 19|P. I. Chaikovski|i|66|108|Un cuento de miedo contado de puntillas.|Acordes cortos con los silencios bien contados.|Los acentos por sorpresa son la gracia de la pieza.|Ritmo,Dinámicas
+chaikovski-baba-yaga|3061:870-916|Baba Yaga, op. 39 n.º 20|P. I. Chaikovski|i|120|200|La bruja del cuento ruso pasa volando en su mortero.|Picado muy corto, sin tensar el antebrazo.|Practica en grupos de tres notas hasta que vuelen.|Técnica,Ritmo
+chaikovski-dulce-sueno|3061:916-964|Dulce ensueño, op. 39 n.º 21|P. I. Chaikovski|i|56|84|Una de las melodías más bonitas del Álbum para la juventud.|En el centro la melodía pasa a la izquierda: que cante ella.|Los acordes de en medio, casi mudos.|Melodía,Pedal
+chaikovski-alondra-39|3061:964-992|Canto de la alondra, op. 39 n.º 22|P. I. Chaikovski|i|60|96|Un pájaro que no para de contestar.|Los tresillos adornan: ligeros y sin prisa.|Mano ágil arriba y la izquierda tranquila.|Técnica,Dinámicas
+chaikovski-organillero|3061:992-1024|El organillero, op. 39 n.º 23|P. I. Chaikovski|b|50|72|Un organillo viejo que toca siempre lo mismo.|La derecha canta; la izquierda solo acompaña.|Mantén los bajos largos todo lo que valen.|Melodía,Lectura
+chaikovski-iglesia|3061:1024-1076|En la iglesia, op. 39 n.º 24|P. I. Chaikovski|e|40|56|El coro reza y al final solo queda la campana.|Acordes ligados: deja siempre un dedo agarrado.|El bajo del final es una campana: siempre igual, cada vez más lejos.|Pedal,Interpretación
+chaikovski-lago-cisnes|3068|El lago de los cisnes, tema|P. I. Chaikovski|i|66|96|El tema del cisne: lo reconocerás en la primera nota.|La melodía larga, sin cortes; el acompañamiento tiembla por debajo.|Crece poco a poco hasta el estallido del final.|Melodía,Pedal
+chaikovski-lago-facil|3067|El lago de los cisnes, versión fácil|P. I. Chaikovski|b|60|88|El tema más famoso del ballet, para las primeras semanas.|Aprende antes la derecha entera de memoria.|La izquierda no tiene que oírse más que la melodía.|Melodía,Lectura
+chaikovski-azucar|3073|Danza del hada de azúcar|P. I. Chaikovski|i|56|96|Cristal y misterio: del Cascanueces, para tocar en Navidad.|Todo picado y de puntillas, sin pedal.|Los saltos de la derecha, con la mano ya colocada encima.|Técnica,Dinámicas|navidad
+chaikovski-trepak|3072|Danza rusa del Cascanueces, fácil|P. I. Chaikovski|b|80|132|El baile ruso del Cascanueces en versión corta.|Acento fuerte y las demás ligeras.|Empieza despacio: tiene que sonar a baile, no a carrera.|Ritmo,Dinámicas|navidad
+chaikovski-chocolate|3066|Danza española (Chocolate)|P. I. Chaikovski|i|90|160|Castañuelas y trompetas en el Cascanueces.|El ritmo de castañuela, siempre seco.|Deja aire entre las frases: es un baile.|Ritmo,Técnica|navidad
+chaikovski-febrero|3075|Las estaciones: febrero, carnaval|P. I. Chaikovski|a|80|126|Una feria de invierno, con bandas que se cruzan.|Los acordes rápidos, cayendo con el peso del brazo.|Apréndela por escenas: cada una tiene su carácter.|Técnica,Ritmo
+chaikovski-marzo|3077|Las estaciones: marzo, canto de la alondra|P. I. Chaikovski|i|40|58|Un canto pequeño y triste que busca la primavera.|Las notitas rápidas son el pájaro: suaves y sin medir de más.|Mucho silencio entre frase y frase.|Interpretación,Pedal
+chaikovski-octubre|3076|Las estaciones: octubre, canción de otoño|P. I. Chaikovski|i|44|66|Hojas que caen: de lo más triste y bonito que escribió.|Dos voces se contestan: dales colores distintos.|Respira al final de cada frase, sin perder el pulso.|Melodía,Interpretación
+chaikovski-patetica-final|3071|Sinfonía Patética, final|P. I. Chaikovski|a|44|60|El adiós de su última sinfonía, en el arreglo de Pachulski.|Los acordes llenos: hunde la tecla, no la golpees.|El final se apaga del todo: mide la bajada.|Interpretación,Dinámicas
+strauss-danubio-facil|2350|El Danubio azul, fácil|Johann Strauss (hijo)|e|100|150|El vals de Año Nuevo en versión de estudio.|Bajo con peso y dos acordes que casi no se oyen.|La respuesta de arriba, corta y divertida.|Ritmo,Mano izquierda
+strauss-radetzky|2348|Marcha Radetzky|Johann Strauss (padre)|e|80|120|La marcha de las palmas del Concierto de Año Nuevo.|El ritmo corto-corto-largo, siempre igual de claro.|Guarda el fuerte para cuando vuelve el tema.|Ritmo,Dinámicas
+offenbach-cancan|2014|Cancán de Orfeo en los infiernos|Jacques Offenbach|i|90|150|Faldas al aire: el galop más famoso del mundo.|La izquierda es un muelle: bajo, acorde, bajo, acorde.|Apréndelo lento y sube de 8 en 8 BPM.|Ritmo,Técnica
+bizet-carmen-preludio|1227|Carmen: preludio|Georges Bizet|a|80|126|La plaza de toros y, en el centro, el toreador.|Los acordes repetidos, desde la muñeca.|En el tema del toreador, melodía ancha y orgullosa.|Ritmo,Técnica
+bizet-perlas|1228|Los pescadores de perlas: preludio|Georges Bizet|e|54|80|Una ópera en Ceilán que empieza en calma.|Muy ligado, cambiando el pedal con cada armonía.|Busca la nota más alta de cada frase y ve hacia ella.|Pedal,Melodía
+verdi-brindis|1243|La traviata: brindis|Giuseppe Verdi|e|110|176|¡A beber! El vals de copas más cantado de la ópera.|La izquierda hace vals: fuerte, flojo, flojo.|El adorno de la melodía, antes del tiempo.|Ritmo,Melodía
+verdi-donna|1245|La donna è mobile|Giuseppe Verdi|e|70|116|El duque de Rigoletto, encantado de conocerse.|Los puntillos, con descaro.|La izquierda, muy corta y ligera.|Ritmo,Melodía
+puccini-babbino|1229|O mio babbino caro|Giacomo Puccini|i|52|76|Una hija le pide a su padre que la deje casarse.|Los saltos de octava de la melodía, sin prisa: es una voz.|Pedal en cada bajo y arpegios muy suaves.|Melodía,Pedal
+rossini-tell|1234|Guillermo Tell, tema del galope|Gioachino Rossini|b|80|132|El tema del caballo a todo galope.|Las notas repetidas, con dedos cerca de la tecla.|Primero di el ritmo con la boca.|Ritmo,Lectura
+rossini-tell-galope|1233|Guillermo Tell, obertura: final|Gioachino Rossini|a|90|140|La carga de caballería entera, con toda la orquesta.|Acordes repetidos con la muñeca blanda.|Muy lento al principio: solo sube si no te cansas.|Técnica,Ritmo
+rossini-barbero|1236|El barbero de Sevilla|Gioachino Rossini|e|84|132|El tema más travieso de la obertura.|Picado ligero, como si quemaran las teclas.|Prepara cada salto en el silencio de antes.|Ritmo,Técnica
+bellini-casta-diva|3541|Casta diva (transcripción de Chopin)|Vincenzo Bellini|i|60|96|Chopin adoraba esta melodía y la pasó al piano.|La izquierda ondula y no se nota el cambio de mano.|Los adornos se cantan, no se corren.|Melodía,Pedal
+donizetti-sexteto|1071|Lucia di Lammermoor: sexteto|Gaetano Donizetti|a|50|72|Seis personas cantan a la vez y cada una siente una cosa.|Encuentra la melodía principal y ponla delante.|El arpegio de debajo, parejo y piano.|Melodía,Arpegios
+borodin-polovtsianas|27|Danzas polovtsianas|Aleksandr Borodín|i|60|96|La melodía de las doncellas, oriental y dulce.|La melodía ondula: no la cortes en las síncopas.|Pedal corto para que no se mezclen las armonías.|Melodía,Pedal
+wagner-boda|3100|Marcha nupcial (Lohengrin)|Richard Wagner|e|56|80|La de «ya entra la novia», para tocarla en una boda.|El puntillo, exacto y tranquilo.|Acordes juntos y con pedal nuevo en cada uno.|Ritmo,Pedal
+wagner-lohengrin|3106|Lohengrin: preludio|Richard Wagner|a|40|58|Una luz que baja del cielo y vuelve a subir.|Todo empieza en lo más agudo y en lo más piano.|Una sola gran ola: el punto más alto está casi al final.|Dinámicas,Pedal
+wagner-elsa|3105|Lohengrin: el cortejo de Elsa|Wagner / Liszt|a|44|66|Liszt convirtió el coro en una procesión para piano.|Las voces de dentro acompañan; la de arriba camina.|Crece por escalones hasta el gran final.|Dinámicas,Melodía
+wagner-isolda|3114|Tristán e Isolda: muerte de amor|Richard Wagner|a|44|66|La ola más larga de toda la ópera.|Los trémolos, sin contar: solo color.|No llegues arriba antes de tiempo.|Pedal,Dinámicas
+mendelssohn-boda|795|Marcha nupcial|Felix Mendelssohn|a|80|126|La salida de la iglesia, con trompetas.|Los tresillos del principio son trompetas: secos.|Los acordes con peso de brazo, no con fuerza.|Ritmo,Técnica
+grieg-manana|644|La mañana (Peer Gynt), fácil|Edvard Grieg|b|80|130|Amanece en el desierto: flauta y oboe se pasan la melodía.|Una sola frase larga, como quien respira.|La izquierda, suave y ligada.|Melodía,Lectura
+grieg-anitra|643|Danza de Anitra|Edvard Grieg|i|96|150|Una bailarina que engaña a Peer Gynt.|Los trinos cortos y todo el resto ligero.|En el centro, las manos se persiguen: apréndelas por separado.|Ritmo,Técnica
+grieg-gruta-grande|638|En la gruta del rey, versión de concierto|Edvard Grieg|a|80|150|La versión grande: empieza en un susurro y acaba en terremoto.|No corras al principio: la velocidad llega sola.|Los acordes del final, con el brazo entero.|Dinámicas,Técnica
+grieg-arietta|639|Arietta, op. 12 n.º 1|Edvard Grieg|e|40|56|La primera de sus Piezas líricas y la que cerró el ciclo.|La melodía va con el 5 y el 4; las notas de dentro, casi sin sonido.|Cambia el pedal con cada bajo.|Melodía,Pedal
+grieg-mariposa|642|Mariposa, op. 43 n.º 1|Edvard Grieg|a|50|76|Un vuelo que nunca pasa dos veces por el mismo sitio.|El dibujo se reparte entre las manos: que no se note.|Flexible, pero siempre volviendo al pulso.|Técnica,Interpretación
+grieg-albumblatt-47|640|Hoja de álbum, op. 47 n.º 2|Edvard Grieg|i|100|160|Un vals lírico con la melodía en el tenor.|Canta con la izquierda cuando le toca a ella.|El centro, más íntimo.|Melodía,Interpretación
+grieg-popular|641|Melodía popular, op. 12 n.º 5|Edvard Grieg|e|80|126|Una mazurca noruega, medio triste.|El ritmo de puntillo, elegante y sin prisa.|La izquierda baila: bajo y dos acordes.|Ritmo,Melodía
+grieg-sonata-2|647|Sonata op. 7: Andante|Edvard Grieg|a|60|96|El movimiento lento de su única sonata.|Los acordes repetidos, por debajo de la melodía.|Prepara cada subida: hay muchas.|Melodía,Dinámicas
+smetana-moldava|153|El Moldava|Bedřich Smetana|a|96|156|Un río entero, de los dos arroyos a la gran ciudad.|La izquierda es el agua: ondas iguales y piano.|La melodía, larga: una frase cada cuatro compases.|Arpegios,Melodía
+dvorak-humoresque|59|Humoresque|Antonín Dvořák|e|50|72|La melodía saltarina que todo el mundo silba.|El ritmo con puntillo, ligero, con un poco de gracia.|En la parte cantada, cambia del todo: ligado y con pedal.|Ritmo,Melodía
+dvorak-madre|66|Canciones que me enseñó mi madre|Antonín Dvořák|b|48|66|Una canción de recuerdos, sencilla y muy bonita.|La melodía no cae justo con la izquierda: cuenta en voz alta.|Muy ligado.|Melodía,Lectura
+rubinstein-melodia|58|Melodía en fa|Anton Rubinstein|i|60|92|El gran éxito de los salones del siglo XIX.|La melodía está en el centro: la tocan los pulgares por turnos.|Los acordes de fuera, siempre más flojos.|Melodía,Pedal
+saint-saens-concierto|195|Concierto n.º 2: Scherzo (arreglo de Bizet)|Camille Saint-Saëns|a|130|200|Bizet lo pasó a piano solo: pura chispa.|Dedos ligeros y nada de pedal en los pasajes rápidos.|El segundo tema, elegante como un paseo.|Técnica,Ritmo
+rimsky-moscardon|2988|El vuelo del moscardón|N. Rimski-Kórsakov|a|80|150|Un príncipe convertido en abejorro.|Escala cromática con 1-3-1-3 y el pulgar pegado.|Practica en grupos de cuatro, cambiando dónde paras.|Técnica,Escalas
+rimsky-scheherazade|2996|Scheherazade: el mar y el barco de Simbad|N. Rimski-Kórsakov|a|80|132|La sultana empieza a contar y aparece el mar.|El violín del principio, libre como quien habla.|Las olas de la izquierda, desde la muñeca.|Arpegios,Interpretación
+musorgski-promenade|2981:0-24|Cuadros de una exposición: Paseo|Modest Músorgski|i|72|104|Entras en la exposición, andando y mirando.|Cinco y seis tiempos: cuenta en voz alta hasta que salga solo.|Los acordes, sonoros y ligados con el pedal.|Ritmo,Pedal
+musorgski-gnomo|2981:24-123|Cuadros: Gnomus|Modest Músorgski|a|130|200|Un cascanueces con forma de enano que anda torcido.|Los parones son parte de la música: cuéntalos enteros.|El trino de la izquierda, aparte y lento.|Técnica,Dinámicas
+musorgski-castillo|2981:135-242|Cuadros: El viejo castillo|Modest Músorgski|a|54|84|Un trovador canta delante de una torre.|La nota grave se repite todo el rato: hipnótica y sin pesar.|La melodía, triste y muy ligada.|Melodía,Pedal
+musorgski-tullerias|2981:250-280|Cuadros: Tullerías|Modest Músorgski|a|60|92|Niños que se pelean en el parque.|La queja de dos notas: apoya y suelta.|Dedos ligeros y nada de peso.|Técnica,Interpretación
+musorgski-bydlo|2981:280-344|Cuadros: Bydło|Modest Músorgski|a|40|56|Un carro de bueyes que pasa y se aleja.|La izquierda, pesada y siempre igual.|Un gran crescendo y luego una bajada hasta desaparecer.|Dinámicas,Mano izquierda
+musorgski-pollitos|2981:354-396|Cuadros: Ballet de los pollitos en sus cascarones|Modest Músorgski|a|60|88|Pollitos que bailan con el huevo puesto.|Las apoyaturas, brevísimas.|Todo arriba, todo piano, casi sin pedal.|Técnica,Ritmo
+musorgski-mercado|2981:451-491|Cuadros: El mercado de Limoges|Modest Músorgski|a|80|120|Mujeres que discuten a gritos en la plaza.|Repartir las notas entre las manos hace la mitad del trabajo.|Sube de velocidad solo cuando los acentos salgan solos.|Técnica,Ritmo
+musorgski-catacumbas|2981:491-542|Cuadros: Catacumbas|Modest Músorgski|i|40|58|Una linterna alumbra calaveras bajo París.|Cada acorde es un bloque: escucha cómo muere.|El trémolo del final, lejísimos.|Dinámicas,Pedal
+musorgski-baba-yaga|2981:542-753|Cuadros: La cabaña de Baba Yaga|Modest Músorgski|a|90|126|La cabaña con patas de gallina echa a correr.|Las octavas, sueltas y con descansos.|El centro es un susurro que da miedo.|Técnica,Dinámicas
+musorgski-puerta|2981:753-927|Cuadros: La gran puerta de Kiev|Modest Músorgski|a|90|144|Campanas y coros para acabar a lo grande.|Hunde los acordes con todo el brazo y sin prisa.|Los pasajes de coro, sin pedal y piano: el contraste lo es todo.|Dinámicas,Pedal
+musorgski-costurera|2985|La costurera|Modest Músorgski|a|90|150|Una máquina de coser que no se para.|Dedos iguales y pegados a la tecla.|Trabaja cada mano hasta que suene sola.|Técnica,Ritmo
+liadov-preludio-11|51|Preludio en si menor, op. 11 n.º 1|Anatoli Liádov|i|46|66|Melancolía rusa en dos páginas.|La melodía vive en la nota de arriba de la derecha.|El ritmo cruzado de las manos: primero golpéalo en la mesa.|Melodía,Interpretación
+liadov-preludio-40|52|Preludio, op. 40 n.º 3|Anatoli Liádov|e|54|80|Una miniatura delicada y corta.|Frases largas, con muñeca blanda.|Un pedal por armonía.|Pedal,Melodía
+glinka-alondra|2970|La alondra|Glinka / Balákirev|a|50|72|Una canción sencilla que Balákirev llenó de trinos.|Aprende antes la canción sola, sin adornos.|Las cadencias, libres y ligeras: no hay prisa.|Melodía,Técnica
+glinka-patriotica|2971|Canción patriótica|Mijaíl Glinka|e|72|108|Un himno que Glinka dejó en un cuaderno.|Acordes firmes y todos a la vez.|Piensa en un coro que respira cada cuatro compases.|Manos juntas,Ritmo
+schubert-serenata|945|Serenata (transcripción de Liszt)|Schubert / Liszt|a|52|76|La serenata más famosa, contada dos veces y con eco.|La melodía primero en el centro y luego arriba con eco: dos cantantes.|Los acordes de guitarra, cortos y muy piano.|Melodía,Pedal
+schubert-serenata-facil|948|Serenata (arreglo de Horn)|Franz Schubert|i|52|76|La misma serenata en un arreglo del XIX más cómodo.|Tresillo contra corchea: siente el pulso grande.|La izquierda, como una guitarra lejana.|Melodía,Ritmo
+schubert-ave-maria|932|Ave María|Franz Schubert|i|34|50|Se toca en bodas, funerales y Navidad, y siempre emociona.|El acompañamiento no se para nunca: muy piano y parejo.|La melodía necesita aire: respira donde lo haría un cantante.|Melodía,Pedal
+schubert-erlkonig|928|El rey de los elfos (transcripción de Liszt)|Schubert / Liszt|a|90|140|Un padre galopa de noche con su hijo enfermo.|Las octavas repetidas, con la muñeca suelta; para si se tensa.|Cuatro personajes: narrador, padre, niño y rey. Cuatro voces.|Técnica,Interpretación
+schubert-trio|943|Trío op. 100: Andante|Franz Schubert|a|56|84|La marcha triste de Barry Lyndon, para piano solo.|Los acordes que andan no se paran ni corren.|Pasa la melodía de una mano a otra sin escalón.|Ritmo,Melodía
+schubert-impromptu-142-2|937|Impromptu op. 142 n.º 2|Franz Schubert|i|84|126|Un coral que casi es un vals, con un centro que fluye.|En los acordes, la voz de arriba siempre delante.|El trío, en tresillos: brazo suelto y pedal largo.|Melodía,Arpegios
+schubert-impromptu-90-1|938|Impromptu op. 90 n.º 1|Franz Schubert|a|72|108|Una sola nota fuerte y, después, un caminante solo.|El principio, sin pedal y sin prisa.|Los tresillos acompañan: nunca más que la melodía.|Interpretación,Dinámicas
+schubert-vals-noble|929|Vals noble n.º 9, D 969|Franz Schubert|e|110|160|Un vals corto para bailar en casa.|Bajo con peso y dos acordes ligeros.|Marca el inicio de cada grupo de cuatro.|Ritmo,Mano izquierda
+beethoven-luna-3|2888|Claro de luna: tercer movimiento|L. van Beethoven|a|90|160|La tormenta que nadie espera después del primero.|Los arpegios suben sin crescendo y estallan arriba.|Dedos firmes, muñeca suelta: un compás al día, lento.|Técnica,Arpegios
+beethoven-tempestad-3|2893|La tempestad: tercer movimiento|L. van Beethoven|a|60|92|Un movimiento perpetuo que no suelta la idea del principio.|Cuatro notas en un solo gesto de muñeca.|El pedal, corto y siempre con el bajo.|Técnica,Pedal
+beethoven-patetica-1|2909|Patética: primer movimiento|L. van Beethoven|a|100|160|Drama desde el primer acorde.|La introducción, despacísimo y contada en corcheas.|El trémolo de la izquierda: rota la muñeca, no aprietes.|Dinámicas,Técnica
+beethoven-sonata-1|2881|Sonata n.º 1: primer movimiento|L. van Beethoven|a|110|190|Su primera sonata: un cohete que sube y se queda mirando.|Arpegio picado y ligero al empezar.|El segundo tema baja: hazlo ligado, es la respuesta.|Ritmo,Dinámicas
+beethoven-sonata-30|2900|Sonata op. 109: tema y variaciones|L. van Beethoven|a|40|56|Un tema que canta como un himno y que se va deshaciendo en luz.|El tema, con las cuatro voces ligadas.|Cada variación tiene su tempo: apréndelas por separado.|Melodía,Interpretación
+beethoven-sonatina-fa|2854|Sonatina en fa|L. van Beethoven|e|80|126|Alegre, clara y muy de primer concierto.|Las escalas, dedo a dedo y sin acentos.|La izquierda, siempre más floja.|Manos juntas,Técnica
+beethoven-sonatina-sol|2855|Sonatina en sol|L. van Beethoven|b|72|116|La sonatina con la que empieza medio mundo.|Los adornos cortos, en el tiempo.|Frases de cuatro compases: respira al acabar cada una.|Manos juntas,Lectura
+beethoven-oda-facil|2935|Himno de la alegría, sencillo|L. van Beethoven|b|72|112|El tema de la Novena con muy pocas notas.|La melodía va de vecina en vecina: no levantes los dedos.|Canta mientras tocas.|Lectura,Melodía
+beethoven-oda-variada|2939|Himno de la alegría, con variación|L. van Beethoven|e|72|112|El mismo tema con un acompañamiento más vivo.|Que la melodía no se pierda entre tanta nota.|Primero las dos manos en acordes, después como está escrito.|Manos juntas,Ritmo
+beethoven-rusa|2857|Aire ruso, op. 107|L. van Beethoven|b|66|104|Una melodía popular que le pidieron arreglar.|Ritmo de baile, corto y simpático.|Haz eco: la segunda vez, más piano.|Ritmo,Lectura
+beethoven-bagatela-119-3|2856|Bagatela op. 119 n.º 3|L. van Beethoven|i|80|130|Un minuto a la alemana, con arpegios que saltan.|El arpegio, en un solo gesto hacia arriba.|Tiempo de vals ligero: uno por compás.|Arpegios,Ritmo
+beethoven-centimo|2904|La rabia por el céntimo perdido, op. 129|L. van Beethoven|a|90|152|Un enfado monumental por una moneda.|Dedos cortos y bajo muy picado.|Es humor: exagera los contrastes.|Técnica,Ritmo
+beethoven-septima|2933|Séptima sinfonía: Allegretto|L. van Beethoven|a|50|72|El desfile hipnótico que hubo que repetir en el estreno.|El ritmo largo-corto-corto manda siempre.|Empieza casi en nada: hay mucho que subir.|Ritmo,Dinámicas
+beethoven-septima-facil|2934|Séptima sinfonía, tema fácil|L. van Beethoven|b|50|72|El famoso Allegretto con lo imprescindible.|Largo, corto, corto, largo, largo: dilo mientras tocas.|Muy piano y sin correr.|Ritmo,Lectura
+beethoven-quinta-2|2922|Quinta sinfonía: segundo movimiento|L. van Beethoven|a|60|88|Violas y chelos cantan; después entran las trompetas.|La melodía grave, con el peso de la izquierda.|Las variaciones van cada vez más rápido: fija el pulso antes.|Melodía,Ritmo
+beethoven-quinta-3|2924|Quinta sinfonía: tercer movimiento|L. van Beethoven|a|130|200|Sale de la sombra y vuelve la llamada de cuatro notas.|El principio, sin apenas sonido.|En la fuga del centro, cada mano con su acento.|Dinámicas,Técnica
+beethoven-quinta-4|2923|Quinta sinfonía: final|L. van Beethoven|a|90|150|La victoria: do mayor a todo volumen.|Los acordes grandes, con el brazo; busca descansar entre medias.|No gastes el fortísimo en la primera página.|Dinámicas,Técnica
+beethoven-sexta-5|2928|Pastoral: canto después de la tormenta|L. van Beethoven|a|80|126|Los pastores dan las gracias porque ha escampado.|Balanceo tranquilo en seis por ocho.|La melodía pasa por todas las voces: síguela.|Melodía,Arpegios
+beethoven-emperador|2877|Emperador: Adagio|L. van Beethoven|i|40|58|El fragmento más íntimo del concierto, arreglado por Moszkowski.|Canta muy ligado, con los acordes debajo de todo.|Pedal en cada cambio de armonía.|Melodía,Pedal
+beethoven-turca|2880|Marcha turca (arreglo de Rubinstein)|L. van Beethoven|a|84|126|Un desfile que se acerca, pasa y se va.|De casi nada a fortísimo y de vuelta: planifícalo.|Las apoyaturas, pegadas a la nota.|Dinámicas,Ritmo
+mozart-maman|4170|Variaciones «Ah, vous dirai-je, maman»|W. A. Mozart|i|76|120|Doce disfraces para la melodía de Estrellita.|Aprende el tema y una variación por semana.|El tempo es el mismo en casi todas: elige el de la más difícil.|Técnica,Escalas
+mozart-papageno|4182|Aria de Papageno|W. A. Mozart|b|66|104|El pajarero de La flauta mágica se presenta.|Notas cortas y alegres.|Las cinco notitas de la flauta, en un solo gesto.|Ritmo,Lectura
+mozart-ci-darem|4183|Là ci darem la mano|W. A. Mozart|b|44|66|Don Giovanni intenta ligar en el día de la boda de ella.|Dos personajes: uno grave y otro agudo.|Todo ligado y con educación.|Melodía,Lectura
+mozart-elvira|4206|Concierto n.º 21: Andante|W. A. Mozart|i|44|66|La melodía que parece flotar.|Los tresillos no se notan: solo empujan un poco.|La melodía cae a veces entre dos tresillos: cuadra eso primero.|Melodía,Ritmo
+mozart-nana|4243|Nana|Atribuida a Mozart|b|56|84|Una canción de cuna de toda la vida.|Balanceo suave de barca.|Baja el volumen en la última vuelta, hasta dormirse.|Melodía,Lectura
+mozart-k310-1|4216|Sonata en la menor K 310: primer movimiento|W. A. Mozart|a|90|132|Una de sus dos únicas sonatas en menor, seria de verdad.|Los acordes repetidos, por debajo de la melodía.|Las semicorcheas, claras y casi sin pedal.|Técnica,Dinámicas
+mozart-k330-3|4217|Sonata K 330: Allegretto|W. A. Mozart|i|84|126|Un final de los que te dejan sonriendo.|Picado elegante, nunca seco.|Las frases se preguntan y se contestan.|Ritmo,Técnica
+mozart-k570-1|4219|Sonata K 570: primer movimiento|W. A. Mozart|i|110|160|Casi todo a dos voces: transparente.|El arpegio del principio, en una sola línea.|Escucha la izquierda: también tiene cosas que decir.|Melodía,Técnica
+mozart-k576-2|4220|Sonata K 576: Adagio|W. A. Mozart|i|40|56|Su última sonata se para a cantar.|Los adornos, dentro del pulso y sin prisa.|El centro en menor, más oscuro.|Interpretación,Melodía
+mozart-k576-3|4221|Sonata K 576: final|W. A. Mozart|a|66|100|Tresillos por las dos manos, sin descanso.|Trabaja la izquierda como si fuera la derecha.|Grupos de tres con el primero un poco apoyado.|Técnica,Ritmo
+mozart-k283-andante|4224|Sonata K 283: Andante|W. A. Mozart|i|48|72|Una charla tranquila en do mayor.|El acompañamiento, como un murmullo.|Termina cada frase con un gesto hacia arriba.|Melodía,Interpretación
+mozart-k574|4189|Pequeña giga K 574|W. A. Mozart|a|100|170|Mozart juega a ser Bach en el álbum de un amigo.|Los acentos caen raro: márcalos exagerados al estudiar.|Tres voces: tócalas de dos en dos.|Ritmo,Manos juntas
+mozart-allegro-k3|4174|Allegro K 3|W. A. Mozart|b|66|104|Lo escribió con seis años.|Frases de cuatro compases, muy claras.|Las parejas de notas: apoya y suelta.|Lectura,Ritmo
+mozart-andante-k1a|4177|Andante K 1a|W. A. Mozart|b|50|72|Lo primero que compuso, con cinco años.|Muy cortito: apréndelo de memoria.|Haz que la pregunta suene a pregunta.|Lectura,Manos juntas
+mozart-allegro-k1b|4175|Allegro K 1b|W. A. Mozart|b|60|96|Doce compases de un niño de cinco años.|Dedos curvos y todo claro.|Las dos manos empiezan y acaban juntas.|Lectura,Manos juntas
+mozart-allegro-k1c|4176|Allegro K 1c|W. A. Mozart|b|66|104|Una danza de pueblo escrita por un niño.|Marca el primer tiempo y aligera el resto.|Repite cada frase con otro volumen.|Lectura,Ritmo
+mozart-minueto-k1d|4196|Minueto K 1d|W. A. Mozart|b|84|120|Otro regalo de cumpleaños: el suyo.|Los tresillos, iguales entre ellos.|Baile lento: tres pasos por compás.|Ritmo,Lectura
+mozart-minueto-k1f|4194|Minueto K 1f|W. A. Mozart|b|84|120|Un minueto con aires de palacio.|Cada mano por separado hasta saberla.|La última nota de la frase, siempre floja.|Manos juntas,Lectura
+mozart-minueto-k5|4199|Minueto K 5|W. A. Mozart|e|84|120|Tresillos que corren en un baile tranquilo.|El tresillo cae exacto con el pulso.|Muñeca suelta en los arpegios.|Ritmo,Arpegios
+mozart-minueto-k7|4193|Minueto en re K 7|W. A. Mozart|e|84|120|París, 1763: el niño prodigio de gira.|Mantén los tresillos de la izquierda muy piano.|La melodía, con porte.|Mano izquierda,Melodía
+mozart-minueto-k94|4195|Minueto en re K 94|W. A. Mozart|e|84|120|Un minueto que se atreve con más voces.|Escucha las dos voces de la derecha.|Acentos suaves en el primer tiempo.|Manos juntas,Ritmo
+mozart-k15a|4231|Andantino en do K 15b|W. A. Mozart|e|60|88|Del cuaderno que llenó en Londres con ocho años.|Ligado de dos en dos.|Que la izquierda no tape.|Melodía,Manos juntas
+mozart-k15l|4233|Contradanza en la K 15l|W. A. Mozart|e|72|112|Para bailar en corro.|Pies ligeros: todo un poco separado.|El trozo en menor, más suave.|Ritmo,Dinámicas
+mozart-k15hh|4237|Rondó en fa K 15hh|W. A. Mozart|e|80|126|El tema vuelve y vuelve.|Cada vez que vuelve el tema, un volumen distinto.|Pulso de uno por compás.|Ritmo,Dinámicas
+mozart-primavera|4223|Añoranza de primavera|W. A. Mozart|b|66|104|Un niño le pide a mayo que llegue ya.|Saltarina, como una canción de corro.|La nota corta va hacia la larga.|Ritmo,Melodía
+leopold-burlesca|4179|Burlesca|Leopold Mozart|b|72|116|La escribió el padre de Mozart para sus hijos.|Exagera los contrastes: es una broma.|Los saltos, con calma.|Ritmo,Dinámicas
+haydn-mi-menor|2693|Sonata en mi menor: Presto|Joseph Haydn|i|130|210|Pregunta la izquierda y contesta la derecha.|El diálogo entre manos, sin huecos.|Las semicorcheas, iguales y ligeras.|Técnica,Manos juntas
+haydn-do-menor|2692|Sonata en do menor: primer movimiento|Joseph Haydn|a|50|76|Haydn en serio, y con cadencias de improvisador.|Suspiros de dos notas por todas partes.|Los trocitos lentos, libres como un recitado.|Interpretación,Dinámicas
+haydn-sorpresa|2694|Sinfonía Sorpresa, fácil|Joseph Haydn|b|66|100|El tema del susto en el concierto.|Muy piano, muy piano… y el susto.|Las parejas de notas, cortitas.|Dinámicas,Lectura
+haydn-militar|2695|Minueto de la sinfonía Militar|Joseph Haydn|e|96|138|Un minueto con uniforme.|Paso firme en el uno.|El trío, más amable.|Ritmo,Dinámicas
+haydn-minueto-sol|2689|Minueto en sol|Joseph Haydn|e|90|126|Baile de campo con zapatos limpios.|Las tres notas del compás no pesan lo mismo.|Repite con eco.|Ritmo,Manos juntas
+haydn-minueto-la|2690|Minueto en la|Joseph Haydn|b|90|126|Pequeño y elegante.|La nota larga, apoyada y sin golpe.|Mano izquierda sin mirar.|Lectura,Ritmo
+haydn-tedesca|2696|Danza alemana|Joseph Haydn|b|90|138|Un abuelo del vals.|Uno por compás: gira.|Izquierda muy ligera.|Ritmo,Lectura
+haydn-allegro-fa|2687|Allegro en fa|Joseph Haydn|e|80|126|Una broma rápida de dos páginas.|Picados cortos y ligados cortos: que se distingan.|Cuidado con correr en las semicorcheas.|Técnica,Ritmo
+czerny-849-26|197|Estudio op. 849 n.º 26|Carl Czerny|i|60|100|Mecanismo para la mano derecha.|Diez minutos al día, lento, valen más que una hora rápido.|Suelta el brazo al final de cada grupo.|Técnica,Escalas
+czerny-599-63|211|Estudio op. 599 n.º 63|Carl Czerny|e|60|100|Del Primer maestro de piano.|Dedos iguales, sin mover la mano.|Cambia el ritmo para estudiarlo: largo-corto y corto-largo.|Técnica
+czerny-139-1|209|Estudio op. 139 n.º 1|Carl Czerny|b|72|120|Cinco dedos que aprenden a caminar.|La mano quieta y los dedos trabajando.|Cada mano sola tres veces seguidas sin fallos.|Técnica,Lectura
+czerny-139-2|210|Estudio op. 139 n.º 2|Carl Czerny|b|72|120|El hermano del n.º 1, un poco más suelto.|Escucha que todas las notas suenen igual.|No subas el tempo hasta que salga sin mirar.|Técnica,Lectura
+czerny-marcha|207|Marcha en re menor|Carl Czerny|e|72|112|El rey de los estudios también escribía marchas.|Ritmo de soldado, exacto.|El centro, más cantado.|Ritmo
+czerny-santa-lucia|205|Santa Lucía|Carl Czerny|b|80|120|La canción de los barqueros de Nápoles.|Balanceo de barca en la izquierda.|La melodía, a pleno sol.|Melodía,Ritmo
+czerny-299-1|223|La velocidad, op. 299 n.º 1|Carl Czerny|i|70|130|Escalas en do: el calentamiento de siempre.|El pulgar pasa por debajo sin girar el codo.|De memoria enseguida: así miras la mano.|Escalas,Técnica
+czerny-299-6|226|La velocidad, op. 299 n.º 6|Carl Czerny|i|70|126|Escalas y giros de dedos.|Tramos de un compás, y luego de dos.|La mano que acompaña, casi muda.|Escalas,Técnica
+czerny-740-12|219|El arte de la agilidad: estudio en sol menor|Carl Czerny|a|70|120|Estudio de concierto, y bien bonito.|Busca la melodía escondida en las figuras.|Muñeca que respira cada dos tiempos.|Técnica,Arpegios
+czerny-terceras|204|Estudio de terceras|Carl Czerny|i|60|96|Dos notas a la vez, muchas veces.|Las dos notas, exactamente juntas.|Sigue la digitación al pie de la letra.|Técnica
+lemoine-37-1|1357|Estudio infantil op. 37 n.º 1|Henry Lemoine|b|66|104|Primer estudio del método francés más usado.|Mano redonda y muñeca quieta.|Cuenta en voz alta.|Técnica,Lectura
+lemoine-37-4|1358|Estudio infantil op. 37 n.º 4|Henry Lemoine|e|66|100|Una mano canta y la otra teje.|Más volumen en la melodía.|Manos separadas hasta aburrirte.|Manos juntas,Técnica
+lemoine-37-6|1359|Estudio infantil op. 37 n.º 6|Henry Lemoine|e|66|108|Tres por ocho que rueda.|Un pulso por compás.|Ligado de verdad, sin huecos.|Técnica,Ritmo
+lemoine-37-7|1360|Estudio infantil op. 37 n.º 7|Henry Lemoine|e|90|138|Un estudio con cara de vals.|La izquierda, ligera.|Cuida el final de las frases.|Ritmo,Melodía
+lemoine-37-12|1361|Estudio infantil op. 37 n.º 12|Henry Lemoine|e|60|96|Dedos ágiles en dos por cuatro.|Poco movimiento y mucho oído.|Haz el crescendo donde sube la línea.|Técnica,Dinámicas
+lemoine-37-17|1362|Estudio infantil op. 37 n.º 17|Henry Lemoine|e|60|96|Para que la muñeca aprenda a soltar.|Respira con la muñeca en cada ligadura.|Lento y bonito antes que rápido.|Técnica,Interpretación
+lemoine-37-39|1368|Estudio infantil op. 37 n.º 39|Henry Lemoine|i|60|92|Mi mayor sin miedo a las negras.|Mira la armadura antes de empezar: cuatro sostenidos.|Los dedos entran hacia el fondo de la tecla.|Lectura,Técnica
+lemoine-37-50|1369|Estudio infantil op. 37 n.º 50|Henry Lemoine|i|60|92|El último del cuaderno, con más carácter.|Contrastes grandes.|Repasa los saltos aparte.|Técnica,Dinámicas
+duvernoy-176-1|2127|Estudio op. 176 n.º 1|J.-B. Duvernoy|b|80|126|El primero de los famosos 25 estudios elementales.|Escalas cortas, dedo a dedo.|La otra mano solo acompaña.|Técnica,Lectura
+duvernoy-176-2|2128|Estudio op. 176 n.º 2|J.-B. Duvernoy|b|80|126|Ahora le toca a la izquierda.|Usa los mismos dedos siempre.|Ligado sin apretar.|Mano izquierda,Técnica
+duvernoy-176-6|2129|Estudio op. 176 n.º 6|J.-B. Duvernoy|b|76|116|Corto y muy cantable.|Haz la frase con la muñeca.|Pianísimo la segunda vez.|Melodía,Técnica
+duvernoy-176-7|2130|Estudio op. 176 n.º 7|J.-B. Duvernoy|e|80|126|Corcheas de una punta a otra.|Coloca la mano en la posición nueva antes de tocar.|Suma compases de dos en dos.|Técnica
+duvernoy-176-9|2131|Estudio op. 176 n.º 9|J.-B. Duvernoy|e|76|120|En re mayor y con brío.|Acento ligero en cada tiempo.|Los finales de frase, suaves.|Técnica,Ritmo
+duvernoy-176-10|2132|Estudio op. 176 n.º 10|J.-B. Duvernoy|e|76|116|Una pequeña danza para los dedos.|Pulso firme con metrónomo.|Escucha la izquierda.|Técnica,Ritmo
+duvernoy-176-11|2133|Estudio op. 176 n.º 11|J.-B. Duvernoy|e|76|120|Arpegios pequeños que suben y bajan.|La muñeca acompaña el dibujo.|Notas iguales.|Arpegios,Técnica
+duvernoy-176-19|2134|Estudio op. 176 n.º 19|J.-B. Duvernoy|e|76|116|Más expresivo que los demás.|Tócalo como una canción.|Pedal solo si los dedos ya van.|Melodía,Técnica
+gurlitt-82|380|Primeros pasos, op. 82|Cornelius Gurlitt|b|60|92|Una pieza corta para manos nuevas.|Mano quieta, dedos vivos.|Mira la partitura, no las manos.|Lectura,Manos juntas
+gurlitt-pieza-82|381|Piececita, op. 82|Cornelius Gurlitt|b|84|120|Tres por cuatro muy tranquilo.|Cuenta tres.|Canta la melodía.|Lectura,Ritmo
+gurlitt-ensueno|383|Ensueño|Cornelius Gurlitt|b|70|100|Un sueño para principiantes, y suena de maravilla.|Ligado como si no hubiera teclas.|Pedal por compás cuando la sepas.|Melodía,Pedal
+diabelli-sonatina-168|55|Sonatina op. 168 n.º 1|Anton Diabelli|e|84|126|Una sonatina cantarina para empezar con las formas largas.|La izquierda repite un dibujo: que no canse.|Pregunta y respuesta entre frases.|Melodía,Manos juntas
+bertini-29-1|1342|Estudio op. 29 n.º 1|Henri Bertini|i|66|104|Un estudio clásico de los conservatorios.|Las dos manos, igual de claras.|Lento, medio, lento: en ese orden.|Técnica
+bertini-29-4|1343|Estudio op. 29 n.º 4|Henri Bertini|i|60|92|Para ligar de verdad.|Pasa el peso de un dedo a otro.|Volumen pequeño.|Técnica,Melodía
+reinecke-sonatina|243|Sonatina en la menor, op. 136 n.º 4|Carl Reinecke|e|90|138|Una sonatina romántica, con un punto de tristeza.|Frases largas, sin cortar en la barra.|El tema vuelve: haz que se note.|Melodía,Manos juntas
+hummel-scherzo|2166|Scherzo en la|J. N. Hummel|e|80|126|Una broma del alumno de Mozart.|Picado ligero.|Un pulso por compás.|Ritmo,Técnica
+colizzi-ballo|2352|Baile|J. A. Colizzi|b|72|112|Un baile de salón de La Haya.|Pasos cortos.|Repite más piano.|Ritmo,Lectura
+colizzi-marcha|2353|Marcha|J. A. Colizzi|b|72|108|Marcha pequeña del siglo XVIII.|Izquierda y derecha a la vez, como un desfile.|Notas un poco separadas.|Ritmo,Lectura
+colizzi-minueto|2354|Minueto|J. A. Colizzi|b|84|120|Tres tiempos con reverencia.|El primer tiempo, un poco más.|Termina las frases flojito.|Ritmo,Lectura
+praetorius-danza|2969|Danza alemana antigua|Michael Praetorius|b|72|112|Cuatrocientos años y sigue bailándose.|Acordes juntos.|Imagina un tambor.|Ritmo,Manos juntas
+vanhal-sousedska|2155|Sousedská|J. B. Vanhal|e|84|126|Baile checo de vecinos.|Balanceo tranquilo.|La izquierda no arrastra.|Ritmo
+cimarosa-26|550|Sonata n.º 26|Domenico Cimarosa|i|72|112|Clavecín napolitano con mucho teatro.|Claridad: nada de pedal.|Exagera los cambios de humor.|Técnica,Dinámicas
+fado-corrido|3428|Fado corrido|Popular portuguesa|i|60|92|De un cuaderno de fados de Oporto de 1900.|La izquierda es la viola: bajo y acorde.|La melodía se retrasa un pelín, como cantando.|Ritmo,Melodía
+fado-atroador|3427|Fado atroador|Popular portuguesa|i|60|92|Otro fado de taberna del mismo cuaderno.|Bajos con peso.|Libre arriba, firme abajo.|Ritmo,Interpretación
+fado-figueira|3429|Fado de Figueira da Foz|Popular portuguesa|i|60|92|Un fado de playa.|Las notas de adorno, sin prisa.|Mantén el vaivén.|Ritmo,Melodía
+bach-toccata|2338|Toccata y fuga en re menor|J. S. Bach|a|60|92|El órgano de las películas de miedo, y mucho más.|Los silencios del principio: enteros y dramáticos.|La fuga: el tema va escondido entre notas repetidas.|Interpretación,Técnica|noped
+bach-marcello|2205|Adagio en re menor (Marcello)|Bach / Marcello|i|34|50|Un concierto de oboe de Marcello que Bach pasó al teclado.|Los acordes repetidos, siempre iguales y muy piano.|Los adornos se cantan despacio.|Melodía,Pedal
+bach-marcello-1|2207:0-55|Concierto BWV 974: primer movimiento|Bach / Marcello|a|60|88|El arranque decidido del mismo concierto.|Notas separadas, como un arco de violín.|Diferencia solo y orquesta: piano y fuerte.|Ritmo,Dinámicas|noped
+bach-marcello-3|2207:96-223|Concierto BWV 974: Presto|Bach / Marcello|a|90|150|Un final que gira sin parar.|Un pulso por compás.|Dedos cerca y brazo suelto.|Técnica,Ritmo|noped
+bach-wachet|2344|Wachet auf (Despertad)|J. S. Bach|i|58|84|Una melodía bailarina que se cruza con un coral.|El coral de la izquierda: notas largas y presentes.|Apréndelo a dos capas: bajo con coral, y melodía sola.|Manos juntas,Melodía|noped
+bach-ich-ruf|2248|Ich ruf zu dir (arreglo de Busoni)|Bach / Busoni|a|30|44|Una oración: la que suena en Solaris.|Tres capas: canto, corriente del medio y bajo.|Pedal cortísimo, solo para unir.|Melodía,Pedal
+bach-nun-komm|2282|Nun komm, der Heiden Heiland (arreglo de Busoni)|Bach / Busoni|a|30|44|El bajo camina en la oscuridad y el canto espera.|El bajo no se para jamás.|El canto adornado, libre pero dentro del paso.|Melodía,Mano izquierda
+bach-nun-freut|2281|Nun freut euch (arreglo de Busoni)|Bach / Busoni|a|70|116|Alegría a toda pastilla con un coral en medio.|Dedos de seda en las semicorcheas.|El coral, en el tenor, siempre audible.|Técnica,Manos juntas
+bach-goldberg-aria|2244|Aria de las Variaciones Goldberg|J. S. Bach|i|36|54|Dicen que se escribió para un conde que no podía dormir.|Es una zarabanda: apoya un poco el segundo tiempo.|Los adornos, tranquilos y en el tiempo.|Interpretación,Melodía|noped
+bach-fuga-sol-menor|2231|Fuga en sol menor BWV 542|J. S. Bach|a|60|92|La gran fuga de órgano, basada en una canción holandesa.|Canta el tema antes de tocarlo.|Cada entrada, un poco más presente.|Manos juntas,Técnica|noped
+bach-fantasia-906|2230|Fantasía en do menor BWV 906|J. S. Bach|a|60|84|Cruces de manos y mucho genio.|Los cruces, girando el brazo, sin mirar atrás.|Las parejas de notas suspiran.|Técnica,Arpegios|noped
+bach-fantasia-904|2228|Fantasía en la menor BWV 904|J. S. Bach|a|72|104|Solemne como una puerta de catedral.|Las voces largas se mantienen de verdad.|Nada de prisas.|Manos juntas,Interpretación|noped
+bach-invencion-2|2256|Invención n.º 2 en do menor|J. S. Bach|i|50|76|La izquierda copia a la derecha dos compases después.|Aprende la melodía entera con cada mano.|Respiran en sitios distintos: marca las frases.|Manos juntas,Técnica|noped
+bach-invencion-5|2259|Invención n.º 5 en mi bemol|J. S. Bach|i|54|80|Una charla rápida llena de trinos cortos.|Quita los trinos hasta que salga limpia.|Las dos ideas van siempre juntas: apréndelas en cada mano.|Manos juntas,Técnica|noped
+bach-invencion-6|2257|Invención n.º 6 en mi|J. S. Bach|i|60|96|Las manos se separan y se juntan a contratiempo.|Golpea antes el ritmo en la mesa.|Una mano ligada y la otra también, pero desplazada.|Ritmo,Manos juntas|noped
+bach-invencion-7|2258|Invención n.º 7 en mi menor|J. S. Bach|i|50|72|Pequeña y melancólica, llena de adornos.|Decide los adornos y hazlos siempre igual.|Escucha los choques entre voces.|Interpretación,Manos juntas|noped
+bach-invencion-9|2262|Invención n.º 9 en fa menor|J. S. Bach|i|52|76|La más expresiva de las quince.|Ligado de dedos: no hay pedal que ayude.|Las notas largas empujan hacia la barra.|Melodía,Manos juntas|noped
+bach-invencion-10|2263|Invención n.º 10 en sol|J. S. Bach|i|90|150|Una giga ligera como una pluma.|Grupos de tres, el primero un poco apoyado.|Los trinos largos: mide cuántas notas haces.|Ritmo,Técnica|noped
+bach-invencion-12|2254|Invención n.º 12 en la|J. S. Bach|i|70|110|Trinos arriba y carreras abajo, y luego al revés.|El trino no se para cuando corre la otra mano.|Trabaja por medios compases.|Técnica,Manos juntas|noped
+bach-invencion-15|2255|Invención n.º 15 en si menor|J. S. Bach|i|52|80|La última, con un tema que pica.|Los dos picados del tema, siempre cortos.|Tema fuerte, compañía piano.|Manos juntas,Ritmo|noped
+bach-sinfonia-1|2333|Sinfonía n.º 1 en do|J. S. Bach|a|50|76|Tres voces y solo dos manos.|Toca las voces de dos en dos.|La del medio se reparte: marca quién la lleva.|Manos juntas,Lectura|noped
+bach-sinfonia-2|2334|Sinfonía n.º 2 en do menor|J. S. Bach|a|60|96|Una giga lenta y melancólica a tres voces.|Las notas largas no se sueltan antes.|Balanceo de doce por ocho.|Manos juntas,Ritmo|noped
+bach-anh-132|2200|Minueto en re menor|Cuaderno de Anna Magdalena|b|76|112|El minueto más corto y serio del cuaderno.|Las notas pequeñas, sin correr.|Notas un poco separadas en la izquierda.|Lectura,Manos juntas|noped
+bach-anh-113|2269|Minueto en fa|Cuaderno de Anna Magdalena|e|80|116|Lleno de tresillos y adornos.|Tresillos iguales.|La izquierda manda en el pulso.|Ritmo,Manos juntas|noped
+bach-minueto-842|2268|Minueto en sol menor BWV 842|J. S. Bach|e|80|116|Del cuadernillo de su hijo mayor.|Dos voces que se contestan.|Frases de cuatro compases.|Manos juntas,Lectura|noped
+bach-minueto-813|2270|Minueto en do menor BWV 813|J. S. Bach|e|80|120|Una línea que da vueltas sobre sí misma.|Ligado de dedos.|Que no se note el paso del pulgar.|Técnica,Melodía|noped
+bach-preludio-936|2325|Pequeño preludio en re BWV 936|J. S. Bach|i|60|96|Dos voces que charlan sobre un bajo que camina.|El bajo, separado y constante.|Las voces de arriba, ligadas.|Manos juntas,Técnica|noped
+bach-krippen|2250|Ich steh an deiner Krippen hier|J. S. Bach|e|56|80|Un coral de Navidad delante del pesebre.|La melodía canta y el bajo la lleva de la mano.|Respira en cada calderón.|Manos juntas,Lectura|noped navidad
+bach-preludio-cello-6|2209|Suite para violonchelo n.º 6: preludio|J. S. Bach|i|90|140|El preludio del chelo, para tocarlo con ecos.|Eco: fuerte y luego piano, todo el rato.|Grupos de tres con brazo suelto.|Técnica,Dinámicas
+bach-cbt1-2|2305|Preludio y fuga n.º 2 en do menor|J. S. Bach|a|60|104|Un motor en el preludio y una fuga que baila.|Preludio: las dos manos exactas, en bloques de medio compás.|Fuga: el tema, picado y con gracia.|Técnica,Manos juntas|noped
+bach-cbt1-1|2302|Preludio y fuga n.º 1 en do|J. S. Bach|a|60|84|El preludio más famoso, con la fuga que lo completa.|El preludio, un solo pedal muy corto por compás o ninguno.|La fuga: veinticuatro entradas del tema; márcalas en la partitura.|Manos juntas,Lectura|noped
+bach-cbt1-3|2307|Preludio y fuga n.º 3 en do sostenido|J. S. Bach|a|70|110|Siete sostenidos y una alegría enorme.|Piensa en do mayor con todo subido.|El preludio pasa la idea de mano en mano.|Técnica,Lectura|noped
+bach-cbt1-5|2310|Preludio y fuga n.º 5 en re|J. S. Bach|a|60|108|Derecha de carreras y fuga de coronación.|Izquierda como un pizzicato.|La fuga: puntillos muy marcados.|Técnica,Ritmo|noped
+bach-cbt1-9|2312|Preludio y fuga n.º 9 en mi|J. S. Bach|a|60|92|Un paseo por el campo.|El preludio, como una pastoral.|La fuga no para: frases claras.|Técnica,Manos juntas|noped
+bach-cbt1-10|2314|Preludio y fuga n.º 10 en mi menor|J. S. Bach|a|60|92|Un aria que de golpe echa a correr; la fuga, a dos voces.|La izquierda del preludio, muy pareja.|La única fuga a dos voces: ideal para empezar.|Técnica,Mano izquierda|noped
+bach-cbt1-11|2316|Preludio y fuga n.º 11 en fa|J. S. Bach|a|66|100|Trinos y danza.|Los trinos, relajados.|La fuga se balancea en tres.|Técnica,Ritmo|noped
+bach-cbt1-12|2317|Preludio y fuga n.º 12 en fa menor|J. S. Bach|a|46|66|De los más profundos del libro.|Aguanta las notas largas.|El tema cromático pesa: no lo corras.|Interpretación,Manos juntas|noped
+bach-cbt1-13|2319|Preludio y fuga n.º 13 en fa sostenido|J. S. Bach|a|60|88|Luz de tarde sobre teclas negras.|Dedos planos en las negras.|Fuga cantada, con trino al empezar.|Lectura,Melodía|noped
+bach-cbt1-14|2321|Preludio y fuga n.º 14 en fa sostenido menor|J. S. Bach|a|60|88|Preludio inquieto y fuga que llora.|Preludio sin acentos.|Fuga: los suspiros de dos en dos.|Interpretación,Manos juntas|noped
+bach-cbt1-19|2291|Preludio y fuga n.º 19 en la|J. S. Bach|a|60|92|El tema de la fuga empieza con una nota sola y un silencio.|Respeta ese silencio: es el chiste.|Preludio a tres voces, clarísimo.|Ritmo,Manos juntas|noped
+bach-cbt1-20|2292|Preludio y fuga n.º 20 en la menor|J. S. Bach|a|60|92|Una fuga larga, de las de demostrar.|Divide la fuga en cinco trozos.|Tema con carácter, no fuerte todo el rato.|Técnica,Manos juntas|noped
+bach-cbt1-23|2296|Preludio y fuga n.º 23 en si|J. S. Bach|a|54|80|Preludio pequeño y fuga serena.|Cinco sostenidos: colócate dentro de las negras.|Cuatro voces que se dan paso.|Lectura,Manos juntas|noped
+bach-cbt1-24|2297|Preludio y fuga n.º 24 en si menor|J. S. Bach|a|50|72|El final del primer libro: el tema pasa por las doce notas.|El bajo del preludio camina sin parar.|La fuga, lenta de verdad.|Interpretación,Manos juntas|noped
+bach-cbt2-5|2311|Preludio y fuga n.º 5 en re, libro II|J. S. Bach|a|80|120|Trompetas y timbales.|Mezcla de tresillos y puntillos: decide cómo los haces.|La fuga, casi un coro.|Ritmo,Manos juntas|noped
+bach-cbt2-9|2313|Preludio y fuga n.º 9 en mi, libro II|J. S. Bach|a|70|104|La fuga parece de una misa antigua.|En la fuga, todas las voces cantan igual.|Ligado de dedos y paciencia.|Manos juntas,Melodía|noped
+bach-cbt2-10|2315|Preludio y fuga n.º 10 en mi menor, libro II|J. S. Bach|a|70|108|Una invención larga y una fuga de humor.|Los trinos largos del preludio, contados.|Tres ritmos distintos en el tema.|Ritmo,Técnica|noped
+bach-cbt2-12|2318|Preludio y fuga n.º 12 en fa menor, libro II|J. S. Bach|a|56|84|Suspiros en el preludio y una fuga que casi baila.|Suspiro: apoya y suelta.|La fuga, ligera.|Interpretación,Ritmo|noped
+bach-cbt2-14|2322|Preludio y fuga n.º 14 en fa sostenido menor, libro II|J. S. Bach|a|50|76|Un aria inmensa y una fuga con tres temas.|El preludio, libre como un violín.|Aprende cada tema por separado.|Melodía,Manos juntas|noped
+bach-cbt2-17|2294|Preludio y fuga n.º 17 en la bemol, libro II|J. S. Bach|a|60|88|De los más grandes del segundo libro.|Los puntillos, vivos.|Al final entra una voz más: guarda sonido.|Ritmo,Manos juntas|noped
+bach-cbt2-20|2293|Preludio y fuga n.º 20 en la menor, libro II|J. S. Bach|a|50|76|Todo cromático: suena casi moderno.|Lee muy despacio: ninguna nota es la que esperas.|La fuga, a golpes.|Lectura,Dinámicas|noped
+bach-francesa-1-allemande|2233:0-49|Suite francesa n.º 1: allemande|J. S. Bach|i|56|84|Una puerta tranquila en re menor.|Fluida, sin marcar los tiempos.|Escucha las notas que se quedan debajo.|Manos juntas,Melodía|noped
+bach-francesa-1-sarabande|2233:99-148|Suite francesa n.º 1: zarabanda|J. S. Bach|i|44|64|Casi un coral a cuatro voces.|El segundo tiempo pesa.|Dedos que ligan solos.|Interpretación,Manos juntas|noped
+bach-francesa-1-minuetos|2233:148-277|Suite francesa n.º 1: minuetos|J. S. Bach|i|84|126|Dos minuetos que se turnan.|Tres tiempos con un solo impulso.|El segundo, más íntimo.|Ritmo,Manos juntas|noped
+bach-francesa-2-allemande|2236:0-38|Suite francesa n.º 2: allemande|J. S. Bach|i|52|76|Un canto melancólico que no se acaba.|La derecha es un violín solista.|Bajo ligero y constante.|Melodía|noped
+bach-francesa-2-courante|2236:38-153|Suite francesa n.º 2: courante|J. S. Bach|i|100|150|Carrera a dos voces.|Corre la derecha y anda la izquierda.|Notas claras y sin pedal.|Técnica|noped
+bach-francesa-2-aria|2236:202-235|Suite francesa n.º 2: aire|J. S. Bach|i|60|96|Pequeña, viva y muy cantable.|Semicorcheas ligadas.|Izquierda separada.|Técnica,Melodía|noped
+bach-francesa-2-giga|2236:285-454|Suite francesa n.º 2: giga|J. S. Bach|a|80|126|Puntillos saltarines en imitación.|El puntillo, siempre igual de corto.|Mucho aire entre notas.|Ritmo,Manos juntas|noped
+bach-francesa-3-allemande|2237:0-49|Suite francesa n.º 3: allemande|J. S. Bach|i|56|84|Dos voces que se imitan.|Sigue la imitación de mano a mano.|Sin acentos.|Manos juntas|noped
+bach-francesa-3-sarabande|2237:107-156|Suite francesa n.º 3: zarabanda|J. S. Bach|i|44|64|Una melodía adornada sobre acordes quietos.|Los adornos forman parte de la melodía.|Acordes debajo.|Interpretación,Melodía|noped
+bach-francesa-3-inglesa|2237:156-221|Suite francesa n.º 3: anglaise|J. S. Bach|i|80|126|Baile inglés con mucho nervio.|Dos por compás.|Ligado corto y salto.|Ritmo|noped
+bach-francesa-3-minueto|2237:221-377|Suite francesa n.º 3: minueto y trío|J. S. Bach|i|84|126|Arpegios que dibujan el baile.|Mano abierta y relajada.|El trío, a tres voces y más piano.|Arpegios,Ritmo|noped
+bach-francesa-4-allemande|2239:0-41|Suite francesa n.º 4: allemande|J. S. Bach|i|54|80|Acordes rotos muy cálidos.|Deja que las notas se queden debajo de los dedos.|Un volumen, muchos matices.|Arpegios|noped
+bach-francesa-4-sarabande|2239:115-164|Suite francesa n.º 4: zarabanda|J. S. Bach|i|44|64|Un paseo sereno en mi bemol.|El bajo marca el paso.|Ligado de dedos.|Interpretación|noped
+bach-francesa-4-gavota|2239:164-209|Suite francesa n.º 4: gavota|J. S. Bach|e|80|120|Corta y simpática.|Empieza a mitad de compás: cuenta antes.|Notas separadas.|Ritmo|noped
+bach-francesa-4-aire|2239:242-287|Suite francesa n.º 4: aire|J. S. Bach|i|60|96|Semicorcheas que corren como agua.|Dedos cerca.|Preguntas y respuestas.|Técnica|noped
+bach-francesa-4-giga|2239:287-407|Suite francesa n.º 4: giga|J. S. Bach|a|110|180|Una cacería.|Tresillos con un acento cada tres.|Las trompas del tema, claras.|Ritmo,Técnica|noped
+bach-francesa-6-allemande|2240:0-57|Suite francesa n.º 6: allemande|J. S. Bach|i|60|88|Mi mayor luminoso.|Cuatro sostenidos: repásalos antes.|Fluye como una conversación.|Técnica|noped
+bach-francesa-6-courante|2240:57-122|Suite francesa n.º 6: courante|J. S. Bach|a|90|138|Una sola línea que salta de mano en mano.|El relevo entre manos, sin costura.|Lento con ritmo antes que rápido.|Técnica,Escalas|noped
+bach-francesa-6-gavota|2240:171-212|Suite francesa n.º 6: gavota|J. S. Bach|i|80|120|Elegante y con adornos.|Dos golpes de anacrusa.|La izquierda baila sola.|Ritmo|noped
+bach-francesa-6-polonesa|2240:212-260|Suite francesa n.º 6: polonesa|J. S. Bach|i|76|112|Una polonesa de casa.|El ritmo de la polonesa: larga y dos cortas.|Frases de cuatro.|Ritmo|noped
+bach-francesa-6-minueto|2240:261-309|Suite francesa n.º 6: minueto|J. S. Bach|e|84|126|Pequeñito, para cerrar los ojos.|Los adornos, opcionales al principio.|Un impulso por compás.|Ritmo|noped
+bach-francesa-6-bourree|2240:309-394|Suite francesa n.º 6: bourrée|J. S. Bach|a|80|126|Baile de pueblo a buen paso.|Dos pulsos por compás.|Izquierda con energía.|Técnica,Ritmo|noped
+bach-francesa-6-giga|2240:394-491|Suite francesa n.º 6: giga|J. S. Bach|a|90|144|Un final lleno de sol.|Balanceo en seis.|Los trinos del tema, siempre iguales.|Ritmo,Técnica|noped
+bach-partita-1-preludio|2286:0-21|Partita n.º 1: preludio|J. S. Bach|a|46|66|Una de las páginas más amables de Bach.|El adorno del tema, siempre igual en las tres voces.|Crece hacia el final, donde entran las octavas.|Melodía,Manos juntas|noped
+bach-partita-1-allemande|2286:21-98|Partita n.º 1: allemande|J. S. Bach|a|66|104|Arpegios que pasan de una mano a otra.|Una sola línea, dos manos.|Mano abierta y suelta.|Arpegios,Técnica|noped
+bach-partita-1-corrente|2286:98-248|Partita n.º 1: corrente|J. S. Bach|a|84|126|Tresillos que ruedan.|Izquierda saltarina.|El puntillo cae con el tresillo.|Ritmo,Técnica|noped
+bach-partita-1-sarabande|2286:248-305|Partita n.º 1: zarabanda|J. S. Bach|a|40|58|Una melodía muy adornada y muy tranquila.|Primero la melodía sin adornos.|Bajo siempre sereno.|Interpretación|noped
+bach-partita-1-minuetos|2286:305-452|Partita n.º 1: minuetos|J. S. Bach|i|90|132|Uno es una cajita de música; el otro, un coro.|El primero, separado y ligero.|El segundo, muy ligado.|Ritmo|noped
+bach-partita-1-giga|2286:452-548|Partita n.º 1: giga|J. S. Bach|a|90|150|La giga de las manos cruzadas.|Una mano teje y la otra salta por encima.|Mira el salto, no el tejido.|Técnica|noped
+bach-partita-2-sinfonia|2287:0-91|Partita n.º 2: sinfonía|J. S. Bach|a|56|84|Tres mundos en una pieza: solemne, cantado y fuga.|Los puntillos del principio, con mucho aire.|El centro canta sobre un bajo que anda.|Interpretación,Técnica|noped
+bach-partita-2-allemande|2287:91-156|Partita n.º 2: allemande|J. S. Bach|a|56|80|Dos voces en do menor, muy serenas.|La imitación, siempre audible.|Sin prisa.|Manos juntas|noped
+bach-partita-2-courante|2287:156-206|Partita n.º 2: courante|J. S. Bach|a|70|100|A la francesa: llena de adornos y ritmos cruzados.|Cuenta: a veces va de tres en dos.|Acentos claros.|Ritmo|noped
+bach-partita-2-sarabande|2287:206-255|Partita n.º 2: zarabanda|J. S. Bach|i|44|64|Fluye sin pararse, casi sin melodía.|Busca las notas que mandan.|Ligado de dedos.|Interpretación|noped
+bach-partita-2-rondo|2287:255-368|Partita n.º 2: rondó|J. S. Bach|a|80|126|El tema salta por encima del teclado y siempre vuelve.|Los saltos de séptima, con decisión.|Cada vuelta del tema, otro color.|Técnica,Ritmo|noped
+bach-partita-2-capricho|2287:368-560|Partita n.º 2: capricho|J. S. Bach|a|66|100|Saltos de décima en la izquierda y mucho humor.|Estudia los saltos de la izquierda a oscuras.|Tres voces, un solo baile.|Técnica,Mano izquierda|noped
+bach-partita-3-fantasia|2283:0-120|Partita n.º 3: fantasía|J. S. Bach|i|70|108|Una invención larga y tranquila.|A dos voces, las dos importantes.|Un pulso por compás.|Manos juntas|noped
+bach-partita-3-burlesca|2283:324-404|Partita n.º 3: burlesca|J. S. Bach|a|80|120|Bach haciendo muecas.|Notas repetidas con carácter.|Contrastes grandes.|Ritmo|noped
+bach-partita-3-scherzo|2283:404-469|Partita n.º 3: scherzo|J. S. Bach|i|70|108|La única pieza que Bach llamó scherzo.|Los acordes de la izquierda, secos.|Ligera como una broma.|Ritmo,Técnica|noped
+bach-partita-6-giga|2289|Partita n.º 6: giga|J. S. Bach|a|60|92|Una fuga rara, angulosa y genial.|El ritmo primero, sin notas.|Tema decidido en las tres voces.|Ritmo,Manos juntas|noped
+bach-inglesa-2-preludio|2220|Suite inglesa n.º 2: preludio|J. S. Bach|a|80|120|Cinco minutos sin respirar.|Señala dónde vuelve el tema grande.|Las dos manos trabajan igual.|Técnica|noped
+bach-inglesa-2-sarabande|2218:263-319|Suite inglesa n.º 2: zarabanda|J. S. Bach|i|44|60|Primero sencilla y después con todos los adornos.|Aprende la versión simple entera.|Los adornos salen de la melodía, no de la prisa.|Interpretación|noped
+bach-inglesa-2-bourrees|2218:319-538|Suite inglesa n.º 2: bourrées|J. S. Bach|a|90|140|Una muy viva y otra en mayor, más tierna.|Izquierda de tambor.|La segunda, como una gaita lejana.|Ritmo,Técnica|noped
+bach-inglesa-3-preludio|2222:0-213|Suite inglesa n.º 3: preludio|J. S. Bach|a|80|120|Un concierto entero para un solo teclado.|Las entradas en escalera, claras.|Fuerte la orquesta, piano el solista.|Técnica,Dinámicas|noped
+bach-inglesa-3-gavotas|2222:376-513|Suite inglesa n.º 3: gavotas|J. S. Bach|i|90|138|La segunda imita una gaita.|Anacrusa de dos notas picadas.|La nota pedal de la segunda, siempre sonando.|Ritmo,Dinámicas|noped
+cpe-solfeggietto|241|Solfeggietto|C. P. E. Bach|i|80|138|Una mano detrás de otra a toda velocidad.|El relevo entre manos, invisible.|Practica con acentos cada cuatro notas.|Técnica,Escalas|noped
+handel-passacaglia|1212|Pasacalle (Händel-Halvorsen)|Händel / Halvorsen|i|70|108|El arreglo que arrasa en internet.|Los acordes cambian y el dibujo se repite: apréndelo por acordes.|Empieza piano: hay que crecer cinco veces.|Arpegios,Dinámicas
+handel-pasacalle-original|1218|Pasacalle de la suite n.º 7|G. F. Händel|a|70|100|La versión original, con todas sus variaciones.|Un tempo para todas.|Prepara cada variación al acabar la anterior.|Técnica,Ritmo|noped
+handel-giga-7|1219|Suite n.º 7: giga|G. F. Händel|i|100|160|Tres por tiempo y a correr.|Pulso grande de cuatro.|Dedos ligeros.|Ritmo,Técnica|noped
+handel-sarabande|1217|Zarabanda en re menor|G. F. Händel|e|60|88|La de Barry Lyndon: solemne y sencilla.|Acordes completos, con todas las notas juntas.|El segundo tiempo de cada compás pesa.|Ritmo,Dinámicas
+handel-sarabande-variada|1216|Zarabanda con variaciones|G. F. Händel|i|60|88|La misma zarabanda con sus dos variaciones.|Piensa el tema mientras tocas la variación.|Cada una, un poco más llena.|Manos juntas,Dinámicas
+handel-saba|1221|Llegada de la reina de Saba|G. F. Händel|a|70|112|Prisas en palacio: llega la reina.|Los oboes del centro, más piano.|Semicorcheas claras, sin pedal.|Técnica,Ritmo|noped
+handel-largo|1214|Largo (Ombra mai fu)|G. F. Händel|e|52|76|Un rey le canta a la sombra de un árbol.|Todo muy ligado y ancho.|Pedal con cada acorde.|Melodía,Pedal
+handel-agua-350|1222|Música acuática HWV 350|G. F. Händel|i|84|126|Música para una fiesta en barco por el Támesis.|Ligera y bailada.|Cada parte, con su volumen.|Ritmo|noped
+handel-aleluya|1203|Aleluya de El Mesías|G. F. Händel|i|70|104|El público se pone de pie.|El ritmo de «¡Aleluya!» se dice, no se cuenta.|Acordes brillantes.|Ritmo,Dinámicas|navidad
+handel-scipio|1213|Marcha de Scipione|G. F. Händel|e|80|116|Marcha de los granaderos británicos.|Paso firme.|Notas largas, enteras.|Ritmo
+vivaldi-primavera-facil|79|La primavera|Antonio Vivaldi|e|72|108|El tema más tarareado de Las cuatro estaciones.|Fuerte y luego eco.|Acordes repetidos con muñeca suelta.|Ritmo,Dinámicas
+vivaldi-verano-1|70|El verano: primer movimiento|Antonio Vivaldi|a|60|96|Calor que aplasta y tormenta que llega.|Al principio casi no se mueve nada.|Los cambios de tempo, preparados.|Dinámicas,Técnica
+vivaldi-verano-2|71|El verano: Adagio|Antonio Vivaldi|i|40|58|Un pastor intenta dormir entre moscas y truenos.|La melodía, cansada y ligada.|Los truenos, de golpe.|Dinámicas,Interpretación
+vivaldi-verano-3|80|El verano: Presto|Antonio Vivaldi|a|90|144|La tormenta entera.|Notas repetidas alternando manos o dedos.|Practica en grupos de cuatro con descanso.|Técnica
+vivaldi-invierno|76|El invierno: primer movimiento|Antonio Vivaldi|a|60|96|Dientes que castañetean y viento helado.|Los acordes repetidos del principio, fríos y sin pedal.|El solo de violín, de un tirón.|Técnica,Dinámicas
+vivaldi-mandolinas|68|Concierto para dos mandolinas: Andante|Antonio Vivaldi|e|50|72|Dos mandolinas se contestan de noche.|Tresillos muy suaves.|La segunda respuesta, en eco.|Melodía,Ritmo
+vivaldi-vedro|73|Vedrò con mio diletto|Antonio Vivaldi|i|56|80|Un aria de amor de la ópera Giustino.|Acordes repetidos por debajo.|La melodía sube despacio: acompáñala.|Melodía,Pedal
+charpentier-te-deum|2964|Te Deum: marcha|M.-A. Charpentier|e|84|126|La sintonía de Eurovisión.|Trompetas: claro y separado.|El tema vuelve siempre igual de orgulloso.|Ritmo,Dinámicas
+pachelbel-canon|2172|Canon en re|Johann Pachelbel|i|60|88|Ocho notas en el bajo que se repiten hasta el final.|Aprende el bajo de memoria antes que nada.|Cada vuelta añade algo: crece poco a poco.|Mano izquierda,Arpegios
+pachelbel-canon-facil|2176|Canon en re, fácil|Johann Pachelbel|e|60|88|El canon de las bodas, en do y con menos notas.|Las ocho notas del bajo, siempre iguales.|Derecha cantada.|Melodía,Mano izquierda
+pachelbel-chacona|2184|Chacona en fa menor|Johann Pachelbel|a|72|108|Cuatro notas que bajan y veintidós variaciones.|El bajo manda.|Une las variaciones sin pararte.|Manos juntas,Ritmo|noped
+purcell-ground|1371|New Ground|Henry Purcell|i|60|88|Un bajo que no cambia y una melodía que sueña.|La izquierda, pareja como un péndulo.|La melodía puede retrasarse; el bajo, no.|Mano izquierda,Melodía
+rameau-salvajes|2144|Los salvajes|Jean-Philippe Rameau|i|80|126|Baile inspirado en dos indios de Luisiana que bailaron en París.|Los saltos, con energía.|Cada estribillo, igual de decidido.|Ritmo,Técnica|noped
+rameau-gallina|2141|La gallina|Jean-Philippe Rameau|a|80|120|Co-co-co-co-co-dai.|Las cinco notas repetidas: dedos distintos.|El humor está en los contrastes.|Técnica,Dinámicas|noped
+rameau-indiferente|2140|La indiferente|Jean-Philippe Rameau|i|84|120|Alguien a quien le da todo igual.|Elegante y sin apretar.|Ligado de dedos.|Interpretación|noped
+rameau-tricotets|2145|Les Tricotets|Jean-Philippe Rameau|i|90|138|Manos que hacen punto.|Manos muy juntas: decide cuál va arriba.|Ritmo ligero.|Manos juntas,Ritmo|noped
+rameau-minueto|2147|Minueto|Jean-Philippe Rameau|b|84|120|Un minueto corto y claro.|Notas algo separadas.|Eco en la repetición.|Lectura,Ritmo|noped
+rameau-dardanus|2139|Dardanus: tamboriles|Jean-Philippe Rameau|i|90|138|Flauta y tambor en la ópera.|La izquierda es el tambor.|Rápido solo cuando esté limpio.|Ritmo|noped
+daquin-cuco|2841|El cuco|Louis-Claude Daquin|i|72|116|Un cuco canta en la izquierda mientras la derecha corre.|El cuco, siempre reconocible.|Dedos ligeros y sin pedal.|Técnica,Ritmo|noped
+couperin-augusta|829|L'Auguste|François Couperin|i|44|64|Una allemande de corte, seria.|Adornos con calma.|Voces mantenidas.|Interpretación|noped
+lully-chacona|2137|Chacona de los Scaramouches|Jean-Baptiste Lully|e|90|132|Comedia y baile en Versalles.|Bajo que da vueltas.|Notas con aire.|Ritmo|noped
+froberger-lamento|2158|Lamento|J. J. Froberger|a|50|70|Un llanto por un emperador; acaba subiendo al cielo.|Libre, como si hablaras.|Las notas del final, una escalera.|Interpretación|noped
+telemann-fantasia-8|1072|Fantasía n.º 8: Vite|G. Ph. Telemann|i|80|120|Dos voces con mucha prisa.|Manos independientes.|Frases claras.|Técnica|noped
+telemann-fantasia-10|1073|Fantasía n.º 10: Allegro|G. Ph. Telemann|e|80|120|Alegre y directa.|Sin pedal.|Secuencias: cada una, un escalón.|Técnica|noped
+telemann-fantasia-9|1074|Fantasía n.º 9|G. Ph. Telemann|e|66|100|Una joya de una página.|Ligera.|Contesta piano a lo que acabas de tocar fuerte.|Ritmo|noped
+telemann-bailecito|1076|Bailecito|G. Ph. Telemann|b|84|120|Doce compases para bailar.|Marca el uno.|De memoria en un día.|Lectura,Ritmo|noped
+scarlatti-k27|553|Sonata en si menor K 27|Domenico Scarlatti|a|80|120|Manos que se cruzan en un sueño.|Cruza por encima, sin tocar la otra mano.|Muy ligado.|Técnica,Arpegios
+scarlatti-k213|560|Sonata en re menor K 213|Domenico Scarlatti|i|46|68|Una noche en Madrid, lenta y triste.|Los silencios hablan.|La izquierda, un paso constante.|Interpretación|noped
+scarlatti-k34|559|Sonata en re menor K 34|Domenico Scarlatti|e|60|88|Un larghetto sencillo y precioso.|Canta la voz de arriba.|Poca izquierda.|Melodía|noped
+scarlatti-k323|552|Sonata en la K 323|Domenico Scarlatti|i|96|150|Baile de corte con aire español.|Pulso de dos.|Las repeticiones, en eco.|Ritmo|noped
+scarlatti-k6|562|Sonata en fa K 6|Domenico Scarlatti|i|80|126|De los Essercizi, para lucirse.|Tresillos parejos.|Codo libre en los saltos.|Técnica|noped
+scarlatti-k4|563|Sonata en sol menor K 4|Domenico Scarlatti|i|56|84|Con un pellizco de nostalgia.|Dos voces iguales de importantes.|Adornos cortos.|Manos juntas|noped
+scarlatti-k35|564|Sonata en sol menor K 35|Domenico Scarlatti|i|72|108|Una tocata en miniatura.|Dedos firmes.|Sin correr en los finales.|Técnica|noped
+scarlatti-gato|565|Fuga del gato K 30|Domenico Scarlatti|a|80|126|Dicen que el tema lo compuso su gato andando por el teclado.|El tema sube a pasos raros: apréndelo cantando.|Cada entrada, clara.|Manos juntas,Lectura|noped
+scarlatti-k98|566|Sonata en mi menor K 98|Domenico Scarlatti|i|80|120|Insistente y con carácter.|Las repeticiones no son iguales: matiza.|Pulso de uno por compás.|Ritmo|noped
+scarlatti-k531|567|Sonata en mi K 531|Domenico Scarlatti|i|110|170|Una carcajada en seis por ocho.|Arpegios de un solo gesto.|Ligero.|Arpegios,Ritmo|noped
+scarlatti-k346|556|Sonata en re K 346|Domenico Scarlatti|i|80|126|Luminosa y juguetona.|Dedos cerca.|Eco en las repeticiones.|Técnica|noped
+scarlatti-k247|555|Sonata en do sostenido menor|Domenico Scarlatti|i|70|108|Una melodía que da vueltas y no quiere irse.|Ligada y sin prisa.|Escucha la voz del medio.|Melodía|noped
+chopin-preludio-1|1037:0-34|Preludio op. 28 n.º 1|Frédéric Chopin|i|50|80|Medio minuto de olas.|La melodía entra tarde, con el pulgar: búscala.|Un pedal por compás.|Arpegios,Pedal
+chopin-preludio-3|1037:57-90|Preludio op. 28 n.º 3|Frédéric Chopin|a|100|176|La izquierda corre como un arroyo.|Izquierda sola hasta que no pienses en ella.|Melodía muy tranquila por encima.|Mano izquierda,Técnica
+chopin-preludio-5|1037:116-155|Preludio op. 28 n.º 5|Frédéric Chopin|a|80|126|Un remolino de medio minuto.|Acordes escondidos: tócalos primero en bloque.|Muñeca que gira.|Técnica
+chopin-preludio-8|1037:198-232|Preludio op. 28 n.º 8|Frédéric Chopin|a|54|84|Angustia y mil notitas.|La melodía la lleva el pulgar derecho.|Las notitas pequeñas, casi mudas.|Técnica,Melodía
+chopin-preludio-10|1037:244-263|Preludio op. 28 n.º 10|Frédéric Chopin|i|80|126|Un suspiro que cae cuatro veces.|La caída, ligera como una pluma.|Contesta con acordes serenos.|Técnica
+chopin-preludio-11|1037:263-290|Preludio op. 28 n.º 11|Frédéric Chopin|i|80|126|Se acaba antes de que te des cuenta.|Una sola frase.|Cinco sostenidos: mano hacia dentro.|Melodía,Lectura
+chopin-preludio-12|1037:290-369|Preludio op. 28 n.º 12|Frédéric Chopin|a|120|210|Un baile furioso.|Dos en dos cromáticas: apoya y suelta.|Izquierda con carácter.|Técnica,Ritmo
+chopin-preludio-13|1037:369-407|Preludio op. 28 n.º 13|Frédéric Chopin|i|60|92|Un nocturno en miniatura sobre seis sostenidos.|La izquierda, un vaivén suave.|El centro, todavía más despacio.|Pedal,Melodía
+chopin-preludio-14|1037:407-426|Preludio op. 28 n.º 14|Frédéric Chopin|a|80|130|Un viento negro en octavas.|Las dos manos iguales.|Olas grandes de volumen.|Técnica,Dinámicas
+chopin-preludio-16|1037:515-561|Preludio op. 28 n.º 16|Frédéric Chopin|a|90|168|El más difícil de los veinticuatro.|Izquierda con ritmo de caballo.|Derecha en trozos de medio compás.|Técnica,Escalas
+chopin-preludio-17|1037:561-651|Preludio op. 28 n.º 17|Frédéric Chopin|a|80|120|Una canción larga y al final once campanadas.|Acordes repetidos muy piano.|Las campanadas del bajo, todas iguales.|Melodía,Pedal
+chopin-preludio-18|1037:651-672|Preludio op. 28 n.º 18|Frédéric Chopin|a|80|126|Un recitado de teatro.|Libre, pero sabiendo dónde cae cada acorde.|Carreras en un solo impulso.|Interpretación
+chopin-preludio-19|1037:672-744|Preludio op. 28 n.º 19|Frédéric Chopin|a|90|150|Arpegios enormes que tienen que sonar fáciles.|Abre la mano y ciérrala enseguida.|Melodía arriba; el resto flota.|Arpegios,Técnica
+chopin-preludio-21|1037:757-815|Preludio op. 28 n.º 21|Frédéric Chopin|a|66|100|Canto arriba y dos voces que se abren debajo.|Izquierda sola: es media pieza.|Pedal muy cuidado.|Mano izquierda,Melodía
+chopin-preludio-22|1037:815-857|Preludio op. 28 n.º 22|Frédéric Chopin|a|120|200|Octavas en la izquierda y genio.|Octavas desde el brazo, con descanso.|Derecha a contratiempo.|Mano izquierda,Ritmo
+chopin-preludio-23|1037:857-879|Preludio op. 28 n.º 23|Frédéric Chopin|i|70|108|Cristal: el más delicado.|Derecha de puntillas.|Los trinos cortos de la izquierda, suaves.|Arpegios,Dinámicas
+chopin-preludio-24|1037:879-956|Preludio op. 28 n.º 24|Frédéric Chopin|a|90|150|Termina con tres cañonazos en lo más grave.|La izquierda se abre muchísimo: gira la muñeca.|Las tres últimas notas, solas y enormes.|Mano izquierda,Técnica
+chopin-nocturno-postumo|1013|Nocturno en do sostenido menor, póstumo|Frédéric Chopin|i|42|60|El de El pianista: lo escribió para su hermana.|La izquierda, siempre igual y muy piano.|Las escalas del final, libres: no las cuentes.|Melodía,Pedal
+chopin-nocturno-55-2|1021|Nocturno op. 55 n.º 2|Frédéric Chopin|a|66|100|Dos voces que se cruzan toda la noche.|La segunda voz también canta.|Izquierda muy amplia.|Melodía,Manos juntas
+chopin-vals-la-menor|1050|Vals en la menor, póstumo|Frédéric Chopin|e|96|138|El vals de Chopin para empezar con Chopin.|Bajo con peso y acordes de aire.|El arpegio de mi mayor, preparado antes.|Ritmo,Melodía
+chopin-vals-mi-menor|1052|Vals en mi menor, póstumo|Frédéric Chopin|a|130|210|Entra como un torbellino.|El arpegio inicial, en un gesto.|El centro en mayor, íntimo.|Técnica,Ritmo
+chopin-estudio-10-1|987|Estudio op. 10 n.º 1|Frédéric Chopin|a|80|160|Arpegios de cascada para la derecha.|La mano se desplaza, no se estira.|Muy lento durante semanas. En serio.|Arpegios,Técnica
+chopin-estudio-10-4|984|Estudio op. 10 n.º 4|Frédéric Chopin|a|80|160|La tormenta pasa de una mano a otra.|Mano pequeña, dedos cerca.|Fuerte no es tenso.|Técnica
+chopin-estudio-10-5|985|Estudio op. 10 n.º 5, «Teclas negras»|Frédéric Chopin|a|70|112|Toda la derecha en teclas negras.|Dedos más planos.|La melodía está en la izquierda.|Técnica,Arpegios
+chopin-estudio-10-8|988|Estudio op. 10 n.º 8|Frédéric Chopin|a|90|160|Sol de mediodía.|El pulgar pasa sin ruido.|Canta la izquierda.|Técnica,Arpegios
+chopin-estudio-25-2|994|Estudio op. 25 n.º 2, «Las abejas»|Frédéric Chopin|a|90|168|Un zumbido suave.|Derecha de tres en tres e izquierda más ancha.|Casi sin peso.|Técnica,Ritmo
+chopin-estudio-25-3|998|Estudio op. 25 n.º 3|Frédéric Chopin|a|66|116|Un caballito con mucho estilo.|Cuatro voces en cada tiempo: apréndelas por capas.|Muñeca viva.|Técnica,Ritmo
+chopin-estudio-25-4|993|Estudio op. 25 n.º 4|Frédéric Chopin|a|80|150|Izquierda de guitarra y melodía a contratiempo.|Izquierda a ciegas.|La melodía ligada, aunque salte.|Mano izquierda,Ritmo
+chopin-estudio-25-6|996|Estudio op. 25 n.º 6, «Terceras»|Frédéric Chopin|a|60|126|El Everest de las terceras.|Digitación fija desde el primer día.|Ligero; si aprietas, pierdes.|Técnica
+chopin-estudio-25-8|997|Estudio op. 25 n.º 8, «Sextas»|Frédéric Chopin|a|60|126|Una página de sextas en las dos manos.|Mano blanda.|Pequeños trozos y mucho descanso.|Técnica
+chopin-estudio-25-11|995|Estudio op. 25 n.º 11, «Viento de invierno»|Frédéric Chopin|a|80|138|Cuatro compases de calma y luego el vendaval.|El tema lo lleva la izquierda.|Derecha en grupos de seis.|Técnica,Mano izquierda
+chopin-estudio-25-12|991|Estudio op. 25 n.º 12, «Océano»|Frédéric Chopin|a|90|152|Arpegios como olas en las dos manos.|El acento lleva la melodía.|Desplaza el brazo entero.|Arpegios,Dinámicas
+chopin-balada-2|977|Balada n.º 2|Frédéric Chopin|a|60|92|Una canción de cuna atacada por un huracán.|El principio, con la sencillez de un niño.|Las partes de fuego, por trozos.|Dinámicas,Técnica
+chopin-balada-3|978|Balada n.º 3|Frédéric Chopin|a|72|108|La más luminosa de las cuatro.|Conversación entre las dos manos.|El vaivén no se pierde nunca.|Interpretación,Ritmo
+chopin-balada-4|979|Balada n.º 4|Frédéric Chopin|a|60|92|Para muchos, lo mejor que escribió.|El tema cambia cada vez que vuelve.|La coda, a cámara lenta durante meses.|Interpretación,Técnica
+chopin-berceuse|980|Berceuse op. 57|Frédéric Chopin|a|46|66|Un mismo bajo y una melodía que se va vistiendo de encaje.|La izquierda, hipnótica: dos compases en bucle.|Los adornos, piano y sin peso.|Pedal,Técnica
+chopin-polonesa-53|1026|Polonesa «Heroica» op. 53|Frédéric Chopin|a|60|88|Orgullo puro.|El ritmo de polonesa no se negocia.|Las octavas del centro, en círculos y sin tensión.|Técnica,Ritmo
+chopin-polonesa-26-1|1030|Polonesa op. 26 n.º 1|Frédéric Chopin|a|66|100|Empieza con un puñetazo y luego sueña.|Contraste enorme entre las partes.|El centro, melodía muy ligada.|Ritmo,Melodía
+chopin-polonesa-sol-menor|1028|Polonesa en sol menor|Frédéric Chopin|i|66|96|Lo primero que publicó: tenía siete años.|Ritmo de baile de corte.|Ligereza de niño prodigio.|Ritmo,Técnica
+chopin-mazurca-30-1|1010|Mazurca op. 30 n.º 1|Frédéric Chopin|i|84|126|Corta y melancólica.|El acento va cambiando de tiempo.|Bajo discreto.|Ritmo,Interpretación
+chopin-mazurca-30-3|1011|Mazurca op. 30 n.º 3|Frédéric Chopin|a|100|144|Fuerte y piano, uno detrás de otro.|Ecos inmediatos.|Mano firme en los acordes.|Dinámicas,Ritmo
+chopin-mazurca-30-4|1012|Mazurca op. 30 n.º 4|Frédéric Chopin|a|96|138|La más grande de las cuatro.|El principio, misterioso.|La bajada cromática del final, sin prisa.|Interpretación,Ritmo
+chopin-marcha-funebre|1006|Marcha fúnebre|Frédéric Chopin|i|40|56|La marcha que todo el mundo reconoce.|Los dos acordes del bajo son campanas.|El centro, sencillísimo.|Pedal,Dinámicas
+chopin-marcha-funebre-72|1008|Marcha fúnebre op. 72 n.º 2|Frédéric Chopin|i|54|80|La otra: la escribió de estudiante.|Ritmo exacto y sobrio.|El trío canta.|Ritmo
+chopin-scherzo-2|1047|Scherzo n.º 2|Frédéric Chopin|a|180|300|Una pregunta en voz baja y una respuesta a gritos.|La pregunta: nerviosa y piano.|Un pulso por compás.|Dinámicas,Técnica
+liszt-sueno-amor|920|Sueño de amor n.º 3|Franz Liszt|a|60|96|La melodía de amor más tocada del romanticismo.|La melodía va en el centro, repartida entre los pulgares.|Las cadencias, aparte y sin nervios.|Melodía,Arpegios
+liszt-consolacion-4|899|Consolación n.º 4|Franz Liszt|i|44|64|Un himno íntimo.|Acordes ligados con pedal.|La melodía baja al centro.|Pedal,Melodía
+liszt-campanella|2987|La campanella|Franz Liszt|a|70|108|Una campanita que da saltos imposibles.|El re sostenido agudo: memoriza la distancia.|Poco sonido: es una campanilla, no una campana.|Técnica
+liszt-gnomos|893|Ronda de los gnomos|Franz Liszt|a|100|160|Duendes que se burlan a toda velocidad.|Apoyaturas con dos dedos y rebote.|Ligero siempre.|Técnica
+liszt-rapsodia-2|914|Rapsodia húngara n.º 2|Franz Liszt|a|72|126|La de los dibujos animados: primero lenta, luego locura.|La primera mitad es teatro: tómate tiempo.|La friska, por secciones.|Técnica,Interpretación
+liszt-rapsodia-6|913|Rapsodia húngara n.º 6|Franz Liszt|a|72|120|Acaba con una tormenta de octavas.|Octavas con la muñeca suelta, en tramos cortos.|El principio, orgulloso.|Técnica,Ritmo
+liszt-trascendental-1|900|Estudio trascendental n.º 1, «Preludio»|Franz Liszt|a|80|132|Menos de un minuto para calentar el piano.|En un solo gesto.|Acordes del final, firmes.|Técnica
+liszt-trascendental-3|901|Estudio trascendental n.º 3, «Paisaje»|Franz Liszt|i|60|90|El más tranquilo de los doce.|Ligado con pedal corto.|El fondo ondula.|Pedal,Melodía
+liszt-trascendental-10|906|Estudio trascendental n.º 10|Franz Liszt|a|80|138|Pasión y manos que se pisan.|Reparte bien las manos desde el principio.|Melodía por encima del ruido.|Técnica
+liszt-trascendental-11|905|Estudio trascendental n.º 11, «Armonías del atardecer»|Franz Liszt|a|50|76|Campanas al ponerse el sol.|Acordes arpegiados con calma.|El sonido, redondo, incluso en fortísimo.|Pedal,Dinámicas
+liszt-vals-olvidado|926|Vals olvidado n.º 1|Franz Liszt|a|130|200|Un recuerdo de baile medio borrado.|Irónico y ligero.|No llenes los silencios.|Ritmo,Interpretación
+liszt-nubes-grises|925|Nubes grises|Franz Liszt|i|60|88|Liszt viejo: casi nada, y pone la piel de gallina.|Poquísimo sonido.|El final no resuelve: déjalo en el aire.|Interpretación,Pedal
+thalberg-graciosa|3286|Graziosa|Sigismund Thalberg|a|60|92|Una romanza del rival de Liszt.|Melodía delante.|Arpegios de fondo.|Melodía,Arpegios
+brahms-hungara-1|2366|Danza húngara n.º 1|Johannes Brahms|a|80|132|Pasión gitana en sol menor.|La melodía grave, con mucho cuerpo.|Los pasajes rápidos, ligeros como polvo.|Técnica,Ritmo
+brahms-hungara-5|2367|Danza húngara n.º 5|Johannes Brahms|i|72|126|Frena y acelera cuando le da la gana.|Aprende todo a un tempo y luego juega.|Ritmos con chispa.|Ritmo,Interpretación
+brahms-hungara-5-facil|2373|Danza húngara n.º 5, fácil|Johannes Brahms|b|66|108|El tema más famoso con lo justo.|Puntillo claro.|Acelera solo al final.|Ritmo,Lectura
+brahms-intermezzo-118-2|2363|Intermezzo op. 118 n.º 2|Johannes Brahms|a|50|76|Una carta de amor tardía a Clara Schumann.|La nota de arriba canta y las de dentro abrazan.|Respira antes del punto más alto.|Melodía,Interpretación
+brahms-intermezzo-116-4|2364|Intermezzo op. 116 n.º 4|Johannes Brahms|a|44|64|Un nocturno que casi no se mueve.|Los cruces de mano, sin hacer ruido.|Pedal largo y sonido hondo.|Pedal,Melodía
+brahms-intermezzo-116-2|2365|Intermezzo op. 116 n.º 2|Johannes Brahms|i|50|76|Gris, sencillo y muy hermoso.|Dos contra tres: despacio.|Centro transparente.|Ritmo,Interpretación
+brahms-balada-1|2359|Balada op. 10 n.º 1, «Edward»|Johannes Brahms|a|50|76|Una balada escocesa de crimen y remordimiento.|Preguntas y respuestas vacías.|El centro sube hasta el grito.|Dinámicas,Interpretación
+brahms-balada-2|2360|Balada op. 10 n.º 2|Johannes Brahms|a|54|80|Un sueño con sobresaltos.|Melodía ancha.|El centro, seco y rítmico.|Melodía,Ritmo
+brahms-rapsodia-1|2358|Rapsodia op. 79 n.º 1|Johannes Brahms|a|80|132|Rabia y ternura en si menor.|El tresillo del tema, siempre con empuje.|El trío es una gaita lejana.|Técnica,Dinámicas
+brahms-nana-larga|2361|Nana op. 49, versión de concierto|Johannes Brahms|e|56|80|La nana de siempre con armonías más ricas.|La nota corta va hacia la larga.|Mece la izquierda.|Melodía,Pedal
+schumann-chimenea|3262:156-190|Junto a la chimenea, op. 15 n.º 8|Robert Schumann|i|66|108|Cuentos al calor.|Fluye.|La melodía va por fuera.|Melodía
+schumann-caballito-madera|3262:190-215|El caballero del caballito de madera, op. 15 n.º 9|Robert Schumann|i|130|210|A galope por el salón.|Síncopas: el acento va donde no toca.|Un pulso por compás.|Ritmo
+schumann-demasiado-serio|3262:215-248|Casi demasiado serio, op. 15 n.º 10|Robert Schumann|i|44|66|Un niño que piensa cosas de mayores.|La melodía va siempre un poco tarde.|Calderones de verdad.|Ritmo,Interpretación
+schumann-miedo|3262:248-282|Dando miedo, op. 15 n.º 11|Robert Schumann|i|60|92|¿Y si hay alguien detrás de la puerta?|Dos tempos distintos.|La izquierda canta al principio.|Dinámicas
+schumann-nino-duerme|3262:282-314|El niño se duerme, op. 15 n.º 12|Robert Schumann|i|40|58|Se le cierran los ojos.|Balanceo mínimo.|El final no acaba: se duerme.|Pedal,Melodía
+schumann-poeta|3262:314-339|Habla el poeta, op. 15 n.º 13|Robert Schumann|i|36|52|Al final habla Schumann.|Coral muy piano.|El recitado, libre.|Interpretación
+schumann-schlummerlied|3255|Nana, op. 124 n.º 16|Robert Schumann|i|70|108|Una nana que se mece en mi bemol.|Izquierda y derecha se reparten la cuna.|Melodía redonda.|Melodía,Arpegios
+schumann-pequeno-estudio|3252|Pequeño estudio, op. 68 n.º 14|Robert Schumann|e|96|150|Arpegios que pasan de una mano a otra.|Que no se note el relevo.|Pedal por compás.|Arpegios,Pedal
+schumann-toccata|3263|Toccata op. 7|Robert Schumann|a|60|104|En su día, la pieza más difícil del mundo.|Dobles notas con muñeca flexible.|Cinco minutos y descanso.|Técnica
+mendelssohn-19-1|778|Canción sin palabras op. 19 n.º 1|Felix Mendelssohn|i|60|88|La primera de todas: pura calma.|La melodía con el 5; dentro, un arroyo.|Bajo suave.|Melodía,Arpegios
+mendelssohn-19-3|779|Canción sin palabras op. 19 n.º 3, «Caza»|Felix Mendelssohn|a|110|180|Cuernos de caza en el bosque.|Acordes con rebote.|Ecos lejanos.|Técnica,Ritmo
+mendelssohn-30-1|787|Canción sin palabras op. 30 n.º 1|Felix Mendelssohn|i|66|96|Una de las más cantables.|Acompañamiento de tresillos, invisible.|Frases largas.|Melodía
+mendelssohn-violin|794|Concierto para violín, tema|Felix Mendelssohn|e|90|140|La melodía que le quitaba el sueño.|Muy ligada.|Izquierda como fondo.|Melodía
+mendelssohn-109|786|Romanza sin palabras op. 109|Felix Mendelssohn|i|56|84|Escrita para violonchelo y piano.|Color de chelo.|Seis por ocho tranquilo.|Melodía,Pedal
+debussy-doctor-gradus|353|Doctor Gradus ad Parnassum|Claude Debussy|a|84|144|Un niño que se aburre con los estudios de Clementi.|Empieza muy igual y ve soltándote.|El centro sueña.|Técnica,Pedal
+debussy-jimbo|355|Nana de Jimbo|Claude Debussy|i|70|108|Una nana para un elefante de peluche.|Grave y un poco torpe.|Piano, muy piano.|Dinámicas,Mano izquierda
+debussy-pastorcillo|354|El pastorcito|Claude Debussy|i|46|66|Una flauta sola en una colina.|Las frases de flauta, libres.|Los silencios forman parte.|Interpretación,Pedal
+debussy-balada|352|Ballade|Claude Debussy|i|60|88|Debussy joven, con aire ruso.|El tema vuelve siempre distinto.|Pedal limpio.|Melodía,Pedal
+debussy-lenta|363|La plus que lente|Claude Debussy|a|80|126|Un vals de café, con sonrisa irónica.|Rubato de verdad.|Acordes blandos.|Interpretación,Ritmo
+debussy-vals-romantico|379|Vals romántico|Claude Debussy|a|110|168|Un vals con prisas y suspiros.|Uno por compás.|Colores que cambian rápido.|Ritmo,Pedal
+debussy-catedral|372|La catedral sumergida|Claude Debussy|a|50|76|Una catedral sale del mar, suena y vuelve a hundirse.|Pedales larguísimos.|El fortísimo, ancho, sin golpear.|Pedal,Dinámicas
+debussy-nieve|369|Pasos sobre la nieve|Claude Debussy|i|30|44|Alguien camina solo.|El ritmo de los pasos no cambia.|Casi nada de sonido.|Interpretación,Pedal
+debussy-delfos|370|Danzarinas de Delfos|Claude Debussy|a|36|52|Tres figuras de piedra que bailan.|Acordes sin peso.|La melodía va por dentro.|Pedal,Dinámicas
+debussy-anacapri|371|Las colinas de Anacapri|Claude Debussy|a|90|160|Campanas, tarantela y sol de Capri.|La tarantela, ligera.|El centro, canción de calle.|Ritmo,Técnica
+debussy-viento|365|El viento en la llanura|Claude Debussy|a|80|126|Un soplo constante.|Seis notas por tiempo, sin acento.|Las ráfagas, de repente.|Técnica,Pedal
+debussy-negrito|364|Cakewalk|Claude Debussy|i|66|104|El baile de moda de 1909, visto desde París.|Síncopas claras.|Seco y divertido.|Ritmo
+debussy-lino|362|La chica del cabello de lino|Claude Debussy|i|44|66|Una melodía que parece improvisada.|Muy ligada, sin prisa.|Acordes suaves con todas las notas juntas.|Melodía,Pedal
+debussy-reverie|374|Rêverie|Claude Debussy|i|56|80|Un ensueño: a él no le gustaba, a todos los demás sí.|El ostinato de la izquierda, como bruma.|La melodía flota.|Pedal,Melodía
+debussy-bergamasque-1|376|Suite bergamasque: preludio|Claude Debussy|a|56|84|La puerta de entrada al Claro de luna.|Gesto amplio al abrir.|Rubato con elegancia.|Interpretación,Técnica
+debussy-bergamasque-2|377|Suite bergamasque: minueto|Claude Debussy|a|60|92|Un minueto antiguo visto en sueños.|Ligero y seco.|Los colores cambian cada cuatro compases.|Ritmo,Técnica
+debussy-bergamasque-4|375|Suite bergamasque: passepied|Claude Debussy|a|84|132|Un baile sobre una izquierda que no se para.|Izquierda picada y pareja.|Melodía larga por encima.|Mano izquierda,Ritmo
+debussy-sarabande|368|Zarabanda (Pour le piano)|Claude Debussy|a|44|63|Acordes paralelos, lenta y grave.|Todos los dedos a la vez.|Elegancia sin adornos.|Pedal,Interpretación
+debussy-nocturno|366|Nocturno|Claude Debussy|a|50|76|Su único nocturno para piano.|Sonido profundo.|El centro, siete tiempos: cuenta.|Pedal,Melodía
+debussy-claro-facil|358|Claro de luna, versión fácil|Claude Debussy|e|50|75|El principio del Claro de luna, en do y con pocas notas.|Cuenta de tres en tres.|Pedal largo.|Pedal,Lectura
+debussy-claro-principiante|357|Claro de luna, principiante|Claude Debussy|b|60|90|Para tocar a Debussy desde el primer mes.|Suave, muy suave.|Deja sonar.|Lectura,Melodía
+scriabin-8-12|34|Estudio op. 8 n.º 12, «Patético»|Aleksandr Skriabin|a|60|100|Horowitz cerraba sus conciertos con él.|Los saltos de la izquierda, sin mirar.|Octavas con el brazo.|Técnica,Dinámicas
+scriabin-42-5|33|Estudio op. 42 n.º 5|Aleksandr Skriabin|a|70|120|Una tormenta por dentro.|El tema sale por debajo de las olas.|Pedal medio.|Técnica,Pedal
+scriabin-11-1|35|Preludio op. 11 n.º 1|Aleksandr Skriabin|i|66|108|Grupos de cinco que se saltan la barra.|No cuentes: siente las olas.|Un pedal por ola.|Ritmo,Pedal
+scriabin-izquierda|39|Nocturno para la mano izquierda, op. 9|Aleksandr Skriabin|a|60|90|Se lesionó la derecha y escribió esto.|El pulgar canta.|El pedal hace de otra mano.|Mano izquierda,Pedal
+satie-piccadilly|756|Le Piccadilly|Erik Satie|i|72|108|Una marcha de cabaret con aires de ragtime.|Izquierda de banda.|Humor.|Ritmo
+satie-berceuse|745|Berceuse|Erik Satie|b|56|84|Una nana pequeña y rara.|Piano y sin expresión.|Repite como una caja de música.|Lectura,Melodía
+satie-binocle|757|Vals: Su binóculo|Erik Satie|e|84|120|Uno de los Tres valses distinguidos del asqueroso melindroso.|Seco y muy serio: ahí está la gracia.|Sin pedal.|Ritmo,Interpretación
+satie-estrellas|755|El hijo de las estrellas: preludio|Erik Satie|i|44|60|Música para una obra de teatro mística.|Acordes raros: sin miedo.|Muy lento.|Lectura,Pedal
+albeniz-asturias|1621|Asturias (Leyenda)|Isaac Albéniz|a|80|126|Una guitarra flamenca que se imagina el piano.|Una nota fija con el pulgar y la melodía alrededor.|El centro, copla libre.|Técnica,Dinámicas
+albeniz-rondena|1622|Iberia: Rondeña|Isaac Albéniz|a|100|160|Seis por ocho y tres por cuatro, uno detrás de otro.|Da palmas antes de tocar.|Las coplas, cantadas.|Ritmo
+albeniz-triana|1623|Iberia: Triana|Isaac Albéniz|a|66|96|El barrio de Sevilla: pasodoble y guitarras.|Capas: cada una con su volumen.|Por frases de cuatro compases.|Ritmo,Técnica
+granados-vals-poetico|737|Vals poético n.º 5|Enrique Granados|i|80|120|De los Valses poéticos, el más íntimo.|Rubato suave.|Voz de dentro escondida.|Melodía,Pedal
+romance-anonimo|3484|Romance anónimo|Anónimo|i|70|104|El de Juegos prohibidos, con la guitarra convertida en piano.|La melodía es la primera nota de cada grupo de tres.|Un pedal por compás.|Arpegios,Melodía
+joplin-solace|3276|Solace (fragmento)|Scott Joplin|i|50|72|Ragtime lento con aire mexicano: sale en El golpe.|La habanera de la izquierda, tranquila.|No corras: lo pidió Joplin.|Ritmo,Melodía
+field-nocturno-10|2437|Nocturno n.º 10|John Field|i|70|108|El inventor del nocturno, antes que Chopin.|Melodía sencilla.|Izquierda ondulante.|Melodía,Pedal
+field-nocturno-11|2438|Nocturno n.º 11|John Field|i|84|126|Ocho por ocho de noche tranquila.|Paciencia: todo se repite un poco distinto.|Pedal por bajo.|Pedal,Melodía
+macdowell-rosa|659|A una rosa silvestre|Edward MacDowell|b|60|88|Sencilla de leer y difícil de tocar bonita.|Simple, simple.|Un pedal por armonía.|Melodía,Pedal
+macdowell-granja|658|Una granja abandonada|Edward MacDowell|e|44|63|Recuerdos de una casa vacía.|Grave y lejos.|El centro, como un eco.|Pedal,Interpretación
+alkan-meses-10|338|Pieza característica op. 74 n.º 10|Ch.-V. Alkan|a|80|126|El vecino genial de Chopin.|Doce por ocho sin prisas.|Voces claras.|Melodía
+alkan-preludio-24|339|Preludio op. 31 n.º 24|Ch.-V. Alkan|a|70|126|Un estudio de velocidad sin red.|Dedos iguales.|Poco pedal.|Técnica
+balakirev-islamey|2973|Islamey|Mili Balákirev|a|70|120|De las piezas más difíciles jamás escritas.|Las notas repetidas, con cambio de dedos.|El centro canta: disfrútalo.|Técnica
+balakirev-toccata|2975|Toccata en do sostenido menor|Mili Balákirev|a|80|130|Motor ruso.|Dedos cortos.|Acentos claros.|Técnica
+faure-nocturno-6|1070|Nocturno n.º 6|Gabriel Fauré|a|50|72|El gran nocturno francés.|Bajo profundo y melodía larga.|El centro, luz que tiembla.|Pedal,Melodía
+dvorak-castillo|61|En el viejo castillo, op. 85 n.º 3|Antonín Dvořák|i|46|66|Un castillo con ecos.|Pedal largo.|Lejos y cerca.|Pedal,Dinámicas
+dvorak-reverie|62|Ensueño, op. 85 n.º 6|Antonín Dvořák|i|60|92|Cinco sostenidos muy dulces.|Mano hacia dentro.|Melodía cantada.|Melodía
+dvorak-serenata|63|Serenata, op. 85 n.º 9|Antonín Dvořák|i|80|126|Un mandolinista debajo del balcón.|Izquierda de cuerda pulsada.|El estribillo, con sonrisa.|Ritmo,Melodía
+dvorak-bacanal|64|Bacanal, op. 85 n.º 10|Antonín Dvořák|a|150|240|Baile desatado.|Un pulso por compás.|Acentos cruzados.|Técnica,Ritmo
+dvorak-intermezzo|60|Intermezzo op. 52 n.º 2|Antonín Dvořák|i|50|76|Una pausa seria.|Frases que preguntan.|Pedal corto.|Interpretación
+weber-perpetuo|231|Movimiento perpetuo|C. M. von Weber|a|90|152|No hay un solo silencio en la derecha.|Relaja en las notas altas.|Izquierda ligera.|Técnica,Escalas
+martucci-romanza|1241|Romanza fácil|Giuseppe Martucci|i|54|80|Un romántico italiano que no escribía óperas.|Melodía a la italiana.|Acompañamiento en ondas.|Melodía,Pedal
+lumbye-britta|1313|Polca Britta|H. C. Lumbye|e|72|112|El Strauss de Copenhague.|Bajo y acorde.|Adornos con gracia.|Ritmo
+kjerulf-nostalgia|1312|Nostalgia|Halfdan Kjerulf|i|50|76|Noruega antes de Grieg.|Canta.|Pedal por armonía.|Melodía
+danny-boy|3419|Danny Boy (Londonderry Air)|Popular irlandesa|e|52|72|La melodía irlandesa más querida.|Prepara la nota más alta: es el corazón.|Acordes ligados con pedal.|Melodía,Pedal
+amazing-grace-2|3398|Amazing Grace, arreglo de concierto|Popular|e|66|96|El himno, contado varias veces.|Cada vuelta, un poco más llena.|Sin prisa en las notas largas.|Melodía,Arpegios
+greensleeves-2|3441|Greensleeves, arreglo clásico|Popular inglesa|e|72|108|La dama de las mangas verdes.|Balanceo.|Pedal por compás.|Melodía,Pedal
+swallowtail-jig|3496|Swallowtail Jig|Popular irlandesa|e|90|165|Una giga de pub.|Grupos de tres, el primero apoyado.|Izquierda de guitarra.|Ritmo
+rey-hadas|3454|El rey de las hadas|Popular irlandesa|i|72|116|Dicen que si la tocas tres veces, aparece.|Aire de marcha misteriosa.|Crece cada vuelta.|Ritmo,Dinámicas
+mariposa-irlandesa|3498|La mariposa|Popular irlandesa|e|110|180|Una slip jig en nueve por ocho.|Tres grupos de tres.|Ligera.|Ritmo
+derechos-hombre|3500|The Rights of Man|Popular irlandesa|e|80|132|Un hornpipe con historia.|Corcheas con un poco de balanceo.|Bajo claro.|Ritmo
+irish-rover|3499|The Irish Rover|Popular irlandesa|i|90|150|La historia de un barco con una carga imposible.|Canta y toca.|Ritmo firme.|Ritmo
+foster-jeanie|3309|Jeanie, la de los cabellos castaños|Stephen Foster|e|56|80|Una canción a su mujer.|Libre como una balada.|Acordes suaves.|Melodía
+foster-kentucky|3310|My Old Kentucky Home|Stephen Foster|e|60|88|El himno de Kentucky.|Muy cantada.|Bajo tranquilo.|Melodía
+foster-old-folks|3316|Old Folks at Home, con variaciones|Stephen Foster|i|80|120|Swanee River y todo lo que se le puede hacer.|Tema simple.|Cada variación aparte.|Técnica,Melodía
+ferrocarril|3445|He trabajado en el ferrocarril|Popular americana|i|66|104|Una canción de trabajadores con mucho ritmo.|Izquierda de tren.|Cinco bemoles: repásalos.|Ritmo
+riverside|3424|Down by the Riverside|Espiritual|i|90|150|Dejo la espada junto al río.|Con balanceo.|Acordes con energía.|Ritmo
+lezginka|3459|Lezginka|Popular del Cáucaso|a|90|140|Un baile del Cáucaso a toda máquina.|Seis por ocho y tres por cuatro mezclados.|Muñeca suelta.|Ritmo,Técnica
+america-beautiful|3265|America the Beautiful|Samuel A. Ward|e|60|88|El otro himno de Estados Unidos.|Coral a cuatro voces.|Frases de cuatro compases.|Manos juntas,Melodía
+rule-britannia|3373|Rule, Britannia!|Thomas Arne|e|76|112|La de la última noche de los Proms.|Con orgullo.|Notas rápidas claras.|Ritmo

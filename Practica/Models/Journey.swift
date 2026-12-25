@@ -173,6 +173,8 @@ extension LibraryPiece {
     /// Solo el apellido
     var shortComposer: String {
         if family != nil { return composer.components(separatedBy: ",").first ?? composer }
+        let whole = ["Popular", "Cuaderno", "Anónimo", "Espiritual"]
+        if composer.contains(" / ") || whole.contains(where: composer.hasPrefix) { return composer }
         let name = composer.components(separatedBy: " (").first ?? composer
         return name.components(separatedBy: " ").last ?? name
     }

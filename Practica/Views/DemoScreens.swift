@@ -27,6 +27,11 @@ struct DemoScreens: View {
         case "horizontal": song("pop-lacrimosa-2", .watch).onAppear { turn() }
         case "aprende-horizontal": DemoLearn(id: "pop-rising-3", both: true).onAppear { turn() }
         case "toca-horizontal": song("pop-lacrimosa-2", .play).onAppear { turn() }
+        case "nueva": song("vivaldi-verano-3", .watch)
+        case "nueva-album": song("chaikovski-dulce-sueno", .watch)
+        case "autores": NavigationStack { AuthorsView { _ in } }
+        case "autor": NavigationStack { AuthorSongsView(author: .init(name: "Piotr Ilich Chaikovski", count: 40)) { _ in } }
+        case "canciones": SongListView()
         case "banda": song("pop-rising-2", .watch)
         case "dedos": DemoFingers()
         case "repaso": ReviewView()

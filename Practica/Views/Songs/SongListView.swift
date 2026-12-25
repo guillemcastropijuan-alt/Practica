@@ -16,6 +16,7 @@ struct SongListView: View {
     @State private var pickingPhoto = false
     @State private var photo: PhotosPickerItem?
     @State private var asking = false
+    @State private var browsing = false
     @State private var scanning = false
     @State private var playing: OwnPiece?
     @State private var errorText: String?
@@ -48,9 +49,14 @@ struct SongListView: View {
             return mix(popular.filter { $0.level == .elementary }, classics.filter { $0.level == .elementary })
         case .hard:
             return mix(popular.filter { $0.level == .intermediate }, classics.filter { $0.level == .intermediate })
-                + classics.filter { $0.level == .advanced }.map(Playable.init)
         case .mine: return []
         }
+    }
+
+    /// Las más difíciles, aparte
+    private var concert: [Playable] {
+        guard query.isEmpty, level == .hard else { return [] }
+        return LibraryCatalog.all.filter { $0.festival == nil && $0.level == .advanced }.map(Playable.init)
     }
 
     /// Populares y clásicas alternadas, para que no salgan todas seguidas
@@ -113,6 +119,7 @@ struct SongListView: View {
                     LazyVStack(spacing: 14) {
                         if search.isEmpty {
                             levels
+                            if level != .mine { authorsButton }
                             ForEach(festivals) { festival in
                                 let list = festive(festival, level: level)
                                 if !list.isEmpty {
@@ -128,6 +135,12 @@ struct SongListView: View {
                         }
                         ForEach(songs) { song in
                             Button { tap(song) } label: { row(song) }.buttonStyle(.plain)
+                        }
+                        if !concert.isEmpty {
+                            sectionTitle("De concierto", "star.fill")
+                            ForEach(concert) { song in
+                                Button { tap(song) } label: { row(song) }.buttonStyle(.plain)
+                            }
                         }
                         ForEach(own) { piece in
                             Button { tap(piece) } label: { row(piece) }.buttonStyle(.plain)
@@ -155,6 +168,7 @@ struct SongListView: View {
             .background(Theme.background.ignoresSafeArea())
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $mine) { PieceDetailView(pieceID: $0.id) }
+            .navigationDestination(isPresented: $browsing) { AuthorsView(tap: tap) }
         }
         .onAppear { festivals = Festival.current() }
         .fullScreenCover(item: $open) { song in
@@ -228,6 +242,19 @@ struct SongListView: View {
         .padding(.bottom, 4)
     }
 
+    private var authorsButton: some View {
+        Button { browsing = true } label: {
+            HStack(spacing: 10) {
+                Image(systemName: "person.2.fill")
+                Text("Buscar por autor")
+                Spacer(minLength: 4)
+                Image(systemName: "chevron.right").foregroundStyle(Theme.lock)
+            }
+            .padding(.horizontal, 16)
+        }
+        .buttonStyle(KeyButtonStyle(tone: .white, height: 50, radius: 16, edge: 4, font: .headline))
+    }
+
     private func sectionTitle(_ text: String, _ symbol: String) -> some View {
         Label(text, systemImage: symbol)
             .heavy(.title3)
@@ -237,50 +264,13 @@ struct SongListView: View {
             .accessibilityAddTraits(.isHeader)
     }
 
-    private func levelName(_ song: Playable) -> String {
-        guard let item = song.item else { return "Fácil" }
-        switch item.level {
-        case .beginner: return "Fácil"
-        case .elementary: return "Medio"
-        case .intermediate, .advanced: return "Difícil"
-        }
-    }
-
     private func row(_ song: Playable) -> some View {
-        let done = store.isPlayed(song.id)
-        let blocked = isLocked(song)
-        let festival = song.item?.festival ?? song.song?.festival
-        return rowBody(title: song.title,
-                       subtitle: query.isEmpty ? song.author : "\(levelName(song)) · \(song.author)",
-                       icon: blocked ? "lock.fill" : done ? "checkmark" : festival?.symbol ?? "music.note",
-                       tone: done ? .green : festival != nil ? .red : .purple,
-                       stars: done ? store.stars(song.id) : 0)
+        SongRow(song: song, showLevel: !query.isEmpty)
     }
 
     private func row(_ piece: Piece) -> some View {
-        rowBody(title: piece.title, subtitle: piece.composer.isEmpty ? "Añadida por ti" : piece.composer,
+        SongRowBody(title: piece.title, subtitle: piece.composer.isEmpty ? "Añadida por ti" : piece.composer,
                 icon: "doc.richtext.fill", tone: .purple, stars: 0)
-    }
-
-    private func rowBody(title: String, subtitle: String, icon: String, tone: KeyTone, stars: Int) -> some View {
-        HStack(spacing: 14) {
-            Image(systemName: icon)
-                .font(.system(size: 22, weight: .black))
-                .foregroundStyle(.white)
-                .frame(width: 54, height: 54)
-                .background(tone.face, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).heavy(.headline).foregroundStyle(Theme.ink).multilineTextAlignment(.leading)
-                Text(subtitle).strong(.subheadline).foregroundStyle(Theme.grey).lineLimit(1)
-            }
-            Spacer(minLength: 4)
-            if stars > 0 { StarRow(stars: stars, size: 13) }
-            Image(systemName: "chevron.right").font(.headline.weight(.black)).foregroundStyle(Theme.lock)
-        }
-        .padding(12)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .keyShape(.white, radius: 20)
-        .contentShape(Rectangle())
     }
 
     private var addButton: some View {
@@ -327,13 +317,8 @@ struct SongListView: View {
         }
     }
 
-    private func isLocked(_ song: Playable) -> Bool {
-        guard let item = song.item else { return false }
-        return item.level != .beginner && !pro.canUse(.library)
-    }
-
     private func tap(_ song: Playable) {
-        if isLocked(song) { paywall = .library } else { open = song }
+        if song.isLocked(pro) { paywall = .library } else { open = song }
     }
 
     private func add(_ url: URL) {

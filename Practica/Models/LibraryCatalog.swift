@@ -56,6 +56,14 @@ struct LibraryPiece: Identifiable, Hashable {
     var family: String? = nil
     /// Canción de una fiesta: solo se ve cuando toca
     var festival: Festival? = nil
+    /// Nombre completo del autor, para agrupar sus obras
+    var author: String? = nil
+
+    var artist: String {
+        if let author { return author }
+        if composer.hasPrefix("J. S. Bach") { return "Johann Sebastian Bach" }
+        return composer == "W. A. Mozart" ? "Wolfgang Amadeus Mozart" : composer
+    }
 
     var isVisible: Bool { festival?.isOn() ?? true }
 
@@ -108,7 +116,7 @@ enum LibraryCatalog {
         let about: String
         let focus: [String], tips: [String]
         let license: String
-        let source: String?, editor: String?, family: String?, festival: String?
+        let source: String?, editor: String?, family: String?, festival: String?, artist: String?
     }
 
     private static let extra: [LibraryPiece] = {
@@ -118,9 +126,30 @@ enum LibraryCatalog {
             guard let level = LibraryLevel(rawValue: e.level) else { return nil }
             return LibraryPiece(id: e.id, title: e.title, composer: e.composer, level: level, startBPM: e.start, targetBPM: e.target,
                                 minutesPerDay: e.minutes, about: e.about, focus: e.focus, tips: e.tips, license: e.license,
-                                mutopiaID: e.source ?? "", editor: e.editor, family: e.family, festival: e.festival.flatMap(Festival.init))
+                                mutopiaID: e.source ?? "", editor: e.editor, family: e.family, festival: e.festival.flatMap(Festival.init), author: e.artist)
         }
     }()
+
+    struct Author: Identifiable, Hashable {
+        let name: String
+        let count: Int
+        var id: String { name }
+        var title: String { name == LibraryCatalog.popular ? "Canciones populares" : name }
+    }
+
+    static let popular = "Popular"
+
+    /// Autores con obras que se ven ahora: primero los que más tienen
+    static func authors() -> [Author] {
+        Dictionary(grouping: all.filter(\.isVisible), by: \.artist)
+            .map { Author(name: $0.key, count: $0.value.count) }
+            .sorted { ($1.count, $0.name) < ($0.count, $1.name) }
+    }
+
+    static func pieces(by author: String) -> [LibraryPiece] {
+        all.filter { $0.artist == author && $0.isVisible }
+            .sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
+    }
 
     private static let byID = Dictionary(all.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
 

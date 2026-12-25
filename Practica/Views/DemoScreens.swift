@@ -74,7 +74,7 @@ struct DemoScreens: View {
     private func exercise(_ id: String) -> some View {
         if id == "a-septimas-test" {
             FoundationLessonView(lesson: FoundationLesson(id: "demo", title: "Demo", subtitle: "", symbol: "star", pages: [],
-                exercise: .quiz([QuizQuestion(text: "¿Hacia dónde va este mordente?", options: ["A la nota de arriba", "A la nota de abajo"],
+                exercise: .quiz([QuizQuestion(text: L("¿Hacia dónde va este mordente?"), options: [L("A la nota de arriba"), L("A la nota de abajo")],
                                               correct: 0, glyph: "\u{E56C}")]), questions: 1))
         } else if let base = Store.allLessons.first(where: { $0.id == id }) {
             let kind: ExerciseKind = id == "p-pentagrama-dremi" ? .noteToKey(.treble, [0, 1, 2, 3, 4]) : base.exercise

@@ -132,8 +132,9 @@ struct KeyButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(font, design: .rounded, weight: .black))
-            .lineLimit(2)
-            .minimumScaleFactor(0.7)
+            // Los botones pequeños, en una línea: una palabra larga se encoge, no se parte
+            .lineLimit(fill && height < 50 ? 1 : 2)
+            .minimumScaleFactor(0.6)
             .multilineTextAlignment(.center)
             .foregroundStyle(tone.text)
             .padding(.horizontal, 10)

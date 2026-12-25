@@ -66,6 +66,10 @@ final class HandGuidePlayer {
     private(set) var waitMode = false
     private(set) var waitIndex = 0
     private(set) var found: Set<Int> = []
+    @ObservationIgnored private var played: Set<Int> = []
+    /// Teclas del acorde que se acaba de completar y que aún están llegando (octavas dobladas)
+    @ObservationIgnored private var late: Set<Int> = []
+    @ObservationIgnored private var lateUntil = Date.distantPast
     private(set) var mistakes = 0
     private(set) var wrongKey: Int? = nil
     private(set) var waitFinished = false
@@ -261,6 +265,8 @@ final class HandGuidePlayer {
         waitMode = on
         waitIndex = 0
         found = []
+        played = []
+        late = []
         mistakes = 0
         errors = [:]
         waitFinished = false
@@ -277,6 +283,10 @@ final class HandGuidePlayer {
         let pc = ((midi % 12) + 12) % 12
         let group = targets
         let wanted = Set(group.map { (($0.midi % 12) + 12) % 12 })
+        if !late.isEmpty, Date() < lateUntil, late.contains(midi) || (!wanted.contains(pc) && late.contains { $0 % 12 == pc }) {
+            late.remove(midi)
+            return
+        }
         guard wanted.contains(pc) else {
             mistakes += 1
             if waitIndex < groupBeats.count, errors[groupBeats[waitIndex]] == nil { errors[groupBeats[waitIndex]] = midi }
@@ -289,6 +299,7 @@ final class HandGuidePlayer {
             return
         }
         found.insert(pc)
+        played.insert(midi)
         // El micrófono solo distingue una nota a la vez: en un acorde basta con oír una de las suyas
         guard found == wanted || !(fromScreen || PitchDetector.shared.isExact) else { return }
         // Grupo completo: se ve la mano tocando, suena, y viaja a la posición siguiente
@@ -312,6 +323,9 @@ final class HandGuidePlayer {
         afterGlide = nil
         beat = here + 0.001
         found = []
+        late = fromScreen || PitchDetector.shared.isExact ? Set(group.map(\.midi)).subtracting(played) : []
+        lateUntil = Date().addingTimeInterval(0.3)
+        played = []
         guard next < groups.count else {
             waitFinished = true
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { MainActor.assumeIsolated { NotePlayer.shared.pedal(false) } }

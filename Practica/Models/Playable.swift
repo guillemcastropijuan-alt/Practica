@@ -35,6 +35,16 @@ struct Playable: Identifiable {
         self.own = own
     }
 
+    /// Busca una canción por su identificador
+    @MainActor
+    static func find(_ id: String, in store: Store) -> Playable? {
+        if let song = Songs.all.first(where: { $0.scoreID == id }) { return Playable(song) }
+        if let item = LibraryCatalog.piece(id) { return Playable(item) }
+        guard id.hasPrefix("propia-"), let uuid = UUID(uuidString: String(id.dropFirst(7))),
+              let piece = store.piece(uuid), let own = OwnScore.load(uuid) else { return nil }
+        return Playable(piece, own)
+    }
+
     init?(_ step: JourneyStep) {
         switch step {
         case .song(let s): self.init(s)
@@ -70,6 +80,20 @@ struct PlayableData {
     let clip: HandClip
     let tracks: [Hand: HandTrack]
     let chunks: [Chunk]
+    var meter = Meter()
+
+    /// Prepara una canción, con los dedos que haya cambiado
+    static func load(_ song: Playable, fingers: [String: Int]) -> PlayableData? {
+        let ready = song.own.map { load($0) } ?? load(song.id, song: song.song?.clip, bpm: Double(song.item?.targetBPM ?? 90))
+        return fingers.isEmpty ? ready : ready?.refingered(fingers)
+    }
+
+    func refingered(_ map: [String: Int]) -> PlayableData {
+        let new = clip.refingered(map)
+        var tracks: [Hand: HandTrack] = [:]
+        for hand in new.hands { tracks[hand] = HandTrack(clip: new, hand: hand) }
+        return PlayableData(score: score, clip: new, tracks: tracks, chunks: chunks, meter: meter)
+    }
 
     /// Trozo para aprender, al tempo lento
     func part(_ index: Int, bpm: Double) -> HandClip {
@@ -95,7 +119,10 @@ struct PlayableData {
         let score = ScoreFollow(reading: r, id: own.id + "-\(r.revision)", pdf: own.pdf)
         if score != nil { clip.score = ClipScore(id: own.id, start: 0) }
         // La partitura no dice nada del pedal que sepamos leer: se propone uno por acorde
-        clip.pedal = PedalGuess.spans(notes, bars: r.bars.map { ($0.beat, $0.length) }, beat: r.unit == 8 && r.beats % 3 == 0 ? 1.5 : 1)
+        let step = r.unit == 8 && r.beats % 3 == 0 ? 1.5 : 1
+        clip.pedal = PedalGuess.spans(notes, bars: r.bars.map { ($0.beat, $0.length) }, beat: step)
+        let full = Double(max(1, r.beats)) * 4 / Double(max(1, r.unit))
+        let first = r.bars.first?.length ?? full
         let end = clip.length
         let starts = r.bars.map(\.beat).filter { $0 < end - 0.01 }
         let chunks = stride(from: 0, to: max(1, starts.count), by: 4).map { i in
@@ -104,7 +131,8 @@ struct PlayableData {
         }
         var tracks: [Hand: HandTrack] = [:]
         for hand in clip.hands { tracks[hand] = HandTrack(clip: clip, hand: hand) }
-        return PlayableData(score: score, clip: clip, tracks: tracks, chunks: chunks)
+        return PlayableData(score: score, clip: clip, tracks: tracks, chunks: chunks,
+                            meter: Meter(bar: full, pickup: first < full - 0.05 ? first : 0, beat: min(step, full)))
     }
 
     static func load(_ id: String, song: HandClip?, bpm: Double) -> PlayableData? {
@@ -112,6 +140,7 @@ struct PlayableData {
         var clip: HandClip
         var bar = 4.0
         var pickup = 0.0
+        var compound = false
         if let song {
             clip = song
             clip.score = ClipScore(id: id, start: 0)
@@ -123,6 +152,7 @@ struct PlayableData {
             clip = midi.clip(fromBar: 0, toBar: midi.bars, bpm: bpm)
             bar = midi.beatsPerBar
             pickup = midi.pickup
+            compound = midi.compound
         }
         // Trozos de cuatro compases, igual que se guardan los ya aprendidos
         let bars = max(1, Int(((clip.length - pickup) / bar - 0.01).rounded(.up)))
@@ -133,6 +163,7 @@ struct PlayableData {
         }
         var tracks: [Hand: HandTrack] = [:]
         for hand in clip.hands { tracks[hand] = HandTrack(clip: clip, hand: hand) }
-        return PlayableData(score: score, clip: clip, tracks: tracks, chunks: chunks)
+        return PlayableData(score: score, clip: clip, tracks: tracks, chunks: chunks,
+                            meter: Meter(bar: bar, pickup: pickup, beat: compound || bar == 1.5 ? 1.5 : 1))
     }
 }

@@ -27,6 +27,11 @@ struct SongScreen: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage("escucharPiano") private var prefersPiano = false
     @AppStorage("conPedal") private var withPedal = true
+    /// 0 = la app espera en cada nota, 1 = con banda, 2 = con orquesta
+    @AppStorage("tocarCon") private var company = 0
+    @Environment(\.verticalSizeClass) private var vertical
+    @State private var bandDone = false
+    @State private var turnID = UUID().uuidString
     @State private var mode: SongMode
     @State private var data: PlayableData?
     @State private var player: HandGuidePlayer?
@@ -44,7 +49,7 @@ struct SongScreen: View {
     }
 
     private enum Extra: String, Identifiable {
-        case tutor, about, score, recorder, review
+        case tutor, about, score, recorder, review, fingers
         var id: String { rawValue }
     }
 
@@ -57,10 +62,14 @@ struct SongScreen: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            header
-            modeKeys
+            if wide, let player, let data {
+                wideContent(player, data)
+            } else {
+                header
+                modeKeys
+            }
             if let player, let data {
-                content(player, data)
+                if !wide { content(player, data) }
             } else {
                 Spacer()
                 if failed {
@@ -76,7 +85,9 @@ struct SongScreen: View {
         .background(Theme.ebony.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar, .tabBar)
         .task { await load() }
+        .onAppear { Turn.allow(turnID) }
         .onDisappear {
+            Turn.end(turnID)
             player?.pause()
             stopListening()
             UIApplication.shared.isIdleTimerDisabled = false
@@ -120,9 +131,13 @@ struct SongScreen: View {
             case .review:
                 if let own = song.own { ReadingReviewView(own: own, title: song.title) { sheet = nil }.fontDesign(.rounded) }
             case .recorder: RecorderSheet(pieceID: nil)
+            case .fingers:
+                if let data { FingerEditorView(title: song.title, data: data, custom: store.fingers(song.id)) { saveFingers($0, $1) }.fontDesign(.rounded) }
             }
         }
     }
+
+    private var wide: Bool { vertical == .compact }
 
     private func after(_ seconds: Double, _ action: @escaping @MainActor () -> Void) {
         DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { MainActor.assumeIsolated { action() } }
@@ -143,10 +158,21 @@ struct SongScreen: View {
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
                 .accessibilityAddTraits(.isHeader)
+            menu
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+    }
+
+    private var menu: some View {
             Menu {
                 if song.own == nil { Button { sheet = .about } label: { Label("Trucos y datos", systemImage: "lightbulb") } }
                 if song.hasSheet { Button { sheet = .score } label: { Label("Partitura completa", systemImage: "doc.richtext") } }
                 if song.own != nil { Button { sheet = .review } label: { Label("Corregir notas y tempo", systemImage: "pencil") } }
+                if data?.score != nil { Button { sheet = .fingers } label: { Label("Cambiar los dedos", systemImage: "hand.raised.fingers.spread") } }
+                Button { Turn.to(landscape: !wide) } label: {
+                    Label(wide ? "Poner en vertical" : "Poner en horizontal", systemImage: "rotate.right")
+                }
                 if data?.clip.pedal.isEmpty == false {
                     Toggle(isOn: $withPedal) { Label(song.own == nil ? "Con pedal" : "Con pedal (sugerido)", systemImage: "shoe.fill") }
                 }
@@ -156,21 +182,62 @@ struct SongScreen: View {
                 RoundIcon(symbol: "ellipsis", filled: true, onDark: true)
             }
             .accessibilityLabel("Más cosas de esta canción")
-        }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 6)
     }
 
     private var modeKeys: some View {
         HStack(spacing: 8) {
             ForEach(SongMode.allCases) { m in
                 Button(m.rawValue) { choose(m) }
-                    .buttonStyle(KeyButtonStyle(tone: mode == m ? .yellow : .ivory, height: 48, radius: 14, font: .headline, flatTop: true))
+                    .buttonStyle(KeyButtonStyle(tone: mode == m ? .yellow : .ivory, height: wide ? 38 : 48, radius: 14, font: .headline, flatTop: true))
                     .accessibilityAddTraits(mode == m ? .isSelected : [])
             }
         }
-        .padding(.horizontal, 14)
-        .padding(.bottom, 12)
+        .padding(.horizontal, wide ? 0 : 14)
+        .padding(.bottom, wide ? 0 : 12)
+    }
+
+    /// iPhone en horizontal: la partitura y los mandos arriba, y un solo teclado con las dos manos
+    private func wideContent(_ player: HandGuidePlayer, _ data: PlayableData) -> some View {
+        GeometryReader { geo in
+            VStack(spacing: 8) {
+                HStack(spacing: 8) {
+                    RoundIconButton(symbol: "chevron.left", label: "Volver", onDark: true) {
+                        store.logPractice(song.title, since: began)
+                        dismiss()
+                    }
+                    Text(song.title).heavy(.headline).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
+                    modeKeys.frame(width: 300)
+                    menu
+                }
+                .frame(height: 46)
+                .padding(.horizontal, 58)
+                HStack(spacing: 14) {
+                    VStack(spacing: 6) {
+                        if let score = data.score {
+                            ScoreLinesView(score: score, beat: player.beat, range: 0...max(0.1, player.clip.length), filter: player.filter) { beat in
+                                if mode == .watch { player.jump(to: beat) }
+                            }
+                        }
+                        if withPedal, !player.clip.pedal.isEmpty {
+                            PedalStrip(spans: player.clip.pedal, beat: player.beat, down: player.clip.pedalDown(at: player.beat), ahead: 10, height: 26)
+                        }
+                    }
+                    bottom(player, data).frame(width: 270)
+                }
+                .padding(.horizontal, 58)
+                HandStage(clip: player.clip, beat: player.beat, filter: player.filter, height: geo.size.height * (data.score == nil ? 0.62 : 0.51),
+                          showFalling: data.score == nil, tracks: player.tracks,
+                          targets: player.targets, wrongKey: player.wrongKey, wide: true) { midi in
+                    player.input(midi, fromScreen: true)
+                }
+            }
+            .padding(.top, 6)
+        }
+        .ignoresSafeArea(edges: [.horizontal, .bottom])
+        .onChange(of: withPedal) { _, on in player.usesPedal = on }
+        .onChange(of: player.playing) { _, playing in
+            UIApplication.shared.isIdleTimerDisabled = playing || player.waitMode
+        }
     }
 
     private func content(_ player: HandGuidePlayer, _ data: PlayableData) -> some View {
@@ -215,6 +282,18 @@ struct SongScreen: View {
 
     private func bottom(_ player: HandGuidePlayer, _ data: PlayableData) -> some View {
         VStack(spacing: 10) {
+            if mode == .play, !player.waitMode, !player.withBand {
+                HStack(spacing: 8) {
+                    ForEach(Array(["Te espero", "Banda", "Orquesta"].enumerated()), id: \.offset) { i, name in
+                        Button(name) {
+                            company = i
+                            bandDone = false
+                        }
+                        .buttonStyle(KeyButtonStyle(tone: company == i ? .yellow : .dark, height: wide ? 34 : 40, radius: 12, edge: 4, font: .callout))
+                        .accessibilityAddTraits(company == i ? .isSelected : [])
+                    }
+                }
+            }
             Text(phrase(player, data))
                 .strong(.headline)
                 .multilineTextAlignment(.center)
@@ -256,6 +335,14 @@ struct SongScreen: View {
             return done == data.chunks.count ? "Ya te la sabes entera. Repasa cuando quieras"
                 : "Trozo \(nextChunk(data) + 1) de \(data.chunks.count). Te espero en cada nota"
         case .play:
+            if player.withBand {
+                if player.countLeft > 0 { return "\(player.countLeft)…" }
+                return hands == .both ? "¡Dale! La banda no espera" : "¡Dale! La otra mano la toco yo"
+            }
+            if !player.waitMode, company > 0 {
+                if bandDone { return "¡Bien! ¿Otra vez, un poco más rápido?" }
+                return company == 1 ? "Tócala en tu piano con bajo, batería y cuerdas" : "Tócala en tu piano con bajo y cuerdas"
+            }
             guard player.waitMode else { return "Tócala entera y te digo qué tal" }
             let names = player.targets.sorted { $0.midi < $1.midi }.map { NoteNames.name($0.midi) }
             return "Nota \(min(player.waitIndex + 1, player.groupBeats.count)) de \(player.groupBeats.count): \(names.joined(separator: ", "))"
@@ -266,7 +353,7 @@ struct SongScreen: View {
         switch mode {
         case .watch: return player.playing ? "Parar" : "Escuchar"
         case .learn: return "Empezar"
-        case .play: return player.waitMode ? "Parar" : "Tocar"
+        case .play: return player.waitMode || player.withBand ? "Parar" : "Tocar"
         }
     }
 
@@ -291,7 +378,9 @@ struct SongScreen: View {
         }
         player.pause()
         if player.waitMode { player.setWaitMode(false) }
+        if player.beat < 0 { player.restart() }
         stopListening()
+        bandDone = false
         mode = new
         // Para tocarla la primera vez, una mano: la app pone la otra
         if new == .play, song.startsWithOneHand, !store.isPlayed(song.id), player.clip.hands.count > 1 {
@@ -311,10 +400,42 @@ struct SongScreen: View {
             if player.waitMode {
                 player.setWaitMode(false)
                 stopListening()
+            } else if player.withBand {
+                player.pause()
+                player.restart()
+            } else if company > 0 {
+                startBand(player, data)
             } else {
                 startPlaying()
             }
         }
+    }
+
+    /// La banda cuenta un compás y arranca; la mano (o las dos) la pone él en su piano
+    private func startBand(_ player: HandGuidePlayer, _ data: PlayableData) {
+        stopListening()
+        bandDone = false
+        player.band = Band(clip: player.clip, meter: data.meter, drums: company == 1)
+        player.onBandFinished = { [weak player] in
+            player?.restart()
+            bandDone = true
+            store.touch(song.id)
+        }
+        UIApplication.shared.isIdleTimerDisabled = true
+        player.playWithBand()
+    }
+
+    private func saveFingers(_ map: [String: Int], _ new: PlayableData) {
+        store.setFingers(song.id, map)
+        player?.pause()
+        guard !map.isEmpty else {
+            // Sin cambios suyos: se vuelve a cargar con los de la app
+            player = nil
+            data = nil
+            Task { await load() }
+            return
+        }
+        use(new)
     }
 
     private func startPlaying() {
@@ -336,6 +457,11 @@ struct SongScreen: View {
         if new.ratio >= 0.7 {
             store.markPlayed(song.id)
             store.setStars(max(1, new.stars), for: song.id)
+        }
+        if let data {
+            var byChunk: [Int: Int] = [:]
+            for beat in new.errors.keys { byChunk[data.chunk(at: beat), default: 0] += 1 }
+            store.notePlayed(song.id, errors: byChunk, chunks: data.chunks.count, hand: new.filter.rawValue)
         }
         UINotificationFeedbackGenerator().notificationOccurred(new.ratio >= 0.7 ? .success : .warning)
         result = new
@@ -381,26 +507,32 @@ struct SongScreen: View {
 
     private func load() async {
         guard player == nil else { return }
-        let id = song.id
-        let clip = song.song?.clip
-        let bpm = Double(song.item?.targetBPM ?? 90)
-        let own = song.own
+        let song = song
+        let fingers = store.fingers(song.id)
         let start = Date()
-        let ready = await Task.detached {
-            if let own { return PlayableData.load(own) }
-            return PlayableData.load(id, song: clip, bpm: bpm)
-        }.value
+        let ready = await Task.detached { PlayableData.load(song, fingers: fingers) }.value
         guard let ready else {
             failed = true
             return
         }
-        let new = HandGuidePlayer(clip: ready.clip, tracks: ready.tracks)
-        new.speed = 0.8
-        new.usesPedal = withPedal
+        use(ready)
         #if DEBUG
-        NSLog("PRACTICA preparada %@ en %.2f s", id, Date().timeIntervalSince(start))
-        if DemoData.requestedScreen != nil && mode == .watch { new.beat = min(ready.clip.length * 0.5, 13.1) }
+        NSLog("PRACTICA preparada %@ en %.2f s", song.id, Date().timeIntervalSince(start))
+        if DemoData.requestedScreen != nil && mode == .watch { player?.beat = min(ready.clip.length * 0.5, 13.1) }
+        if DemoData.requestedScreen == "banda", let player {
+            company = 1
+            choose(.play)
+            setHands(.both, player)
+            startBand(player, ready)
+        }
         #endif
+    }
+
+    private func use(_ ready: PlayableData) {
+        let new = HandGuidePlayer(clip: ready.clip, tracks: ready.tracks)
+        new.speed = player?.speed ?? 0.8
+        new.usesPedal = withPedal
+        new.filter = hands
         data = ready
         player = new
         if mode != .watch { choose(mode) }

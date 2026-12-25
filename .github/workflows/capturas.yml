@@ -59,8 +59,8 @@ jobs:
             xcrun simctl io "$DEVICE" screenshot "capturas/$2.png"
           }
           xcrun simctl ui "$DEVICE" appearance light
-          for s in canciones pedal aprende-pedal; do shoot "$s" "$s"; done
-          for s in mira-pedal leida leida-mira; do shoot "$s" "$s"; sleep 60; xcrun simctl io "$DEVICE" screenshot "capturas/$s.png"; done
+          for s in camino banda dedos repaso repaso-trozo aprende-horizontal; do shoot "$s" "$s"; done
+          for s in lacrimosa horizontal; do shoot "$s" "$s"; sleep 60; xcrun simctl io "$DEVICE" screenshot "capturas/$s.png"; done
           shoot revisar revisar
           sleep 60; xcrun simctl io "$DEVICE" screenshot capturas/revisar.png
           ls -la capturas

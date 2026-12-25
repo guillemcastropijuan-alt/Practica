@@ -1,9 +1,18 @@
 import SwiftUI
 
+/// Cuando el trozo viene del repaso de hoy
+struct LearnReview {
+    let hand: HandFilter
+    let position: Int
+    let total: Int
+    let onDone: (Bool) -> Void
+}
+
 /// Aprender una canción a trozos: derecha, izquierda y juntas. La app espera en cada nota.
 struct LearnView: View {
     let song: Playable
     let data: PlayableData
+    var review: LearnReview? = nil
     /// true = se la sabe entera y quiere tocarla
     let onClose: (Bool) -> Void
 
@@ -17,19 +26,26 @@ struct LearnView: View {
     @State private var showHands = false
     @State private var passed: Bool?
     @State private var showTutor = false
+    @Environment(\.verticalSizeClass) private var vertical
+    @State private var turnID = UUID().uuidString
 
-    init(song: Playable, data: PlayableData, chunk: Int, onClose: @escaping (Bool) -> Void) {
+    init(song: Playable, data: PlayableData, chunk: Int, review: LearnReview? = nil, onClose: @escaping (Bool) -> Void) {
         self.song = song
         self.data = data
+        self.review = review
         self.onClose = onClose
         _chunk = State(initialValue: chunk)
     }
 
     var body: some View {
         VStack(spacing: 0) {
-            header
-            if let player {
-                stepKeys(player)
+            if wide, let player {
+                wideContent(player)
+            } else {
+                header
+            }
+            if let player, !wide {
+                if review == nil { stepKeys(player) }
                 if let place = player.clip.score, let score = data.score {
                     ScoreLinesView(score: score, beat: place.start + max(0, player.beat),
                                    range: place.start...(place.start + max(0.1, player.clip.length)), filter: player.filter)
@@ -54,13 +70,64 @@ struct LearnView: View {
         }
         .foregroundStyle(.white)
         .background(Theme.ebony.ignoresSafeArea())
-        .onAppear { if player == nil { open(chunk) } }
+        .onAppear {
+            Turn.allow(turnID)
+            if player == nil { open(chunk) }
+        }
         .onDisappear {
+            Turn.end(turnID)
             player?.pause()
             stopListening()
             UIApplication.shared.isIdleTimerDisabled = false
         }
         .sheet(isPresented: $showTutor) { TutorView(context: "Está aprendiendo «\(song.title)» de \(song.author).") }
+    }
+
+    private var wide: Bool { vertical == .compact }
+
+    /// iPhone en horizontal: partitura y mandos arriba, y el teclado entero abajo
+    private func wideContent(_ player: HandGuidePlayer) -> some View {
+        GeometryReader { geo in
+            VStack(spacing: 6) {
+                HStack(spacing: 8) {
+                    header
+                    if review == nil { stepKeys(player).frame(width: 330) }
+                }
+                .frame(height: 50)
+                .padding(.horizontal, 46)
+                if let passed {
+                    ScrollView { finished(passed).frame(maxWidth: 420).frame(maxWidth: .infinity).padding(.bottom, 24) }
+                } else {
+                    HStack(spacing: 12) {
+                        if let place = player.clip.score, let score = data.score {
+                            VStack(spacing: 6) {
+                                ScoreLinesView(score: score, beat: place.start + max(0, player.beat),
+                                               range: place.start...(place.start + max(0.1, player.clip.length)), filter: player.filter)
+                                if step == .both, withPedal, !player.clip.pedal.isEmpty {
+                                    PedalStrip(spans: player.clip.pedal, beat: player.beat, down: player.clip.pedalDown(at: player.beat), ahead: 10, height: 26)
+                                }
+                            }
+                        }
+                        VStack(spacing: 6) {
+                            now(player)
+                            helpers(player)
+                        }
+                        .frame(width: 300)
+                    }
+                    .padding(.horizontal, 58)
+                    if showHands || step == .both {
+                        HandStage(clip: player.clip, beat: player.beat, filter: player.filter, height: geo.size.height * 0.5,
+                                  showFalling: false, tracks: player.tracks, targets: player.targets, wrongKey: player.wrongKey, wide: true) { midi in
+                            player.input(midi, fromScreen: true)
+                        }
+                    } else {
+                        keyboard(player)
+                    }
+                }
+            }
+            .padding(.top, 4)
+        }
+        .ignoresSafeArea(edges: [.horizontal, .bottom])
     }
 
     // MARK: Arriba
@@ -69,7 +136,8 @@ struct LearnView: View {
         HStack(spacing: 4) {
             RoundIconButton(symbol: "chevron.left", label: "Volver", onDark: true) { onClose(false) }
             Menu {
-                ForEach(data.chunks.indices, id: \.self) { i in
+                Button { Turn.to(landscape: !wide) } label: { Label(wide ? "Poner en vertical" : "Poner en horizontal", systemImage: "rotate.right") }
+                if review == nil { ForEach(data.chunks.indices, id: \.self) { i in
                     Button { open(i) } label: {
                         if store.isFragmentDone(song.id, i) {
                             Label("Trozo \(i + 1)", systemImage: "checkmark")
@@ -77,12 +145,12 @@ struct LearnView: View {
                             Text("Trozo \(i + 1)")
                         }
                     }
-                }
+                } }
             } label: {
                 VStack(spacing: 1) {
                     Text(song.title).heavy(.headline).lineLimit(1)
                     HStack(spacing: 4) {
-                        Text("Trozo \(chunk + 1) de \(data.chunks.count)")
+                        Text(review.map { "Repaso \($0.position) de \($0.total)" } ?? "Trozo \(chunk + 1) de \(data.chunks.count)")
                         Image(systemName: "chevron.down").font(.caption2.weight(.black))
                     }
                     .strong(.subheadline)
@@ -120,10 +188,10 @@ struct LearnView: View {
 
     private func now(_ player: HandGuidePlayer) -> some View {
         let notes = player.targets.sorted { $0.midi < $1.midi }
-        return VStack(spacing: 10) {
+        return VStack(spacing: wide ? 4 : 10) {
             if player.waitMode {
                 Text("Ahora, \(list(notes.map { NoteNames.name($0.midi) }))")
-                    .heavy(.largeTitle)
+                    .heavy(wide ? .title2 : .largeTitle)
                     .lineLimit(2)
                     .minimumScaleFactor(0.6)
                     .multilineTextAlignment(.center)
@@ -132,16 +200,16 @@ struct LearnView: View {
                     ForEach(Array(notes.enumerated()), id: \.offset) { _, note in
                         Text("\(note.finger)")
                             .heavy(.title3)
-                            .frame(width: 38, height: 38)
+                            .frame(width: wide ? 30 : 38, height: wide ? 30 : 38)
                             .background(HandInk.of(note.hand).base, in: Circle())
                             .overlay(Circle().stroke(Color.white, lineWidth: 3))
                     }
                 }
-                Text(player.mistakes == 0 ? "No corro: espero a que la toques" : "Sin prisa. Mira la tecla marcada")
+                if !wide { Text(player.mistakes == 0 ? "No corro: espero a que la toques" : "Sin prisa. Mira la tecla marcada")
                     .strong(.callout)
-                    .foregroundStyle(Theme.onEbony)
+                    .foregroundStyle(Theme.onEbony) }
             } else {
-                Text(player.playing ? "Así suena" : "¿Lista la mano?").heavy(.largeTitle)
+                Text(player.playing ? "Así suena" : "¿Lista la mano?").heavy(wide ? .title2 : .largeTitle)
                 Text("Cuando acabe, te toca a ti").strong(.callout).foregroundStyle(Theme.onEbony)
             }
         }
@@ -163,13 +231,16 @@ struct LearnView: View {
                 .frame(width: 84, height: 78)
                 .keyShape(ok ? .green : .yellow, radius: 24, edge: 7)
             Text(ok ? (player?.mistakes == 0 ? "¡Perfecto!" : "¡Bien!") : "¡Casi!").heavy(.largeTitle)
-            Text(ok ? (next == nil ? "Este trozo ya es tuyo" : "Ahora, \(name(next ?? .both).lowercased())")
+            Text(review != nil ? (ok ? "Tardaré unos días en volver a sacártelo" : "Prueba otra vez o déjalo para mañana") : ok ? (next == nil ? "Este trozo ya es tuyo" : "Ahora, \(name(next ?? .both).lowercased())")
                     : "Repítelo con algún fallo menos y pasamos")
                 .strong(.title3)
                 .foregroundStyle(Theme.onEbony)
                 .multilineTextAlignment(.center)
             VStack(spacing: 12) {
-                if ok {
+                if let review {
+                    Button(ok ? "Seguir" : "Dejarlo para mañana") { review.onDone(ok) }
+                        .buttonStyle(KeyButtonStyle(tone: ok ? .red : .dark))
+                } else if ok {
                     Button(next != nil ? "Seguir" : last ? "Tocarla entera" : "Siguiente trozo") {
                         if let next {
                             choose(next)
@@ -208,9 +279,9 @@ struct LearnView: View {
             }
             .accessibilityLabel(listening ? "Dejar de escuchar mi piano" : "Tocar en mi piano")
         }
-        .buttonStyle(KeyButtonStyle(tone: .dark, height: 44, radius: 14, edge: 4, font: .callout))
-        .padding(.horizontal, 16)
-        .padding(.bottom, 14)
+        .buttonStyle(KeyButtonStyle(tone: .dark, height: wide ? 38 : 44, radius: 14, edge: 4, font: .callout))
+        .padding(.horizontal, wide ? 0 : 16)
+        .padding(.bottom, wide ? 2 : 14)
     }
 
     @ViewBuilder
@@ -230,7 +301,7 @@ struct LearnView: View {
             let range = keys(player)
             KeyboardDock {
                 PianoKeyboard(lowMidi: range.low, octaves: range.octaves, labels: true,
-                              marks: marks(player), height: range.octaves > 1 ? 165 : 185, fingers: fingers(player),
+                              marks: marks(player), height: wide ? 150 : range.octaves > 1 ? 165 : 185, fingers: fingers(player),
                               silent: true) { midi in
                     player.input(midi, fromScreen: true)
                 }
@@ -305,7 +376,12 @@ struct LearnView: View {
         new.onWaitFinished = { mistakes, total in done(mistakes, total) }
         new.onWatched = { after(0.4) { if player?.playing == false && player?.waitMode == false { wait(new) } } }
         player = new
-        choose(steps(new.clip).first { !isDone($0) } ?? steps(new.clip)[0])
+        let order = steps(new.clip)
+        if let hand = review?.hand {
+            choose(order.contains(hand) ? hand : order[order.count - 1])
+        } else {
+            choose(order.first { !isDone($0) } ?? order[0])
+        }
         if prefersPiano { startListening() }
         UIApplication.shared.isIdleTimerDisabled = true
     }
@@ -330,6 +406,8 @@ struct LearnView: View {
         if ok {
             store.markStepDone(song.id, chunk, name(step))
             if nextStep() == nil { store.markFragmentDone(song.id, chunk) }
+        } else if review == nil {
+            store.addWeakSpots(song.id, chunks: [chunk: mistakes], hand: step.rawValue)
         }
         UINotificationFeedbackGenerator().notificationOccurred(ok ? .success : .warning)
         after(0.6) { passed = ok }

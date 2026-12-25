@@ -320,6 +320,13 @@ struct AppSettings: Codable, Hashable {
     var fragmentProgress: [String] = []
     /// Parte del camino por la que se empieza (0 = según el nivel elegido antes)
     var startPart: Int = 0
+    /// Trozos que se le resisten, para el repaso de cada día
+    var weakSpots: [WeakSpot] = []
+    /// Último día (yyyy-MM-dd) que tocó cada canción y días con el repaso hecho
+    var lastPlayed: [String: String] = [:]
+    var reviewDays: [String] = []
+    /// Dedos cambiados a su gusto: canción → nota («milésimas de negra-tecla») → dedo
+    var customFingers: [String: [String: Int]] = [:]
 
     static let defaultFocusTags = [
         "Técnica", "Escalas", "Lectura", "Memoria", "Mano derecha", "Mano izquierda",
@@ -355,6 +362,10 @@ extension AppSettings {
         warmupDays = c.value(.warmupDays, d.warmupDays)
         fragmentProgress = c.value(.fragmentProgress, d.fragmentProgress)
         startPart = max(0, c.value(.startPart, d.startPart))
+        weakSpots = c.value(.weakSpots, d.weakSpots)
+        lastPlayed = c.value(.lastPlayed, d.lastPlayed)
+        reviewDays = c.value(.reviewDays, d.reviewDays)
+        customFingers = c.value(.customFingers, d.customFingers)
     }
 }
 

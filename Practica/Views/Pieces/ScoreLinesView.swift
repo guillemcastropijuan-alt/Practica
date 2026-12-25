@@ -28,6 +28,8 @@ struct ScoreLinesView: View {
     var doubts: [ClosedRange<Double>] = []
     var selected: ScoreFollow.Note? = nil
     var onNote: ((ScoreFollow.Note) -> Void)? = nil
+    /// Número que se escribe en cada nota (para cambiar los dedos)
+    var digit: ((ScoreFollow.Note) -> Int?)? = nil
     /// Al tocar una línea, saltar a ella
     var onSelect: ((Double) -> Void)? = nil
 
@@ -49,7 +51,7 @@ struct ScoreLinesView: View {
                             ScoreRow(score: score, visit: i, width: geo.size.width - 12,
                                      beat: marks != nil || onNote != nil ? .infinity : i == now ? beat : i < now ? .infinity : -.infinity,
                                      active: marks != nil || onNote != nil || i == now, start: range.lowerBound, end: range.upperBound,
-                                     filter: filter, marks: marks, doubts: doubts, selected: selected, onNote: onNote)
+                                     filter: filter, marks: marks, doubts: doubts, selected: selected, onNote: onNote, digit: digit)
                                 .contentShape(Rectangle())
                                 .onTapGesture { onSelect?(max(range.lowerBound, score.visits[i].beat)) }
                                 .id(i)
@@ -86,6 +88,7 @@ private struct ScoreRow: View {
     let doubts: [ClosedRange<Double>]
     let selected: ScoreFollow.Note?
     let onNote: ((ScoreFollow.Note) -> Void)?
+    let digit: ((ScoreFollow.Note) -> Int?)?
     @State private var image: UIImage?
 
     private var line: ScoreFollow.Line { score.lines[score.visits[visit].line] }
@@ -147,6 +150,13 @@ private struct ScoreRow: View {
             if onNote != nil {
                 let chosen = selected.map { $0.head == note.head && $0.beat == note.beat } ?? false
                 if chosen { context.fill(Path(ellipseIn: head.insetBy(dx: -head.width * 0.7, dy: -head.height * 0.9)), with: .color(Theme.felt.opacity(0.35))) }
+                if let number = digit?(note) {
+                    let r = max(6.5, head.width * 0.6)
+                    context.fill(Path(ellipseIn: CGRect(x: head.midX - r, y: head.midY - r, width: 2 * r, height: 2 * r)), with: .color(chosen ? Theme.felt : ink.base))
+                    context.draw(Text("\(number)").font(.system(size: r * 1.5, weight: .black, design: .rounded)).foregroundColor(.white),
+                                 at: CGPoint(x: head.midX, y: head.midY))
+                    continue
+                }
                 context.fill(Path(ellipseIn: head), with: .color(chosen ? Theme.felt : ink.base))
                 continue
             }

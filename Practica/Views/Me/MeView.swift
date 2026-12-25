@@ -6,6 +6,7 @@ struct MeView: View {
     @Environment(UIState.self) private var ui
     @State private var showSettings = false
     @State private var tool: Tool?
+    @State private var reviewing = false
 
     private enum Tool: String, Identifiable {
         case metronome, record, note, extra, progress
@@ -21,6 +22,8 @@ struct MeView: View {
                     VStack(alignment: .leading, spacing: 12) {
                         Text("Para tocar por tu cuenta").heavy(.title3).accessibilityAddTraits(.isHeader)
                         VStack(spacing: 0) {
+                            row("Repaso de hoy", "target") { reviewing = true }
+                            divider
                             row("Metrónomo", "metronome.fill") { tool = .metronome }
                             divider
                             row("Grabarme", "mic.fill") { tool = .record }
@@ -45,6 +48,7 @@ struct MeView: View {
         }
         .foregroundStyle(Theme.ink)
         .background(Theme.background.ignoresSafeArea())
+        .fullScreenCover(isPresented: $reviewing) { ReviewView().fontDesign(.rounded).tint(Theme.red) }
         .sheet(isPresented: $showSettings) { MoreView().fontDesign(.rounded) }
         .sheet(item: $tool) { tool in
             Group {

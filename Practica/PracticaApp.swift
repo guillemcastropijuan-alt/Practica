@@ -16,6 +16,7 @@ final class UIState {
 
 @main
 struct PracticaApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @State private var store = Store.forLaunch()
     @State private var metronome = MetronomeEngine()
     @State private var recorder = RecorderService()

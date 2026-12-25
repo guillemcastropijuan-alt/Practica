@@ -37,6 +37,31 @@ final class HandGuidePlayer {
         didSet { if !usesPedal { NotePlayer.shared.pedal(false) } }
     }
 
+    /// Tocar con la banda: no espera, y tu mano la tocas tú
+    private(set) var withBand = false
+    var band: Band?
+    @ObservationIgnored private var bandIndex = 0
+    @ObservationIgnored var onBandFinished: (() -> Void)?
+
+    /// Pulsos que faltan para entrar (0 = ya suena)
+    var countLeft: Int {
+        guard withBand, beat < -0.001, let band else { return 0 }
+        return Int((-beat / band.meter.beat).rounded(.up))
+    }
+
+    func playWithBand() {
+        guard let band else { return }
+        if waitMode { setWaitMode(false) }
+        BandPlayer.shared.prepare()
+        seek(0)
+        beat = -band.countIn - 0.05
+        lastSounded = -1
+        bandIndex = 0
+        withBand = true
+        run()
+        nextIndex = 0
+    }
+
     // Modo espera: la animación se para en cada nota hasta que la tocas
     private(set) var waitMode = false
     private(set) var waitIndex = 0
@@ -109,6 +134,8 @@ final class HandGuidePlayer {
 
     func pause() {
         if !clip.pedal.isEmpty { NotePlayer.shared.pedal(false) }
+        if withBand { BandPlayer.shared.stop() }
+        withBand = false
         playing = false
         stopAt = nil
         demoFactor = 1
@@ -206,7 +233,8 @@ final class HandGuidePlayer {
 
     /// ¿Suena esta nota? Las de tu mano siempre; las de la otra, si la app acompaña
     private func audible(_ note: HandNote) -> Bool {
-        filter.allows(note.hand) || accompany
+        if withBand { return !filter.allows(note.hand) }
+        return filter.allows(note.hand) || accompany
     }
 
     /// En modo espera: la otra mano suena sola entre tu nota y la siguiente
@@ -305,6 +333,13 @@ final class HandGuidePlayer {
         lastTick = now
         beat += dt * bpm / 60
         if !clip.pedal.isEmpty { movePedal() }
+        if withBand, let band {
+            while bandIndex < band.events.count, band.events[bandIndex].beat <= beat {
+                let event = band.events[bandIndex]
+                BandPlayer.shared.play(event, seconds: event.duration * 60 / bpm)
+                bandIndex += 1
+            }
+        }
         while nextIndex < clip.notes.count && clip.notes[nextIndex].beat <= beat {
             let note = clip.notes[nextIndex]
             if audible(note) { sound(note) }
@@ -316,13 +351,14 @@ final class HandGuidePlayer {
             return
         }
         if beat >= clip.length + 0.4 {
-            if loop {
+            let played = withBand
+            if loop && !played {
                 restart()
             } else {
                 beat = clip.length
                 pause()
             }
-            onWatched?()
+            if played { onBandFinished?() } else { onWatched?() }
         }
     }
 

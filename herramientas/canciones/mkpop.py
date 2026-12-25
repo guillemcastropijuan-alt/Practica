@@ -1,7 +1,7 @@
 import sys,os,subprocess,json,warnings;warnings.filterwarnings('ignore')
 from pack import *
 sys.path.insert(0,'pop')
-import arr,align,mido
+import arr,align,mido,lacri
 os.chdir('/home/claude/bib')
 LP='/usr/local/lib/python3.13/site-packages/lilypond-binaries/bin/lilypond'
 SK={('jingle',1),('nochedepaz',1),('jubilate',1),('gruta',3)}
@@ -18,7 +18,9 @@ def midi(T,R,L,f,bpm):
 def one(a):
     T,lev=a;par();id=f'pop-{T.id}-{lev}'
     try:
-        arr.prep(T);R,L,P=arr.arrange(T,lev)
+        C=getattr(T,'custom',None)
+        if C: arr.spell=lacri.spell;R,L,P=C(T,lev)
+        else: arr.prep(T);R,L,P=arr.arrange(T,lev)
         FG=[]
         for ev,d in((R,1),(L,-1)):
             ev.sort();ns=[(float(t),float(du),p) for t,du,ps in ev for p in sorted(ps)]
@@ -35,7 +37,7 @@ def one(a):
         N=[[t/480,d/480,m,0 if k==1 else 1,0,0] for t,m,d,k in Ls]
         fingers(N)
         # dedos impresos = dedos de la app
-        ped_=[(float(a),float(b)) for a,b in P] if lev==3 else ([(float(a),float(b)) for a,b in P] if lev==2 and T.M in((3,4),(6,8)) and T.group!='x' and T.bpm<=100 else [])
+        ped_=[(float(a),float(b)) for a,b in P] if C and lev>1 else [(float(a),float(b)) for a,b in P] if lev==3 else ([(float(a),float(b)) for a,b in P] if lev==2 and T.M in((3,4),(6,8)) and T.group!='x' and T.bpm<=100 else [])
         strip(f'pp/{id}.pdf',B+id+'.pdf');shutil.copy(f'pp/{id}.mid',B+id+'.mid')
         n,t=write(id,dict(pdf=B+id+'.pdf'),al,N,ped_,float(T.bar),float(T.pick))
         import collections
@@ -47,7 +49,7 @@ def one(a):
         import traceback;return id+' ERROR '+traceback.format_exc()[-500:]
 if __name__=='__main__':
     from multiprocessing import Pool
-    Ts=arr.load();J=[(T,l) for T in Ts for l in(1,2,3) if (T.id,l) not in SK]
+    Ts=arr.load()+[lacri.make()];J=[(T,l) for T in Ts for l in(1,2,3) if (T.id,l) not in SK]
     only=set(sys.argv[1:]);J=[j for j in J if not only or j[0].id in only]
     with Pool(2) as p:
         for r in p.imap(one,J): print(r,flush=True)

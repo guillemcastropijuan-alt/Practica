@@ -4,7 +4,7 @@ import SwiftUI
 /// Solo para las capturas del simulador: abre una pantalla concreta
 struct DemoScreens: View {
     private static let names = ["bienvenida", "leccion", "nota", "ritmo", "test", "fin", "mira", "aprende", "aprende-juntas",
-                                "toca", "resultado", "componer", "profe", "adorno", "guia", "galeria", "camino-abajo", "leida", "leida-mira", "voces", "tritono", "pedal", "mira-pedal", "aprende-pedal", "revisar", "napolitana"]
+                                "toca", "resultado", "componer", "profe", "adorno", "guia", "galeria", "camino-abajo", "leida", "leida-mira", "voces", "tritono", "pedal", "mira-pedal", "aprende-pedal", "revisar", "napolitana", "lacrimosa", "horizontal", "aprende-horizontal", "banda", "dedos", "repaso", "repaso-trozo"]
     static var name: String? {
         guard let wanted = DemoData.requestedScreen, names.contains(wanted) else { return nil }
         return wanted
@@ -23,6 +23,13 @@ struct DemoScreens: View {
         case "mira-pedal": song("chopin-nocturno-72", .watch)
         case "aprende-pedal": DemoLearn(id: "pop-rising-3", both: true)
         case "revisar": DemoCheck()
+        case "lacrimosa": song("pop-lacrimosa-3", .watch)
+        case "horizontal": song("pop-lacrimosa-2", .watch).onAppear { turn() }
+        case "aprende-horizontal": DemoLearn(id: "pop-rising-3", both: true).onAppear { turn() }
+        case "banda": song("pop-rising-2", .watch)
+        case "dedos": DemoFingers()
+        case "repaso": ReviewView()
+        case "repaso-trozo": DemoReviewChunk()
         case "mira": song("beethoven-para-elisa", .watch)
         case "toca": song("cancion-oda", .play)
         case "aprende": DemoLearn(id: "cancion-oda", both: false)
@@ -43,6 +50,10 @@ struct DemoScreens: View {
             }
         default: EmptyView()
         }
+    }
+
+    private func turn() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 4) { MainActor.assumeIsolated { Turn.to(landscape: true) } }
     }
 
     @ViewBuilder
@@ -111,6 +122,32 @@ private struct DemoLearn: View {
                     store.updateSettings { $0.fragmentProgress = both ? ["\(id)|0|Derecha", "\(id)|0|Izquierda"] : [] }
                     data = PlayableData.load(id, song: song.song?.clip, bpm: 90)
                 }
+            }
+        }
+    }
+}
+
+private struct DemoFingers: View {
+    @State private var data: PlayableData?
+
+    var body: some View {
+        if let data {
+            FingerEditorView(title: "Lacrimosa", data: data, custom: [:], onSave: { _, _ in }, demoBeat: 12)
+        } else {
+            Color.black.task { data = PlayableData.load("pop-lacrimosa-3", song: nil, bpm: 54) }
+        }
+    }
+}
+
+private struct DemoReviewChunk: View {
+    @State private var data: PlayableData?
+
+    var body: some View {
+        if let item = LibraryCatalog.piece("bach-minueto-sol") {
+            if let data {
+                LearnView(song: Playable(item), data: data, chunk: 1, review: LearnReview(hand: .left, position: 2, total: 4) { _ in }) { _ in }
+            } else {
+                Color.black.task { data = PlayableData.load(item.id, song: nil, bpm: 90) }
             }
         }
     }
@@ -190,6 +227,29 @@ private struct DemoCheck: View {
             }.value
             lines.append("\(LibraryCatalog.all.count) obras en \(String(format: "%.1f", Date().timeIntervalSince(start))) s. Con problemas: \(result.count)")
             lines += result.prefix(40)
+            // La banda: acordes de una conocida y que ninguna obra la rompa
+            let bands = await Task.detached { () -> [String] in
+                let names = ["Do", "Do#", "Re", "Mib", "Mi", "Fa", "Fa#", "Sol", "Lab", "La", "Sib", "Si"], kinds = ["", "m", "7", "dim"]
+                var out: [String] = []
+                for id in ["pop-rising-2", "bach-minueto-sol"] {
+                    guard let d = PlayableData.load(id, song: nil, bpm: 100) else { continue }
+                    let band = Band(clip: d.clip, meter: d.meter, drums: true)
+                    out.append("\(id): " + band.chords.prefix(16).map { names[$0.root] + kinds[$0.kind] }.joined(separator: " "))
+                }
+                let start = Date()
+                var empty = 0, slowest = 0.0
+                for item in LibraryCatalog.all {
+                    guard let url = ScorePlayer.midiURL(for: item.id), let midi = MIDINotes.piece(item.id, url: url) else { continue }
+                    let t = Date()
+                    let clip = midi.clip(fromBar: 0, toBar: midi.bars, bpm: 90)
+                    if Band(clip: clip, meter: Meter(bar: midi.beatsPerBar, pickup: midi.pickup, beat: midi.compound ? 1.5 : 1), drums: true).chords.isEmpty { empty += 1 }
+                    slowest = max(slowest, Date().timeIntervalSince(t))
+                }
+                out.append(String(format: "Bandas en %.1f s (la más lenta %.2f). Vacías: %d", Date().timeIntervalSince(start), slowest, empty))
+                return out
+            }.value
+            lines += bands
+            lines.append("Sonidos de la banda: \(BandPlayer.shared.prepare() ? "bien" : "MAL")")
             text = lines.joined(separator: "\n")
             for line in lines { NSLog("PRACTICA revisar %@", line) }
         }

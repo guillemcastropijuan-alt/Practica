@@ -30,7 +30,7 @@ struct LibraryCreditsView: View {
     var body: some View {
         List {
             Section {
-                Text("Las partituras de la biblioteca vienen de Mutopia Project (mutopiaproject.org), una biblioteca de partituras libres hecha por voluntarios. Cada una es de dominio público o tiene una licencia Creative Commons Reconocimiento (CC BY) o Reconocimiento-CompartirIgual (CC BY-SA), que permiten copiarlas y distribuirlas citando la fuente. Hemos vuelto a maquetar algunas y les hemos añadido la digitación y el pedal que se ven en la app; esos cambios se comparten con la misma licencia. Las canciones populares son de dominio público y los arreglos son nuestros. El audio se genera en la app con los archivos MIDI de Mutopia (misma licencia que cada partitura) y el sonido de piano «Upright Piano KW» de FreePats (dominio público, CC0). Las clases y los tempos son de Práctica.")
+                Text("Las partituras de la biblioteca vienen de Mutopia Project (mutopiaproject.org), una biblioteca de partituras libres hecha por voluntarios. Cada una es de dominio público o tiene una licencia Creative Commons Reconocimiento (CC BY) o Reconocimiento-CompartirIgual (CC BY-SA), que permiten copiarlas y distribuirlas citando la fuente. Hemos vuelto a maquetar algunas y les hemos añadido la digitación y el pedal que se ven en la app; esos cambios se comparten con la misma licencia. Las canciones populares son de dominio público y los arreglos son nuestros. El audio se genera en la app con los archivos MIDI de Mutopia (misma licencia que cada partitura) y el sonido de piano «Upright Piano KW» de FreePats (dominio público, CC0). El bajo, las cuerdas y la batería de la banda son de Fluid (R3) GM, de Frank Wen (© 2000-2002, 2008), con licencia MIT. Las clases y los tempos son de Práctica.")
                     .font(.subheadline)
             }
             ForEach(LibraryLevel.allCases) { level in
@@ -50,6 +50,7 @@ struct LibraryCreditsView: View {
                 Link("Licencia CC BY 4.0", destination: URL(string: "https://creativecommons.org/licenses/by/4.0/deed.es")!)
                 Link("Mutopia Project", destination: URL(string: "https://www.mutopiaproject.org")!)
                 Link("FreePats", destination: URL(string: "https://freepats.zenvoid.org")!)
+                Link("Licencia MIT (Fluid R3)", destination: URL(string: "https://opensource.org/license/mit")!)
                 Link("Fuente musical Bravura (SIL OFL 1.1)", destination: URL(string: "https://github.com/steinbergmedia/bravura")!)
             }
         }

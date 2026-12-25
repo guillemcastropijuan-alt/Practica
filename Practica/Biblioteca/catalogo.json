@@ -7051,5 +7051,66 @@
 ],
 "license": "Melodía de dominio público, arreglo propio",
 "family": "virolai"
+},
+{
+"id": "pop-lacrimosa-1",
+"title": "Lacrimosa",
+"composer": "Wolfgang Amadeus Mozart",
+"level": 1,
+"start": 40,
+"target": 54,
+"minutes": 10,
+"about": "Del Réquiem. Mozart murió con solo los ocho primeros compases escritos, y su alumno Süssmayr la terminó.",
+"focus": [
+"Melodía",
+"Lectura"
+],
+"tips": [
+"Primero canta la melodía; después tócala sola con la derecha.",
+"La izquierda toca una nota por acorde: mantenla pulsada hasta que llegue la siguiente."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "lacrimosa"
+},
+{
+"id": "pop-lacrimosa-2",
+"title": "Lacrimosa",
+"composer": "Wolfgang Amadeus Mozart",
+"level": 2,
+"start": 40,
+"target": 54,
+"minutes": 15,
+"about": "Del Réquiem. Mozart murió con solo los ocho primeros compases escritos, y su alumno Süssmayr la terminó.",
+"focus": [
+"Mano izquierda",
+"Ritmo"
+],
+"tips": [
+"La izquierda alterna bajo y acorde: el bajo con peso, el acorde muy ligero.",
+"Ensaya la izquierda sola hasta que no tengas que mirarla."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "lacrimosa"
+},
+{
+"id": "pop-lacrimosa-3",
+"title": "Lacrimosa",
+"composer": "Wolfgang Amadeus Mozart",
+"level": 3,
+"start": 40,
+"target": 54,
+"minutes": 20,
+"about": "Del Réquiem. Mozart murió con solo los ocho primeros compases escritos, y su alumno Süssmayr la terminó.",
+"focus": [
+"Pedal",
+"Arpegios"
+],
+"tips": [
+"La melodía es siempre la nota de arriba: apóyala con los dedos 4 y 5 y deja flojas las de dentro.",
+"La izquierda dibuja olas: gira la muñeca hacia el pulgar, no estires la mano.",
+"Un pedal por acorde: suéltalo al tocar el bajo nuevo y vuelve a pisar enseguida."
+],
+"license": "Melodía de dominio público, arreglo propio",
+"family": "lacrimosa"
 }
 ]

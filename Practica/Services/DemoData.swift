@@ -16,6 +16,8 @@ enum DemoData {
         d.settings.startPart = 1
         d.settings.foundationsDone = ["p-teclado-dremi", "c-dedos", "p-pentagrama-dremi", "p-melodias-dremi"]
         d.settings.lessonStars = ["p-teclado-dremi": 3, "c-dedos": 2, "p-pentagrama-dremi": 3, "p-melodias-dremi": 3]
+        d.settings.weakSpots = [WeakSpot(song: "bach-minueto-sol", chunk: 1, hand: "Izquierda", due: "2026-01-01", misses: 5),
+                                WeakSpot(song: "cancion-oda", chunk: 2, hand: "Las dos", due: "2026-01-01", misses: 2)]
         d.settings.fragmentProgress = ["cancion-oda|0", "cancion-oda|0|Derecha", "cancion-estrellita|tocada"]
         var song = Composition()
         song.title = "Mi primera canción"

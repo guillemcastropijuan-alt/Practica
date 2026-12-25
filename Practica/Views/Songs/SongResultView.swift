@@ -14,12 +14,16 @@ struct SongResultView: View {
     @Environment(Store.self) private var store
     @Environment(ProStore.self) private var pro
 
+    @Environment(\.verticalSizeClass) private var vertical
+
     private var firstError: Double? { result.errors.keys.min() }
 
     var body: some View {
         let next = hasNext && result.ratio >= 0.7 ? store.nextStep(after: song.id, pro: pro.canUse(.library)) : nil
         VStack(spacing: 0) {
             LessonTopBar(progress: 1, context: "Acaba de tocar «\(song.title)».", onClose: onClose)
+            let stack = vertical == .compact ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
+            stack {
             VStack(alignment: .leading, spacing: 18) {
                 HStack {
                     Text(title).heavy(.title).minimumScaleFactor(0.7).lineLimit(1).accessibilityAddTraits(.isHeader)
@@ -56,6 +60,8 @@ struct SongResultView: View {
                     .buttonStyle(KeyButtonStyle(tone: next == nil && firstError == nil ? .red : .white))
             }
             .padding(24)
+            .frame(maxWidth: vertical == .compact ? 300 : .infinity)
+            }
         }
         .background(Theme.background.ignoresSafeArea())
     }

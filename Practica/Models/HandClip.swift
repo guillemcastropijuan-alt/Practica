@@ -36,6 +36,11 @@ struct PedalSpan: Hashable {
     let up: Double
 }
 
+extension HandNote {
+    /// Para recordar un dedo cambiado
+    var key: String { "\(Int((beat * 1000).rounded()))-\(midi)" }
+}
+
 /// Animación de manos sobre el teclado (posición, digitación y movimiento)
 struct HandClip: Hashable {
     let title: String
@@ -89,6 +94,19 @@ struct HandClip: Hashable {
         copy.pedal = pedal.filter { $0.up > start + 0.05 && $0.down < end - 0.05 }.map {
             PedalSpan(down: max(0, $0.down - start), up: min($0.up, end) - start)
         }
+        return copy
+    }
+
+    /// La misma, con los dedos que ha cambiado él
+    func refingered(_ map: [String: Int]) -> HandClip {
+        guard !map.isEmpty else { return self }
+        var copy = HandClip(title: title, bpm: bpm, notes: notes.map { n in
+            guard let finger = map[n.key], (1...5).contains(finger) else { return n }
+            return HandNote(beat: n.beat, duration: n.duration, midi: n.midi, finger: finger, hand: n.hand)
+        }, tips: tips)
+        copy.bars = bars
+        copy.score = score
+        copy.pedal = pedal
         return copy
     }
 

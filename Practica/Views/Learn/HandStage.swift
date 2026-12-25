@@ -50,13 +50,15 @@ struct HandStage: View {
     var wrongKey: Int? = nil
     /// Con un teclado para cada mano: si la otra mano pasa por aquí, también se ve
     var showsOther = false
+    /// iPhone en horizontal: más teclas a la vista
+    var wide = false
     var onTap: ((Int) -> Void)? = nil
 
     var body: some View {
         let list = tracks(of: [Hand.left, .right].filter { filter.allows($0) })
         let others = showsOther ? tracks(of: [Hand.left, .right].filter { !filter.allows($0) }) : []
         GeometryReader { geo in
-            let layout = StageLayout(tracks: list, beat: beat, size: geo.size, falling: showFalling)
+            let layout = StageLayout(tracks: list, beat: beat, size: geo.size, falling: showFalling, wide: wide)
             Canvas { context, _ in
                 draw(list, others, layout, in: &context)
             }
@@ -183,18 +185,19 @@ struct StageLayout {
     let origin: Double          // primera tecla visible, en teclas blancas
     let look: Double            // cuántos tiempos se ven venir
 
-    init(tracks: [HandTrack], beat: Double, size: CGSize, falling: Bool) {
+    init(tracks: [HandTrack], beat: Double, size: CGSize, falling: Bool, wide: Bool = false) {
         self.size = size
         var low = (tracks.map(\.minX).min() ?? 28).rounded(.down) - 1
         var high = (tracks.map(\.maxX).max() ?? 36).rounded(.up) + 1
-        while high - low < 14 {
+        let least = wide ? 28.0 : 14.0
+        while high - low < least {
             high += 1
-            if high - low < 14 { low -= 1 }
+            if high - low < least { low -= 1 }
         }
-        let visible = min(high - low, tracks.count == 1 ? 16 : 24)
+        let visible = min(high - low, wide ? 52 : tracks.count == 1 ? 16 : 24)
         white = max(1, size.width) / CGFloat(visible)
         // Teclas y mano a la misma escala: lo que sobra es para las notas que caen
-        keyHeight = min(4.7 * white, size.height * 0.4)
+        keyHeight = min(4.7 * white, size.height * (wide && !falling ? 0.5 : 0.4))
         rain = falling ? min(size.height * 0.42, max(size.height * 0.2, size.height - keyHeight - 5.6 * white)) : 0
         if high - low > visible {
             // El teclado se desliza con la mano, sin perderla de vista

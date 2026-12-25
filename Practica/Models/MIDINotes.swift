@@ -23,6 +23,8 @@ struct MIDINotes {
     /// Pieza de la biblioteca (para seguir su partitura)
     var id: String?
     var pedal: [PedalSpan] = []
+    /// Compás de subdivisión ternaria (6/8, 9/8, 12/8)
+    var compound = false
 
     var barTicks: Int { max(1, Int(beatsPerBar * Double(ticksPerQuarter))) }
     var lastTick: Int { notes.map { $0.tick + $0.length }.max() ?? 0 }
@@ -147,6 +149,8 @@ struct MIDINotes {
 
         var notes: [Note] = []
         var beatsPerBar = 4.0
+        var compound = false
+        var timeFound = false
         for track in 0..<trackCount {
             guard p + 8 <= b.count else { break }
             let name = tag()
@@ -177,6 +181,10 @@ struct MIDINotes {
                     if type == 0x58, len >= 2, p + 1 < end, beatsPerBar == 4.0 {
                         let numerator = Double(b[p])
                         let denominator = Double(1 << Int(min(b[p + 1], 6)))
+                        if !timeFound, numerator > 0 {
+                            timeFound = true
+                            compound = denominator == 8 && numerator >= 6 && Int(numerator) % 3 == 0
+                        }
                         if numerator > 0 { beatsPerBar = numerator * 4 / denominator }
                     }
                     p += len
@@ -219,7 +227,9 @@ struct MIDINotes {
         } else {
             right = []      // una sola pista: se reparte por altura
         }
-        return MIDINotes(ticksPerQuarter: division, beatsPerBar: beatsPerBar, notes: notes, rightTracks: right)
+        var out = MIDINotes(ticksPerQuarter: division, beatsPerBar: beatsPerBar, notes: notes, rightTracks: right)
+        out.compound = compound
+        return out
     }
 
     // MARK: Fragmentos

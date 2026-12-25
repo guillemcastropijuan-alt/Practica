@@ -8,6 +8,7 @@ struct PathView: View {
     @State private var open: Opened?
     @State private var locked: JourneyStep?
     @State private var paywall: ProFeature?
+    @State private var reviewing = false
 
     private struct Opened: Identifiable {
         let step: JourneyStep
@@ -48,6 +49,9 @@ struct PathView: View {
             screen(opened.step)
                 .fontDesign(.rounded)
                 .tint(Theme.red)
+        }
+        .background {
+            Color.clear.fullScreenCover(isPresented: $reviewing) { ReviewView().fontDesign(.rounded).tint(Theme.red) }
         }
         .confirmationDialog(locked.map { "«\($0.title)» viene más adelante" } ?? "", isPresented: lockedBinding,
                             titleVisibility: .visible, presenting: locked) { step in
@@ -104,6 +108,7 @@ struct PathView: View {
     private func header(_ part: JourneyPart) -> some View {
         let streak = store.activityStreak
         let done = part.steps.filter { store.isDone($0) }.count
+        let review = store.reviewToday(library: pro.canUse(.library))
         return EbonyHeader {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
@@ -119,6 +124,12 @@ struct PathView: View {
                 HStack(spacing: 10) {
                     KeyProgress(value: Double(done) / Double(max(1, part.steps.count)), color: Theme.gold, track: Theme.ebonyKey, height: 10)
                     Text("Parte \(part.number) de \(Journey.parts.count)").strong(.footnote).foregroundStyle(Theme.onEbony)
+                }
+                if !store.reviewDoneToday, !review.isEmpty {
+                    Button { reviewing = true } label: {
+                        Label("Repaso de hoy: \(review.count) \(review.count == 1 ? "trozo" : "trozos")", systemImage: "target")
+                    }
+                    .buttonStyle(KeyButtonStyle(tone: .yellow, height: 44, radius: 14, font: .callout))
                 }
                 if store.activeSession != nil {
                     Button("Volver a la sesión en marcha") { ui.showLiveSession = true }

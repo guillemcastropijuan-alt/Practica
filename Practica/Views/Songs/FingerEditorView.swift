@@ -16,6 +16,7 @@ struct FingerEditorView: View {
     @State private var now: [String: Int] = [:]
     @State private var picked: ScoreFollow.Note?
     @State private var askReset = false
+    @Environment(\.verticalSizeClass) private var vertical
 
     private var note: HandNote? { picked.flatMap { find($0) } }
 
@@ -38,12 +39,16 @@ struct FingerEditorView: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
 
+            let wide = vertical == .compact
+            let stack = wide ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
+            stack {
             if let score = data.score {
                 ScoreLinesView(score: score, beat: picked?.beat ?? demoBeat ?? 0, range: 0...max(0.1, data.clip.length), selected: picked,
                                onNote: { pick($0) }, digit: { find($0).flatMap { now[$0.key] } })
                     .padding(.horizontal, 14)
             }
-            panel.padding(14)
+            panel.padding(14).frame(maxWidth: wide ? 340 : .infinity)
+            }
         }
         .foregroundStyle(.white)
         .background(Theme.ebony.ignoresSafeArea())
@@ -66,7 +71,7 @@ struct FingerEditorView: View {
         VStack(spacing: 12) {
             if let note {
                 Text("\(NoteNames.name(note.midi).capitalized), \(note.hand == .right ? "mano derecha" : "mano izquierda")").heavy(.title3)
-                HandStage(clip: near(note), beat: min(note.beat, 2) + 0.01, filter: note.hand == .right ? .right : .left, height: 175, showFalling: false)
+                HandStage(clip: near(note), beat: min(note.beat, 2) + 0.01, filter: note.hand == .right ? .right : .left, height: vertical == .compact ? 110 : 175, showFalling: false)
                     .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                 HStack(spacing: 8) {
                     ForEach(1...5, id: \.self) { finger in

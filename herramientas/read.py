@@ -42,6 +42,6 @@ def read(path):
     return pages
 if __name__=='__main__':
     import glob
-    for p in sorted(glob.glob('/home/claude/practica/Practica/Biblioteca/*.pdf')):
+    for p in sorted(glob.glob('/home/claude/practica/contenido/biblioteca/*.pdf')):
         P=read(p);c=collections.Counter(g[0] for q in P for g in q['G'])
         print(p.split('/')[-1][:-4],[len(q['staves']) for q in P],sum(v for k,v in c.items() if k.startswith('noteheads')),{k:v for k,v in c.items() if k.startswith(('noteheads','clefs'))},len(P[0]['V']))

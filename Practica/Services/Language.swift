@@ -1,7 +1,7 @@
 import Foundation
 
 /// El idioma de la app. Los textos se escriben en castellano en el código y cada idioma trae
-/// una tabla «castellano → traducción» en Idiomas/textos-xx.json; lo que falte se ve en castellano.
+/// una tabla «castellano → traducción» en contenido/idiomas/textos-xx.json; lo que falte se ve en castellano.
 enum Language {
     static let code: String = {
         #if DEBUG
@@ -14,8 +14,7 @@ enum Language {
     static let isSpanish = code == "es"
 
     fileprivate static let table: [String: String] = {
-        guard !isSpanish, let url = Bundle.main.url(forResource: "textos-\(code)", withExtension: "json"),
-              let data = try? Data(contentsOf: url) else { return [:] }
+        guard !isSpanish, let data = LibraryFiles.packed("textos-\(code)") else { return [:] }
         return (try? JSONDecoder().decode([String: String].self, from: data)) ?? [:]
     }()
 

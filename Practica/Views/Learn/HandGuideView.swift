@@ -485,6 +485,7 @@ struct HandGuideView: View {
             let clip = clip
             score = await Task.detached { () -> ScoreFollow? in
                 guard let score = ScoreFollow.load(place.id), score.matches(clip, from: place.start) else { return nil }
+                _ = score.pdfURL
                 return score
             }.value
         }

@@ -3,7 +3,7 @@ import sys,os,re,json,itertools,zipfile,warnings;warnings.filterwarnings('ignore
 import mx,svgpdf,verovio,mido
 from pack import hands,fingers,spread,ped,par
 from xml.etree import ElementTree as ET
-OUT='/home/claude/practica/Practica/Biblioteca/'
+OUT='/home/claude/practica/contenido/biblioteca/'
 verovio.enableLog(verovio.LOG_OFF)
 _p=[0]
 def lines(geo):

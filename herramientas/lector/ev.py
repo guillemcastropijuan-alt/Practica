@@ -12,7 +12,7 @@ def read(g,s):
     r=(n,b,l,(q.fifths,q.num,q.den,q.staves));L.omr_free(p);return r
 def img(p,W=1700):
     z=W/p.rect.width;x=p.get_pixmap(matrix=pymupdf.Matrix(z,z),colorspace='gray');return np.frombuffer(x.samples,np.uint8).reshape(x.height,x.stride)[:,:x.width],z
-B='/home/claude/practica/Practica/Biblioteca/'
+B='/home/claude/practica/contenido/biblioteca/'
 def photo(g,seed):
     r=np.random.RandomState(seed);h,w=g.shape;q=np.float32([[0,0],[w,0],[w,h],[0,h]]);d=q+r.uniform(-.012,.012,(4,2)).astype(np.float32)*w
     g=cv2.warpPerspective(g,cv2.getPerspectiveTransform(q,d),(w,h),borderValue=255).astype(np.float32);sh=cv2.resize(r.uniform(.55,1,(3,3)).astype(np.float32),(w,h),interpolation=cv2.INTER_CUBIC);g=(40+g*.8)*sh+r.normal(0,5,g.shape);return cv2.GaussianBlur(np.clip(g,0,255),(0,0),.9).astype(np.uint8)

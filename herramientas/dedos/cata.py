@@ -32,9 +32,9 @@ for T in arr.load():
         out.append(d)
 for i in ('schumann-ruprecht',): next(d for d in out if d['id']==i)['festival']='navidad'
 for d in out:
-    assert os.path.exists(f"/home/claude/practica/Practica/Biblioteca/{d['id']}.score.json"),d['id']
+    assert os.path.exists(f"/home/claude/practica/contenido/biblioteca/{d['id']}.score.json"),d['id']
     if not d['editor']: d.pop('editor')
     if not d['source']: d.pop('source')
-json.dump(out,open('/home/claude/practica/Practica/Biblioteca/catalogo.json','w'),ensure_ascii=False,indent=0)
+json.dump(out,open('/home/claude/practica/contenido/biblioteca/catalogo.json','w'),ensure_ascii=False,indent=0)
 import collections
 print(len(out),collections.Counter(d['level'] for d in out),collections.Counter(d['license'] for d in out),collections.Counter(d.get('festival') for d in out))

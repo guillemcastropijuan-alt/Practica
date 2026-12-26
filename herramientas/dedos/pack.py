@@ -1,7 +1,7 @@
 import sys,os,re,json,pickle,shutil,glob,warnings,subprocess;warnings.filterwarnings('ignore')
 sys.path[:0]=['/tmp/score','/tmp/fing','pop','/home/claude/practica/herramientas']
 import align,export,join,ped,ft,mido,pymupdf
-B='/home/claude/practica/Practica/Biblioteca/'
+B='/home/claude/practica/contenido/biblioteca/'
 NOPED=re.compile(r'^(bach|handel|rameau|czerny|clementi|kuhlau|burgmuller|mozart|joplin|schubert-momento|schumann-(marcha|cazador|jinete|gallina|ruprecht|importante|campesino|pequena|cancion|melodia|popular|siciliana|segadores)|chaikovski-(soldados|rusa|francesa)|beethoven-(49|sonata|minueto|79|luna-2)|grieg-(montana|gnomos))')
 def par():
     p=json.load(open('par1f.json'));import ctypes

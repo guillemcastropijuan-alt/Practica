@@ -36,7 +36,10 @@ final class ScoreFollow {
     }
 
     let id: String
-    let pdfURL: URL
+    private let pdfName: String
+    private let ownPDF: URL?
+    /// La primera vez lo saca de su paquete: mejor pedirlo fuera del hilo principal
+    var pdfURL: URL { ownPDF ?? LibraryFiles.url(pdfName) ?? URL(fileURLWithPath: "/dev/null") }
     /// Separación entre líneas del pentagrama
     let space: CGFloat
     let lines: [Line]
@@ -63,12 +66,12 @@ final class ScoreFollow {
     }
 
     private init?(id: String) {
-        guard let url = Bundle.main.url(forResource: "\(id).score", withExtension: "json"),
-              let data = try? Data(contentsOf: url),
+        guard let data = LibraryFiles.data("\(id).score.json"),
               let file = try? JSONDecoder().decode(File.self, from: data),
-              let pdf = Bundle.main.url(forResource: file.pdf ?? id, withExtension: "pdf") else { return nil }
+              file.notes.count == 8, file.visits.count == 2, LibraryFiles.has((file.pdf ?? id) + ".pdf") else { return nil }
         self.id = id
-        pdfURL = pdf
+        pdfName = (file.pdf ?? id) + ".pdf"
+        ownPDF = nil
         let staffSpace = CGFloat(file.sp)
         space = staffSpace
         lines = file.lines.filter { $0.count >= 5 }.map { v in
@@ -76,8 +79,18 @@ final class ScoreFollow {
             return Line(page: v[0], rect: CGRect(x: n[1], y: n[2], width: n[3] - n[1], height: n[4] - n[2]),
                         prefix: n.count >= 7 && n[6] > n[5] ? n[5]...n[6] : nil)
         }
-        var list = file.visits.filter { $0.count == 2 }.map { Visit(beat: Double($0[0]) / 1000, line: $0[1]) }
-        for v in file.notes where v.count == 8 && list.indices.contains(v[4]) {
+        // Vienen por columnas, y las que crecen poco a poco, en diferencias
+        func sums(_ column: [Int]) -> [Int] {
+            var total = 0
+            return column.map { total += $0; return total }
+        }
+        let beats = sums(file.visits[0]), places = sums(file.visits[1])
+        var list = zip(beats, places).map { Visit(beat: Double($0) / 1000, line: $1) }
+        let columns = file.notes.enumerated().map { [0, 4, 5, 6].contains($0) ? sums($1) : $1 }
+        let total = columns.map(\.count).min() ?? 0
+        for i in 0..<total {
+            let v = columns.map { $0[i] }
+            guard list.indices.contains(v[4]) else { continue }
             let width = CGFloat(v[7]) / 10
             let head = CGRect(x: CGFloat(v[5]) / 10, y: CGFloat(v[6]) / 10 - staffSpace / 2, width: width, height: staffSpace)
             list[v[4]].notes.append(Note(beat: Double(v[0]) / 1000, duration: Double(v[1]) / 1000, midi: v[2],
@@ -96,7 +109,8 @@ final class ScoreFollow {
     init?(reading: ScoreReading, id: String, pdf: URL) {
         guard !reading.lines.isEmpty else { return nil }
         self.id = id
-        pdfURL = pdf
+        pdfName = ""
+        ownPDF = pdf
         space = CGFloat(reading.space)
         lines = reading.lines.map { l in
             Line(page: l.page, rect: CGRect(x: l.x0, y: l.y0, width: l.x1 - l.x0, height: l.y1 - l.y0),

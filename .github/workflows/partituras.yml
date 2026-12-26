@@ -1,7 +1,7 @@
 name: Descargar partituras (Mutopia)
 
 # Baja las partituras de biblioteca.txt desde mutopiaproject.org (licencias libres)
-# y las guarda en Practica/Biblioteca dentro de la misma rama.
+# y las guarda en contenido/biblioteca dentro de la misma rama.
 on:
   workflow_dispatch:
   push:
@@ -22,12 +22,12 @@ jobs:
 
       - name: Descargar
         run: |
-          mkdir -p Practica/Biblioteca
+          mkdir -p contenido/biblioteca
           while IFS='|' read -r id path; do
             [ -z "$id" ] && continue
             name=$(basename "$path")
             base="https://www.mutopiaproject.org/ftp/$path/$name"
-            out="Practica/Biblioteca/$id.pdf"
+            out="contenido/biblioteca/$id.pdf"
             [ -s "$out" ] && { echo "YA $id"; continue; }
             if curl -fsSL --retry 3 "$base-a4.pdf" -o "$out"; then echo "OK $id"; continue; fi
             rm -f "$out"
@@ -40,8 +40,8 @@ jobs:
               echo "FALTA $id ($path)"
             fi
           done < biblioteca.txt
-          ls -la Practica/Biblioteca
-          du -sh Practica/Biblioteca
+          ls -la contenido/biblioteca
+          du -sh contenido/biblioteca
 
       - name: Descargar MIDI (para escucharlas en la app)
         run: |
@@ -49,7 +49,7 @@ jobs:
             [ -z "$id" ] && continue
             name=$(basename "$path")
             base="https://www.mutopiaproject.org/ftp/$path/$name"
-            out="Practica/Biblioteca/$id.mid"
+            out="contenido/biblioteca/$id.mid"
             [ -s "$out" ] && { echo "YA $id"; continue; }
             if curl -fsSL --retry 3 "$base.mid" -o "$out"; then echo "OK $id"; continue; fi
             rm -f "$out"
@@ -59,7 +59,7 @@ jobs:
               # Varios movimientos: se guarda el primero con el id y el resto numerados
               n=0
               for f in $(find "$tmp/u" -name "*.mid" | sort -V); do
-                if [ $n -eq 0 ]; then cp "$f" "$out"; else cp "$f" "Practica/Biblioteca/$id-$n.mid"; fi
+                if [ $n -eq 0 ]; then cp "$f" "$out"; else cp "$f" "contenido/biblioteca/$id-$n.mid"; fi
                 n=$((n+1))
               done
               echo "OK-zip $id ($n)"
@@ -83,6 +83,6 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add Practica/Biblioteca Practica/Sonido
+          git add contenido/biblioteca Practica/Sonido
           git commit -q -m "Partituras, MIDI y sonido de piano para la biblioteca" || echo "Sin cambios"
           git push

@@ -59,9 +59,13 @@ jobs:
         run: |
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/Practica.app Payload/
+          # Fuera los nombres internos del programa: solo ocupan
+          strip -rSTx Payload/Practica.app/Practica
+          du -sk Payload/Practica.app | awk '{print "::notice::Instalada: " $1/1000 " MB"}'
+          ls -l Payload/Practica.app/Practica | awk '{print "::notice::Programa: " $5/1000000 " MB"}'
           # Firma provisional; Sideloadly la sustituye por la tuya al instalar
           codesign -f -s - Payload/Practica.app
-          zip -qry Practica.ipa Payload
+          zip -qry9 Practica.ipa Payload
 
       - name: Subir .ipa
         uses: actions/upload-artifact@v4

@@ -24,11 +24,11 @@ for l in open('pdsel.txt'):
     p=l.rstrip('\n').split('|');k=K[int(p[1].split(':')[0])];o=p[11] if len(p)>11 else ''
     assert p[0] not in vistos,p[0]
     vistos.add(p[0])
-    for e in('pdf','mid','score.json'): shutil.copy('/tmp/pd/all/'+p[0]+'.'+e,'/home/claude/practica/Practica/Biblioteca/')
+    for e in('pdf','mid','score.json'): shutil.copy('/tmp/pd/all/'+p[0]+'.'+e,'/home/claude/practica/contenido/biblioteca/')
     d=dict(id=p[0],title=p[2],composer=p[3],level=LEV[p[4]],start=int(p[5]),target=int(p[6]),minutes=MIN[LEV[p[4]]],about=p[7],focus=p[10].split(','),tips=[p[8],p[9]],license='Dominio público',source='musescore.com/'+k['url'].split('musescore.com/')[-1],editor=k['uploader'] if k['uploader'] not in('','Unregistered') else '')
     if 'navidad' in o: d['festival']='navidad'
     out.append(d)
-for e in('pdf','mid','score.json'): shutil.copy('/tmp/pd/all/bach-jesus.'+e,'/home/claude/practica/Practica/Biblioteca/')
+for e in('pdf','mid','score.json'): shutil.copy('/tmp/pd/all/bach-jesus.'+e,'/home/claude/practica/contenido/biblioteca/')
 out.append(dict(id='bach-jesus',title='Jesús, alegría de los hombres',composer='J. S. Bach',level=2,start=66,target=100,minutes=15,about='Una melodía que no se acaba nunca: la más querida de sus cantatas.',focus=['Melodía','Ritmo'],tips=['Tres notas por pulso, todas iguales y ligadas.','La izquierda es un paso tranquilo: no la dejes correr.'],license='Música de dominio público, arreglo propio',source='',editor=''))
 SKP={('jingle',1),('nochedepaz',1),('jubilate',1),('gruta',3)}
 for T in arr.load()+[lacri.make()]:
@@ -53,10 +53,10 @@ def artista(d):
     c=re.sub(r',? (hacia )?(1[5-9]\d\d).*$','',c.split(';')[0]);return {'Alexandr Scriabin':'Aleksandr Skriabin','Leopold Mozart':'Leopold Mozart'}.get(c,c)
 for d in out: d['artist']=artista(d)
 for d in out:
-    assert os.path.exists(f"/home/claude/practica/Practica/Biblioteca/{d['id']}.score.json"),d['id']
+    assert os.path.exists(f"/home/claude/practica/contenido/biblioteca/{d['id']}.score.json"),d['id']
     if not d['editor']: d.pop('editor')
     if not d['source']: d.pop('source')
-json.dump(out,open('/home/claude/practica/Practica/Biblioteca/catalogo.json','w'),ensure_ascii=False,indent=0)
+json.dump(out,open('/home/claude/practica/contenido/biblioteca/catalogo.json','w'),ensure_ascii=False,indent=0)
 import collections
 A=collections.Counter(d['artist'] for d in out);print(len(A),A)
 print(len(out),collections.Counter(d['level'] for d in out),collections.Counter(d['license'] for d in out),collections.Counter(d.get('festival') for d in out))

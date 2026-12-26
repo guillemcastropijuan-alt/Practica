@@ -28,7 +28,7 @@ final class ScorePlayer {
     nonisolated static var soundURL: URL? { Bundle.main.url(forResource: "Piano", withExtension: "sf2") }
 
     nonisolated static func midiURL(for id: String) -> URL? {
-        Bundle.main.url(forResource: id, withExtension: "mid")
+        LibraryFiles.url(id + ".mid")
     }
 
     init() {

@@ -74,8 +74,8 @@ struct LibraryPiece: Identifiable, Hashable {
     static func == (a: LibraryPiece, b: LibraryPiece) -> Bool { a.id == b.id }
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
 
-    var pdfURL: URL? { Bundle.main.url(forResource: id, withExtension: "pdf") }
-    var hasAudio: Bool { ScorePlayer.midiURL(for: id) != nil }
+    var pdfURL: URL? { LibraryFiles.url(id + ".pdf") }
+    var hasAudio: Bool { LibraryFiles.has(id + ".mid") }
 
     /// Pasos de la clase, de leer la partitura a tocarla entera
     var steps: [LessonStep] {
@@ -109,7 +109,7 @@ private let pd = L("Dominio público")
 private let bysa = L("CC BY-SA")
 
 /// Obras de Mutopia Project (mutopiaproject.org), con licencias libres que permiten el uso comercial.
-/// Las partituras están en Practica/Biblioteca (las baja .github/workflows/partituras.yml).
+/// Las partituras están en contenido/biblioteca y entran en la app comprimidas (herramientas/empaquetar.py).
 enum LibraryCatalog {
     /// Las obras con clase, más las del archivo catalogo.json (obras nuevas y canciones populares)
     static let all: [LibraryPiece] = featured + extra
@@ -124,7 +124,7 @@ enum LibraryCatalog {
     }
 
     private static let extra: [LibraryPiece] = {
-        guard let url = Bundle.main.url(forResource: "catalogo", withExtension: "json"), let data = try? Data(contentsOf: url),
+        guard let data = LibraryFiles.packed("catalogo"),
               let list = try? JSONDecoder().decode([Entry].self, from: data) else { return [] }
         return list.compactMap { e in
             guard let level = LibraryLevel(rawValue: e.level) else { return nil }
@@ -449,6 +449,6 @@ enum LibraryCatalog {
     }
 
     static func pieces(in level: LibraryLevel) -> [LibraryPiece] {
-        all.filter { $0.level == level && $0.isVisible && $0.pdfURL != nil }
+        all.filter { $0.level == level && $0.isVisible && LibraryFiles.has($0.id + ".pdf") }
     }
 }

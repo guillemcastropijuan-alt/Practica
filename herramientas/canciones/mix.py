@@ -1,5 +1,5 @@
 import sys,json,mido,subprocess,banda,wave,numpy as np
-B='/home/claude/practica/Practica/Biblioteca/'
+B='/home/claude/practica/contenido/biblioteca/'
 def go(id,beat,speed=.8,prog=(0,1,2)):
     m=mido.MidiFile(B+id+'.mid');sc=json.load(open(B+id+'.score.json'));q=m.ticks_per_beat;N=[];bpm=90
     for tr in m.tracks:

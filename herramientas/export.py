@@ -2,7 +2,7 @@ import sys,glob,os,re,json,pickle,shutil,bisect
 sys.path[:0]=['/tmp/score','/tmp/fing']
 import align,pymupdf as fitz
 from songs import clips,META
-B='/home/claude/practica/Practica/Biblioteca/'
+B='/home/claude/practica/contenido/biblioteca/'
 def prefix(q,S):
     """zona de clave + armadura al principio del sistema"""
     g=[z for z in q['G'] if S['up']<=z[2]<S['dn'] and z[1]<S['first']]

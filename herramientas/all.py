@@ -1,7 +1,7 @@
 import sys,glob,os,re,pickle,time
 sys.path[:0]=['/tmp/score','/tmp/fing']
 import align
-B='/home/claude/practica/Practica/Biblioteca/'
+B='/home/claude/practica/contenido/biblioteca/'
 def job(m):
     n=os.path.basename(m)[:-4];pdf=B+n+'.pdf'
     if not os.path.exists(pdf): pdf=B+re.sub(r'-\d$','',n)+'.pdf'

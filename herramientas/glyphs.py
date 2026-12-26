@@ -18,5 +18,5 @@ def names(doc):
     return out
 if __name__=='__main__':
     import glob
-    for p in sorted(glob.glob('/home/claude/practica/Practica/Biblioteca/*.pdf')):
+    for p in sorted(glob.glob('/home/claude/practica/contenido/biblioteca/*.pdf')):
         d=fitz.open(p);print(p.split('/')[-1],{k:(v[0],v[1][:6] if isinstance(v[1],list) else v[1:]) for k,v in names(d).items()})

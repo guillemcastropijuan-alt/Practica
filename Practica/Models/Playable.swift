@@ -63,7 +63,7 @@ struct Playable: Identifiable {
     }
 
     /// La partitura completa
-    var pdfURL: URL? { own.map(\.pdf) ?? Bundle.main.url(forResource: id, withExtension: "pdf") }
+    var pdfURL: URL? { own.map(\.pdf) ?? LibraryFiles.url(id + ".pdf") }
     var hasSheet: Bool { own?.reading.lines.isEmpty != true }
 }
 
@@ -141,6 +141,7 @@ struct PlayableData {
 
     static func load(_ id: String, song: HandClip?, bpm: Double) -> PlayableData? {
         guard let score = ScoreFollow.load(id) else { return nil }
+        _ = score.pdfURL
         var clip: HandClip
         var bar = 4.0
         var pickup = 0.0

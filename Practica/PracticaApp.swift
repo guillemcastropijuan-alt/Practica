@@ -53,6 +53,7 @@ struct PracticaApp: App {
     }
 
     private func setUp() {
+        LibraryFiles.cleanUp()
         MIDIKeyboard.shared.start()
         recorder.store = store
         metronome.load(store.settings.metronome)

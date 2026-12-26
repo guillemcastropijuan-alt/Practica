@@ -219,6 +219,22 @@ private struct DemoCheck: View {
             }
             lines.append("Ahora: " + Festival.current().map(\.title).joined(separator: ", "))
             text = lines.joined(separator: "\n")
+            // Cuánto tarda en abrirse una partitura recién instalada la app
+            let opening = await Task.detached { () -> String in
+                try? FileManager.default.removeItem(at: FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("Biblioteca"))
+                var worst = 0.0, total = 0.0
+                let some = LibraryCatalog.all.filter { LibraryFiles.has($0.id + ".pdf") }.enumerated().filter { $0.offset % 20 == 0 }.map(\.element)
+                for item in some {
+                    let t = Date()
+                    if LibraryFiles.url(item.id + ".pdf") == nil { return "MAL: no se abre \(item.id)" }
+                    let s = Date().timeIntervalSince(t)
+                    worst = max(worst, s)
+                    total += s
+                }
+                return String(format: "Abrir una partitura: %.2f s de media, %.2f la peor", total / Double(some.count), worst)
+            }.value
+            lines.append(opening)
+            text = lines.joined(separator: "\n")
             let start = Date()
             let result = await Task.detached { () -> [String] in
                 var bad: [String] = []
@@ -239,21 +255,6 @@ private struct DemoCheck: View {
             }.value
             lines.append("\(LibraryCatalog.all.count) obras en \(String(format: "%.1f", Date().timeIntervalSince(start))) s. Con problemas: \(result.count)")
             lines += result.prefix(40)
-            // Cuánto tarda en abrirse una partitura recién instalada la app
-            let opening = await Task.detached { () -> String in
-                try? FileManager.default.removeItem(at: FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("Biblioteca"))
-                var worst = 0.0, total = 0.0
-                let some = LibraryCatalog.all.filter { LibraryFiles.has($0.id + ".pdf") }.enumerated().filter { $0.offset % 20 == 0 }.map(\.element)
-                for item in some {
-                    let t = Date()
-                    if LibraryFiles.url(item.id + ".pdf") == nil { return "MAL: no se abre \(item.id)" }
-                    let s = Date().timeIntervalSince(t)
-                    worst = max(worst, s)
-                    total += s
-                }
-                return String(format: "Abrir una partitura: %.2f s de media, %.2f la peor", total / Double(some.count), worst)
-            }.value
-            lines.append(opening)
             // La banda: acordes de una conocida y que ninguna obra la rompa
             let bands = await Task.detached { () -> [String] in
                 let names = ["Do", "Do#", "Re", "Mib", "Mi", "Fa", "Fa#", "Sol", "Lab", "La", "Sib", "Si"], kinds = ["", "m", "7", "dim"]

@@ -1,0 +1,20 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-26 05:37:04.423 Df Practica[22343:10840] (Foundation) PRACTICA revisar Navidad: 24/12/27 a 6/1/28
+2026-12-26 05:37:04.423 Df Practica[22343:10840] (Foundation) PRACTICA revisar Nochevieja: 31/12/27 a 1/1/28
+2026-12-26 05:37:04.424 Df Practica[22343:10840] (Foundation) PRACTICA revisar Reyes: 5/1/27 a 6/1/27
+2026-12-26 05:37:04.424 Df Practica[22343:10840] (Foundation) PRACTICA revisar San Valentín: 14/2/27 a 14/2/27
+2026-12-26 05:37:04.424 Df Practica[22343:10840] (Foundation) PRACTICA revisar Carnaval: 4/2/27 a 10/2/27
+2026-12-26 05:37:04.424 Df Practica[22343:10840] (Foundation) PRACTICA revisar San Patricio: 17/3/27 a 17/3/27
+2026-12-26 05:37:04.424 Df Practica[22343:10840] (Foundation) PRACTICA revisar Semana Santa y Pascua: 21/3/27 a 29/3/27
+2026-12-26 05:37:04.424 Df Practica[22343:10840] (Foundation) PRACTICA revisar Día de la Madre: 2/5/27 a 2/5/27
+2026-12-26 05:37:04.425 Df Practica[22343:10840] (Foundation) PRACTICA revisar Halloween: 31/10/27 a 1/11/27
+2026-12-26 05:37:04.425 Df Practica[22343:10840] (Foundation) PRACTICA revisar Janucá: 25/12/27 a 1/1/28
+2026-12-26 05:37:04.425 Df Practica[22343:10840] (Foundation) PRACTICA revisar Año Nuevo chino: 6/2/27 a 20/2/27
+2026-12-26 05:37:04.425 Df Practica[22343:10840] (Foundation) PRACTICA revisar Ahora: Navidad, Nochevieja, Reyes
+2026-12-26 05:37:04.425 Df Practica[22343:10840] (Foundation) PRACTICA revisar Abrir una partitura: 0.26 s de media, 0.67 la peor
+2026-12-26 05:37:04.425 Df Practica[22343:10840] (Foundation) PRACTICA revisar 953 obras en 165.8 s. Con problemas: 0
+2026-12-26 05:37:04.426 Df Practica[22343:10840] (Foundation) PRACTICA revisar pop-rising-2: Lam Lam Do Re Fa Lam Do Mi7 Mi7 Lam Do Re Fa Lam Mi7 La
+2026-12-26 05:37:04.426 Df Practica[22343:10840] (Foundation) PRACTICA revisar bach-minueto-sol: Sol Sol Do Sol Lam Sol Re Sol Re Sol Lam Sol Do Sol La7 Lam
+2026-12-26 05:37:04.426 Df Practica[22343:10840] (Foundation) PRACTICA revisar Bandas en 105.8 s (la más lenta 1.38). Vacías: 0
+2026-12-26 05:37:04.426 Df Practica[22343:10840] (Foundation) PRACTICA revisar Sonidos de la banda: bien
+2026-12-26 05:47:13.954 Df log[63621:0] [com.apple.log:] log run noninteractively, parent: 3309 (launchd_sim), args: 'log' 'show' '--last' '12m' '--predicate' 'eventMessage CONTAINS "PRACTICA"' '--style' 'compact'

@@ -4,7 +4,7 @@ import SwiftUI
 /// Solo para las capturas del simulador: abre una pantalla concreta
 struct DemoScreens: View {
     private static let names = ["bienvenida", "leccion", "nota", "ritmo", "test", "fin", "mira", "aprende", "aprende-juntas",
-                                "toca", "resultado", "componer", "profe", "adorno", "guia", "galeria", "camino-abajo", "leida", "leida-mira", "voces", "tritono", "pedal", "mira-pedal", "aprende-pedal", "nueva", "nueva-album", "autores", "autor", "midi", "teclado", "revisar", "napolitana", "lacrimosa", "horizontal", "aprende-horizontal", "toca-horizontal", "banda", "dedos", "repaso", "repaso-trozo"]
+                                "toca", "resultado", "componer", "profe", "adorno", "guia", "galeria", "camino-abajo", "leida", "leida-mira", "voces", "tritono", "pedal", "mira-pedal", "aprende-pedal", "nueva", "nueva-album", "autores", "autor", "midi", "viajes", "viaje-pase", "viaje-toca", "viaje-sin", "viaje-manos", "teclado", "revisar", "napolitana", "lacrimosa", "horizontal", "aprende-horizontal", "toca-horizontal", "banda", "dedos", "repaso", "repaso-trozo"]
     static var name: String? {
         guard let wanted = DemoData.requestedScreen, names.contains(wanted) else { return nil }
         return wanted
@@ -32,6 +32,11 @@ struct DemoScreens: View {
         case "autores": NavigationStack { AuthorsView { _ in } }
         case "autor": NavigationStack { AuthorSongsView(author: .init(name: "Piotr Ilich Chaikovski", count: 40)) { _ in } }
         case "midi": DemoMIDI()
+        case "viajes": NavigationStack { TravelListView() }
+        case "viaje-pase": lesson("r-pulgar")
+        case "viaje-sin": exercise("r-negras")
+        case "viaje-manos": demoTravel("r-reparto")
+        case "viaje-toca": exercise("r-derecha").task { await playTravel() }
         case "teclado": NavigationStack { KeyboardConnectView().themedBackground().navigationTitle("Conectar mi teclado").navigationBarTitleDisplayMode(.inline) }
             .task { MIDIKeyboard.shared.start(); MIDIKeyboard.shared.plugFake(); try? await Task.sleep(for: .seconds(1)); MIDIKeyboard.shared.sendFake([0x90, 67, 90]) }
         case "banda": song("pop-rising-2", .watch)
@@ -67,6 +72,28 @@ struct DemoScreens: View {
     @ViewBuilder
     private func lesson(_ id: String) -> some View {
         if let lesson = Store.allLessons.first(where: { $0.id == id }) { FoundationLessonView(lesson: lesson) { _ in } }
+    }
+
+    /// El ejercicio que usa las dos manos
+    @ViewBuilder
+    private func demoTravel(_ id: String) -> some View {
+        if let base = TravelLessons.lessons.first(where: { $0.id == id }), case .travel(let clips) = base.exercise {
+            FoundationLessonView(lesson: FoundationLesson(id: base.id, title: base.title, subtitle: "", symbol: base.symbol, pages: [],
+                                                          exercise: .travel(Array(clips.suffix(1))), questions: 1))
+        }
+    }
+
+    /// Un teclado de mentira toca el arpegio y se frena en el primer pase
+    private func playTravel() async {
+        let keys = MIDIKeyboard.shared
+        keys.start()
+        keys.plugFake()
+        try? await Task.sleep(for: .seconds(4))
+        for note in TravelLessons.twoOctavesR.notes {
+            try? await Task.sleep(for: .seconds(note.beat == 3 ? 0.95 : 0.38))
+            keys.sendFake([0x90, UInt8(note.midi), 80])
+            keys.sendFake([0x80, UInt8(note.midi), 0])
+        }
     }
 
     /// La lección, ya en el ejercicio

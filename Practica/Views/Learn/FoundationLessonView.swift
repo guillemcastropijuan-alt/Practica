@@ -333,6 +333,8 @@ struct IntroVisualView: View {
             HandGuideView(clip: clip)
         case .posture:
             PostureCard()
+        case .thumbPass:
+            ThumbPassCard()
         case .none:
             EmptyView()
         }
@@ -410,6 +412,14 @@ struct ExerciseView: View {
                 .padding(.horizontal, 24)
                 .padding(.top, 20)
                 .padding(.bottom, 14)
+            } else if case .travel(let clips) = kind {
+                TravelTrainer(clip: clips[min(number, clips.count - 1)]) { ok in
+                    // Puedes repetirlo: cuenta en cuanto te salga bien
+                    guard answered != true else { return }
+                    if ok { score += 1 }
+                    answered = ok
+                }
+                .id(number)
             } else {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
@@ -531,6 +541,7 @@ struct ExerciseView: View {
         case .quiz: return question.quiz?.text ?? ""
         case .tapRhythm: return L("Toca este ritmo")
         case .pedal: return L("Pon el pedal")
+        case .travel: return ""
         }
     }
 
@@ -554,7 +565,7 @@ struct ExerciseView: View {
     @ViewBuilder
     private var prompt: some View {
         switch kind {
-        case .findKey, .tapRhythm, .pedal:
+        case .findKey, .tapRhythm, .pedal, .travel:
             EmptyView()
         case .readNote, .noteToKey:
             if let note = question.note {
@@ -661,6 +672,7 @@ struct ExerciseView: View {
         case .figureBeats, .barBeats, .quiz: return L("Era: {0}", question.options[question.correctOption ?? 0].inSentence)
         case .tapRhythm: return L("Casi: escúchalo otra vez y cuenta en voz alta")
         case .pedal: return L("Casi: míralo otra vez y prueba más tranquilo")
+        case .travel: return ""
         case .buildChord: return L("Esa nota no es del acorde. Mira las teclas en verde")
         }
     }
@@ -848,6 +860,8 @@ struct ExerciseView: View {
             q.rhythm = patterns[min(number, patterns.count - 1)]
         case .pedal(let drills):
             q.drill = drills[min(number, drills.count - 1)]
+        case .travel:
+            break
         }
         question = q
     }

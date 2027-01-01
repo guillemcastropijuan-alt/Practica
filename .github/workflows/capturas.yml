@@ -59,8 +59,7 @@ jobs:
             xcrun simctl io "$DEVICE" screenshot "capturas/$2.png"
           }
           xcrun simctl ui "$DEVICE" appearance light
-          shoot revisar revisar
-          for i in $(seq 1 14); do sleep 60; xcrun simctl io "$DEVICE" screenshot "capturas/revisar.png"; if grep -q "PRACTICA revisar Sonidos" registro.txt capturas/registro.txt 2>/dev/null; then break; fi; done
+          for s in viajes viaje-pase viaje-sin viaje-manos viaje-toca; do shoot "$s" "$s"; done
           ls -la capturas
           cp ~/Library/Logs/DiagnosticReports/Practica*.ips capturas/ 2>/dev/null || true
           xcrun simctl spawn "$DEVICE" log show --last 12m --predicate 'eventMessage CONTAINS "PRACTICA"' --style compact 2>/dev/null | tail -80 > capturas/tiempos.txt || true

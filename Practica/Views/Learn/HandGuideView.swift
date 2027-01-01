@@ -70,6 +70,9 @@ final class HandGuidePlayer {
     /// Teclas del acorde que se acaba de completar y que aún están llegando (octavas dobladas)
     @ObservationIgnored private var late: Set<Int> = []
     @ObservationIgnored private var lateUntil = Date.distantPast
+    /// Cuándo se completó cada nota en el modo espera, para medir si va seguido
+    @ObservationIgnored private(set) var stamps: [(beat: Double, time: TimeInterval)] = []
+    @ObservationIgnored private(set) var stampsFromPiano = true
     private(set) var mistakes = 0
     private(set) var wrongKey: Int? = nil
     private(set) var waitFinished = false
@@ -267,6 +270,8 @@ final class HandGuidePlayer {
         found = []
         played = []
         late = []
+        stamps = []
+        stampsFromPiano = true
         mistakes = 0
         errors = [:]
         waitFinished = false
@@ -298,6 +303,9 @@ final class HandGuidePlayer {
             }
             return
         }
+        // Por micrófono, el acorde anterior sigue resonando: que no cuente como el siguiente
+        if !fromScreen, !PitchDetector.shared.isExact, group.count > 1, let last = stamps.last,
+           ProcessInfo.processInfo.systemUptime - last.time < 0.45 { return }
         found.insert(pc)
         played.insert(midi)
         // El micrófono solo distingue una nota a la vez: en un acorde basta con oír una de las suyas
@@ -305,6 +313,8 @@ final class HandGuidePlayer {
         // Grupo completo: se ve la mano tocando, suena, y viaja a la posición siguiente
         let groups = groupBeats
         let here = groups[waitIndex]
+        stamps.append((here, ProcessInfo.processInfo.systemUptime))
+        if fromScreen { stampsFromPiano = false }
         if fromScreen {
             // Como el pie de verdad: suelta con el acorde nuevo y vuelve a pisar enseguida
             if usesPedal, !clip.pedal.isEmpty, clip.pedalDown(at: here - 0.02) != clip.pedalDown(at: here + 0.01) || !clip.pedalDown(at: here + 0.01) {

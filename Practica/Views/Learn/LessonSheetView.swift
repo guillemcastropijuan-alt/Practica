@@ -88,6 +88,18 @@ struct LessonSheetView: View {
                 }
             }
             pagesSection
+        case .travel(let clips):
+            pagesSection
+            section(L("Ejercicios")) {
+                VStack(alignment: .leading, spacing: 10) {
+                    ForEach(clips, id: \.self) { clip in
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(clip.title).font(.headline)
+                            Text(HandSheet.fingering(clip)).font(.subheadline).fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                }
+            }
         case .quiz:
             pagesSection
         }
@@ -136,6 +148,8 @@ struct LessonSheetView: View {
             SymbolsCard(items: items)
         case .posture:
             PostureCard()
+        case .thumbPass:
+            ThumbPassCard()
         case .hands(let clip):
             VStack(alignment: .leading, spacing: 4) {
                 HandStage(clip: clip, beat: 0.001, height: 240)

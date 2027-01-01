@@ -52,6 +52,8 @@ struct HandStage: View {
     var showsOther = false
     /// iPhone en horizontal: más teclas a la vista
     var wide = false
+    /// Retoca la mano antes de dibujarla (para enseñar cómo no ponerla)
+    var adjust: ((HandTrack.Frame) -> HandTrack.Frame)? = nil
     var onTap: ((Int) -> Void)? = nil
 
     var body: some View {
@@ -169,7 +171,8 @@ struct HandStage: View {
 
     private func drawHand(_ track: HandTrack, _ l: StageLayout, in parent: GraphicsContext) {
         let direction: CGFloat = track.hand == .right ? 1 : -1
-        let drawing = HandDrawing(hand: track.hand, frame: track.frame(at: beat), unit: l.white) { p in
+        let frame = track.frame(at: beat)
+        let drawing = HandDrawing(hand: track.hand, frame: adjust?(frame) ?? frame, unit: l.white) { p in
             CGPoint(x: l.x(Double(direction * p.x)), y: l.rain + l.keyHeight + p.y * l.white)
         }
         drawing.draw(in: parent, ink: HandInk.of(track.hand))

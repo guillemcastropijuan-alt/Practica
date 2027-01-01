@@ -35,6 +35,7 @@ enum Courses {
         [
             LessonSection(id: "tecnica", title: L("Técnica"), symbol: "hand.raised.fingers.spread.fill",
                           footer: L("Dedos, posición de la mano, pase del pulgar y manos juntas."), lessons: technique),
+            TravelLessons.section,
             LessonSection(id: "ritmo", title: L("Más ritmo"), symbol: "metronome.fill",
                           footer: L("Puntillo, ligaduras, otros compases, anacrusa, síncopa y tresillo."), lessons: rhythmLessons),
             LessonSection(id: "simbolos", title: L("Leer la partitura"), symbol: "doc.text.magnifyingglass",

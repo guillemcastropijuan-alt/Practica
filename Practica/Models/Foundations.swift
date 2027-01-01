@@ -99,6 +99,8 @@ enum IntroVisual: Hashable {
     case hands(HandClip)
     /// La mano de perfil: bien colocada y errores típicos
     case posture
+    /// El pase del pulgar desde arriba: bien y los dos fallos típicos
+    case thumbPass
     case none
 }
 
@@ -202,6 +204,8 @@ enum ExerciseKind: Hashable {
     case tapRhythm([[Double]])
     /// Los acordes suenan solos y tú pisas y sueltas el pedal
     case pedal([PedalDrill])
+    /// Ejercicios de técnica con las manos a la vista: la app espera cada nota y mide dónde te frenas
+    case travel([HandClip])
     /// Preguntas de teoría (en el orden en que están)
     case quiz([QuizQuestion])
 

@@ -180,6 +180,7 @@ private struct ExtraList: View {
         ScrollView {
             VStack(spacing: 14) {
                 NavigationLink { WarmupView() } label: { card(L("Calentar los dedos"), L("4 ejercicios, 3 minutos"), "flame.fill") }
+                NavigationLink { TravelListView() } label: { card(L("Arpegios y escalas largas"), L("Dos y tres octavas sin atascarte"), "arrow.left.and.right") }
                 NavigationLink { FoundationLessonView(lesson: store.dailyChallenge) } label: {
                     card(L("Leer 5 melodías nuevas"), store.challengeDoneToday ? L("Hecho hoy") : L("Cada día son distintas"), "eye.fill")
                 }

@@ -31,7 +31,8 @@ struct TravelTrainer: View {
                     .strong(.headline)
                     .foregroundStyle(Theme.grey)
                     .fixedSize(horizontal: false, vertical: true)
-                VStack(spacing: 6) {
+                // Al acabar se quita, para que el consejo y los botones quepan sin bajar
+                if passed == nil { VStack(spacing: 6) {
                     ForEach(stages) { stage in
                         HandStage(clip: player.clip, beat: player.beat, filter: stage, height: stages.count > 1 ? 180 : 250, showFalling: false,
                                   tracks: player.tracks, targets: player.targets, wrongKey: player.wrongKey, showsOther: stages.count > 1) { midi in
@@ -39,7 +40,7 @@ struct TravelTrainer: View {
                         }
                         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                     }
-                }
+                } }
                 if let passed { result(passed) } else {
                     now
                     helpers

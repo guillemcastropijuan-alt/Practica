@@ -4,7 +4,7 @@ import SwiftUI
 /// Solo para las capturas del simulador: abre una pantalla concreta
 struct DemoScreens: View {
     private static let names = ["bienvenida", "leccion", "nota", "ritmo", "test", "fin", "mira", "aprende", "aprende-juntas",
-                                "toca", "resultado", "componer", "profe", "adorno", "guia", "galeria", "camino-abajo", "leida", "leida-mira", "voces", "tritono", "pedal", "mira-pedal", "aprende-pedal", "nueva", "nueva-album", "autores", "autor", "midi", "viajes", "viaje-pase", "viaje-toca", "viaje-sin", "viaje-manos", "teclado", "revisar", "napolitana", "lacrimosa", "horizontal", "aprende-horizontal", "toca-horizontal", "banda", "dedos", "repaso", "repaso-trozo"]
+                                "toca", "resultado", "componer", "profe", "adorno", "guia", "galeria", "camino-abajo", "leida", "leida-mira", "voces", "tritono", "pedal", "mira-pedal", "aprende-pedal", "nueva", "nueva-album", "autores", "autor", "midi", "viajes", "viaje-pase", "viaje-girada", "viaje-toca", "viaje-sin", "viaje-manos", "teclado", "revisar", "napolitana", "lacrimosa", "horizontal", "aprende-horizontal", "toca-horizontal", "banda", "dedos", "repaso", "repaso-trozo"]
     static var name: String? {
         guard let wanted = DemoData.requestedScreen, names.contains(wanted) else { return nil }
         return wanted
@@ -34,6 +34,7 @@ struct DemoScreens: View {
         case "midi": DemoMIDI()
         case "viajes": NavigationStack { TravelListView() }
         case "viaje-pase": lesson("r-pulgar")
+        case "viaje-girada": ScrollView { ThumbPassCard().padding() }.defaultScrollAnchor(.bottom)
         case "viaje-sin": exercise("r-negras")
         case "viaje-manos": demoTravel("r-reparto")
         case "viaje-toca": exercise("r-derecha").task { await playTravel() }

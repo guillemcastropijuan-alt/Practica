@@ -59,7 +59,8 @@ jobs:
             xcrun simctl io "$DEVICE" screenshot "capturas/$2.png"
           }
           xcrun simctl ui "$DEVICE" appearance light
-          for s in viajes viaje-pase viaje-sin viaje-manos viaje-toca; do shoot "$s" "$s"; done
+          for s in viaje-girada viaje-toca yo; do shoot "$s" "$s"; done
+          for l in de_DE fr_FR; do for s in viajes viaje-toca; do shoot "$s" "${l%_*}-$s" "${l%_*}" "$l"; done; done
           ls -la capturas
           cp ~/Library/Logs/DiagnosticReports/Practica*.ips capturas/ 2>/dev/null || true
           xcrun simctl spawn "$DEVICE" log show --last 12m --predicate 'eventMessage CONTAINS "PRACTICA"' --style compact 2>/dev/null | tail -80 > capturas/tiempos.txt || true
